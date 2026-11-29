@@ -665,6 +665,8 @@
   .ep-bk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;padding:12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);}
   .ep-bk-row.err{border-color:#e0a800;background:#fff6e0;color:#5c3d00;}
   .ep-bk-wait{padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--ink-soft);}
+  /* v2.93.26 -- Rekomendasi Raja Ongkir (retail, khusus penjualan Pack): memakai gaya .ep-bk yang sama */
+  .ep-ro-go{margin-top:4px;}
   html[data-theme="dark"] .ep-stat{background:rgba(255,255,255,.06);}
   html[data-theme="dark"] .ep-stat.min{background:rgba(224,180,0,.18);border-color:rgba(224,180,0,.5);}
   html[data-theme="dark"] .ep-stat.min span{color:#f3d36b;} html[data-theme="dark"] .ep-stat.min b{color:#ffe9a0;}
@@ -7122,7 +7124,13 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.25 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.93.26 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Rekomendasi Raja Ongkir untuk penjualan Pack</b> &mdash; di menu Ekspedisi &gt; Input Nama, bila semua produk di pesanan bersatuan <b>Pack</b> (retail), muncul kartu &ldquo;Cek Raja Ongkir&rdquo; berisi tarif kurir paket (JNE, J&amp;T, SiCepat, dll.) ke kota customer, termurah di urutan teratas. Berat pesanan dibulatkan ke atas, asal Sidoarjo. Hasilnya hanya untuk dilihat, tidak mengisi form, dan tarif baru diambil saat tombol diketuk (kuota API terbatas). Penjualan Karton atau campuran Karton + Pack tetap memakai daftar ekspedisi cargo dan Cek Baraka seperti biasa. <b>Punya saklar sendiri di Logistik (Pengaturan &gt; Cek tarif Retail &gt; Tampilkan di form pesanan).</b> Butuh Worker Rincian v509, Worker Logistik v1.10.0, dan Jembatan Tarif v1.2.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.25</div>
           <ul>
             <li><b>Tombol &ldquo;Cek Baraka&rdquo; di menu Ekspedisi &gt; Input Nama</b> &mdash; di bawah daftar ekspedisi muncul tombol untuk mengecek tarif Baraka langsung dari web Baraka (berat pesanan dibulatkan ke atas, asal Sidoarjo). Hasilnya hanya untuk dilihat, tidak mengisi form. Tarif baru diambil saat tombol diketuk. <b>Tombol ini punya saklar sendiri di Logistik (Pengaturan &gt; Cek tarif Baraka &gt; Tampilkan di form pesanan), terpisah dari web dan bot; dimatikan = tombol hilang.</b> Butuh Worker Rincian v508 + Worker Logistik v1.9.1.</li>
           </ul>
@@ -12194,7 +12202,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
 (function(){
   "use strict";
   const kt = document.getElementById("kt-customer-name");
-  const EP = { nama:"", dipilihNama:"", tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", bk:null, kecBuka:false };
+  const EP = { nama:"", dipilihNama:"", tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", bk:null, ro:null, kecBuka:false };
   const MODE = { penjualan:"manual", custom:"manual" };
   const PICK = { penjualan:null, custom:null };
   let inst = [];
@@ -12277,6 +12285,66 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       return `<div class="ep-bk-row err"><span class="ep-main">${judul}${titik}<span class="ep-meta">${esc(pesan)}</span></span></div>`;
     }).join("");
     return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka (hanya cek, tidak mengisi form):</div>${baris}${tombol}</div>`;
+  }
+  /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
+     RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet penjualan DAN semua produk berat > 0 bersatuan "Pack".
+     Kartu hanya muncul bila Logistik melaporkan ongkir=true (Jembatan terpasang DAN saklar "Tampilkan di form pesanan" Raja Ongkir menyala).
+     Tarif diambil HANYA saat tombol diketuk (kuota API terbatas). Penjualan Karton / campuran Karton+Pack tetap cargo (daftar ekspedisi + Cek Baraka). */
+  function penjualanPack(sheet){
+    if(sheet !== "penjualan" || typeof collectOrderItems !== "function") return false;
+    try{ const L = collectOrderItems("penjualan"); return L.length > 0 && L.every(x=> String(x.satuan || "").trim().toLowerCase() === "pack"); }
+    catch(e){ return false; }
+  }
+  function matikanRO(){
+    EP.cache.forEach(v=>{ if(v && v.d) v.d.ongkir = false; });
+    if(EP.tarif) EP.tarif.ongkir = false;
+    EP.ro = null;
+    renderAll();
+  }
+  async function cekRO(it){
+    const t = EP.tujuan;
+    if(!t || !EP.tarif || !EP.tarif.ongkir || !penjualanPack(it.sheet)) return;
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    if(!(kg >= 1)) return;
+    const kode = t.kec || t.kab, key = kode + "|" + kg;
+    EP.ro = { key, status: "loading" };
+    renderAll();
+    try{
+      const d = await lg("/logistik/ongkir", { kode, kg });
+      if(!EP.ro || EP.ro.key !== key) return;
+      if(d.mati){ matikanRO(); return; }
+      EP.ro = { key, status: "ok", d };
+    }catch(e){
+      if(!EP.ro || EP.ro.key !== key) return;
+      EP.ro = { key, status: "err", msg: e.message || String(e) };
+    }
+    renderAll();
+  }
+  function blokRO(it){
+    if(!(EP.tarif && EP.tarif.ongkir && EP.tujuan && penjualanPack(it.sheet))) return "";
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
+    const ro = (EP.ro && EP.ro.key === key) ? EP.ro : null;
+    const judul = `<div class="ep-berat">🛍️ <b>Rekomendasi retail — Raja Ongkir</b> (khusus penjualan Pack · hanya cek, tidak mengisi form):</div>`;
+    const tombol = kg >= 1
+      ? `<button type="button" class="ep-bk-go ep-ro-go"><span>🛍️ Cek Raja Ongkir</span><small>${ro ? "Cek ulang" : "Tarif kurir paket (JNE, J&amp;T, SiCepat, dll.)"} · ${kgf(kg)} kg</small></button>`
+      : `<button type="button" class="ep-bk-go ep-ro-go" disabled><span>🛍️ Cek Raja Ongkir</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
+    const galat = (pesan)=> `<div class="ep-bk">${judul}<div class="ep-bk-row err"><span class="ep-main"><span class="ep-name">Raja Ongkir</span><span class="ep-meta">${esc(pesan)}</span></span></div>${tombol}</div>`;
+    if(ro && ro.status === "loading") return `<div class="ep-bk">${judul}<div class="ep-bk-wait">Mengambil tarif Raja Ongkir…</div></div>`;
+    if(!ro) return `<div class="ep-bk">${judul}${tombol}</div>`;
+    if(ro.status === "err") return galat(ro.msg);
+    const d = ro.d || {}, j = d.hasil || {};
+    if(!j.ok) return galat(j.pesanTampil || j.error || "Belum berhasil mengambil tarif Raja Ongkir.");
+    const lay = Array.isArray(j.layanan) ? j.layanan : [];
+    if(!lay.length) return galat("Raja Ongkir tidak memberi layanan untuk rute ini.");
+    const etd = (v)=> String(v || "").replace(/\bdays?\b/gi, "hari").trim();
+    const baris = lay.slice(0, 5).map((x, i)=> {
+      const meta = [x.estimasi ? "Estimasi " + etd(x.estimasi) : "", x.deskripsi || ""].filter(Boolean).join(" · ");
+      return `<div class="ep-bk-row"><span class="ep-main"><span class="ep-name">${esc(x.nama || String(x.kurir || "").toUpperCase())}${x.layanan ? " " + esc(x.layanan) : ""}${i === 0 ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${meta ? `<span class="ep-meta">${esc(meta)}</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></div>`;
+    }).join("");
+    const lok = (j.tujuan && j.tujuan.label) ? `<div class="ep-meta" style="margin:0 0 8px;">📍 Titik tujuan di Raja Ongkir: ${esc(j.tujuan.label)} · dari ${esc(d.asal || "")}</div>` : "";
+    const basi = j.basi ? `<div class="ep-meta ep-stale" style="margin:0 0 8px;">Data lama: ${esc(j.catatan || "Raja Ongkir sedang tidak dapat dihubungi")}</div>` : "";
+    return `<div class="ep-bk">${judul}${baris}${lok}${basi}${tombol}</div>`;
   }
   async function cariTujuan(){
     const my = ++EP.seq;
@@ -12824,6 +12892,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(e.target.closest(".ep-ganti")){ it.showKota = !it.showKota; render(it); if(it.showKota) setTimeout(()=>{ try{ it.kotaInput.focus(); }catch(x){} }, 30); }
     });
     it.hasilEl.addEventListener("click", (e)=>{
+      if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
       if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
       const card = e.target.closest(".ep-card");
       if(!card) return;
@@ -13035,6 +13104,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         const tanpa = (EP.tarif.tanpaTarif || []).slice(0, 4);
         if(tanpa.length) h += `<div class="ep-berat">Pernah dipakai, belum ada tarif: ${tanpa.map(p=> esc(p.ekspedisi) + " (" + p.n + "x)").join(", ")}</div>`;
       }
+      h += blokRO(it); // v2.93.26 -- khusus penjualan Pack; hilang otomatis bila Raja Ongkir dimatikan di Logistik
       h += blokBaraka(it); // v2.93.25 -- hilang otomatis bila Baraka dimatikan di Logistik
     }
     it.hasilEl.innerHTML = h;
