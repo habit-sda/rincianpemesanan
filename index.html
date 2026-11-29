@@ -93,6 +93,7 @@
         const el = e.target;
         if(!el || !el.matches) return;
         if(!el.matches("input, textarea, select")) return;
+        if(el.closest && el.closest("#fab-bantuan")) return;   // bubble chat sudah fixed di bawah layar: jangan digeser/di-scroll lagi (penyebab layar berkedip)
         setTimeout(function(){
           try{ el.scrollIntoView({ block: "center", behavior: "smooth" }); }catch(err){}
         }, 300);
@@ -4925,6 +4926,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     if(u.indexOf(WORKER)!==0||u.indexOf(WORKER+"/auth/")===0) return _fetch(input,init);
     if(!valid()) return Promise.resolve(new Response(JSON.stringify({error:"Unauthorized",reason:"login"}),{status:401,headers:{"Content-Type":"application/json"}}));
     return _fetch(input,init).then(function(r){
+      if(r.status===401 && /\/(logistik|minha)\/chat\//.test(u)) return r;   /* 401 dari chat bot jangan memaksa keluar + muat ulang (bikin layar berkedip) */
       if(r.status===401){ r.clone().json().then(function(d){ if(d&&d.error==="Unauthorized"&&(d.reason==="missing"||d.reason==="mismatch")) keluar(true); }).catch(function(){}); }
       return r;
     });
@@ -4934,7 +4936,15 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   var __reloading=false;
   window.addEventListener("beforeunload",function(e){ if(__reloading) e.stopImmediatePropagation(); },true);
   function muatUlang(){ __reloading=true; location.reload(); }
-  function keluar(reload){ ls(K_TOK,null); ls(K_EXP,null); if(reload) muatUlang(); }
+  /* Pengaman loop: keluar+muat ulang otomatis maksimal 1x per 30 detik. Kalau terulang, cukup tampilkan layar masuk (tanpa reload) supaya tidak berkedip terus. */
+  function keluar(reload){
+    ls(K_TOK,null); ls(K_EXP,null);
+    if(!reload) return;
+    var t=0; try{ t=Number(sessionStorage.getItem("habit_lg_ts"))||0; }catch(e){}
+    if(Date.now()-t<30000){ tampil("Sesi ditolak server. Silakan masuk lagi."); return; }
+    try{ sessionStorage.setItem("habit_lg_ts",String(Date.now())); }catch(e){}
+    muatUlang();
+  }
   window.__habitLogout=function(){ keluar(true); };
   window.__habitSessionValid=valid;
   function loginMini(){
@@ -23313,6 +23323,7 @@ if ("serviceWorker" in navigator) {
   @media (max-width:900px){
     #fab-bantuan:not([hidden]){ right:14px; bottom:calc(var(--fab-naik,84px) + env(safe-area-inset-bottom,0px)); }
     #fab-bantuan.fab-kiri:not([hidden]){ right:auto; left:14px; }
+    #fab-bantuan .fab-chat-foot textarea{ font-size:16px; }   /* <16px membuat iOS/Chrome HP zoom otomatis saat diketuk */
     #fab-bantuan .fab-main{ width:46px; height:46px; opacity:.94; }
     #fab-bantuan .fab-main svg{ width:22px; height:22px; }
     #fab-bantuan .fab-menu{ bottom:56px; width:min(280px, calc(100vw - 28px)); }
@@ -23956,7 +23967,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
       tutupLain(api);
       menu.hidden = true; panel.hidden = false; main.setAttribute("aria-expanded", "true"); panelClass();
       setUnread(0); render(); startTimer(); poll();
-      setTimeout(() => input.focus(), 50);
+      if(!mq.matches) setTimeout(() => input.focus(), 50);   // di HP jangan fokus otomatis: keyboard muncul mendadak membuat layar melompat/berkedip
     }
     function close(){ panel.hidden = true; konfirm.hidden = true; main.setAttribute("aria-expanded", "false"); panelClass(); startTimer(); }
     $(o.pfx + "-close").addEventListener("click", close);
@@ -24075,7 +24086,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   function openWa(){
     tutupLain("wa");
     menu.hidden = true; wa.hidden = false; main.setAttribute("aria-expanded", "true"); panelClass();
-    setUnreadWa(0); renderWa(); setTimeout(() => waInput.focus(), 50);
+    setUnreadWa(0); renderWa(); if(!mq.matches) setTimeout(() => waInput.focus(), 50);
   }
   function closeWa(){ wa.hidden = true; $("fab-wa-confirm").hidden = true; main.setAttribute("aria-expanded", "false"); panelClass(); }
   const tutupMenu = () => { menu.hidden = true; main.setAttribute("aria-expanded", "false"); };
