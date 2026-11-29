@@ -7124,7 +7124,13 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.26 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.93.27 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Raja Ongkir kini juga tampil di tab Custom</b> &mdash; kartu &ldquo;Cek Raja Ongkir&rdquo; sebelumnya hanya dicek di tab Penjualan (Grosir), padahal produk bersatuan <b>Pack</b> ada di tab Custom, sehingga kartunya tidak pernah muncul. Syaratnya tetap: semua produk di pesanan bersatuan <b>Pack</b>; pesanan Karton atau campuran Karton + Pack tetap memakai daftar ekspedisi cargo dan Cek Baraka. Hanya index.html.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.26</div>
           <ul>
             <li><b>Rekomendasi Raja Ongkir untuk penjualan Pack</b> &mdash; di menu Ekspedisi &gt; Input Nama, bila semua produk di pesanan bersatuan <b>Pack</b> (retail), muncul kartu &ldquo;Cek Raja Ongkir&rdquo; berisi tarif kurir paket (JNE, J&amp;T, SiCepat, dll.) ke kota customer, termurah di urutan teratas. Berat pesanan dibulatkan ke atas, asal Sidoarjo. Hasilnya hanya untuk dilihat, tidak mengisi form, dan tarif baru diambil saat tombol diketuk (kuota API terbatas). Penjualan Karton atau campuran Karton + Pack tetap memakai daftar ekspedisi cargo dan Cek Baraka seperti biasa. <b>Punya saklar sendiri di Logistik (Pengaturan &gt; Cek tarif Retail &gt; Tampilkan di form pesanan).</b> Butuh Worker Rincian v509, Worker Logistik v1.10.0, dan Jembatan Tarif v1.2.</li>
           </ul>
@@ -12287,12 +12293,12 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka (hanya cek, tidak mengisi form):</div>${baris}${tombol}</div>`;
   }
   /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
-     RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet penjualan DAN semua produk berat > 0 bersatuan "Pack".
+     RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet Custom (atau Penjualan) DAN semua produk berat > 0 bersatuan "Pack" (v2.93.27: tab Custom ikut, karena produk Pack ada di sana).
      Kartu hanya muncul bila Logistik melaporkan ongkir=true (Jembatan terpasang DAN saklar "Tampilkan di form pesanan" Raja Ongkir menyala).
      Tarif diambil HANYA saat tombol diketuk (kuota API terbatas). Penjualan Karton / campuran Karton+Pack tetap cargo (daftar ekspedisi + Cek Baraka). */
   function penjualanPack(sheet){
-    if(sheet !== "penjualan" || typeof collectOrderItems !== "function") return false;
-    try{ const L = collectOrderItems("penjualan"); return L.length > 0 && L.every(x=> String(x.satuan || "").trim().toLowerCase() === "pack"); }
+    if((sheet !== "penjualan" && sheet !== "custom") || typeof collectOrderItems !== "function") return false; // v2.93.27 -- produk Pack ada di tab Custom (Grosir hanya Karton); syarat Pack tetap
+    try{ const L = collectOrderItems(sheet); return L.length > 0 && L.every(x=> String(x.satuan || "").trim().toLowerCase() === "pack"); }
     catch(e){ return false; }
   }
   function matikanRO(){

@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v449";
+const CACHE_VERSION = "v450";
+/* v450 -- (app v2.93.27) Raja Ongkir (retail) kini juga dicek di tab Custom (produk Pack ada di Custom); syarat semua produk Pack tetap. Hanya index.html. */
 /* v449 -- (app v2.93.26) Rekomendasi Raja Ongkir (retail) di menu Ekspedisi > Input Nama, khusus penjualan Pack. Hanya index.html. */
 /* v448 -- (app v2.93.25) Tombol "Cek Baraka" di menu Ekspedisi > Input Nama (ikut hilang bila Baraka dimatikan di Logistik). Hanya index.html. */
 /* v447 -- (app v2.93.24) Kartu sapaan bermaskot di Chat Bot Min Ha & PH saat chat kosong. Hanya index.html. */
