@@ -5226,6 +5226,8 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 #login-gate input:focus{outline:2px solid var(--primary-green,#1a73e8);outline-offset:0}
 #login-gate button{width:100%;height:46px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
 #login-gate .lg-btn-go{background:var(--primary-green,#1a73e8);color:#fff}
+#lg-ts{display:flex;justify-content:center;margin:12px 0 2px;min-height:65px}
+#lg-ts[hidden]{display:none}
 #login-gate button:disabled{opacity:.55;cursor:default}
 #login-gate .lg-status{min-height:18px;font-size:12.5px;margin-top:12px;color:var(--ink-soft,#5d6b7b)}
 #login-gate .lg-status.err{color:var(--danger-red,#d93025)}
@@ -5250,10 +5252,11 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="ID Telegram">
       <label for="lg-kode">PIN</label>
       <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+      <div id="lg-ts" hidden></div>
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.33</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.34</span></div>
   </div>
 </div>
 <script>
@@ -5304,7 +5307,28 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       return r;
     });
   };
-  function tampil(pesan){ root.classList.add("login-pending"); gate.hidden=false; elId.value=ls(K_ID); if(pesan) status(pesan,"err"); }
+  /* v2.94.34 -- Cloudflare Turnstile (cek "bukan bot"). Aktif hanya bila Worker memberi site key (env TURNSTILE_SITEKEY + TURNSTILE_SECRET). */
+  var TS={aktif:false,token:"",wid:null,mulai:false};
+  function tsReset(){ TS.token=""; try{ if(window.turnstile&&TS.wid!=null) window.turnstile.reset(TS.wid); }catch(e){} }
+  function tsMulai(){
+    if(TS.mulai) return; TS.mulai=true;
+    fetch(WORKER+"/auth/turnstile").then(function(r){ return r.json(); }).then(function(d){
+      var key=d&&d.sitekey; if(!key) return;
+      TS.aktif=true;
+      var box=document.getElementById("lg-ts"); box.hidden=false;
+      window.__habitTsSiap=function(){
+        try{
+          TS.wid=window.turnstile.render(box,{ sitekey:key, theme:(document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"), language:"id",
+            callback:function(t){ TS.token=t; if(/verifikasi/i.test(elSt.textContent)) status(""); },
+            "expired-callback":function(){ TS.token=""; }, "error-callback":function(){ TS.token=""; status("Verifikasi keamanan gagal dimuat. Periksa koneksi lalu muat ulang halaman.","err"); } });
+        }catch(e){}
+      };
+      var sc=document.createElement("script"); sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__habitTsSiap"; sc.async=true; sc.defer=true;
+      sc.onerror=function(){ status("Verifikasi keamanan gagal dimuat. Periksa koneksi lalu muat ulang halaman.","err"); };
+      document.head.appendChild(sc);
+    }).catch(function(){ TS.mulai=false; });
+  }
+  function tampil(pesan){ root.classList.add("login-pending"); gate.hidden=false; elId.value=ls(K_ID); if(pesan) status(pesan,"err"); if(!initData) tsMulai(); }
   /* Muat ulang TANPA dialog peringatan browser ("Muat ulang situs?") -- pendengar ini terpasang lebih dulu dari pendengar draft isian di app, jadi bisa memotongnya. */
   var __reloading=false;
   window.addEventListener("beforeunload",function(e){ if(__reloading) e.stopImmediatePropagation(); },true);
@@ -5329,16 +5353,18 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       if(d&&d.ok){ simpan(d); muatUlang(); return; }
       elForm.hidden=false; elSub.textContent="Masukkan ID Telegram dan PIN.";
       status((d&&d.error)||"Masuk otomatis gagal. Masuk dengan ID dan PIN.","err");
+      tsMulai();
     }).catch(function(){ elForm.hidden=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
   }
   function masuk(){
     var id=elId.value.replace(/\D/g,""), kode=elKode.value.replace(/\D/g,"");
     if(!id){ status("Isi ID Telegram dulu.","err"); return; } if(kode.length<6){ status("Isi PIN.","err"); return; }
+    if(TS.aktif && !TS.token){ status("Tunggu verifikasi keamanan selesai (tanda centang), lalu tekan Masuk.","err"); return; }
     elGo.disabled=true; status("Memeriksa…");
-    post("/auth/verifikasi",{id:id,kode:kode}).then(function(d){
+    post("/auth/verifikasi",{id:id,kode:kode,ts:TS.token}).then(function(d){
       if(d&&d.ok){ simpan(d); status("Berhasil masuk…","ok"); muatUlang(); }
-      else{ status((d&&d.error)||"ID atau PIN salah.","err"); elGo.disabled=false; elKode.value=""; elKode.focus(); }
-    }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
+      else{ tsReset(); status((d&&d.error)||"ID atau PIN salah.","err"); elGo.disabled=false; if(!(d&&d.turnstile)){ elKode.value=""; elKode.focus(); } }
+    }).catch(function(){ tsReset(); status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
   }
   elGo.addEventListener("click",masuk);
   elKode.addEventListener("keydown",function(e){ if(e.key==="Enter") masuk(); });
@@ -7323,7 +7349,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.33</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.34</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7627,7 +7653,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.33 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.34 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Master Data dijaga juga di Worker</b> &mdash; perubahan Master Data (produk, ekspedisi, pengaturan, nama pelanggan, CS) hanya diterima dari ID administrator, bukan hanya disembunyikan di tampilan. Butuh Worker Rincian v524.</li>
+            <li><b>Cek &ldquo;bukan bot&rdquo; saat login (Cloudflare Turnstile)</b> &mdash; kotak verifikasi muncul di layar login ID + PIN bila Turnstile sudah diatur di Worker (TURNSTILE_SITEKEY &amp; TURNSTILE_SECRET). Login otomatis dari Telegram tidak berubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.33</div>
           <ul>
             <li><b>Salin &amp; Kirim menolak nama yang hanya berisi kota</b> &mdash; bila kolom Nama Customer cuma &ldquo;(GARUT KOTA)&rdquo; tanpa nama, tombol Kirim ditolak dengan pesan agar nama diketik dulu di depan kota.</li>
           </ul>

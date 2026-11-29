@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v493";
+const CACHE_VERSION = "v494";
+/* v494 -- (app v2.94.34) Turnstile di layar login + Master Data dijaga di Worker (butuh Worker Rincian v524). Alur normal. */
 /* v493 -- (app v2.94.33) Salin & Kirim menolak nama yang hanya berisi (KOTA). Hanya index.html. Alur normal. */
 /* v492 -- (app v2.94.32) Salin & Kirim: spasi + kursor di depan (KOTA). Hanya index.html. Alur normal. */
 /* v491 -- (app v2.94.31) KAB hanya bila ada kota bernama sama. Hanya index.html. Alur normal. */
