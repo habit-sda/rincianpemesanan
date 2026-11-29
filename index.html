@@ -4861,6 +4861,59 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   border-color: #6b3232;
 }
 </style>
+<style id="ftc-v29412">
+/* v2.94.12 -- footer kartu profil aplikasi */
+.ftc{text-align:left;color:var(--ink);font-size:14px;line-height:1.4}
+.ftc [hidden]{display:none!important}
+.footer-info-block:not([hidden]) + .ftc{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+@media (min-width:901px){.footer-info-block:not([hidden]) + .ftc{border-top:1px solid var(--line);padding-top:12px}}
+.ftc-app{display:flex;align-items:center;gap:12px}
+.ftc-logo{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none;display:block}
+.ftc-appinfo{min-width:0;flex:1}
+.ftc-name{font-size:16px;font-weight:700;color:var(--ink)}
+.ftc-name #md-secret-tap{cursor:default}
+.ftc-ver{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:2px;font-size:12.5px;color:var(--ink-soft)}
+.ftc-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#e1f5ee;color:#085041;font-size:11.5px;font-weight:600}
+.ftc-badge svg{width:12px;height:12px}
+.ftc-badge.ftc-badge-new{background:#faeeda;color:#633806}
+.ftc-badge.ftc-badge-new svg{display:none}
+.ftc-tg{display:flex;align-items:center;gap:8px;margin-top:14px;background:var(--paper-dark,#f3f4f5);border-radius:14px;padding:6px 8px 6px 4px}
+.ftc-tg-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px 6px;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:10px}
+.ftc-tg-ic{width:34px;height:34px;border-radius:10px;background:#e6f1fb;color:#185fa5;display:grid;place-items:center;flex:none}
+.ftc-tg-ic svg{width:19px;height:19px}
+.ftc-tg-txt{display:flex;flex-direction:column;min-width:0}
+.ftc-tg-lbl{font-size:11.5px;color:var(--ink-soft)}
+.ftc-tg-val{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftc-copy{display:inline-flex;align-items:center;gap:5px;flex:none;border:0;background:#e6f1fb;color:#0c447c;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.ftc-copy svg{width:15px;height:15px}
+.ftc-copy.ftc-copied{background:#e1f5ee;color:#085041}
+.ftc-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ftc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border:0;border-radius:13px;padding:10px 12px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.ftc-btn svg{width:18px;height:18px;flex:none}
+.ftc-upd{background:var(--primary-green,#0f6e56);color:#fff}
+.ftc-upd:disabled{opacity:.7;cursor:progress}
+.ftc-out{background:#fcebeb;color:#a32d2d}
+.ftc-btn:active,.ftc-copy:active{transform:scale(.98)}
+[data-theme="dark"] .ftc-tg{background:rgba(255,255,255,.05)}
+[data-theme="dark"] .ftc-tg-ic,[data-theme="dark"] .ftc-copy{background:rgba(55,138,221,.18);color:#85b7eb}
+[data-theme="dark"] .ftc-badge{background:rgba(29,158,117,.2);color:#9fe1cb}
+[data-theme="dark"] .ftc-badge.ftc-badge-new{background:rgba(239,159,39,.2);color:#fac775}
+[data-theme="dark"] .ftc-out{background:rgba(226,75,74,.16);color:#f09595}
+[data-theme="dark"] .ftc-copy.ftc-copied{background:rgba(29,158,117,.2);color:#9fe1cb}
+@media (min-width:901px){
+  .ftc{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:8px}
+  .ftc-app{flex:1;min-width:200px}
+  .ftc-logo{width:38px;height:38px;border-radius:11px}
+  .ftc-name{font-size:14.5px}
+  .ftc-tg{margin:0;padding:2px 6px 2px 2px;border-radius:12px}
+  .ftc-tg-main{padding:4px}
+  .ftc-tg-ic{width:30px;height:30px}
+  .ftc-tg-val{font-size:13.5px}
+  .ftc-copy{padding:6px 10px;font-size:12.5px}
+  .ftc-acts{display:flex;margin:0;gap:8px}
+  .ftc-btn{min-height:38px;padding:7px 14px;font-size:13.5px;border-radius:11px}
+}
+</style>
 <style id="md-rapi-v2947">
 /* ===== v2.94.7 -- Master Data dirapikan: menu kategori (PC = menu samping, HP = daftar -> halaman). Hanya tampilan. ===== */
 #md-panel{--md-hj:var(--primary-green,#00845f);--md-hjs:#e6f4ea;--md-hjs:color-mix(in srgb,var(--md-hj) 12%,transparent)}
@@ -4994,7 +5047,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.11</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.12</span></div>
   </div>
 </div>
 <script>
@@ -5387,7 +5440,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
     </div>
 
-    <div class="home-footer-link" style="text-align:center;">
+    <div class="home-footer-link" style="text-align:center;" hidden>
       <button type="button" id="home-link-changelog" style="background:none;border:none;color:var(--ink-soft);font-size:11.5px;text-decoration:underline;">Riwayat Update</button>
     </div>
   </div>
@@ -7035,15 +7088,29 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="footer-bank-line">BCA 113037684 &nbsp;·&nbsp; BSI 7181382168 &nbsp;·&nbsp; Muamalat 7090016717</div>
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
-    <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.11</span>
-      <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
-      <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
-      <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
-      <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="home-link-logout" class="changelog-link">Keluar</button></span>
+    <!-- v2.94.12 -- footer baru: kartu profil aplikasi (logo sama dgn header Beranda). ID tombol lama dipertahankan agar semua fungsi tetap jalan. -->
+    <div class="ftc" id="ftc">
+      <div class="ftc-app">
+        <img src="habit-logo.png" alt="" class="ftc-logo" width="46" height="46">
+        <div class="ftc-appinfo">
+          <div class="ftc-name"><span id="md-secret-tap">Habit</span></div>
+          <div class="ftc-ver"><span>Versi <span id="app-current-version">2.94.12</span></span><span class="ftc-badge" id="ftc-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Terbaru</span></span></div>
+        </div>
+      </div>
+      <div class="ftc-tg telegram-bot-ui">
+        <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya">
+          <span class="ftc-tg-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4.5 2.8 11.4c-.9.4-.9 1.2 0 1.5l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.7 3.5c.6.4 1.4.1 1.5-.6L22 5.6c.2-.9-.4-1.4-1-1.1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.4 14.4 9.6-6.2-7.4 7.6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span class="ftc-tg-txt"><span class="ftc-tg-lbl">ID Telegram saya</span><span class="ftc-tg-val" id="footer-tgid-sub"></span></span>
+        </button>
+        <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><span>Salin</span></button>
+      </div>
+      <div class="ftc-acts">
+        <button type="button" id="btn-check-update" class="ftc-btn ftc-upd"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-lbl">Cek pembaruan</span></button>
+        <button type="button" id="home-link-logout" class="ftc-btn ftc-out"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-2M10 12h10m-3-3 3 3-3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-lbl">Keluar</span></button>
+      </div>
+      <span hidden><button type="button" id="btn-changelog">Riwayat Update</button></span>
+      <div id="footer-appkey-sub" hidden></div>
     </div>
-    <div class="telegram-bot-ui" style="margin-top:2px;opacity:.6;font-size:11px;cursor:pointer;text-decoration:underline;" id="footer-tgid-sub"></div>
-    <div style="margin-top:2px;opacity:.6;font-size:11px;cursor:pointer;text-decoration:underline;" id="footer-appkey-sub" hidden></div>
   </footer>
 
   <!-- ================= POPUP KONFIRMASI RESET ================= -->
@@ -7335,7 +7402,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.11 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.12 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Footer baru</b> &mdash; versi aplikasi tampil sebagai kartu dengan logo Habit (sama seperti header Beranda) dan label &ldquo;Terbaru&rdquo;. ID Telegram tampil jelas: ketuk untuk mengatur, atau tekan &ldquo;Salin&rdquo;. Tombol besar &ldquo;Cek pembaruan&rdquo; dan &ldquo;Keluar&rdquo;. Di PC tampil satu baris. Tautan &ldquo;Riwayat Update&rdquo; di Beranda dihilangkan.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.11</div>
           <ul>
             <li><b>Perbaikan tampilan saklar</b> &mdash; bayangan kotak abu-abu di bawah saklar ON/OFF (terlihat di HP saat Mode Edit belum aktif) sudah hilang.</li>
           </ul>
@@ -10964,6 +11037,21 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   refreshAppkeySub();
   const btnLogout = document.getElementById("home-link-logout");
   if(btnLogout) btnLogout.addEventListener("click", ()=>{ if(window.__habitLogout) window.__habitLogout(); });
+  /* v2.94.12 -- tombol "Salin" ID Telegram di footer (ketuk baris ID tetap membuka pengaturan ID Telegram) */
+  const btnCopyId = document.getElementById("ftc-copy");
+  function refreshCopyBtn(){ if(btnCopyId) btnCopyId.hidden = !getTelegramSenderId(); }
+  if(btnCopyId) btnCopyId.addEventListener("click", async ()=>{
+    const v = String(getTelegramSenderId()||"").trim(); if(!v) return;
+    let ok = false;
+    try{ await navigator.clipboard.writeText(v); ok = true; }catch(e){
+      try{ const t=document.createElement("textarea"); t.value=v; t.setAttribute("readonly",""); t.style.position="absolute"; t.style.left="-9999px"; document.body.appendChild(t); t.select(); ok=document.execCommand("copy"); t.remove(); }catch(e2){}
+    }
+    const lbl = btnCopyId.querySelector("span");
+    if(lbl){ lbl.textContent = ok ? "Tersalin" : "Gagal"; btnCopyId.classList.toggle("ftc-copied", ok); setTimeout(()=>{ lbl.textContent="Salin"; btnCopyId.classList.remove("ftc-copied"); }, 1600); }
+  });
+  refreshCopyBtn();
+  const refreshSubAsli = refreshSub;
+  refreshSub = function(){ refreshSubAsli(); refreshCopyBtn(); };
   window.__refreshTelegramSenderSub = refreshSub;
   window.__refreshAppAccessKeySub = refreshAppkeySub;
   window.__openTelegramSenderModal = openModal;
@@ -14537,6 +14625,7 @@ if ("serviceWorker" in navigator) {
   // Tampilkan popup dengan tombol "Perbarui Sekarang" (ada aksi nyata:
   // kirim SKIP_WAITING lalu reload begitu diklik).
   function openPopupPending(newWorker, versionKey, items){
+    try{ const bd=document.getElementById("ftc-badge"); if(bd){ bd.classList.add("ftc-badge-new"); bd.lastElementChild.textContent="Ada versi baru"; } }catch(e){}
     pendingWorker = newWorker;
     modeTombol = "terapkan";
     btnApply.textContent = "Perbarui Sekarang";
@@ -14677,7 +14766,7 @@ if ("serviceWorker" in navigator) {
   // jalan di belakang layar lewat jalur updatefound yang sudah ada.
   async function checkForUpdateManual(){
     const btn = document.getElementById("btn-check-update");
-    if(btn){ btn.disabled = true; btn.textContent = "Mengecek…"; }
+    if(btn){ btn.disabled = true; (btn.querySelector(".ftc-lbl")||btn).textContent = "Mengecek…"; }
     try{
       const info = await getUpdateInfo();
       const currentVersion = getCurrentAppVersion();
@@ -14705,7 +14794,7 @@ if ("serviceWorker" in navigator) {
     }catch(e){
       showMsg("Gagal mengecek pembaruan (coba lagi nanti).", true);
     }finally{
-      if(btn){ btn.disabled = false; btn.textContent = "Cek Pembaruan"; }
+      if(btn){ btn.disabled = false; (btn.querySelector(".ftc-lbl")||btn).textContent = "Cek pembaruan"; }
     }
   }
   window.__checkForUpdateManual = checkForUpdateManual;

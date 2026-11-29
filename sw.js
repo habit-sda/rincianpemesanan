@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v471";
+const CACHE_VERSION = "v472";
+/* v472 -- (app v2.94.12) Footer baru (kartu profil aplikasi + logo Habit, ID Telegram + Salin, tombol Cek pembaruan & Keluar); tautan Riwayat Update di Beranda disembunyikan. Hanya index.html. Alur normal. */
 /* v471 -- (app v2.94.11) Bayangan kotak di bawah saklar ON/OFF Master Data (HP) dihapus. Hanya index.html. Alur normal (patch kecil). v470 tetap di FORCE_ACTIVATE agar HP yang belum update tetap pulih. */
 /* v470 -- (app v2.94.10) PERBAIKAN: di HP Master Data terbuka sendiri & tidak bisa ditutup (CSS display:block menimpa atribut hidden). Dipaksa aktif supaya HP yang terjebak langsung pulih. */
 /* v469 -- (app v2.94.9) Semua tombol Master Data abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil, tidak dipaksa). */
