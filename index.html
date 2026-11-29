@@ -22,6 +22,8 @@
      Telegram langsung disetel warna yang benar sesuai tema (bukan
      ditentukan lebih dulu lalu baru disesuaikan belakangan). */
   (function(){
+    // Anti kedip login: bila belum ada sesi valid, sembunyikan isi app SEDARI AWAL (sebelum paint pertama) -> tidak ada kilasan app lalu layar masuk.
+    try{ if(!(localStorage.getItem("habit_session_token") && Number(localStorage.getItem("habit_session_exp")) > Date.now())) { document.documentElement.classList.add("login-pending"); var st=document.createElement("style"); st.textContent="html.login-pending body > *:not(#login-gate){display:none !important}"; document.documentElement.appendChild(st); } }catch(e){}
     const tg = window.Telegram && window.Telegram.WebApp;
     let resolved = "light";
     try{
@@ -272,7 +274,7 @@
   }
   .reset-btn:hover{background:#fce8e6;border-color:#f3b4ae;}
   .panel{display:none;}
-  .panel.active{display:block;animation:fade .2s ease;}
+  .panel.active{display:block;}
   @keyframes fade{from{opacity:0;}to{opacity:1;}}
 
   .toolbar{display:flex;align-items:center;gap:8px;margin:14px 0;flex-wrap:wrap;}
@@ -12245,31 +12247,33 @@ initHomeGreeting();
     const show = !!SETTINGS.unpaidTickerEnabled && isDesktop() && rows.length > 0;
     tickerEl.hidden = !show;
     if(!show){ trackEl.innerHTML = ""; tickerEl.classList.remove("ut-moving"); return; }
-    countEl.textContent = rows.length;
-    trackEl.innerHTML = '<span class="ut-seg">' + rows.map(itemHtml).join('<span class="ut-dot">•</span>') + "</span>";
+    if(countEl.textContent !== String(rows.length)) countEl.textContent = rows.length;
+    const html = '<span class="ut-seg">' + rows.map(itemHtml).join('<span class="ut-dot">•</span>') + "</span>";
+    if(trackEl.__utHtml !== html){ trackEl.innerHTML = html; trackEl.__utHtml = html; }   // isi sama -> jangan disentuh (anti kedip / anti restart teks berjalan)
     applySpeed();
   }
 
   // Gerak hanya kalau teks lebih panjang dari strip; kecepatan = px/detik
   // (0 = diam). Segmen diduplikasi supaya putarannya mulus tanpa jeda.
   function applySpeed(){
-    tickerEl.classList.remove("ut-moving");
-    trackEl.style.animationDuration = "";
+    // Anti kedip: kelas "ut-moving" & durasi animasi TIDAK dilepas-pasang tiap render (itu membuat teks berjalan mulai dari awal / melompat).
+    const berhenti = ()=>{ tickerEl.classList.remove("ut-moving"); if(trackEl.style.animationDuration) trackEl.style.animationDuration = ""; };
     trackEl.querySelectorAll(".ut-clone").forEach(n=> n.remove());
     const seg = trackEl.querySelector(".ut-seg");
     const speed = Number(SETTINGS.unpaidTickerSpeed) || 0;
-    if(!seg || speed <= 0) return;
+    if(!seg || speed <= 0) return berhenti();
     const vpW = viewportEl.getBoundingClientRect().width;
     const segW = seg.getBoundingClientRect().width;
-    if(!vpW || !segW) return;          // belum terlihat (mis. bukan di Beranda) -> diukur ulang nanti
-    if(segW <= vpW - 20) return;       // muat dalam satu baris -> tidak perlu bergerak
+    if(!vpW || !segW) return berhenti();          // belum terlihat (mis. bukan di Beranda) -> diukur ulang nanti
+    if(segW <= vpW - 20) return berhenti();       // muat dalam satu baris -> tidak perlu bergerak
     const clone = seg.cloneNode(true);
     clone.classList.add("ut-clone");
     clone.setAttribute("aria-hidden", "true");
     trackEl.appendChild(clone);
+    const dur = segW / speed, lama = parseFloat(trackEl.style.animationDuration) || 0;
     trackEl.style.setProperty("--ut-dist", segW + "px");
-    trackEl.style.animationDuration = (segW / speed) + "s";
-    tickerEl.classList.add("ut-moving");
+    if(!lama || Math.abs(dur - lama) / lama > 0.08) trackEl.style.animationDuration = dur + "s";   // selisih kecil (mis. umur "5 mnt" -> "6 mnt") diabaikan
+    if(!tickerEl.classList.contains("ut-moving")) tickerEl.classList.add("ut-moving");
   }
 
   function openList(){
@@ -20278,11 +20282,13 @@ if ("serviceWorker" in navigator) {
     // berubah sesuai menu yang lagi aktif — mengikuti gambar acuan.
     const headerH1 = document.querySelector("header h1");
     if(headerH1){
-      if(showingRekap) headerH1.textContent = "Rekap Pesanan";
-      else if(showingFollowUp) headerH1.textContent = "Follow Up";
-      else if(showingHome) headerH1.textContent = "Beranda";
-      else if(activeTab === "penjualan") headerH1.textContent = "Penjualan (Grosir)";
-      else if(activeTab === "custom") headerH1.textContent = "Custom";
+      let judul = null;
+      if(showingRekap) judul = "Rekap Pesanan";
+      else if(showingFollowUp) judul = "Follow Up";
+      else if(showingHome) judul = "Beranda";
+      else if(activeTab === "penjualan") judul = "Penjualan (Grosir)";
+      else if(activeTab === "custom") judul = "Custom";
+      if(judul !== null && headerH1.textContent !== judul) headerH1.textContent = judul;   // tulis hanya bila berubah (tidak kedip tiap klik)
     }
   }
   document.addEventListener("click", ()=> setTimeout(syncSidebarActive, 0));
@@ -20334,7 +20340,7 @@ if ("serviceWorker" in navigator) {
     const mirror = (key, srcId)=>{
       const src = byId(srcId);
       const dst = byId("wsm-"+sheet+"-"+key);
-      if(src && dst) dst.textContent = src.textContent;
+      if(src && dst && dst.textContent !== src.textContent) dst.textContent = src.textContent;   // tulis hanya bila berubah (hindari repaint/kedip tiap klik)
     };
     mirror("totalqty", pfx+"-totalqty");
     mirror("totalberat", pfx+"-totalberat");
@@ -20348,10 +20354,10 @@ if ("serviceWorker" in navigator) {
     if(dstDiskon){
       if(sheet === "penjualan"){
         const src = byId("pj-diskonongkir");
-        if(src) dstDiskon.textContent = src.textContent;
+        if(src && dstDiskon.textContent !== src.textContent) dstDiskon.textContent = src.textContent;
       } else {
         const inp = byId("cs-diskonongkir");
-        if(inp) dstDiskon.textContent = rupiah(parseRp(inp.value || "0"));
+        if(inp){ const v = rupiah(parseRp(inp.value || "0")); if(dstDiskon.textContent !== v) dstDiskon.textContent = v; }
       }
     }
 
@@ -20365,7 +20371,7 @@ if ("serviceWorker" in navigator) {
         const sel = tr.querySelector("select.prod");
         if(sel && sel.value) count++;
       });
-      dstItem.textContent = count + " Produk";
+      const vi = count + " Produk"; if(dstItem.textContent !== vi) dstItem.textContent = vi;
     }
   }
   function syncAllDesktopSummaries(){
@@ -23768,6 +23774,11 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   function sapaTeks(t){ const n = namaTg(); return String(t || "").replace(/ \{nama\}/g, n ? " " + n : ""); }
   // Render gelembung chat -- dipakai bersama oleh panel Bot PH, Bot Min Ha & panel Bantuan WhatsApp
   function renderInto(el, msgs, o){
+    // Anti kedip: bila isi chat sama persis dengan render sebelumnya, jangan bongkar-pasang DOM (gambar maskot & balon tidak berkedip tiap polling)
+    let sig = "";
+    try{ sig = JSON.stringify(msgs.map(m => [m.dari, m.teks, m.status, m.waktu, m.adaGambar ? 1 : 0, m.gambar ? m.gambar.length : 0, m.tombol || 0])) + "|" + (o.waiting ? 1 : 0) + "|" + (o.nama || "") + "|" + (msgs.length ? "" : sapaTeks((o.sapa && o.sapa.sub) || o.kosong || "")); }catch(e){ sig = ""; }
+    if(sig && el.__sig === sig && el.firstChild) return;
+    el.__sig = sig;
     el.innerHTML = "";
     if(!msgs.length){
       if(o.sapa){   // v2.93.24 -- kartu sapaan bermaskot (chat baru / setelah hapus pesan)
