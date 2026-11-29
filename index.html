@@ -4911,6 +4911,8 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 #md-panel label:has(> input[type=checkbox]:not(.md-nobukti-day):checked)::after{content:"ON";background:var(--md-hjs);color:var(--md-hj)}
 #md-panel .md-lockwrap.md-locked label:has(> input[type=checkbox]:not(.md-nobukti-day):checked)::after{background:#e3e6ea;color:#5f6670}
 #md-panel label.md-switch::after{content:none!important}
+/* v2.94.11: kotak centang asli di dalam saklar harus tetap tak terlihat (aturan "input terkunci" sempat membuatnya muncul sebagai bayangan di HP) */
+.md-switch input,.md-switch input:disabled{opacity:0!important;-webkit-appearance:none!important;appearance:none!important;background:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;inset:0;outline:0}
 /* v2.94.9: semua tombol saat Mode Edit belum aktif -> abu-abu seragam (bukan hijau/merah pudar) */
 #md-panel .md-lockwrap.md-locked button:disabled:not(.fabset-sw),#md-panel #md-produk-list.md-locked button:disabled{background:#eceef1!important;color:#8a919b!important;border-color:#d9dde2!important;box-shadow:none!important;opacity:1!important;filter:grayscale(1);cursor:not-allowed!important;text-shadow:none!important}
 #md-panel .md-lockwrap.md-locked button.fabset-sw:disabled{filter:grayscale(1);opacity:.5!important;cursor:not-allowed!important}
@@ -4992,7 +4994,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.10</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.11</span></div>
   </div>
 </div>
 <script>
@@ -7034,7 +7036,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.10</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.11</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7333,7 +7335,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.10 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.11 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Perbaikan tampilan saklar</b> &mdash; bayangan kotak abu-abu di bawah saklar ON/OFF (terlihat di HP saat Mode Edit belum aktif) sudah hilang.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.10</div>
           <ul>
             <li><b>Perbaikan di HP</b> &mdash; Master Data tidak lagi terbuka sendiri saat app dibuka, dan tombol tutup (✕) kembali berfungsi.</li>
           </ul>

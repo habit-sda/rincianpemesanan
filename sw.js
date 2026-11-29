@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v470";
+const CACHE_VERSION = "v471";
+/* v471 -- (app v2.94.11) Bayangan kotak di bawah saklar ON/OFF Master Data (HP) dihapus. Hanya index.html. Alur normal (patch kecil). v470 tetap di FORCE_ACTIVATE agar HP yang belum update tetap pulih. */
 /* v470 -- (app v2.94.10) PERBAIKAN: di HP Master Data terbuka sendiri & tidak bisa ditutup (CSS display:block menimpa atribut hidden). Dipaksa aktif supaya HP yang terjebak langsung pulih. */
 /* v469 -- (app v2.94.9) Semua tombol Master Data abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil, tidak dipaksa). */
 /* v468 -- (app v2.94.8) Keterangan ON / OFF pada saklar & centang Master Data; saklar abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil diterapkan diam-diam, tidak dipaksa). */
