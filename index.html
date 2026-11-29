@@ -4882,6 +4882,16 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 #login-gate .lg-status{min-height:18px;font-size:12.5px;margin-top:12px;color:var(--ink-soft,#5d6b7b)}
 #login-gate .lg-status.err{color:var(--danger-red,#d93025)}
 #login-gate .lg-status.ok{color:var(--primary-green,#188038)}
+#login-gate .lg-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#dfe4ea);text-align:center;font-size:11.5px;color:var(--ink-soft,#5d6b7b)}
+#habit-reload-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,32,.5);font-family:inherit}
+#habit-reload-dlg[hidden]{display:none !important}
+#habit-reload-dlg .hr-card{width:100%;max-width:360px;background:var(--card,#fff);color:var(--ink,#1c2430);border:1px solid var(--line,#dfe4ea);border-radius:16px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center}
+#habit-reload-dlg .hr-ico{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(26,115,232,.12);color:var(--primary-green,#1a73e8);font-size:24px}
+#habit-reload-dlg h2{font-size:18px;margin:0 0 6px}
+#habit-reload-dlg p{font-size:13.5px;line-height:1.5;margin:0 0 16px;color:var(--ink-soft,#5d6b7b)}
+#habit-reload-dlg .hr-btns{display:flex;gap:10px}
+#habit-reload-dlg button{flex:1;height:46px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid var(--line,#dfe4ea);background:var(--card,#fff);color:var(--ink,#1c2430)}
+#habit-reload-dlg button.hr-go{background:var(--primary-green,#1a73e8);border-color:transparent;color:#fff}
 </style>
 <div id="login-gate" hidden>
   <div class="lg-card" role="dialog" aria-label="Masuk">
@@ -4895,6 +4905,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.6</span></div>
   </div>
 </div>
 <script>
@@ -4938,6 +4949,8 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   var __reloading=false;
   window.addEventListener("beforeunload",function(e){ if(__reloading) e.stopImmediatePropagation(); },true);
   function muatUlang(){ __reloading=true; location.reload(); }
+  /* Muat ulang yang DIMINTA aplikasi sendiri: lewati peringatan bawaan browser (isian sudah tersimpan otomatis sebagai draft). */
+  window.__habitReloadNow=function(){ try{ if(window.__notaHalawaDraft&&window.__notaHalawaDraft.allowNextUnload) window.__notaHalawaDraft.allowNextUnload(); }catch(e){} muatUlang(); };
   /* Pengaman loop: keluar+muat ulang otomatis maksimal 1x per 30 detik. Kalau terulang, cukup tampilkan layar masuk (tanpa reload) supaya tidak berkedip terus. */
   function keluar(reload){
     ls(K_TOK,null); ls(K_EXP,null);
@@ -4971,6 +4984,31 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   /* v2.94.4 -- PIN TIDAK lagi diperiksa otomatis: hanya rapikan angka (maks 6). Masuk hanya lewat tombol Masuk (atau Enter). */
   elKode.addEventListener("input",function(){ var v=elKode.value.replace(/\D/g,"").slice(0,6); if(v!==elKode.value) elKode.value=v; });
   elId.addEventListener("keydown",function(e){ if(e.key==="Enter") elKode.focus(); });
+  /* ---- Dialog "Muat ulang halaman?" buatan sendiri (menggantikan dialog bawaan browser untuk F5 / Ctrl+R / Cmd+R) ---- */
+  var dlg=null;
+  function buatDialog(){
+    dlg=document.createElement("div"); dlg.id="habit-reload-dlg"; dlg.hidden=true;
+    dlg.innerHTML='<div class="hr-card" role="alertdialog" aria-modal="true" aria-labelledby="hr-t" aria-describedby="hr-d"><div class="hr-ico" aria-hidden="true">&#8635;</div><h2 id="hr-t">Muat ulang halaman?</h2><p id="hr-d">Halaman akan dimuat ulang. Isian pesanan yang belum dikirim tersimpan otomatis sebagai draft dan akan dipulihkan setelah dimuat.</p><div class="hr-btns"><button type="button" id="hr-batal">Batal</button><button type="button" id="hr-go" class="hr-go">Muat Ulang</button></div></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click",function(e){ if(e.target===dlg) tutupDialog(); });
+    dlg.querySelector("#hr-batal").addEventListener("click",tutupDialog);
+    dlg.querySelector("#hr-go").addEventListener("click",function(){ tutupDialog(); window.__habitReloadNow(); });
+  }
+  function tutupDialog(){ if(dlg) dlg.hidden=true; }
+  function tanyaMuatUlang(){ if(!dlg) buatDialog(); dlg.hidden=false; var b=dlg.querySelector("#hr-batal"); if(b) b.focus(); }
+  window.__habitTanyaMuatUlang=tanyaMuatUlang;
+  document.addEventListener("keydown",function(e){
+    if(dlg&&!dlg.hidden&&e.key==="Escape"){ tutupDialog(); return; }
+    var k=e.key, reload=(k==="F5")||((e.ctrlKey||e.metaKey)&&(k==="r"||k==="R"));
+    if(!reload||e.altKey) return;
+    if(gate&&!gate.hidden) return;   /* layar masuk: tidak ada isian yang terancam hilang */
+    var ada=false; try{ ada=!!(window.__notaHalawaDraft&&window.__notaHalawaDraft.hasUnsaved&&window.__notaHalawaDraft.hasUnsaved()); }catch(_){}
+    if(!ada) return;                 /* tanpa isian: muat ulang biasa, seperti sebelumnya */
+    e.preventDefault(); tanyaMuatUlang();
+  },true);
+  /* Versi sistem di footer layar masuk: ikut nomor di footer app supaya tidak pernah beda. */
+  function isiVersi(){ var a=document.getElementById("app-current-version"), b=document.getElementById("lg-ver"); if(a&&b&&a.textContent.trim()) b.textContent=a.textContent.trim(); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",isiVersi); else isiVersi();
   deviceId();
   if(valid()){
     setTimeout(function(){ keluar(true); }, Math.max(1000, Number(ls(K_EXP))-Date.now()));
@@ -6945,7 +6983,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.5</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.6</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7244,7 +7282,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.5 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.6 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Dialog muat ulang tampilan sendiri</b> &mdash; menekan F5 / Ctrl+R saat ada isian pesanan yang belum dikirim kini menampilkan dialog &ldquo;Muat ulang halaman?&rdquo; dengan tombol Batal / Muat Ulang (bukan dialog bawaan browser). Muat ulang yang diminta aplikasi sendiri (update, simpan Kode Akses) tidak memunculkan dialog browser lagi. Tombol refresh browser, tarik-untuk-muat-ulang di HP, dan menutup tab tetap memakai dialog bawaan browser karena tidak bisa diganti.</li>
+            <li><b>Versi tampil di layar masuk</b> &mdash; nomor versi sistem kini terlihat di bagian bawah kartu login.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.5</div>
           <ul>
             <li><b>Contoh ID dihapus</b> &mdash; kolom ID Telegram (layar masuk & menu ID Telegram Saya) tidak lagi menampilkan contoh angka.</li>
           </ul>
@@ -10807,7 +10852,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         appkeyStatusEl.textContent = "✅ Kode benar & tersimpan — memuat ulang halaman...";
         appkeyStatusEl.style.color = "var(--primary-green)";
         refreshAppkeySub();
-        setTimeout(()=> window.location.reload(), 900);
+        setTimeout(()=> (window.__habitReloadNow || function(){ location.reload(); })(), 900);
       } else if(window.__appAccessKeyInvalid){
         appkeyStatusEl.textContent = "❌ Kode ditolak server (401) — cek lagi nilainya ke admin.";
         appkeyStatusEl.style.color = "var(--danger-red)";
@@ -13490,6 +13535,7 @@ calc("penjualan"); calc("custom");
   // supaya reload dari RESET tidak memicu peringatan keluar-halaman lagi).
   window.__notaHalawaDraft = {
     save: saveDraft,
+    hasUnsaved: hasUnsavedData,
     clear: ()=>{ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} },
     allowNextUnload: ()=>{ allowNextUnload = true; },
     // dipakai fitur tarik Master Data dari server (pullMasterDataOnStart)
@@ -14299,7 +14345,7 @@ if ("serviceWorker" in navigator) {
     if (refreshing) return;
     if (suppressNextReload){ suppressNextReload = false; return; }
     refreshing = true;
-    location.reload();
+    (window.__habitReloadNow || function(){ location.reload(); })();
   });
 
   function closeUpdatePopup(){ updateOverlay.hidden = true; }
@@ -14337,7 +14383,7 @@ if ("serviceWorker" in navigator) {
     sedangMenerapkan = true;
     setTimeout(() => { sedangMenerapkan = false; }, 8000);
     const reg = window.__swRegistration;
-    const muatUlang = () => { if(refreshing) return; refreshing = true; location.reload(); };
+    const muatUlang = () => { if(refreshing) return; refreshing = true; (window.__habitReloadNow || function(){ location.reload(); })(); };
     try{
       let w = (pendingWorker && pendingWorker.state !== "redundant") ? pendingWorker : null;
       if(!w && reg){   // worker yang tadi menunggu sudah tergantikan/hilang -> minta browser cek ulang
