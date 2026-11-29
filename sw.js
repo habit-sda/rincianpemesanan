@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v475";
+const CACHE_VERSION = "v476";
+/* v476 -- (app v2.94.16) Footer PC gaya website (rata tengah, tanpa kartu). Hanya index.html. Alur normal. */
 /* v475 -- (app v2.94.15) Footer PC jadi satu baris tipis. Hanya index.html. Alur normal. */
 /* v474 -- (app v2.94.14) Footer ditata ulang (logo, kotak Versi & ID berdampingan, tanpa label Terbaru). Hanya index.html. Alur normal. */
 /* v473 -- (app v2.94.13) Footer di HP diperkecil (lebih ringkas). Hanya index.html. Alur normal. */

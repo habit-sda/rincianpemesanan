@@ -4894,22 +4894,29 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 [data-theme="dark"] .ftc-badge{background:rgba(239,159,39,.2);color:#fac775}
 [data-theme="dark"] .ftc-out{background:rgba(226,75,74,.16);color:#f09595}
 @media (min-width:901px){
-  .ftc{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 12px;margin-top:8px}
-  .footer-info-block:not([hidden]) + .ftc{padding-top:8px;margin-top:12px}
+  .ftc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;background:none;border:0;padding:4px 0 0;margin-top:6px;font-size:12.5px}
+  .footer-info-block:not([hidden]) + .ftc{border-top:0;margin-top:12px;padding-top:0}
   .ftc-top{margin:0;flex:none;gap:6px}
-  .ftc-logo{width:32px;height:32px}
-  .ftc-info{flex:1;min-width:0;gap:0;align-items:center}
-  .ftc-box{flex:0 1 auto;background:none!important;border-radius:0;padding:0 14px;border-left:1px solid var(--line)}
-  .ftc-box:not(.ftc-tg){flex-direction:row;align-items:baseline;gap:6px}
-  .ftc-tg{padding:0 0 0 14px;gap:4px}
-  .ftc-tg-main{flex-direction:row;align-items:baseline;gap:6px;padding:4px 0}
-  .ftc-k{font-size:12px}
-  .ftc-v{font-size:13px}
-  .ftc-copy{width:26px;height:26px;border-radius:7px}
+  .ftc-logo{width:24px;height:24px}
+  .ftc-info{flex:0 1 auto;gap:0;align-items:center}
+  .ftc-box{flex:0 1 auto;background:none!important;border-radius:0;padding:0}
+  .ftc-box:not(.ftc-tg){flex-direction:row;align-items:baseline;gap:5px}
+  .ftc-tg{padding:0;gap:2px}
+  .ftc-tg::before{content:"\00b7";color:var(--ink-soft);opacity:.7;margin:0 10px}
+  .ftc-tg-main{flex-direction:row;align-items:baseline;gap:5px;padding:2px 0}
+  .ftc-tg-main:hover .ftc-v{text-decoration:underline}
+  .ftc-k{font-size:12.5px}
+  .ftc-v{font-size:12.5px}
+  .ftc-copy{width:24px;height:24px;border-radius:6px;background:none!important}
+  .ftc-copy:hover{background:rgba(55,138,221,.12)!important}
   .ftc-copy svg{width:14px;height:14px}
-  .ftc-acts{margin:0;display:flex;gap:6px;flex:none}
-  .ftc-btn{min-height:32px;padding:6px 12px;font-size:12.5px;border-radius:9px}
+  .ftc-acts{flex-basis:100%;margin:0;display:flex;justify-content:center;gap:18px}
+  .ftc-btn{min-height:0;padding:4px 2px;background:none!important;font-size:12.5px;font-weight:600;border-radius:6px}
   .ftc-btn svg{width:14px;height:14px}
+  .ftc-upd{color:var(--primary-green,#0f6e56)}
+  .ftc-out{color:#a32d2d}
+  [data-theme="dark"] .ftc-out{color:#f09595}
+  .ftc-btn:hover .ftc-lbl{text-decoration:underline}
 }
 </style>
 <style id="md-rapi-v2947">
@@ -5045,7 +5052,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.15</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.16</span></div>
   </div>
 </div>
 <script>
@@ -7093,7 +7100,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.15</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.16</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -7397,7 +7404,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.15 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.16 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Footer di PC lebih tenang</b> &mdash; tanpa kartu, rata tengah seperti footer website: logo, Versi, dan ID Telegram di baris pertama; tautan Cek pembaruan dan Keluar di baris kedua.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.15</div>
           <ul>
             <li><b>Footer di PC dirapikan</b> &mdash; tampil satu baris tipis: logo, Versi, ID Telegram (dengan ikon salin), lalu tombol Cek pembaruan dan Keluar di kanan.</li>
           </ul>
