@@ -5232,6 +5232,25 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 #login-gate .lg-status{min-height:18px;font-size:12.5px;margin-top:12px;color:var(--ink-soft,#5d6b7b)}
 #login-gate .lg-status.err{color:var(--danger-red,#d93025)}
 #login-gate .lg-status.ok{color:var(--primary-green,#188038)}
+#login-gate .lg-card{max-width:400px!important;padding:28px 24px 20px!important;border-radius:20px!important}
+#login-gate .lg-brand{text-align:center;margin-bottom:6px}
+#login-gate .lg-logo{width:52px;height:52px;object-fit:contain;display:block;margin:0 auto 10px}
+#login-gate .lg-brand h1{font-size:19px;line-height:1.3;margin:0;font-weight:800;color:var(--ink,#1c2430)}
+#login-gate .lg-sys{display:block;font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft,#5d6b7b);margin-top:3px;padding-left:.32em}
+#login-gate .lg-tagline{margin:4px 0 0;font-size:13px;color:var(--primary-green,#0f6e56);font-weight:600}
+#login-gate .lg-sub{text-align:center;margin:12px 0 6px!important}
+#login-gate .lg-field{position:relative}
+#login-gate .lg-field input{padding-left:42px}
+#login-gate .lg-field .lg-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--ink-soft,#5d6b7b);pointer-events:none}
+#login-gate #lg-kode{padding-right:48px}
+#login-gate .lg-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px!important;height:38px!important;margin:0!important;border-radius:8px;background:transparent!important;color:var(--ink-soft,#5d6b7b);display:grid;place-items:center;padding:0}
+#login-gate .lg-eye svg{width:20px;height:20px}
+#login-gate .lg-eye[aria-pressed="false"] .lg-eye-x{display:none}
+#login-gate .lg-btn-go{height:48px!important;margin-top:14px!important;border-radius:12px!important;font-size:15.5px!important}
+#login-gate .lg-help{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--ink-soft,#5d6b7b);text-align:center}
+#login-gate .lg-status{text-align:center}
+#login-gate .lg-status:empty{min-height:0;margin-top:4px}
+#lg-ts{margin:14px 0 0}
 #login-gate .lg-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#dfe4ea);text-align:center;font-size:11.5px;color:var(--ink-soft,#5d6b7b)}
 #habit-reload-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,32,.5);font-family:inherit}
 #habit-reload-dlg[hidden]{display:none !important}
@@ -5245,18 +5264,29 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 </style>
 <div id="login-gate" hidden>
   <div class="lg-card" role="dialog" aria-label="Masuk">
-    <h1>Masuk</h1>
+    <div class="lg-brand">
+      <img src="habit-logo.png" alt="" class="lg-logo" width="52" height="52">
+      <h1>Rincian Pemesanan (Rp)<span class="lg-sys">System</span></h1>
+      <p class="lg-tagline">Rapi dari pesanan hingga pengiriman.</p>
+    </div>
     <p class="lg-sub" id="lg-sub">Masukkan ID Telegram dan PIN.</p>
     <div id="lg-form">
       <label for="lg-id">ID Telegram</label>
-      <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="ID Telegram">
+      <div class="lg-field">
+        <svg class="lg-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4.5 2.8 11.4c-.9.4-.9 1.2 0 1.5l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.7 3.5c.6.4 1.4.1 1.5-.6L22 5.6c.2-.9-.4-1.4-1-1.1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Mis. 216663781">
+      </div>
       <label for="lg-kode">PIN</label>
-      <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+      <div class="lg-field">
+        <svg class="lg-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN">
+        <button type="button" id="lg-lihat" class="lg-eye" aria-label="Tampilkan PIN" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path class="lg-eye-x" d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      </div>
       <div id="lg-ts" hidden></div>
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.34</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.35</span></div>
   </div>
 </div>
 <script>
@@ -5366,6 +5396,9 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       else{ tsReset(); status((d&&d.error)||"ID atau PIN salah.","err"); elGo.disabled=false; if(!(d&&d.turnstile)){ elKode.value=""; elKode.focus(); } }
     }).catch(function(){ tsReset(); status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
   }
+  /* v2.94.35 -- ikon mata: tampilkan/sembunyikan PIN */
+  var elLihat=document.getElementById("lg-lihat");
+  if(elLihat) elLihat.addEventListener("click",function(){ var on=elKode.type==="password"; elKode.type=on?"text":"password"; elLihat.setAttribute("aria-pressed",on?"true":"false"); elLihat.setAttribute("aria-label",on?"Sembunyikan PIN":"Tampilkan PIN"); try{ elKode.focus(); }catch(e){} });
   elGo.addEventListener("click",masuk);
   elKode.addEventListener("keydown",function(e){ if(e.key==="Enter") masuk(); });
   /* v2.94.4 -- PIN TIDAK lagi diperiksa otomatis: hanya rapikan angka (maks 6). Masuk hanya lewat tombol Masuk (atau Enter). */
@@ -7349,7 +7382,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.34</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.35</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7653,7 +7686,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.34 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.35 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Layar masuk baru</b> &mdash; logo Habit, judul &ldquo;Rincian Pemesanan (Rp)&rdquo; dengan &ldquo;System&rdquo; di bawahnya, tagline &ldquo;Rapi dari pesanan hingga pengiriman.&rdquo;, kolom ID &amp; PIN berikon, dan tombol mata untuk melihat PIN.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.34</div>
           <ul>
             <li><b>Master Data dijaga juga di Worker</b> &mdash; perubahan Master Data (produk, ekspedisi, pengaturan, nama pelanggan, CS) hanya diterima dari ID administrator, bukan hanya disembunyikan di tampilan. Butuh Worker Rincian v524.</li>
             <li><b>Cek &ldquo;bukan bot&rdquo; saat login (Cloudflare Turnstile)</b> &mdash; kotak verifikasi muncul di layar login ID + PIN bila Turnstile sudah diatur di Worker (TURNSTILE_SITEKEY &amp; TURNSTILE_SECRET). Login otomatis dari Telegram tidak berubah.</li>
