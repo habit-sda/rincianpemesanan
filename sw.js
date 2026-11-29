@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v463";
+const CACHE_VERSION = "v465";
+/* v465 -- (app v2.94.5) Placeholder kolom ID Telegram (layar masuk & ID Telegram Saya) diganti teks umum, contoh angka dihapus. Hanya index.html. */
+/* v464 -- (app v2.94.4) Login: PIN tidak lagi masuk otomatis saat 6 digit terisi; wajib tekan tombol Masuk (atau Enter). Hanya index.html. */
 /* v459 -- (app v2.94.3) Login ID + PIN pribadi (tanpa kode Telegram). Hanya index.html (butuh Worker Rincian v516). */
 /* v458 -- (app v2.94.2) Login: muat ulang setelah masuk/keluar tanpa dialog peringatan browser. Hanya index.html. */
 /* v457 -- (app v2.94.1) Login otomatis masuk saat 6 digit terisi + dukungan PIN darurat (butuh Worker Rincian v512). Hanya index.html. */
