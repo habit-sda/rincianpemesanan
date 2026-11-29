@@ -4860,6 +4860,122 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 </style>
 </head>
 <body>
+<!-- ================= v2.94.0 -- HALAMAN LOGIN (ID Telegram + kode dari bot) =================
+     Hanya 2 isian: ID Telegram & kode. ID tersimpan lokal (habit_telegram_sender_id) jadi tidak diketik ulang.
+     Token sesi berlaku 5 jam & terikat 1 perangkat (habit_device_id). Dibuka lewat Mini App Telegram = masuk otomatis (initData). -->
+<style id="login-gate-css">
+html.login-pending body > *:not(#login-gate){display:none !important}
+#login-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg,#f4f6f8);color:var(--ink,#1c2430);font-family:inherit}
+#login-gate[hidden]{display:none !important}
+#login-gate .lg-card{width:100%;max-width:380px;background:var(--card,#fff);border:1px solid var(--line,#dfe4ea);border-radius:16px;padding:22px 20px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+#login-gate h1{font-size:20px;margin:0 0 4px}
+#login-gate .lg-sub{font-size:12.5px;color:var(--ink-soft,#5d6b7b);margin:0 0 16px}
+#login-gate label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft,#5d6b7b);margin:12px 0 5px}
+#login-gate input{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line,#dfe4ea);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card,#fff);color:var(--ink,#1c2430)}
+#login-gate input:focus{outline:2px solid var(--primary-green,#1a73e8);outline-offset:0}
+#login-gate button{width:100%;height:46px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+#login-gate .lg-btn-send{background:transparent;border:1px solid var(--primary-green,#1a73e8);color:var(--primary-green,#1a73e8)}
+#login-gate .lg-btn-go{background:var(--primary-green,#1a73e8);color:#fff}
+#login-gate button:disabled{opacity:.55;cursor:default}
+#login-gate .lg-status{min-height:18px;font-size:12.5px;margin-top:12px;color:var(--ink-soft,#5d6b7b)}
+#login-gate .lg-status.err{color:var(--danger-red,#d93025)}
+#login-gate .lg-status.ok{color:var(--primary-green,#188038)}
+</style>
+<div id="login-gate" hidden>
+  <div class="lg-card" role="dialog" aria-label="Masuk">
+    <h1>Masuk</h1>
+    <p class="lg-sub" id="lg-sub">Masukkan ID Telegram, minta kode, lalu isi kode dari bot.</p>
+    <div id="lg-form">
+      <label for="lg-id">ID Telegram</label>
+      <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 216663781">
+      <button type="button" id="lg-send" class="lg-btn-send">Minta Kode</button>
+      <label for="lg-kode">Kode Telegram</label>
+      <input id="lg-kode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Kode">
+      <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
+    </div>
+    <div class="lg-status" id="lg-status" aria-live="polite"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var WORKER = "https://raspy-limit-ba21.rincian-pemesanan.workers.dev"; /* samakan dgn MASTER_DATA_WORKER_URL */
+  var K_ID="habit_telegram_sender_id", K_DEV="habit_device_id", K_TOK="habit_session_token", K_EXP="habit_session_exp";
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k)||""; if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} return ""; }
+  function deviceId(){
+    var d=ls(K_DEV);
+    if(!/^[A-Za-z0-9_-]{16,64}$/.test(d)){
+      var a=new Uint8Array(24); (window.crypto||window.msCrypto).getRandomValues(a);
+      d=""; for(var i=0;i<a.length;i++) d+=("0"+a[i].toString(16)).slice(-2);
+      ls(K_DEV,d);
+    }
+    return d;
+  }
+  function valid(){ return !!ls(K_TOK) && Number(ls(K_EXP))>Date.now(); }
+  var root=document.documentElement, gate=document.getElementById("login-gate");
+  var elId=document.getElementById("lg-id"), elKode=document.getElementById("lg-kode"), elSend=document.getElementById("lg-send"), elGo=document.getElementById("lg-go"), elSt=document.getElementById("lg-status"), elForm=document.getElementById("lg-form"), elSub=document.getElementById("lg-sub");
+  var tg=window.Telegram&&window.Telegram.WebApp, initData=(tg&&tg.initData)||"";
+  function status(t,c){ elSt.textContent=t||""; elSt.className="lg-status"+(c?" "+c:""); }
+  function post(path,body){
+    body.deviceId=deviceId();
+    return fetch(WORKER+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ d._status=r.status; return d; }); });
+  }
+  function simpan(d){ ls(K_TOK,d.token); ls(K_EXP,String(d.exp)); if(d.id) ls(K_ID,String(d.id)); }
+  var _fetch=window.fetch.bind(window);
+  /* Sebelum login: permintaan ke server (selain /auth) dijawab 401 lokal -> tidak menghabiskan jatah percobaan. */
+  window.fetch=function(input,init){
+    var u=typeof input==="string"?input:((input&&input.url)||"");
+    if(u.indexOf(WORKER)!==0||u.indexOf(WORKER+"/auth/")===0) return _fetch(input,init);
+    if(!valid()) return Promise.resolve(new Response(JSON.stringify({error:"Unauthorized",reason:"login"}),{status:401,headers:{"Content-Type":"application/json"}}));
+    return _fetch(input,init).then(function(r){
+      if(r.status===401){ r.clone().json().then(function(d){ if(d&&d.error==="Unauthorized"&&(d.reason==="missing"||d.reason==="mismatch")) keluar(true); }).catch(function(){}); }
+      return r;
+    });
+  };
+  function tampil(pesan){ root.classList.add("login-pending"); gate.hidden=false; elId.value=ls(K_ID); if(pesan) status(pesan,"err"); }
+  function keluar(reload){ ls(K_TOK,null); ls(K_EXP,null); if(reload) location.reload(); }
+  window.__habitLogout=function(){ keluar(true); };
+  window.__habitSessionValid=valid;
+  function loginMini(){
+    elForm.hidden=true; elSub.textContent="Masuk otomatis dari Telegram…"; status("");
+    post("/auth/mini",{initData:initData}).then(function(d){
+      if(d&&d.ok){ simpan(d); location.reload(); return; }
+      elForm.hidden=false; elSub.textContent="Masukkan ID Telegram, minta kode, lalu isi kode dari bot.";
+      status((d&&d.error)||"Masuk otomatis gagal. Masuk manual dengan kode.","err");
+    }).catch(function(){ elForm.hidden=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
+  }
+  var cd=null;
+  function cooldown(n){ clearInterval(cd); elSend.disabled=true; function tick(){ if(n<=0){ clearInterval(cd); elSend.disabled=false; elSend.textContent="Minta Kode"; } else { elSend.textContent="Minta Kode ("+n+")"; n--; } } tick(); cd=setInterval(tick,1000); }
+  elSend.addEventListener("click",function(){
+    var id=elId.value.replace(/\D/g,""); if(!id){ status("Isi ID Telegram dulu.","err"); return; }
+    elSend.disabled=true; status("Mengirim kode ke Telegram…");
+    post("/auth/minta-kode",{id:id}).then(function(d){
+      if(d&&d.ok){ ls(K_ID,id); status("Kode dikirim. Cek chat bot di Telegram lalu isi kode di bawah.","ok"); elKode.focus(); cooldown(45); }
+      else{ status((d&&d.error)||"Gagal meminta kode.","err"); elSend.disabled=false; }
+    }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elSend.disabled=false; });
+  });
+  function masuk(){
+    var id=elId.value.replace(/\D/g,""), kode=elKode.value.replace(/\D/g,"");
+    if(!id){ status("Isi ID Telegram dulu.","err"); return; } if(kode.length<6){ status("Isi kode dari Telegram.","err"); return; }
+    elGo.disabled=true; status("Memeriksa…");
+    post("/auth/verifikasi",{id:id,kode:kode}).then(function(d){
+      if(d&&d.ok){ simpan(d); status("Berhasil masuk…","ok"); location.reload(); }
+      else{ status((d&&d.error)||"Kode salah.","err"); elGo.disabled=false; elKode.value=""; elKode.focus(); }
+    }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
+  }
+  elGo.addEventListener("click",masuk);
+  elKode.addEventListener("keydown",function(e){ if(e.key==="Enter") masuk(); });
+  /* Periksa otomatis saat isian lengkap. */
+  elKode.addEventListener("input",function(){ var v=elKode.value.replace(/\D/g,"").slice(0,6); if(v!==elKode.value) elKode.value=v; if(v.length===6&&!elGo.disabled) masuk(); });
+  elId.addEventListener("keydown",function(e){ if(e.key==="Enter") elSend.click(); });
+  deviceId();
+  if(valid()){
+    setTimeout(function(){ keluar(true); }, Math.max(1000, Number(ls(K_EXP))-Date.now()));
+  } else {
+    tampil();
+    if(initData) loginMini();
+  }
+})();
+</script>
 <!-- ================= Popup Tema Tampilan (Terang/Gelap/Sesuai perangkat) =================
      Dipicu dari link "Tema Tampilan" di footer (mobile) & sidebar (desktop)
      — BUKAN tombol melayang lagi, biar tidak menumpuk di atas konten.
@@ -6825,14 +6941,14 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.32</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.1</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
-      <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="home-link-appkey" class="changelog-link">Kode Akses</button></span>
+      <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="home-link-logout" class="changelog-link">Keluar</button></span>
     </div>
     <div class="telegram-bot-ui" style="margin-top:2px;opacity:.6;font-size:11px;cursor:pointer;text-decoration:underline;" id="footer-tgid-sub"></div>
-    <div style="margin-top:2px;opacity:.6;font-size:11px;cursor:pointer;text-decoration:underline;" id="footer-appkey-sub"></div>
+    <div style="margin-top:2px;opacity:.6;font-size:11px;cursor:pointer;text-decoration:underline;" id="footer-appkey-sub" hidden></div>
   </footer>
 
   <!-- ================= POPUP KONFIRMASI RESET ================= -->
@@ -6853,9 +6969,9 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 
   <!-- ================= POPUP ATUR ID TELEGRAM & KODE AKSES (per-device, lokal) ================= -->
   <div id="tgid-overlay" class="calc-overlay" hidden>
-    <div class="calc-popup confirm-popup" role="dialog" aria-label="Atur ID Telegram &amp; Kode Akses">
+    <div class="calc-popup confirm-popup" role="dialog" aria-label="Atur ID Telegram">
       <div class="calc-head">
-        <span>ID Telegram &amp; Kode Akses</span>
+        <span>ID Telegram</span>
         <button id="tgid-close" class="calc-close" aria-label="Tutup">✕</button>
       </div>
       <div class="confirm-body">
@@ -6867,11 +6983,11 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
         <input type="text" id="tgid-topic-input" class="kt-input" placeholder="Kosongkan kalau grup tidak pakai Topics" autocomplete="off" inputmode="numeric">
         <p class="kt-hint">Isi kalau grup Telegram-mu pakai fitur Topics dan bukti mau otomatis masuk ke sub-menu tertentu.</p>
         <p class="kt-hint" id="tgid-status"></p>
-        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+        <div hidden><hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
         <label for="appkey-input" style="font-size:12px;font-weight:700;color:var(--ink-soft);">Kode Akses</label>
         <input type="password" id="appkey-input" class="kt-input" placeholder="Tempel/ketik kode akses di sini" autocomplete="off">
         <p class="kt-hint">Kunci yang menghubungkan app ini ke server (Master Data, Rekap Pesanan, Follow Up, dll) — minta nilainya ke admin. Diisi sekali per HP/browser, terpisah dari ID Telegram di atas.</p>
-        <p class="kt-hint" id="appkey-status"></p>
+        <p class="kt-hint" id="appkey-status"></p></div>
       </div>
       <div class="confirm-actionrow">
         <button id="tgid-cancel" class="calc-actbtn calc-clearbtn">Tutup</button>
@@ -7124,7 +7240,20 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.32 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.1 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Login lebih cepat</b> &mdash; kode diperiksa otomatis tanpa menekan tombol Masuk.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.0</div>
+          <ul>
+            <li><b>Halaman login baru: cukup ID Telegram + kode</b> &mdash; minta kode, bot mengirimnya ke Telegram, isi kode untuk masuk. Sesi berlaku 5 jam dan terikat 1 perangkat. ID Telegram tersimpan di HP sehingga tidak perlu diketik ulang.</li>
+            <li><b>Mini App Telegram masuk otomatis</b> &mdash; dibuka lewat tombol Open App bot, tanpa kode. Kolom &ldquo;Kode Akses&rdquo; manual dihapus; tombol <b>Keluar</b> ada di footer. Butuh Worker Rincian v511.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.32</div>
           <ul>
             <li><b>Cek Baraka &amp; Cek Retail di Chat Bot PH mengikuti pengaturan &ldquo;Tampilkan di form pesanan&rdquo;</b> &mdash; bila dimatikan di Logistik (Pengaturan &gt; Cek tarif), tombolnya tidak muncul di chat. Butuh Worker Logistik v1.10.6. Hanya index.html.</li>
           </ul>
@@ -9230,7 +9359,11 @@ function setAppAccessKey(val){
 // perlu reload (reload tetap dilakukan setelah Simpan demi kebersihan
 // state lain, tapi bukan karena helper ini butuh itu).
 function workerHeaders(extra){
-  return Object.assign({ "X-App-Secret": getAppAccessKey() }, extra || {});
+  // v2.94.0 -- login ID + kode Telegram: kirim token sesi (5 jam, 1 perangkat). X-App-Secret lama hanya dikirim bila masih tersimpan (kompatibilitas).
+  const h = {};
+  try{ h["X-Session-Token"] = localStorage.getItem("habit_session_token") || ""; h["X-Device-Id"] = localStorage.getItem("habit_device_id") || ""; }catch(e){}
+  const legacy = getAppAccessKey(); if(legacy) h["X-App-Secret"] = legacy;
+  return Object.assign(h, extra || {});
 }
 
 async function fetchMasterDataFromServer(){
@@ -10669,6 +10802,8 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
 
   refreshSub();
   refreshAppkeySub();
+  const btnLogout = document.getElementById("home-link-logout");
+  if(btnLogout) btnLogout.addEventListener("click", ()=>{ if(window.__habitLogout) window.__habitLogout(); });
   window.__refreshTelegramSenderSub = refreshSub;
   window.__refreshAppAccessKeySub = refreshAppkeySub;
   window.__openTelegramSenderModal = openModal;
@@ -23717,7 +23852,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     // Pesan galat yang jelas per kode HTTP (sebelumnya cuma "Not found" / "HTTP 404")
     function pesanGalat(status, j){
       const asli = j && (j.message || j.error) ? String(j.message || j.error) : "";
-      if(status === 401) return asli || "Kode Akses belum diisi atau salah (menu Kode Akses di footer).";
+      if(status === 401) return asli || "Sesi login habis. Muat ulang halaman lalu masuk lagi dengan ID Telegram & kode.";
       if(status === 404) return "server belum mendukung chat " + (o.nama || "bot") + " (rute tidak ditemukan). Deploy ulang Worker Rincian ke " + (o.minWorker || "versi terbaru") + " atau lebih baru.";
       if(status === 429) return asli || "terlalu banyak percobaan, coba lagi beberapa menit lagi.";
       if(status >= 500) return (asli || "server bermasalah") + " (HTTP " + status + ")";
@@ -23747,7 +23882,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     async function kirim(teksPesan, callback, labelTombol, asal, gambar){
       teksPesan = String(teksPesan || "").trim();
       if(!teksPesan && !callback && !gambar) return;
-      if(!sid()){ sysNote("Isi dulu “ID Telegram Saya” (menu Kode Akses di footer) supaya bot tahu ini kamu.", true); return; }
+      if(!sid()){ sysNote("Isi dulu “ID Telegram Saya” (menu ID Telegram Saya di footer) supaya bot tahu ini kamu.", true); return; }
       const m = { dari: "saya", teks: teksPesan || labelTombol || "", callback: callback || "", asal: String(asal || "").slice(0, 1000), idLokal: "w" + Date.now() + Math.random().toString(36).slice(2, 6), waktu: new Date().toISOString(), status: "mengirim" };
       if(gambar){ m.gambar = gambar.kecil; m.adaGambar = true; gambarPenuh[m.idLokal] = gambar.besar; }
       st.msgs.push(m); save(); render();
