@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v489";
+const CACHE_VERSION = "v491";
+/* v491 -- (app v2.94.31) KAB hanya bila ada kota bernama sama. Hanya index.html. Alur normal. */
+/* v490 -- (app v2.94.30) Label kota di Salin & Kirim: Kota X -> X, Kabupaten X -> KAB X. Hanya index.html. Alur normal. */
 /* v489 -- (app v2.94.29) Pilihan Input Nama/Manual kembali ke kartu besar. Hanya index.html. Alur normal. */
 /* v488 -- (app v2.94.28) Ringkasan ekspedisi terpilih di atas tombol Lihat review (HP). Hanya index.html. Alur normal. */
 /* v487 -- (app v2.94.27) Pilihan Cari nama/kota diingat; perbaikan mode gelap. Hanya index.html. Alur normal. */

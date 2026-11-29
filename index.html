@@ -5253,7 +5253,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.29</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.31</span></div>
   </div>
 </div>
 <script>
@@ -7323,7 +7323,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.29</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.31</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7627,7 +7627,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.29 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.31 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>&ldquo;KAB&rdquo; hanya bila ada kota bernama sama</b> &mdash; Kabupaten Jombang cukup ditulis &ldquo;(JOMBANG)&rdquo;; &ldquo;KAB&rdquo; hanya dipakai bila ada juga kota dengan nama sama, mis. Kabupaten Bogor &rarr; &ldquo;(KAB BOGOR)&rdquo;, Kota Bogor &rarr; &ldquo;(BOGOR)&rdquo;.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.30</div>
+          <ul>
+            <li><b>Nama kota di Salin &amp; Kirim lebih ringkas</b> &mdash; dari Cari kota: Kota Bandung ditulis &ldquo;(BANDUNG)&rdquo;, Kabupaten Garut ditulis &ldquo;(KAB GARUT)&rdquo;, kecamatan tetap nama kecamatannya, mis. &ldquo;(GARUT KOTA)&rdquo;.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.29</div>
           <ul>
             <li><b>Pilihan Input Nama / Manual kembali ke kartu besar</b> &mdash; dua kartu pilihan penuh dengan ikon, keterangan (&ldquo;Cari dari riwayat kirim&rdquo; / &ldquo;Isi tujuan sendiri&rdquo;), dan bulatan centang, sama di PC dan HP.</li>
           </ul>
@@ -13147,9 +13159,26 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(c && c.rinci) pilih(it, c);
     }catch(e){ it.note = "Gagal menautkan: " + (e.message || e); renderAll(); }
   }
+  // Nama yang dipakai SEKALIGUS oleh kabupaten dan kota (mis. Kab. Bogor & Kota Bogor) -> kabupatennya ditulis "KAB X" di Salin & Kirim.
+  const KAB_KOTA_SAMA = new Set(["bogor","sukabumi","bandung","cirebon","bekasi","tasikmalaya","banjar","serang","tangerang","semarang","magelang","pekalongan","tegal","malang","kediri","blitar","madiun","mojokerto","pasuruan","probolinggo","solok","bima","kupang","gorontalo","jayapura","sorong"]);
   async function pilihKota(w){
     const my = ++EP.seq;
-    EP.kotaManual = true; EP.kotaPilihNama = String(w.nama || "");
+    EP.kotaManual = true;
+    // v2.94.31 -- label untuk Salin & Kirim:
+    //   Kota X -> "X"; kecamatan -> nama kecamatan;
+    //   Kabupaten X -> "KAB X" HANYA bila ada juga Kota X dengan nama sama (mis. Bogor, Malang); selain itu cukup "X" (mis. Jombang).
+    EP.kotaPilihNama = (function(n, tingkat){
+      const RE_KOTA = /^kota(\s+adm(inistrasi|\.)?)?\s+/i, RE_KAB = /^kab(upaten|\.)?(\s+adm(inistrasi|\.)?)?\s+/i;
+      n = String(n || "").trim();
+      if(tingkat === 3) return n.replace(/^kec(amatan|\.)?\s+/i, "");
+      if(RE_KOTA.test(n)) return n.replace(RE_KOTA, "");
+      if(RE_KAB.test(n)){
+        const inti = n.replace(RE_KAB, ""), kunci = inti.toLowerCase().replace(/\s+/g, " ").trim();
+        const adaKota = KAB_KOTA_SAMA.has(kunci) || (EP.kotaHasilCari || []).some(x=> RE_KOTA.test(String(x.nama || "")) && String(x.nama).replace(RE_KOTA, "").toLowerCase().replace(/\s+/g, " ").trim() === kunci);
+        return adaKota ? "KAB " + inti : inti;
+      }
+      return n;
+    })(w.nama, w.tingkat);
     EP.tujuan = { kab: w.kode, kabNama: w.nama, kota: "", sumber: "manual" };
     EP.loading = "Memuat tarif…"; EP.err = "";
     inst.forEach(i=>{ i.showKota = false; if(i.kotaInput) i.kotaInput.value = ""; });
@@ -13667,7 +13696,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(!el) return;
       e.preventDefault();
       const w = it.kotaList.find(x=> String(x.kode) === el.dataset.kode);
-      if(w){ it.kotaList = []; pilihKota(w); }
+      if(w){ EP.kotaHasilCari = it.kotaList.slice(); it.kotaList = []; pilihKota(w); }
     });
     it.tujuanEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ganti")){ it.showKota = !it.showKota; render(it); if(it.showKota) setTimeout(()=>{ try{ it.kotaInput.focus(); }catch(x){} }, 30); }
