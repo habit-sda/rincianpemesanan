@@ -5319,7 +5319,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.41</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.43</span></div>
 </div>
 <script>
 (function(){
@@ -5393,7 +5393,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
   function tampil(pesan){ root.classList.add("login-pending"); gate.hidden=false; elId.value=ls(K_ID); if(pesan) status(pesan,"err"); if(!initData) tsMulai(); }
   /* Muat ulang TANPA dialog peringatan browser ("Muat ulang situs?") -- pendengar ini terpasang lebih dulu dari pendengar draft isian di app, jadi bisa memotongnya. */
   var __reloading=false;
-  window.addEventListener("beforeunload",function(e){ if(__reloading) e.stopImmediatePropagation(); },true);
+  /* v2.94.42 -- di layar masuk juga tanpa dialog bawaan browser: isian app di belakangnya sudah tersimpan otomatis sebagai draft. */
+  window.addEventListener("beforeunload",function(e){ if(__reloading || (gate && !gate.hidden)) e.stopImmediatePropagation(); },true);
   function muatUlang(){ __reloading=true; location.reload(); }
   /* Muat ulang yang DIMINTA aplikasi sendiri: lewati peringatan bawaan browser (isian sudah tersimpan otomatis sebagai draft). */
   window.__habitReloadNow=function(){ try{ if(window.__notaHalawaDraft&&window.__notaHalawaDraft.allowNextUnload) window.__notaHalawaDraft.allowNextUnload(); }catch(e){} muatUlang(); };
@@ -5438,7 +5439,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     post("/auth/lupa-pin",{id:id,ts:TS.token}).then(function(d){
       tsReset(); elLupa.disabled=false;
       if(d&&d.ok){ status(""); elLupaInfo.hidden=false; }
-      else { elLupaInfo.hidden=true; status((d&&d.error)||"Gagal mengirim petunjuk. Coba lagi.","err"); }
+      else { elLupaInfo.hidden=true; status((d&&d.terdaftar===false)?"ID Telegram Anda tidak terdaftar. Cek ulang ID Anda.":((d&&d.error)||"Gagal mengirim petunjuk. Coba lagi."),"err"); }
     }).catch(function(){ tsReset(); elLupa.disabled=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
   });
   /* v2.94.35 -- ikon mata: tampilkan/sembunyikan PIN */
@@ -7427,7 +7428,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.41</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.43</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7731,7 +7732,20 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.41 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.43 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Pembaruan tidak mengganggu layar masuk</b> &mdash; selama di layar masuk tidak ada dialog maupun muat ulang otomatis; versi baru dipasang diam-diam dan langsung terpakai setelah masuk. Dialog versi baru muncul sesudah masuk, hanya bila ada pembaruan berarti.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.42</div>
+          <ul>
+            <li><b>Lupa PIN</b> &mdash; peringatan ID tidak terdaftar kini: &ldquo;ID Telegram Anda tidak terdaftar. Cek ulang ID Anda.&rdquo;</li>
+            <li><b>Layar masuk tanpa dialog bawaan browser</b> &mdash; muat ulang (F5/Ctrl+R/tombol reload) di layar masuk tidak lagi memunculkan &ldquo;Muat ulang situs?&rdquo; dari browser; isian app sudah tersimpan otomatis sebagai draft.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.41</div>
           <ul>
             <li><b>Layar masuk berbingkai (PC)</b> &mdash; di layar lebar, form masuk kini dibungkus kartu putih dengan garis tepi tipis di atas latar abu-abu sangat muda. Di HP tetap polos. Keterangan versi dipindah ke luar kartu.</li>
           </ul>
@@ -15110,8 +15124,12 @@ if ("serviceWorker" in navigator) {
 
   // Reload cuma terjadi kalau USER yang minta (klik "Perbarui Sekarang"),
   // KECUALI ini update patch yang memang sengaja diterapkan diam-diam.
+  /* v2.94.43 -- selama layar masuk tampil: TIDAK ada dialog/muat ulang pembaruan. Versi baru dipasang diam-diam dan ikut terpakai saat
+     halaman dimuat ulang sesudah berhasil masuk. Popup pembaruan baru muncul setelah masuk, dan hanya untuk pembaruan yang berarti. */
+  function diLayarMasuk(){ const g = document.getElementById("login-gate"); return document.documentElement.classList.contains("login-pending") || !!(g && !g.hidden); }
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!sudahPunyaSW) return;
+    if (diLayarMasuk()) return;
     if (refreshing) return;
     if (suppressNextReload){ suppressNextReload = false; return; }
     refreshing = true;
@@ -15220,6 +15238,7 @@ if ("serviceWorker" in navigator) {
   // Tampilkan popup dengan tombol "Perbarui Sekarang" (ada aksi nyata:
   // kirim SKIP_WAITING lalu reload begitu diklik).
   function openPopupPending(newWorker, versionKey, items){
+    if(diLayarMasuk()){ aktifkanDiamDiam(newWorker); return; }
     try{ const bd=document.getElementById("ftc-badge"); if(bd) bd.hidden=false; }catch(e){}
     pendingWorker = newWorker;
     modeTombol = "terapkan";
@@ -15236,6 +15255,7 @@ if ("serviceWorker" in navigator) {
   // mis. lewat jalur checkStartupVersionChange, jadi tidak ada yang perlu
   // "diperbarui" lagi, cuma pemberitahuan/pengakuan saja).
   function openPopupInformational(versionKey, items){
+    if(diLayarMasuk()) return;
     pendingWorker = null;
     modeTombol = "info";
     btnApply.textContent = "Oke, Mengerti";
@@ -15339,6 +15359,7 @@ if ("serviceWorker" in navigator) {
       return;
     }
     if(seen === info.version) return;
+    if(diLayarMasuk()) return;   // v2.94.43 -- catatan belum ditulis, jadi popup "versi baru" muncul sesudah masuk
 
     if(isPatchOnlyChange(seen, info.version)){
       // patch kecil yang sempat kepasang diam-diam -> cukup update catatan, tanpa popup

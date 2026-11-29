@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v501";
+const CACHE_VERSION = "v503";
+/* v503 -- (app v2.94.43) Tanpa dialog/muat ulang pembaruan selama layar masuk; dialog versi baru sesudah masuk. Hanya index.html. Alur normal. */
+/* v502 -- (app v2.94.42) Lupa PIN: "Cek ulang ID Anda"; layar masuk tanpa dialog muat ulang bawaan browser. Hanya index.html. Alur normal. */
 /* v501 -- (app v2.94.41) Layar masuk berbingkai di PC (Ref B). Hanya index.html. Alur normal. */
 /* v500 -- (app v2.94.40) Lupa PIN: peringatan "ID Telegram Anda tidak terdaftar." (butuh Worker Rincian v528). Hanya index.html. Alur normal. */
 /* v499 -- (app v2.94.39) Lupa PIN: tanpa nama bot & tombol Buka Telegram. Hanya index.html. Alur normal. */
