@@ -6825,7 +6825,7 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.29</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.31</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7124,7 +7124,19 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.29 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.93.31 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol Cek Baraka &amp; Cek Retail di Chat Bot PH ikut hilang bila fiturnya dimatikan</b> &mdash; status fitur diambil dari Logistik setiap chat dibuka. Selama status belum diketahui, kedua tombol disembunyikan. Butuh Worker Logistik v1.10.5. Hanya index.html.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.30</div>
+          <ul>
+            <li><b>Tombol pintasan Chat Bot PH disamakan dengan bot Telegram</b> &mdash; kini ada Menu, Cari (customer / kota), Cek Baraka, Cek Retail, Ekspedisi, dan Bantuan. Cek Baraka / Cek Retail dibalas &ldquo;sedang dimatikan&rdquo; bila fiturnya dinonaktifkan di Logistik. Hanya index.html.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.29</div>
           <ul>
             <li><b>Chat Bot PH kini sama dengan Chat Bot Min Ha</b> &mdash; ada tombol pintasan perintah (Menu, Ekspedisi, Bantuan), tombol kirim bulat berikon, kolom ketik membulat, dan lebar gelembung yang sama.</li>
             <li><b>Kirim gambar ke Chat Bot PH</b> &mdash; ketuk ikon klip (atau tempel / seret gambar), isi nama ekspedisi bila perlu (opsional), lalu Kirim. Bot membaca gambar sebagai foto daftar tarif, sama seperti lewat Telegram, lalu meminta konfirmasi sebelum menyimpan (peran edit/admin). Gambar dikecilkan dulu dan tidak disimpan. Butuh Worker Rincian v510 + Worker Logistik v1.10.2.</li>
@@ -23224,6 +23236,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
 #fab-bantuan #fab-chat .fab-msg.saya{ max-width:86%; }
 #fab-bantuan .fab-chips{ display:flex; gap:6px; padding:8px 10px 2px; overflow-x:auto; background:var(--card,#fff); border-top:1px solid var(--line,#d3d6db); scrollbar-width:none; }
 #fab-bantuan .fab-chips::-webkit-scrollbar{ display:none; }
+  #fab-bantuan .fab-chips button[hidden]{ display:none; }
 #fab-bantuan .fab-chips button{ flex:0 0 auto; border:1px solid var(--cp-head,#00845f); background:var(--cp-bg,#e7f5ee); color:var(--cp-link,#00704f); border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; font-weight:600; min-height:34px; cursor:pointer; white-space:nowrap; }
 #fab-bantuan .fab-chips button:hover{ border-color:var(--cp-link,#00704f); }
 #fab-bantuan .fab-chips button:focus-visible{ outline:3px solid var(--cp-head,#00845f); outline-offset:2px; }
@@ -23421,6 +23434,9 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     <div class="fab-chat-body" id="fab-chat-body"></div>
     <div class="fab-chips" id="fab-chat-chips" role="group" aria-label="Pintasan perintah">
       <button type="button" data-kirim="/menu">📋 Menu</button>
+      <button type="button" data-kirim="🔎 Cari customer / kota">🔎 Cari</button>
+      <button type="button" data-kirim="🔎 Cek Baraka" data-fitur="baBot" hidden>🔎 Cek Baraka</button>
+      <button type="button" data-kirim="🛍️ Cek Retail" data-fitur="ongkirBot" hidden>🛍️ Cek Retail</button>
       <button type="button" data-kirim="/ekspedisi">🚚 Ekspedisi</button>
       <button type="button" data-kirim="/bantuan">❓ Bantuan</button>
     </div>
@@ -23749,6 +23765,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
         const res = await fetch(base() + o.urlAmbil + "?senderId=" + encodeURIComponent(sid()) + "&setelah=" + encodeURIComponent(st.cursor), { headers: workerHeaders() });
         const j = await res.json().catch(() => null);
         if(res.ok && j && j.ok !== false){
+          if(j.fitur && typeof j.fitur === "object"){ try{ localStorage.setItem(o.key + "_fitur", JSON.stringify(j.fitur)); }catch(e){} terapkanFitur(j.fitur); }   // v2.93.31
           const baru = (Array.isArray(j.pesan) ? j.pesan : []).filter(p => p && p.teks != null);
           if(baru.length){
             baru.forEach(p => {
@@ -23854,6 +23871,9 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     input.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); doSend(); } });
     input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 90) + "px"; });
     const chips = $(o.pfx + "-chips");   // tombol pintasan perintah (bila ada di panel)
+    // v2.93.31 -- tombol yang butuh fitur (data-fitur) hanya tampil bila Logistik melaporkan fiturnya aktif; belum diketahui = tersembunyi
+    const terapkanFitur = (f) => { if(chips) chips.querySelectorAll("button[data-fitur]").forEach(b => { b.hidden = !(f && f[b.dataset.fitur]); }); };
+    try{ terapkanFitur(JSON.parse(localStorage.getItem(o.key + "_fitur") || "null")); }catch(e){}
     if(chips) chips.querySelectorAll("button[data-kirim]").forEach(b => b.addEventListener("click", () => kirim(b.dataset.kirim)));
     $(o.item).addEventListener("click", open);
     const api = { panel, open, close, render, startTimer, stopTimer, unread: () => unread };

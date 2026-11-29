@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v452";
+const CACHE_VERSION = "v454";
+/* v454 -- (app v2.93.31) Tombol Cek Baraka / Cek Retail di Chat Bot PH tersembunyi bila fiturnya dimatikan di Logistik (butuh Logistik v1.10.5). Hanya index.html. */
+/* v453 -- (app v2.93.30) Tombol pintasan Chat Bot PH disamakan dengan bot Telegram (Cari, Cek Baraka, Cek Retail). Hanya index.html. */
 /* v452 -- (app v2.93.29) Chat Bot PH disamakan dengan Min Ha (pintasan perintah, tombol kirim ikon) + kirim gambar (foto daftar tarif) lewat ikon klip. Hanya index.html. */
 /* v451 -- (app v2.93.28) Sapaan Chat Bot Min Ha & PH: "Assalamualaikum {nama Telegram} ada yang bisa {bot} bantu?". Hanya index.html. */
 /* v450 -- (app v2.93.27) Raja Ongkir (retail) kini juga dicek di tab Custom (produk Pack ada di Custom); syarat semua produk Pack tetap. Hanya index.html. */
