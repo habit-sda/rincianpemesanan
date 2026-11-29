@@ -4864,6 +4864,7 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 <style id="md-rapi-v2947">
 /* ===== v2.94.7 -- Master Data dirapikan: menu kategori (PC = menu samping, HP = daftar -> halaman). Hanya tampilan. ===== */
 #md-panel{--md-hj:var(--primary-green,#00845f);--md-hjs:#e6f4ea;--md-hjs:color-mix(in srgb,var(--md-hj) 12%,transparent)}
+#md-panel[hidden]{display:none!important}
 #md-panel .md-tabs{display:none!important}
 #md-panel .md-panel-head{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;background:var(--card);position:sticky;top:0;z-index:6}
 #md-panel .md-panel-head h2{font-size:17px;font-weight:700}
@@ -4924,7 +4925,8 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   #md-panel .md-section{grid-column:2;grid-row:3;align-self:start;padding:0 22px 32px 0;min-width:0}
 }
 @media (max-width:900px){
-  #md-panel{padding:0;display:block;background:var(--card)}
+  #md-panel{padding:0;background:var(--card)}
+  #md-panel:not([hidden]){display:block}
   #md-panel .md-panel-sheet{border-radius:0;max-width:none;box-shadow:none;padding:0;min-height:100%}
   #md-panel .md-produk-editbar{top:63px}
   #md-panel .md-section{padding:0 14px 40px}
@@ -4990,7 +4992,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.9</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.10</span></div>
   </div>
 </div>
 <script>
@@ -7032,7 +7034,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.9</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.10</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7331,7 +7333,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.9 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.10 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Perbaikan di HP</b> &mdash; Master Data tidak lagi terbuka sendiri saat app dibuka, dan tombol tutup (✕) kembali berfungsi.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.9</div>
           <ul>
             <li><b>Tombol Master Data abu-abu saat terkunci</b> &mdash; selama Mode Edit belum aktif, semua tombol (Simpan, Tambah, Reset, pilihan warna, dll.) tampil abu-abu seragam agar jelas tidak bisa ditekan. Setelah Mode Edit aktif, warnanya kembali normal.</li>
           </ul>

@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v469";
+const CACHE_VERSION = "v470";
+/* v470 -- (app v2.94.10) PERBAIKAN: di HP Master Data terbuka sendiri & tidak bisa ditutup (CSS display:block menimpa atribut hidden). Dipaksa aktif supaya HP yang terjebak langsung pulih. */
 /* v469 -- (app v2.94.9) Semua tombol Master Data abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil, tidak dipaksa). */
 /* v468 -- (app v2.94.8) Keterangan ON / OFF pada saklar & centang Master Data; saklar abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil diterapkan diam-diam, tidak dipaksa). */
 /* v467 -- (app v2.94.7) Notifikasi DM Min Ha juga di Chat Bot Min Ha (butuh Worker Rincian v519) + Master Data dirombak per kategori (menu samping di PC, daftar -> halaman di HP), keterangan diringkas, semua tombol hanya aktif saat Mode Edit. Hanya index.html. */
@@ -959,7 +960,7 @@ const CACHE_NAME = "habit-" + CACHE_VERSION;
    Beranda jadi SAMA SEKALI tidak bisa dipakai selama bug ini aktif,
    termasuk kemungkinan menutupi popup "Perbarui Sekarang" itu sendiri
    -- menunggu user klik update normal tidak bisa diandalkan di sini. ---- */
-const FORCE_ACTIVATE_VERSIONS = new Set(["v310", "v445"]); // v445: perbaikan siklus dialog update -- lihat catatan v445
+const FORCE_ACTIVATE_VERSIONS = new Set(["v310", "v445", "v470"]); // v470: Master Data nyangkut menutupi layar di HP (sama seperti kasus v310) // v445: perbaikan siklus dialog update -- lihat catatan v445
 // File same-origin yang wajib ada supaya app bisa dibuka offline.
 const CORE_ASSETS = [
   "./",
