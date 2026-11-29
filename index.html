@@ -4863,6 +4863,89 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   border-color: #6b3232;
 }
 </style>
+<style id="md-hp-list-v29422">
+/* v2.94.22 -- Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka */
+.md-p-sum,.md-p-lbl{display:none}
+@media (max-width:600px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  #md-produk-header-row{display:none!important}
+  #md-produk-list .md-row{display:block;padding:0;gap:0;border-bottom:1px solid var(--line)}
+  #md-produk-list .md-row > :not(.md-p-sum){display:none!important}
+  #md-produk-list .md-p-sum{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 2px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .md-p-sum-kode{flex:none;font-family:'Roboto Mono',monospace;font-size:11px;font-weight:700;background:#e3f0fa;color:var(--primary-green);border-radius:7px;padding:4px 7px}
+  .md-p-sum-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .md-p-sum-nama{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .md-p-sum-ket{font-size:12px;color:var(--ink-soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .md-sum-chev{flex:none;width:18px;height:18px;color:var(--ink-soft);transition:transform .15s}
+  #md-produk-list .md-row.md-buka{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;row-gap:3px;padding-bottom:14px;
+    grid-template-areas:"sum sum" "lnama lnama" "nama nama" "lharga lberat" "harga berat" "lkode lsatuan" "kode satuan" "detail move"}
+  #md-produk-list .md-row.md-buka > .md-p-lbl,#md-produk-list .md-row.md-buka > .md-p-namewrap,#md-produk-list .md-row.md-buka > input,
+  #md-produk-list .md-row.md-buka > .md-row-detail,#md-produk-list .md-row.md-buka > .md-row-move{display:flex!important}
+  #md-produk-list .md-row.md-buka > .md-p-sum{grid-area:sum;margin-bottom:4px}
+  #md-produk-list .md-row.md-buka .md-sum-chev{transform:rotate(90deg)}
+  .md-p-lbl{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:6px}
+  .md-p-lbl-nama{grid-area:lnama}.md-p-lbl-harga{grid-area:lharga}.md-p-lbl-berat{grid-area:lberat}.md-p-lbl-kode{grid-area:lkode}.md-p-lbl-satuan{grid-area:lsatuan}
+  #md-produk-list .md-row.md-buka .md-p-namewrap{grid-area:nama}
+  #md-produk-list .md-row.md-buka .md-p-namewrap .md-kode-badge{display:none}
+  #md-produk-list .md-row.md-buka .md-p-harga{grid-area:harga}
+  #md-produk-list .md-row.md-buka .md-p-berat{grid-area:berat}
+  #md-produk-list .md-row.md-buka .md-p-kodesingkat{grid-area:kode;text-align:left}
+  #md-produk-list .md-row.md-buka .md-p-satuan{grid-area:satuan}
+  #md-produk-list .md-row.md-buka input{height:42px;font-size:15px;width:100%;min-width:0;box-sizing:border-box}
+  #md-produk-list .md-row.md-buka .md-row-detail{grid-area:detail;margin-top:10px;height:40px;gap:6px;font-size:13px;font-weight:700;width:100%}
+  #md-produk-list .md-row.md-buka .md-row-detail::after{content:"Gambar & diskon"}
+  #md-produk-list .md-row.md-buka .md-row-move{grid-area:move;margin-top:10px;flex-direction:row;gap:6px}
+  #md-produk-list .md-row.md-buka .md-row-move button{flex:1;width:auto;height:40px;font-size:12px;border-radius:9px}
+  #md-produk-list .md-produk-divider{margin:14px 0 4px}
+
+  #md-sec-namacustomer #md-nama-check-suggest-btn,#md-sec-namacustomer #md-nama-autofill-cs-btn{min-width:0!important;font-size:12px!important;padding:0 8px}
+  #md-sec-namacustomer #md-nama-search{min-width:0;font-size:15px!important}
+  #md-sec-namacustomer #md-nama-toggle-hidden{padding:0 10px!important;font-size:12px!important}
+  #md-nama-list .md-nama-row.v2{position:relative;gap:0;padding:12px 6px 12px 4px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #md-nama-list .md-nama-row.v2::after{content:"";position:absolute;right:8px;top:20px;width:8px;height:8px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(-45deg);transition:transform .15s}
+  #md-nama-list .md-nama-row.v2.md-buka::after{transform:rotate(45deg)}
+  #md-nama-list .md-nama-row.v2:not(.md-buka) .md-nama-alias-wrap,#md-nama-list .md-nama-row.v2:not(.md-buka) .md-nama-row-actions{display:none!important}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .md-nama-fields{display:block;padding-right:26px}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld{min-width:0}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld-label{display:none}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld:first-child .fld-val{font-size:14.5px}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld + .fld{margin-top:2px}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld + .fld .fld-val{font-size:12.5px;font-weight:600}
+  #md-nama-list .md-nama-row.v2:not(.md-nama-editing) .fld + .fld .fld-val::before{content:"CS: ";color:var(--ink-soft);font-weight:500;font-style:normal}
+  #md-nama-list .md-nama-row.v2.md-buka{background:var(--md-hjs,#eef7f2);padding-left:10px;border-radius:10px;border-bottom-color:transparent;margin:4px 0}
+  #md-nama-list .md-nama-row.v2.md-buka .md-nama-alias-wrap{margin-top:10px}
+  #md-nama-list .md-nama-row.v2.md-buka .md-nama-row-actions{margin-top:10px;width:100%}
+  #md-nama-list .md-nama-row.v2.md-buka .md-nama-row-actions button{flex:1;height:40px}
+  #md-nama-list .md-nama-row.md-nama-editing{cursor:default;padding-right:10px}
+  #md-nama-list .md-nama-row.md-nama-editing::after{display:none}
+  #md-nama-list .md-nama-row.md-nama-editing input{height:42px!important;font-size:15px!important}
+  #md-nama-list .md-nama-row.md-nama-editing .md-nama-fields .fld{flex-basis:100%}
+  #md-nama-list .md-nama-row.md-nama-editing .md-nama-row-actions{width:100%;margin-top:10px}
+  #md-nama-list .md-nama-row.md-nama-editing .md-nama-row-actions button{flex:1;height:42px}
+}
+</style>
+<style id="md-halaman-v29421">
+/* v2.94.21 -- Pengaturan (Master Data) tampil sebagai halaman biasa, bukan popup */
+#md-panel .md-panel-close{display:none!important}
+#md-home-back{display:none;align-items:center;gap:4px;height:38px;padding:0 10px 0 4px;border:0;background:none;color:var(--md-hj,#00845f);font-size:14px;font-weight:700;cursor:pointer;border-radius:9px}
+#md-home-back svg{width:20px;height:20px}
+@media (max-width:900px){
+  #md-panel.md-hp-menu #md-home-back{display:inline-flex}
+  #md-panel.md-hp-menu .md-panel-head h2{text-align:center;margin-right:72px}
+}
+@media (min-width:901px){
+  html body #md-panel{inset:auto;top:0;right:0;bottom:0;left:240px;background:var(--habit-bg,#f6f7f6);padding:0;z-index:30;transition:left .25s ease}
+  html body.sidebar-collapsed #md-panel{left:64px}
+  html body #md-panel .md-panel-sheet{max-width:none;min-height:100%;border-radius:0;box-shadow:none;background:transparent;grid-template-columns:236px minmax(0,1fr);column-gap:0}
+  html body #md-panel .md-panel-head{border-radius:0;min-height:82px;padding:0 32px;background:var(--card);justify-content:center;border-bottom:1px solid var(--line)}
+  html body #md-panel .md-panel-head h2{flex:none;font-size:24px;font-weight:800;text-align:center}
+  html body #md-nav{border-radius:0;background:var(--card);border-right:1px solid var(--line)}
+  html body #md-nav-in{top:100px}
+  html body #md-cat-head{padding:24px 32px 6px}
+  html body #md-panel .md-section{padding:0 32px 40px;max-width:980px}
+  html body #md-panel .md-produk-editbar{top:90px}
+}
+html[data-theme="dark"] #md-panel{background:var(--paper,#0e1113)}
+</style>
 <style id="ftc-v29412">
 /* v2.94.19 -- menu Pengaturan admin: di PC lewat menu samping, di HP lewat Aksi cepat */
 #home-link-pengaturan[hidden],#sb-pengaturan[hidden],#sb-md-label[hidden]{display:none!important}
@@ -5076,7 +5159,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.20</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.22</span></div>
   </div>
 </div>
 <script>
@@ -6078,7 +6161,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   <div class="md-panel" id="md-panel" hidden>
     <div class="md-panel-sheet">
     <div class="md-panel-head">
-      <h2>Master Data</h2>
+      <h2>Pengaturan</h2>
       <button class="md-panel-close" id="md-panel-close" aria-label="Tutup">✕</button>
     </div>
     <div class="md-tabs">
@@ -7146,7 +7229,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.20</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.22</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7450,7 +7533,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.20 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.22 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Master Produk &amp; Master Nama Pelanggan di HP lebih ringkas</b> &mdash; tiap produk/pelanggan tampil satu baris (produk: kode, nama, harga, berat, satuan; pelanggan: nama &amp; CS). Ketuk untuk membuka: produk menampilkan isian berlabel, Gambar &amp; diskon, dan tombol urutan; pelanggan menampilkan nama lama serta tombol Edit/Sembunyikan. Tampilan PC tidak berubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.21</div>
+          <ul>
+            <li><b>Pengaturan jadi halaman biasa</b> &mdash; bukan popup lagi. Di PC, menu samping aplikasi tetap terlihat dan bisa langsung dipakai untuk pindah menu; kategori pengaturan tampil di kolom kiri halaman. Di HP, ada tombol &ldquo;Beranda&rdquo; di atas daftar kategori, dan tombol kembali HP juga menutup halaman ini.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.20</div>
           <ul>
             <li><b>Menu Pengaturan di PC dipindah ke paling bawah</b> menu samping (di bawah Kwitansi).</li>
           </ul>
@@ -17498,6 +17593,14 @@ if ("serviceWorker" in navigator) {
     let currentPage = 1;
     const PAGE_SIZE = 20;
 
+    /* v2.94.22 -- Master Nama Pelanggan versi HP: baris ringkas, ketuk untuk melihat nama lama & tombol */
+    const namaBuka = new Set();
+    listEl.addEventListener("click", (e)=>{
+      if(e.target.closest("button, input, a, .md-alias-chip, .md-nama-cust-suggest, .md-nama-cs-suggest")) return;
+      const row = e.target.closest(".md-nama-row.v2"); if(!row || row.classList.contains("md-nama-editing")) return;
+      const buka = !row.classList.contains("md-buka"); row.classList.toggle("md-buka", buka);
+      const n = row.dataset.name || ""; if(buka) namaBuka.add(n); else namaBuka.delete(n);
+    });
     function escapeHtmlNama(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
     function getFiltered(){
@@ -17615,6 +17718,10 @@ if ("serviceWorker" in navigator) {
       }).join("");
 
       listEl.innerHTML = rowsHtml + paginationHtml(totalPages);
+      listEl.querySelectorAll(".md-nama-row.v2").forEach(row=>{
+        if(row.querySelector(".md-nama-edit-input")) row.classList.add("md-buka", "md-nama-editing");
+        else if(namaBuka.has(row.dataset.name)) row.classList.add("md-buka");
+      });
       applyNamaLock();
     }
 
@@ -19312,9 +19419,20 @@ if ("serviceWorker" in navigator) {
     }
   }
 
-  document.getElementById("md-panel-close").addEventListener("click", ()=> panel.hidden = true);
+  document.getElementById("md-panel-close").addEventListener("click", ()=> tutupHalamanMd());
+  /* v2.94.21 -- Pengaturan = halaman: buka menambah 1 riwayat (tombol back HP menutupnya), tutup = kembali ke tampilan sebelumnya */
+  function tutupHalamanMd(){
+    if(panel.hidden) return;
+    panel.hidden = true; document.body.classList.remove("md-page-open");
+    try{ if(history.state && history.state.view === "md") history.back(); }catch(e){}
+  }
+  window.__mdTutupHalaman = tutupHalamanMd;
+  window.__mdTutupDiam = function(){ if(panel.hidden) return; panel.hidden = true; document.body.classList.remove("md-page-open"); try{ if(history.state && history.state.view === "md") history.replaceState({view:"home"}, ""); }catch(e){} };
+  window.addEventListener("popstate", (e)=>{ if(!panel.hidden && !(e.state && e.state.view === "md")){ panel.hidden = true; document.body.classList.remove("md-page-open"); } });
   function openPanel(){
-    panel.hidden = false;
+    const sudahBuka = !panel.hidden;
+    panel.hidden = false; document.body.classList.add("md-page-open"); panel.scrollTop = 0;
+    if(!sudahBuka){ try{ history.pushState({view:"md"}, ""); }catch(e){} }
     if(window.__mdNavBuka) try{ window.__mdNavBuka(); }catch(e){} // v2.94.7 -- menu kategori (HP: mulai dari daftar kategori)
     mdProdukSnapshot = null;
     setMdProdukEditMode(false);
@@ -19559,6 +19677,9 @@ if ("serviceWorker" in navigator) {
     }
     doCancelEdit();
   });
+  /* v2.94.22 -- Master Produk versi HP: daftar ringkas, ketuk untuk membuka isian (status terbuka diingat per kode produk) */
+  const mdProdukBuka = new Set();
+  function mdEsc(v){ return String(v==null?"":v).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function renderProdukList(){
     const list = document.getElementById("md-produk-list");
     const locked = !mdProdukEditMode;
@@ -19567,7 +19688,17 @@ if ("serviceWorker" in navigator) {
     list.innerHTML = PRODUCTS.map((p,i)=>{
       const divider = i===5 ? `<div class="md-produk-divider">Di bawah ini hanya tampil di Custom</div>` : "";
       return divider + `
-      <div class="md-row" data-idx="${i}">
+      <div class="md-row${mdProdukBuka.has(p.kode) ? " md-buka" : ""}" data-idx="${i}">
+        <button type="button" class="md-p-sum md-lock-exempt" data-sum-kode="${mdEsc(p.kode)}" aria-expanded="${mdProdukBuka.has(p.kode) ? "true" : "false"}">
+          <span class="md-p-sum-kode">${mdEsc(p.kode)}</span>
+          <span class="md-p-sum-txt"><span class="md-p-sum-nama">${mdEsc(p.name)}</span><span class="md-p-sum-ket">Rp ${(p.harga||0).toLocaleString('id-ID')} · ${String(p.berat).replace('.', ',')} kg · ${mdEsc(p.satuan)}${p.kodeSingkat ? " · " + mdEsc(String(p.kodeSingkat).toUpperCase()) : ""}</span></span>
+          <svg class="md-sum-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="md-p-lbl md-p-lbl-nama">Nama produk</span>
+        <span class="md-p-lbl md-p-lbl-kode">Kode singkat</span>
+        <span class="md-p-lbl md-p-lbl-harga">Harga (Rp)</span>
+        <span class="md-p-lbl md-p-lbl-berat">Berat (kg)</span>
+        <span class="md-p-lbl md-p-lbl-satuan">Satuan</span>
         <button class="md-row-handle" draggable="${locked ? "false" : "true"}" ${dis} data-drag-idx="${i}" aria-label="Geser urutan" title="Tahan &amp; geser untuk urutkan">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="6" r="1.4" fill="currentColor"/><circle cx="9" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="18" r="1.4" fill="currentColor"/><circle cx="15" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/></svg>
         </button>
@@ -19611,6 +19742,22 @@ if ("serviceWorker" in navigator) {
       row.querySelector(".md-p-harga").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].harga = parseRp(row.querySelector(".md-p-harga").value); refreshAfterDataChange(); });
       row.querySelector(".md-p-berat").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].berat = parseFloat(row.querySelector(".md-p-berat").value)||0; refreshAfterDataChange(); });
       row.querySelector(".md-p-satuan").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].satuan = row.querySelector(".md-p-satuan").value.trim() || PRODUCTS[idx].satuan; refreshAfterDataChange(); });
+    });
+    list.querySelectorAll(".md-row").forEach(row=>{
+      row.addEventListener("change", ()=>{
+        const p = PRODUCTS[+row.dataset.idx]; const ket = row.querySelector(".md-p-sum-ket"), nm = row.querySelector(".md-p-sum-nama");
+        if(!p || !ket) return;
+        if(nm) nm.textContent = p.name;
+        ket.textContent = "Rp " + (p.harga||0).toLocaleString("id-ID") + " · " + String(p.berat).replace(".", ",") + " kg · " + (p.satuan||"") + (p.kodeSingkat ? " · " + String(p.kodeSingkat).toUpperCase() : "");
+      });
+    });
+    list.querySelectorAll(".md-p-sum").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const k = btn.dataset.sumKode, row = btn.closest(".md-row");
+        const buka = !row.classList.contains("md-buka");
+        row.classList.toggle("md-buka", buka); btn.setAttribute("aria-expanded", buka ? "true" : "false");
+        if(buka) mdProdukBuka.add(k); else mdProdukBuka.delete(k);
+      });
     });
     list.querySelectorAll("[data-detail]").forEach(btn=>{
       btn.addEventListener("click", ()=> { if(!mdProdukEditMode) return; openProdukDetail(+btn.dataset.detail); });
@@ -20588,6 +20735,11 @@ if ("serviceWorker" in navigator) {
   if(sbPengaturan) sbPengaturan.addEventListener("click", bukaPengaturan);
   if(homePengaturan) homePengaturan.addEventListener("click", bukaPengaturan);
   window.addEventListener("habit-admin", terapkanAdmin);
+  const sbEl = byId("habit-sidebar");
+  if(sbEl) sbEl.addEventListener("click", (e)=>{
+    const l = e.target.closest(".habit-sidebar-link");
+    if(l && l.id !== "sb-pengaturan" && window.__mdTutupDiam) window.__mdTutupDiam();
+  }, true);
   terapkanAdmin();
   if(sbKalkulator) sbKalkulator.addEventListener("click", ()=>{
     const el = byId("btn-calc-toggle");
@@ -20620,6 +20772,9 @@ if ("serviceWorker" in navigator) {
     if(sbRekap) sbRekap.classList.toggle("active", showingRekap);
     const sbFU = document.getElementById("sb-followup");
     if(sbFU) sbFU.classList.toggle("active", showingFollowUp);
+    const mdBuka = document.body.classList.contains("md-page-open");
+    if(sbPengaturan) sbPengaturan.classList.toggle("active", mdBuka);
+    if(mdBuka){ [sbBeranda, sbPenjualan, sbCustom, sbRekap, sbFU].forEach(x=>{ if(x) x.classList.remove("active"); }); }
 
     // Judul di header (cuma teks, tidak menyentuh logika apa pun) ikut
     // berubah sesuai menu yang lagi aktif — mengikuti gambar acuan.
@@ -20635,6 +20790,7 @@ if ("serviceWorker" in navigator) {
     }
   }
   document.addEventListener("click", ()=> setTimeout(syncSidebarActive, 0));
+  window.addEventListener("popstate", ()=> setTimeout(syncSidebarActive, 0));
   syncSidebarActive();
 
   const sbVersion = byId("sb-app-version");
@@ -24587,11 +24743,16 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   head.insertBefore(back, head.firstChild);
   const h2 = head.querySelector("h2");
   back.addEventListener("click", () => modeHp(true));
+  /* v2.94.21 -- Pengaturan tampil sebagai HALAMAN: tombol "Beranda" (HP, daftar kategori) menggantikan ✕ */
+  const keBeranda = document.createElement("button"); keBeranda.type = "button"; keBeranda.id = "md-home-back"; keBeranda.setAttribute("aria-label", "Kembali ke Beranda");
+  keBeranda.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Beranda';
+  head.insertBefore(keBeranda, head.firstChild);
+  keBeranda.addEventListener("click", () => { if(window.__mdTutupHalaman) window.__mdTutupHalaman(); });
   let aktif = null, dariNav = false;
   function modeHp(menu){
     panel.classList.toggle("md-hp-menu", !!menu && HP.matches);
     panel.classList.toggle("md-hp-detail", !menu && HP.matches);
-    if(h2) h2.textContent = (!menu && HP.matches) ? "" : "Master Data";
+    if(h2) h2.textContent = (!menu && HP.matches) ? "" : "Pengaturan";
     if(!menu) panel.scrollTop = 0;
   }
   function terapkanSaring(k){
@@ -24620,7 +24781,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     if(!semua.some(k => k.id === id)) id = "produk";
     pilih(id, false); modeHp(true);
   };
-  if(HP.addEventListener) HP.addEventListener("change", () => { if(!HP.matches){ panel.classList.remove("md-hp-menu", "md-hp-detail"); if(h2) h2.textContent = "Master Data"; } else modeHp(true); });
+  if(HP.addEventListener) HP.addEventListener("change", () => { if(!HP.matches){ panel.classList.remove("md-hp-menu", "md-hp-detail"); if(h2) h2.textContent = "Pengaturan"; } else modeHp(true); });
   pilih((function(){ try{ return localStorage.getItem("md_kat_terakhir") || "produk"; }catch(e){ return "produk"; } })(), false);
   modeHp(true);
 

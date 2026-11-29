@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v480";
+const CACHE_VERSION = "v482";
+/* v482 -- (app v2.94.22) Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka. Hanya index.html. Alur normal. */
+/* v481 -- (app v2.94.21) Pengaturan (Master Data) tampil sebagai halaman biasa, bukan popup. Hanya index.html. Alur normal. */
 /* v480 -- (app v2.94.20) Menu Pengaturan di menu samping PC dipindah ke paling bawah. Hanya index.html. Alur normal. */
 /* v479 -- (app v2.94.19) Menu Pengaturan (Master Data) khusus administrator di menu samping (PC) & Aksi cepat (HP); gestur rahasia dihapus. Butuh Worker Rincian v520. Alur normal. */
 /* v478 -- (app v2.94.18) Tombol salin ID Telegram di footer kini memberi tanda (centang + "ID disalin"). Hanya index.html. Alur normal. */
