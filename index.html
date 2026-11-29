@@ -4863,6 +4863,37 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   border-color: #6b3232;
 }
 </style>
+<style id="ep-hp-v29424">
+/* v2.94.24 -- pilih ekspedisi: label di baris sendiri (semua layar) + tampilan HP lebih rapi */
+.ep-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ep-badges .ep-badge{margin:0}
+.ep-ubah{display:none}
+.ep-tj-txt{display:flex;align-items:flex-start;gap:6px;min-width:0}
+.ep-tj-isi{min-width:0}
+.ep-tj-berat{display:none}
+@media (max-width:600px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  .ep-tujuan.ok{flex-wrap:wrap;align-items:center;padding:10px 12px;border-radius:12px;gap:6px 10px}
+  .ep-tujuan.ok .ep-tj-txt{flex:1 1 0}
+  .ep-tujuan.ok .ep-tj-isi{display:flex;flex-direction:column}
+  .ep-tujuan.ok .ep-tj-lok{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ep-tujuan.ok small{margin:2px 0 0;font-size:11.5px;line-height:1.35}
+  .ep-tujuan.ok .ep-tj-berat{display:inline}
+  .ep-tujuan.ok .ep-ubah{display:inline-flex;align-items:center;flex:none;height:34px;padding:0 14px;border-radius:9px;border:1px solid var(--primary-green);background:var(--card);color:var(--primary-green);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .ep-tujuan.ok .ep-btns{display:none;flex-basis:100%;justify-content:stretch}
+  .ep-tujuan.ok.ep-ubah-on .ep-btns{display:flex}
+  .ep-tujuan.ok.ep-ubah-on .ep-btns button{flex:1}
+  .ep-tujuan.ok.ep-ubah-on .ep-ubah{background:var(--primary-green);color:#fff}
+  .ep-legend{display:none}
+  .ep-berat.ep-berat-info{display:none}
+  .ep-card{align-items:flex-start;padding:12px 14px;gap:12px;border-radius:14px}
+  .ep-card .ep-main{flex:1 1 auto;gap:3px}
+  .ep-card .ep-name{font-size:15px;line-height:1.3}
+  .ep-card .ep-meta{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ep-card .ep-total{flex:none;font-size:16px;line-height:1.25;padding-top:1px}
+  .ep-card .ep-total small{font-size:11px;margin-top:2px}
+  .ep-badges .ep-badge{font-size:10.5px;padding:2px 8px}
+}
+</style>
 <style id="md-hp-list-v29422">
 /* v2.94.22 -- Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka */
 .md-p-sum,.md-p-lbl{display:none}
@@ -5165,7 +5196,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.23</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.24</span></div>
   </div>
 </div>
 <script>
@@ -7235,7 +7266,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.23</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.24</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7539,7 +7570,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.23 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.24 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Pilihan ekspedisi lebih rapi</b> &mdash; nama ekspedisi dan total ongkir selalu sebaris, rincian tarif di bawahnya, dan label (Termurah, sering dipakai, Belum di Master) pindah ke baris sendiri. Di HP, kotak tujuan jadi ringkas (alamat + berat pesanan) dengan satu tombol &ldquo;Ubah&rdquo; untuk ganti kecamatan/kota.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.23</div>
           <ul>
             <li><b>Halaman Pengaturan di PC rata tengah</b> &mdash; kolom kategori dan isi pengaturan kini berada di tengah layar, tidak lagi menempel ke kiri pada layar lebar.</li>
           </ul>
@@ -13605,7 +13642,8 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     else if(EP.tujuan){
       const sumber = EP.tujuan.sumber === "riwayat" ? "dari riwayat kirim" : EP.tujuan.sumber === "riwayat-kota" ? "dari kota yang paling sering di riwayat kirim" : EP.tujuan.sumber === "kota-nama" ? "dari (KOTA) di nama" : (EP.tujuan.sumber === "teks-nama" || EP.tujuan.sumber === "ai") ? "dari alamat di nama" : "dipilih manual"; // v2.93.14
       const kecOk = !!(EP.tujuan.kec && EP.tujuan.sumber !== "manual" && !EP.kotaManual); // v2.93.12
-      tj = `<span>✅ <b>${esc(labelTujuan())}</b> <small>${sumber}${kecOk ? (EP.tujuan.kecSumber === "teks" ? " · kecamatan dari nama" : " · kecamatan dikonfirmasi") : ""}</small></span><span class="ep-btns">${kecOk ? '<button type="button" class="ep-ganti-kec">Ganti kecamatan</button>' : ""}<button type="button" class="ep-ganti">Ganti kota</button></span>`;
+      const beratTj = (window.__ekspBerat || {})[it.sheet] || 0;
+      tj = `<span class="ep-tj-txt"><span class="ep-tj-ic" aria-hidden="true">✅</span><span class="ep-tj-isi"><b class="ep-tj-lok">${esc(labelTujuan())}</b> <small>${sumber}${kecOk ? (EP.tujuan.kecSumber === "teks" ? " · kecamatan dari nama" : " · kecamatan dikonfirmasi") : ""}${beratTj ? '<span class="ep-tj-berat"> · berat ' + kgf(beratTj) + ' kg</span>' : ""}</small></span></span><button type="button" class="ep-ubah" aria-label="Ubah tujuan">Ubah</button><span class="ep-btns">${kecOk ? '<button type="button" class="ep-ganti-kec">Ganti kecamatan</button>' : ""}<button type="button" class="ep-ganti">Ganti kota</button></span>`;
     } else if(EP.nama.trim().length >= 3){
       const pl = EP.pelanggan, ada = (EP.pakaiCustomer || []).length;
       tj = `<span>Kota tujuan belum ketemu dari nama ini.${pl && pl.kota ? ` Kota tercatat di riwayat: <b>${esc(pl.kota)}</b> (belum cocok dgn database wilayah).` : ""}${ada ? " Di bawah ini ekspedisi yang biasa dipakai customer ini; cari kota untuk melihat semua ekspedisi beserta total ongkirnya." : " Cari kota di bawah."}</span>`;
@@ -13665,9 +13703,10 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       const pakai = "Dipakai " + p.n + "x" + (tglTxt ? " · terakhir " + esc(tglTxt) : "");
       return `<button type="button" class="ep-card ep-riw${aktif ? " on" : ""}${r.rinci ? "" : " off"}" data-r="${i}">
         <span class="ep-main">
-          <span class="ep-name">${esc(r.rinci ? r.rinci.name : (p.eks || p.ekspedisi))}${r.murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${r.sering ? '<span class="ep-badge fav">❤️ Paling sering</span>' : ""}${r.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>
+          <span class="ep-name">${esc(r.rinci ? r.rinci.name : (p.eks || p.ekspedisi))}</span>
           ${stats ? '<span class="ep-stats">' + stats + '</span>' : '<span class="ep-meta">belum ada data harga</span>'}
           <span class="ep-riw-info">${pakai}</span>
+          ${(r.murah || r.sering || !r.rinci) ? `<span class="ep-badges">${r.murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${r.sering ? '<span class="ep-badge fav">❤️ Paling sering</span>' : ""}${r.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
         </span>
         <span class="ep-total">${r.total != null ? rpf(r.total) : "—"}<small>${r.total != null ? (r.ditagihMin ? "ditagih min " + kgf(r.min) + " kg" : "estimasi " + kgf(r.kg) + " kg") : (p.pk ? "belum ada berat" : "")}</small></span>
       </button>`;
@@ -13709,7 +13748,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       else {
         if(kecAda().length) h += `<div class="ep-berat">Daftar di bawah = tarif untuk seluruh ${esc(labelTujuan())}. Ada juga tarif khusus kecamatan, ketuk kecamatan tujuan bila berlaku:${kecChips()}</div>`;
         h += `<div class="ep-legend">⭐ termurah &nbsp;·&nbsp; ❤️ sering dipakai</div>`;
-        h += `<div class="ep-berat">${berat ? "Berat pesanan " + kgf(berat) + " Kg (dibulatkan sesuai aturan tiap ekspedisi)" : "Isi produk dulu — total ongkir dihitung dari berat pesanan."}</div>`;
+        h += `<div class="ep-berat${berat ? " ep-berat-info" : ""}">${berat ? "Berat pesanan " + kgf(berat) + " Kg (dibulatkan sesuai aturan tiap ekspedisi)" : "Isi produk dulu — total ongkir dihitung dari berat pesanan."}</div>`;
         let cheap = true;
         h += it.list.map((c, i)=>{
           const t = c.t, aktif = PICK[it.sheet] && PICK[it.sheet].id === t.ekspedisi_id && sel && c.rinci && sel.value === c.rinci.name;
@@ -13721,10 +13760,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           const usang = aktif && PICK[it.sheet].total !== c.total && c.total != null;
           return `<button type="button" class="ep-card${aktif ? " on" : ""}${c.rinci ? "" : " off"}" data-i="${i}">
             <span class="ep-main">
-              <span class="ep-name">${esc(c.rinci ? c.rinci.name : t.eks)}${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>
+              <span class="ep-name">${esc(c.rinci ? c.rinci.name : t.eks)}</span>
               <span class="ep-meta">${esc(meta)}</span>
               ${pakai || t.catatan ? `<span class="ep-meta">${esc([pakai, t.catatan].filter(Boolean).join(" · "))}</span>` : ""}
               ${usang ? '<span class="ep-meta ep-stale">Berat berubah — ketuk untuk memperbarui ongkir</span>' : ""}
+              ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
             <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small></span>
           </button>`;
@@ -13743,6 +13783,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   }
 
   /* ---------- kait ke calc() & wizard ---------- */
+  // v2.94.24 -- HP: tombol "Ubah" di baris tujuan membuka pilihan Ganti kecamatan / Ganti kota
+  document.addEventListener("click", (e)=>{
+    const b = e.target.closest(".ep-ubah"); if(!b) return;
+    const tj = b.closest(".ep-tujuan"); if(tj) tj.classList.toggle("ep-ubah-on");
+  });
   // dipanggil tombol RESET: kosongkan nama customer, kota tujuan, daftar rekomendasi & penanda pilihan ekspedisi
   window.__ekspPickReset = function(sheet){
     PICK[sheet] = null;

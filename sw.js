@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v483";
+const CACHE_VERSION = "v484";
+/* v484 -- (app v2.94.24) Pilihan ekspedisi (Input Nama) lebih rapi di HP. Hanya index.html. Alur normal. */
 /* v483 -- (app v2.94.23) Halaman Pengaturan PC rata tengah. Hanya index.html. Alur normal. */
 /* v482 -- (app v2.94.22) Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka. Hanya index.html. Alur normal. */
 /* v481 -- (app v2.94.21) Pengaturan (Master Data) tampil sebagai halaman biasa, bukan popup. Hanya index.html. Alur normal. */
