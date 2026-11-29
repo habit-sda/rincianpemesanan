@@ -5253,7 +5253,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.31</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.33</span></div>
   </div>
 </div>
 <script>
@@ -7323,7 +7323,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.31</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.33</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7627,7 +7627,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.31 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.33 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Salin &amp; Kirim menolak nama yang hanya berisi kota</b> &mdash; bila kolom Nama Customer cuma &ldquo;(GARUT KOTA)&rdquo; tanpa nama, tombol Kirim ditolak dengan pesan agar nama diketik dulu di depan kota.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.32</div>
+          <ul>
+            <li><b>Salin &amp; Kirim: kursor di depan kota</b> &mdash; bila nama customer masih kosong, kolom berisi &ldquo; (GARUT KOTA)&rdquo; dengan spasi di depan dan kursor di awal, jadi nama tinggal diketik: &ldquo;TOKO BERKAH (GARUT KOTA)&rdquo;.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.31</div>
           <ul>
             <li><b>&ldquo;KAB&rdquo; hanya bila ada kota bernama sama</b> &mdash; Kabupaten Jombang cukup ditulis &ldquo;(JOMBANG)&rdquo;; &ldquo;KAB&rdquo; hanya dipakai bila ada juga kota dengan nama sama, mis. Kabupaten Bogor &rarr; &ldquo;(KAB BOGOR)&rdquo;, Kota Bogor &rarr; &ldquo;(BOGOR)&rdquo;.</li>
           </ul>
@@ -12406,6 +12418,14 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       nameInput.focus();
       return;
     }
+    // v2.94.33 -- hanya nama kota dalam kurung, mis. "(GARUT KOTA)" -> tolak, nama customer belum diketik
+    if(/^\([^()]*\)(\s*NEW)?$/i.test(customerName)){
+      statusEl.textContent = "Nama customer belum diisi — ketik nama di depan kota, mis. TOKO BERKAH " + customerName.replace(/\s*NEW$/i, "") + ".";
+      statusEl.style.color = "var(--danger-red)";
+      nameInput.focus();
+      try{ nameInput.setSelectionRange(0, 0); }catch(e){}
+      return;
+    }
     if(!senderId){
       statusEl.textContent = "ID Telegram kamu belum diatur — isi dulu lewat menu \"ID Telegram Saya\" di bagian bawah halaman.";
       statusEl.style.color = "var(--danger-red)";
@@ -13378,8 +13398,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
             const label = "(" + EP.kotaPilihNama.toUpperCase().trim() + ")";
             const cur = String(ktDesc.get.call(kt) || "").trim();
             if(!/\([^()]*\)\s*$/.test(cur)){
-              ktDesc.set.call(kt, cur ? cur + " " + label : label);
-              if(!cur) setTimeout(()=>{ try{ kt.setSelectionRange(0, 0); }catch(e){} }, 60);
+              ktDesc.set.call(kt, cur ? cur + " " + label : " " + label); // v2.94.32 -- nama kosong: " (KOTA)" -> ada spasi di depan kota
+              if(!cur){ // kursor di depan supaya nama customer langsung bisa diketik (diulang setelah popup selesai memfokuskan kolom)
+                const taruh = ()=>{ try{ if(document.activeElement !== kt) kt.focus(); kt.setSelectionRange(0, 0); }catch(e){} };
+                [60, 200, 450].forEach(ms=> setTimeout(taruh, ms));
+              }
             }
           }
         }catch(e){}

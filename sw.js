@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v491";
+const CACHE_VERSION = "v493";
+/* v493 -- (app v2.94.33) Salin & Kirim menolak nama yang hanya berisi (KOTA). Hanya index.html. Alur normal. */
+/* v492 -- (app v2.94.32) Salin & Kirim: spasi + kursor di depan (KOTA). Hanya index.html. Alur normal. */
 /* v491 -- (app v2.94.31) KAB hanya bila ada kota bernama sama. Hanya index.html. Alur normal. */
 /* v490 -- (app v2.94.30) Label kota di Salin & Kirim: Kota X -> X, Kabupaten X -> KAB X. Hanya index.html. Alur normal. */
 /* v489 -- (app v2.94.29) Pilihan Input Nama/Manual kembali ke kartu besar. Hanya index.html. Alur normal. */
