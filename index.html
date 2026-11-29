@@ -4861,6 +4861,69 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   border-color: #6b3232;
 }
 </style>
+<style id="md-rapi-v2947">
+/* ===== v2.94.7 -- Master Data dirapikan: menu kategori (PC = menu samping, HP = daftar -> halaman). Hanya tampilan. ===== */
+#md-panel{--md-hj:var(--primary-green,#00845f);--md-hjs:#e6f4ea;--md-hjs:color-mix(in srgb,var(--md-hj) 12%,transparent)}
+#md-panel .md-tabs{display:none!important}
+#md-panel .md-panel-head{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px;background:var(--card);position:sticky;top:0;z-index:6}
+#md-panel .md-panel-head h2{font-size:17px;font-weight:700}
+#md-panel .md-panel-close{border-radius:10px}
+#md-back{display:none;align-items:center;gap:4px;height:38px;padding:0 10px 0 4px;border:0;background:none;color:var(--md-hj);font-size:14px;font-weight:700;cursor:pointer;border-radius:9px}
+#md-back svg{width:20px;height:20px}
+#md-nav{padding:12px 10px 20px;background:var(--paper-dark)}
+.md-nav-grp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);opacity:.85;padding:14px 10px 6px}
+.md-nav-grp:first-child{padding-top:4px}
+.md-nav-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;padding:9px 10px;border-radius:9px;cursor:pointer;margin-bottom:1px}
+.md-nav-it svg{width:18px;height:18px;flex:none;color:var(--ink-soft)}
+.md-nav-it:hover{background:var(--md-hjs)}
+.md-nav-it.on{background:var(--md-hjs);color:var(--md-hj);font-weight:700}
+.md-nav-it.on svg{color:var(--md-hj)}
+.md-nav-it .md-nav-chev{margin-left:auto;display:none;color:var(--ink-soft)}
+.md-nav-it>span:not(.md-nav-ik){flex:1;min-width:0}
+.md-nav-it .md-nav-ik{flex:none;display:grid;place-items:center}
+#md-cat-head{padding:18px 0 6px}
+#md-cat-head h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+#md-cat-head p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft)}
+#md-panel .md-card.md-cat-sembunyi{display:none!important}
+#md-panel .md-card{border-radius:12px;border:1px solid var(--line);box-shadow:none;padding:16px 18px;margin-bottom:12px}
+#md-panel .md-card h3{font-size:14px;font-weight:700;margin:0 0 12px;color:var(--ink)}
+#md-panel .md-togglerow{border-radius:10px;margin-bottom:10px}
+#md-panel .md-togglerow-icon{background:var(--md-hjs)}
+#md-panel .md-produk-editbar{position:sticky;top:67px;z-index:5;border-radius:12px;margin:8px 0 12px}
+#md-panel .md-produk-editbtn.primary,#md-panel .md-btn.primary{background:var(--md-hj);border-color:var(--md-hj)}
+#md-panel .md-lockwrap.md-locked button[data-mdk]:disabled{opacity:.35;cursor:not-allowed}
+@media (min-width:901px){
+  #md-panel{padding:24px 18px}
+  #md-panel .md-panel-sheet{max-width:1180px;padding:0;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;column-gap:26px;overflow:visible;border-radius:16px}
+  #md-panel .md-panel-head{grid-column:1/-1;grid-row:1;border-radius:16px 16px 0 0}
+  #md-nav{grid-column:1;grid-row:2/4;border-right:1px solid var(--line);border-radius:0 0 0 16px;align-self:stretch}
+  #md-nav-in{position:sticky;top:76px}
+  #md-cat-head{grid-column:2;grid-row:2;padding-right:22px}
+  #md-panel .md-section{grid-column:2;grid-row:3;align-self:start;padding:0 22px 32px 0;min-width:0}
+}
+@media (max-width:900px){
+  #md-panel{padding:0;display:block;background:var(--card)}
+  #md-panel .md-panel-sheet{border-radius:0;max-width:none;box-shadow:none;padding:0;min-height:100%}
+  #md-panel .md-produk-editbar{top:63px}
+  #md-panel .md-section{padding:0 14px 40px}
+  #md-cat-head{padding:14px 14px 4px}
+  #md-panel.md-hp-menu .md-section,#md-panel.md-hp-menu #md-cat-head{display:none!important}
+  #md-panel.md-hp-detail #md-nav{display:none}
+  #md-panel.md-hp-detail #md-back{display:inline-flex}
+  #md-panel.md-hp-detail .md-panel-head h2{font-size:15px}
+  #md-nav{background:var(--paper-dark);padding:6px 14px 40px;min-height:calc(100vh - 66px)}
+  .md-nav-grp{padding:16px 4px 8px}
+  .md-nav-box{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .md-nav-box .md-nav-it{border-radius:0;margin:0;padding:14px 14px;font-size:15px;border-top:1px solid var(--line)}
+  .md-nav-box .md-nav-it:first-child{border-top:0}
+  .md-nav-box .md-nav-it.on{background:transparent;color:var(--ink);font-weight:500}
+  .md-nav-box .md-nav-it.on svg{color:var(--ink-soft)}
+  .md-nav-it .md-nav-ik{width:32px;height:32px;border-radius:9px;background:var(--md-hjs);display:grid;place-items:center;flex:none}
+  .md-nav-it .md-nav-ik svg{color:var(--md-hj)}
+  .md-nav-it .md-nav-chev{display:block}
+}
+</style>
+
 </head>
 <body>
 <!-- ================= v2.94.0 -- HALAMAN LOGIN (ID Telegram + kode dari bot) =================
@@ -4905,7 +4968,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.6</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.7</span></div>
   </div>
 </div>
 <script>
@@ -5903,24 +5966,24 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     <div class="md-section" id="md-sec-dashboard">
       <div class="md-card" id="md-quota-card">
         <h3>Kuota AI Hari Ini</h3>
-        <div class="md-note" style="margin-bottom:12px;">Sisa jatah gratis Groq &amp; Cloudflare Workers AI untuk tanggal berjalan (reset otomatis tiap hari) — sekedar info, tidak mengubah apa pun.</div>
+        <div class="md-note" style="margin-bottom:12px;">Sisa kuota AI gratis hari ini (Groq &amp; Workers AI). Reset otomatis setiap hari. Hanya info.</div>
         <button class="md-btn" id="md-quota-check" type="button">🔎 Cek Kuota AI Hari Ini</button>
         <div id="md-quota-result" class="md-quota-result" hidden></div>
       </div>
       <div class="md-card">
         <h3>Status Infrastruktur</h3>
-        <div class="md-note" style="margin-bottom:12px;">Status koneksi GitHub, Bot Telegram, Cron, dan tier AI (Groq/Mistral/Workers AI) — dimuat otomatis, sekedar info, tidak mengubah apa pun.</div>
+        <div class="md-note" style="margin-bottom:12px;">Status GitHub, bot Telegram, cron, dan AI. Dimuat otomatis. Hanya info.</div>
         <div id="md-status-pills" class="md-status-pills" hidden></div>
         <div id="md-status-result" class="md-quota-result"></div>
       </div>
       <div class="md-card">
         <h3>Notifikasi Terjadwal Hari Ini</h3>
-        <div class="md-note" style="margin-bottom:12px;">Follow Up ke CS, Info Resi Kemarin, & Peringatan Logistik — status "✅ Terkirim" polos SEBELUMNYA tidak membedakan "sungguh sampai" dari "sudah dicoba tapi ditolak Telegram". Sekarang khusus Follow Up (satu-satunya yang mencatat detail sukses/gagal per-CS) ditampilkan lengkap di sini, termasuk nama CS yang gagal & alasannya — supaya bisa langsung ketahuan kalau ada yang tidak benar-benar sampai.</div>
+        <div class="md-note" style="margin-bottom:12px;">Hasil kiriman notifikasi terjadwal hari ini. Untuk Follow Up, nama CS yang gagal menerima dan alasannya ikut ditampilkan.</div>
         <div id="md-notif-hariini"></div>
       </div>
       <div class="md-card">
         <h3>Kesehatan Durable Object (Dedupe)</h3>
-        <div class="md-note" style="margin-bottom:12px;">Kotak anti-notifikasi-dobel (ORDER_LOCKS) — kalau sering "Bermasalah", sistem otomatis pakai cadangan KV/D1 (tetap aman, cuma sedikit lebih lambat). Pesan error di bawah ini diagnostik ASLI dari Durable Object.</div>
+        <div class="md-note" style="margin-bottom:12px;">Pengaman agar notifikasi tidak terkirim dua kali. Jika bermasalah, sistem otomatis memakai cadangan (tetap aman, sedikit lebih lambat).</div>
         <div id="md-dedupe-do"></div>
       </div>
       <div class="md-card">
@@ -5949,7 +6012,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     <div class="md-section active" id="md-sec-produk">
       <div class="md-card">
         <h3>Daftar produk</h3>
-        <div class="md-note" style="margin-bottom:10px;">5 produk pertama (lihat urutan di bawah) otomatis jadi pilihan di tab Penjualan (Grosir); sisanya tersedia di tab Custom. Geser ikon ⠿ atau pakai tombol ▲▼ untuk mengubah urutan.</div>
+        <div class="md-note" style="margin-bottom:10px;">5 produk teratas tampil di tab Penjualan (Grosir), sisanya di tab Custom. Geser ⠿ atau pakai ▲▼ untuk mengubah urutan.</div>
         <div class="md-produk-editbar locked" id="md-produk-editbar">
           <span class="md-produk-editbar-status" id="md-produk-editbar-status">
             <svg id="md-produk-editbar-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -5964,7 +6027,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         </div>
         <div id="md-produk-list" class="md-locked"></div>
         <button class="md-addrow" id="md-produk-add" hidden>+ Tambah produk</button>
-        <div class="md-note">Ubah diskon tier, subsidi ongkir &amp; link gambar per produk lewat ikon 🖼️ "Detail" di setiap baris — hanya bisa saat Mode Edit aktif.</div>
+        <div class="md-note">Diskon tier, subsidi ongkir, dan gambar produk diatur lewat ikon 🖼️ Detail di tiap baris (saat Mode Edit).</div>
       </div>
     </div>
 
@@ -5980,16 +6043,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="md-lockwrap md-locked" id="md-ekspedisi-lockwrap">
       <div class="md-card">
         <h3>Daftar ekspedisi</h3>
-        <div class="md-note" style="margin-bottom:10px;">Ketuk ikon 🧮 di tiap baris untuk atur rumus pembulatan berat, minimum charge &amp; skema subsidi ongkir khusus ekspedisi itu.</div>
+        <div class="md-note" style="margin-bottom:10px;">Ketuk 🧮 di tiap baris untuk mengatur pembulatan berat, minimum kg, dan subsidi ongkir ekspedisi itu.</div>
         <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="margin-bottom:10px;">
         <div id="md-ekspedisi-list"></div>
         <button class="md-addrow md-lockable" id="md-ekspedisi-add">+ Tambah ekspedisi</button>
       </div>
       <div class="md-card" id="md-logistik-card">
         <h3>Daftar Logistik</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Begitu Finance klik tombol <b>Konfirmasi</b> di bukti transfer grup, bot otomatis DM ringkasan pesanan (customer, CS, Qty, Berat, ekspedisi) ke <b>semua</b> orang di daftar ini — bukan per-ekspedisi, cukup 1 daftar utama. Isi Telegram ID numerik (bukan username), bisa didapat lewat bot seperti @userinfobot. Boleh isi lebih dari 1 orang.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Setelah Finance menekan <b>Konfirmasi</b>, ringkasan pesanan dikirim ke <b>semua</b> orang di daftar ini. Isi ID Telegram berupa angka (cek lewat @userinfobot).</div>
         <div id="md-logistik-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" id="md-logistik-name" placeholder="Nama (mis. Fulan)" style="flex:1; min-width:120px; height:44px; border:1px solid var(--line); border-radius:9px; padding:0 12px; font-size:14px; background:var(--card);">
@@ -6000,9 +6061,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-resi-topik-card">
         <h3>🗂️ Topik Grup Resi</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Kalau grup resi Anda punya 2 topik terpisah (mis. "Tagihan" & "Resi Aja"), isi ID masing-masing di sini. Ganti grup nanti? Cukup update angkanya di sini, tidak perlu ubah kode. Kosongkan kalau grup tidak pakai topik.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Isi ID topik jika grup Resi memakai topik terpisah (mis. Tagihan dan Resi Aja). Kosongkan jika tidak memakai topik.</div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div style="flex:1; min-width:160px;">
             <label for="md-resi-topik-tagihan" style="font-size:13px; color:var(--ink-soft); display:block; margin-bottom:4px;">ID Topik "Tagihan"</label>
@@ -6016,9 +6075,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-logistik-pengingat-card">
         <h3>⚠️ Peringatan Logistik: Resi Belum Ada</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Tiap hari, cek pesanan yang SUDAH Lunas 2+ hari lalu tapi belum ada satu pun resi tercatat atas nama customer itu — dikirim ke semua orang di Daftar Logistik di atas. Kalau tidak ada yang perlu diperingatkan hari itu, tidak ada pesan terkirim.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Setiap hari, pesanan yang sudah Lunas 2 hari lebih tapi belum ada resinya dikirim sebagai pengingat ke Daftar Logistik. Tidak ada pesan jika semua aman.</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
           <input type="checkbox" id="md-logistik-pengingat-toggle" style="width:18px; height:18px;">
           <span>Aktifkan Peringatan Logistik</span>
@@ -6030,9 +6087,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-pengiriman-card">
         <h3>🚚 Konfirmasi Pengiriman</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Mengatur tombol di DM "Pesanan sudah di-ACC Finance". <b>Pengingat</b>: kalau tombol konfirmasi belum ditekan setelah beberapa jam, bot mengirim DM pengingat ke Logistik &amp; CS pembuat (maks 2x per pesanan, hanya jam kerja 07.30–17.30 WIB, tidak di hari libur). <b>Konfirmasi otomatis</b>: kalau resi customer masuk ke grup Resi setelah pesanan di-ACC, bot menandai "sudah di ekspedisi" sendiri — hanya untuk ekspedisi Mitra dan hanya kalau tepat satu pesanan customer itu yang sedang menunggu.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;"><b>Pengingat</b>: jika tombol konfirmasi belum ditekan, Logistik dan CS pembuat diingatkan (maks. 2x, jam kerja 07.30–17.30, bukan hari libur).<br><b>Otomatis</b>: jika resi customer masuk setelah ACC, pesanan ditandai &ldquo;sudah di ekspedisi&rdquo; (khusus ekspedisi Mitra dan hanya satu pesanan yang menunggu).</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
           <input type="checkbox" id="md-pengiriman-pengingat-toggle" style="width:18px; height:18px;">
           <span>Aktifkan pengingat konfirmasi pengiriman</span>
@@ -6048,13 +6103,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card md-pinform">
         <h3>Ambang cross-check resi vs ongkir</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Dipakai KHUSUS untuk tampilan on-demand <code>/ongkir</code>/<code>/resi</code> di DM: bot membandingkan Grand
-          Total Rincian Pemesanan terakhir customer itu dengan nominal resi ekspedisi yang sama, dan menandai selisihnya
-          kalau melewati persentase di bawah ini. Sekedar catatan teks di DM, tidak pernah mengubah/memblokir apa pun.
-          Catatan: reaksi 👍/🤔 otomatis di foto resi grup (lihat kartu di bawah) SEKARANG murni soal kualitas baca
-          nominal AI, TIDAK lagi memakai ambang ini — ambang ini cuma berlaku buat tampilan DM di atas.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Dipakai saat cek <code>/ongkir</code> atau <code>/resi</code> di DM: selisih Grand Total dengan nominal resi ditandai jika melewati persen ini. Hanya catatan, tidak memblokir apa pun.</div>
         <label>Selisih dianggap perlu dicek kalau lebih dari (%)</label>
         <input type="number" inputmode="numeric" id="md-resi-threshold" min="1" max="100" style="max-width:140px;">
         <div class="md-pin-err" id="md-resi-threshold-err"></div>
@@ -6066,7 +6115,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 10h.01M15 10h.01" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round"/><path d="M8 15c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" stroke="var(--primary-green)" stroke-width="1.6"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan reaksi otomatis di foto resi</div>
-            <div class="md-togglerow-sub">Aktif = SETIAP foto resi yang masuk grup resi langsung dapat reaksi 👍 (nominal berhasil dibaca AI dengan yakin) atau 🤔 (tidak yakin/gagal terbaca) — TIDAK perlu menunggu nama atau ekspedisi ketahuan dulu (nama sekarang murni dipakai buat isi caption, bukan penentu reaksi). Kalau ternyata foto sama kekirim dobel, reaksinya ditimpa jadi 😱. Nonaktif = bot balik ke perilaku lama, murni mencatat riwayat tanpa reaksi sama sekali — catatan riwayat resi & cross-check on-demand lewat <code>/ongkir</code>/<code>/resi</code> di DM tetap jalan seperti biasa.</div>
+            <div class="md-togglerow-sub">Aktif: foto resi di grup diberi reaksi 👍 (nominal terbaca) atau 🤔 (belum yakin); foto dobel diberi 😱. Nonaktif: tanpa reaksi, riwayat resi tetap dicatat.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-resireaction">
@@ -6080,7 +6129,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.2" r="0.9" fill="var(--primary-green)"/><circle cx="12" cy="12" r="8.5" stroke="var(--primary-green)" stroke-width="1.6"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Kirim balasan otomatis di grup resi</div>
-            <div class="md-togglerow-sub">Aktif (default) = tiap foto resi masuk tanpa nama customer yang bisa dikenali, bot langsung reply foto itu minta nama ditambahkan di caption/pesan terpisah. Nonaktif = bot tidak membalas apa-apa di grup, TAPI foto tetap masuk antrian dan tetap bisa dicek/diisi lewat <code>/resipending</code>/<code>/resiisi</code> di DM seperti biasa.</div>
+            <div class="md-togglerow-sub">Aktif: bot membalas foto resi tanpa nama customer dan meminta namanya. Nonaktif: bot diam; foto tetap bisa dilengkapi lewat <code>/resipending</code> di DM.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-resinonamereminder">
@@ -6103,11 +6152,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="md-lockwrap md-locked" id="md-hapus-lockwrap">
       <div class="md-card md-pinform">
         <h3>Hapus data via kode</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Produk &amp; ekspedisi HANYA bisa dihapus dari sini. Klik badge kode di tab
-          Produk/Ekspedisi untuk menyalinnya, tempel di kolom ini, lalu cari. Data yang
-          sudah terpakai di pesanan berjalan tidak otomatis ikut terhapus dari situ.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Produk dan ekspedisi hanya bisa dihapus di sini. Salin kodenya (ketuk badge kode di daftar), tempel, lalu cari. Pesanan yang sudah berjalan tidak ikut terhapus.</div>
         <label>Kode data</label>
         <input type="text" id="md-hapus-kode" placeholder="mis. P01 atau E01" style="text-transform:uppercase;max-width:220px;">
         <div class="md-pin-err" id="md-hapus-err"></div>
@@ -6139,7 +6184,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M3 9h18M8 4v16" stroke="var(--primary-green)" stroke-width="1.4"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan menu "Rekap Pesanan" di sidebar</div>
-            <div class="md-togglerow-sub">Tabel/kartu rekap 7 hari terakhir (nama customer, CS, varian produk, status, ekspedisi, resi) — tampil di desktop (sidebar, di atas menu Kalkulator) maupun HP (lewat "Aksi cepat" di Beranda). Nonaktif = menunya disembunyikan sepenuhnya dari kedua tempat itu.</div>
+            <div class="md-togglerow-sub">Menu rekap pesanan (customer, CS, varian, status, ekspedisi, resi) di sidebar PC dan Aksi cepat di HP. Nonaktif: menu disembunyikan.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-rekappesanan">
@@ -6149,7 +6194,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <div class="md-togglerow" style="border-top:1px solid var(--line); margin-top:12px; padding-top:12px;">
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tampilkan berapa hari terakhir?</div>
-            <div class="md-togglerow-sub">1-90 hari. Order yang sudah Lunas <b>dan</b> ada resi disimpan 25 hari; order yang belum selesai (belum lunas / resi belum ada) disimpan lebih lama, sampai 90 hari. Pilih lebih dari 25 hari akan tetap rapi — Rekap Pesanan otomatis kasih keterangan & garis pemisah begitu masuk rentang yang cuma berisi pesanan belum selesai. Data yang sudah kedaluwarsa tidak akan pernah muncul lagi walau angkanya dinaikkan.</div>
+            <div class="md-togglerow-sub">1–90 hari. Pesanan Lunas + ada resi disimpan 25 hari; yang belum selesai disimpan hingga 90 hari.</div>
           </div>
           <input type="number" id="md-rekappesanan-hari" min="1" max="90" step="1" style="width:70px; height:40px; border:1px solid var(--line); border-radius:8px; padding:0 10px; font-size:15px; text-align:center;">
         </div>
@@ -6160,7 +6205,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M12 7.5v5" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1" fill="var(--primary-green)"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tampilkan running text pesanan belum lunas</div>
-            <div class="md-togglerow-sub">Khusus tampilan desktop. Strip di atas Beranda berisi pelanggan milik CS yang sedang login (sesuai "ID Telegram Saya") yang rincian pemesanannya belum ada pembayaran atau baru dibayar sebagian. Klik strip untuk melihat daftar lengkap. Cakupan hari mengikuti pengaturan "Tampilkan berapa hari terakhir?" di kartu Rekap Pesanan (maks. 90 hari). Nonaktif = strip hilang dan datanya tidak diambil dari server.</div>
+            <div class="md-togglerow-sub">Khusus PC. Strip di Beranda berisi pelanggan Anda yang belum bayar atau baru bayar sebagian. Klik untuk daftar lengkap. Nonaktif: strip disembunyikan.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-unpaidticker">
@@ -6170,7 +6215,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <div class="md-togglerow" style="border-top:1px solid var(--line); margin-top:12px; padding-top:12px;">
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Kecepatan gerak</div>
-            <div class="md-togglerow-sub">Teks hanya bergerak kalau lebih panjang dari strip, dan berhenti saat kursor di atasnya. "Diam" = teks tidak bergerak (klik strip untuk daftar lengkap).</div>
+            <div class="md-togglerow-sub">Teks bergerak hanya jika lebih panjang dari strip, dan berhenti saat disentuh. Pilih &ldquo;Diam&rdquo; agar tidak bergerak.</div>
           </div>
           <select id="md-unpaidticker-speed" style="width:130px; flex:0 0 130px; height:40px; border:1px solid var(--line); border-radius:8px; padding:0 10px; font-size:14px; background:var(--card); color:var(--ink);">
             <option value="0">Diam</option>
@@ -6186,7 +6231,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H8.4A3.4 3.4 0 0 0 5 18.4V20" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.7" cy="7.5" r="3" stroke="var(--primary-green)" stroke-width="1.6"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan menu "Follow Up" di sidebar</div>
-            <div class="md-togglerow-sub">Pola repeat-order per customer (rata-rata jarak antar order, prediksi order berikutnya, siapa yang perlu segera dihubungi) — dihitung dari pesanan yang PERNAH 100% Lunas, disimpan permanen (tidak ikut kadaluarsa 25 hari seperti Rekap Pesanan). Pesanan yang belum Lunas tetap dicatat sebagai riwayat tapi tidak ikut dihitung ke pola. Ditaruh di sidebar tepat di bawah menu Rekap Pesanan.</div>
+            <div class="md-togglerow-sub">Jadwal repeat order per customer (jarak order, prediksi order berikutnya, siapa yang perlu dihubungi), dihitung dari pesanan yang pernah Lunas. Data disimpan permanen.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-followup">
@@ -6196,9 +6241,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-followup-notif-card">
         <h3>📞 Notifikasi Follow Up ke CS</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Tiap pagi, <b>semua orang di Daftar CS</b> (di bawah) dapat DM yang <b>sama persis</b> — daftar SEMUA customer yang jadwal Follow Up-nya (prediksi order berikutnya, dari menu "Follow Up" di atas) jatuh PERSIS hari ini, tidak peduli itu customer siapa punya (gaya sama seperti Info Resi Kemarin di Daftar Logistik). Di pesan yang sama juga ada <b>susulan</b> jadwal hari libur yang terlewat (mis. jadwal hari Minggu ikut dikirim Senin) dan daftar ringkas <b>persiapan besok</b> (hari Sabtu: jadwal Minggu + Senin). DM hanya tidak dikirim kalau hari ini, susulan, dan besok semuanya kosong.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Setiap pagi, semua orang di Daftar CS menerima daftar customer yang jadwal Follow Up-nya hari ini, susulan hari libur, dan ringkasan besok. Tidak dikirim jika kosong.</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
           <input type="checkbox" id="md-followup-notif-toggle" style="width:18px; height:18px;">
           <span>Aktifkan Notifikasi Follow Up ke CS</span>
@@ -6211,21 +6254,17 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <label for="md-followup-batas" style="font-size:13.5px; color:var(--ink-soft);">Maksimal customer per hari</label>
           <input type="number" id="md-followup-batas" min="1" max="50" step="1" inputmode="numeric" style="width:80px; height:40px; border:1px solid var(--line); border-radius:9px; padding:0 10px; font-size:14px; background:var(--card);">
         </div>
-        <div class="md-note" style="margin-top:8px;">Kalau jadwal hari itu lebih banyak, sisanya otomatis digeser ke hari kerja berikutnya. Didahulukan: jadwal dari catatan CS, lalu yang paling lama menunggu, lalu customer yang paling bernilai.</div>
+        <div class="md-note" style="margin-top:8px;">Kelebihan jadwal digeser ke hari kerja berikutnya. Urutan prioritas: catatan CS, paling lama menunggu, lalu customer paling bernilai.</div>
       </div>
       <div class="md-card">
         <h3>🖥️ Render Nota Lewat Server (Browserless)</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Kalau aktif, gambar "Rincian pemesanan" TIDAK LAGI digambar di HP CS (html2canvas) — HP cuma kirim data pesanan (teks kecil), Worker (server) yang render gambarnya lewat Browserless (Chrome asli). Efeknya: HP CS tidak perlu lagi menunggu proses menggambar nota, terutama terasa di HP yang agak lambat.
-        </div>
-        <div class="md-note" style="margin-bottom:12px; background:#fff8e1; color:#8a6100;">
-          ⚠️ Cuma berlaku kalau desain nota aktif "baru" (bukan yang lama, atur di Cek Pembaruan/pengaturan nota) — DAN Worker sudah dipasangi secret <code>BROWSERLESS_TOKEN</code>. Kalau salah satu belum terpenuhi, app otomatis balik ke cara lama (render di HP) tanpa perlu diapa-apakan, tidak ada yang rusak.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Aktif: gambar nota dibuat oleh server (Browserless), HP cukup mengirim data, jadi lebih cepat di HP lambat.</div>
+        <div class="md-note" style="margin-bottom:12px; background:#fff8e1; color:#8a6100;">⚠️ Hanya berlaku untuk desain nota &ldquo;baru&rdquo; dan jika Worker punya BROWSERLESS_TOKEN. Jika belum, app otomatis memakai cara lama.</div>
         <div class="md-togglerow">
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M8 20h8M12 16v4" stroke="var(--primary-green)" stroke-width="1.4" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Render nota lewat server</div>
-            <div class="md-togglerow-sub">Nonaktif = cara lama (render di HP, seperti sekarang). Aktif = server yang render, HP cuma kirim data.</div>
+            <div class="md-togglerow-sub">Nonaktif: nota dibuat di HP. Aktif: nota dibuat di server.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-rendernotaserver">
@@ -6235,9 +6274,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-cslist-card">
         <h3>Daftar CS</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Dipakai KHUSUS oleh Notifikasi Follow Up di atas — begitu aktif &amp; sudah lewat jam kirim, pesan "Jadwal Follow Up hari ini" (daftar SEMUA customer yang jadwalnya jatuh hari ini, bukan per orang) dikirim ke SEMUA orang di daftar ini sekaligus, gaya sama seperti Daftar Logistik. Isi Telegram ID numerik (bisa didapat lewat bot seperti @userinfobot). Orang yang kebetulan juga terdaftar di Daftar Logistik (tab Ekspedisi) <b>tetap ikut dikirimi</b> DM ini kalau namanya ada di daftar ini juga.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Penerima Notifikasi Follow Up. Isi ID Telegram berupa angka (cek lewat @userinfobot).</div>
         <div id="md-cslist-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" id="md-cslist-name" placeholder="Nama (mis. Fulan)" style="flex:1; min-width:120px; height:44px; border:1px solid var(--line); border-radius:9px; padding:0 12px; font-size:14px; background:var(--card);">
@@ -6248,9 +6285,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-csmaster-card">
         <h3>Master Nama CS</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          SEMUA nama CS yang pernah tercatat di riwayat pesanan (bukan cuma yang didaftarkan manual di "Daftar CS" di atas) — bisa diedit atau disembunyikan di sini. Mengubah nama otomatis <b>disinkronkan</b> ke Rekap Pesanan, Follow Up, Master Nama Pelanggan, <b>dan</b> "Daftar CS" di atas sekaligus (kalau namanya kebetulan cocok) — nama lama yang digabung tersimpan sebagai riwayat di bawah nama barunya (chip putus-putus). "🙈 Sembunyikan" bukan hapus permanen — data pesanan lama tidak disentuh, bisa dipulihkan kapan saja. Satu hal yang TIDAK ikut berubah: caption/gambar nota yang <b>sudah terkirim</b> ke grup Telegram sebelumnya (itu teks di gambar lama, apa adanya, sama seperti nota lama lainnya).
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Semua nama CS dari riwayat pesanan. Mengganti nama ikut memperbarui Rekap Pesanan, Follow Up, dan Master Nama Pelanggan; nama lama disimpan sebagai riwayat. &ldquo;Sembunyikan&rdquo; tidak menghapus data dan bisa dipulihkan. Nota yang sudah terkirim tidak berubah.</div>
         <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
           <input type="text" id="md-csmaster-search" class="md-lock-exempt" placeholder="🔍 Cari nama CS..." style="flex:1;min-width:140px;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;background:var(--card);">
           <button type="button" id="md-csmaster-toggle-hidden" class="md-lock-exempt" style="flex-shrink:0;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 14px;font-size:12.5px;cursor:pointer;white-space:nowrap;">🙈 Tersembunyi (<span id="md-csmaster-hidden-count">0</span>)</button>
@@ -6269,7 +6304,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 12.7A6.5 6.5 0 1 1 11.3 6a5 5 0 0 0 6.7 6.7z" stroke="var(--primary-green)" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan Mode Gelap</div>
-            <div class="md-togglerow-sub">Tiap user atur sendiri (Terang/Gelap/Sesuai perangkat) lewat tombol bulat di pojok kanan atas — pengaturannya tersimpan per HP/browser, tidak disamakan ke semua orang. Nonaktif = tombolnya disembunyikan, app selalu terang.</div>
+            <div class="md-togglerow-sub">Setiap pengguna memilih Terang/Gelap/Otomatis lewat tombol di pojok kanan atas (tersimpan per perangkat). Nonaktif: tombol disembunyikan, app selalu terang.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-darkmode">
@@ -6283,7 +6318,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#1976d2" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="#1976d2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tema biru untuk alur Custom</div>
-            <div class="md-togglerow-sub">Aktif = tombol, border, dan aksen di seluruh alur input Custom (Tambah produk, Pengiriman, Review) jadi biru — senada warna ikon tombol "Custom" di Beranda. Nonaktif = balik hijau, sama seperti Penjualan (Grosir). Tab Penjualan (Grosir) sendiri tidak pernah ikut berubah.</div>
+            <div class="md-togglerow-sub">Aktif: alur Custom memakai warna biru. Nonaktif: hijau seperti Penjualan (Grosir).</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-customblue">
@@ -6297,7 +6332,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M3 10h18" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M6 14.5h6" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tampilkan info footer</div>
-            <div class="md-togglerow-sub">Blok "PT. Halawa Bintang Utama", nomor rekening (BCA/BSI/Muamalat), dan "Daftar rincian pemesanan ini berlaku sampai ..." di bagian bawah halaman. Nonaktif = blok ini disembunyikan. Footer "Habit · versi · Cek Pembaruan · ID Telegram Saya" di bawahnya tidak ikut berubah, selalu tampil seperti biasa.</div>
+            <div class="md-togglerow-sub">Blok nama PT, nomor rekening, dan masa berlaku rincian di bagian bawah halaman. Nonaktif: blok ini disembunyikan.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-footerinfo">
@@ -6307,9 +6342,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-resikemarin-card">
         <h3>📦 Info Resi Kemarin ke CS</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Tiap pagi, tiap CS dapat DM daftar customer MILIKNYA SENDIRI yang resinya sudah di-upload oleh Daftar Logistik kemarin — biar CS tahu tanpa perlu tanya manual. Kalau kemarin tidak ada resi dari Logistik sama sekali, tidak ada DM terkirim.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Setiap pagi, tiap CS menerima daftar customer miliknya yang resinya diunggah Logistik kemarin. Tidak dikirim jika kosong.</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
           <input type="checkbox" id="md-resikemarin-toggle" style="width:18px; height:18px;">
           <span>Aktifkan Info Resi Kemarin</span>
@@ -6321,9 +6354,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-accfinance-logistik-card">
         <h3>📦 Notifikasi "Siap Diproses" ke Logistik</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Begitu Finance klik "Konfirmasi" (bukan Hoax/Deposit/Void), pesan "Pesanan sudah di-ACC Finance, siap diproses" otomatis terkirim ke SEMUA kontak di Daftar Logistik — sekali per pesanan. Matikan kalau tim Logistik sudah punya cara lain memantau pesanan siap kirim, dan tidak perlu notifikasi terpisah ini lagi.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Saat Finance menekan Konfirmasi, pesan &ldquo;siap diproses&rdquo; dikirim sekali ke semua orang di Daftar Logistik.</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
           <input type="checkbox" id="md-accfinance-logistik-toggle" style="width:18px; height:18px;">
           <span>Aktifkan Notifikasi "Siap Diproses" ke Logistik</span>
@@ -6331,9 +6362,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card" id="md-nobukti-card">
         <h3>⏰ Peringatan Bukti Transfer Belum Ada</h3>
-        <div class="md-note" style="margin-bottom:12px;" id="md-nobukti-note">
-          Pesanan yang sudah dibuat lebih dari <b id="md-nobukti-note-days">7</b> hari tapi belum ada satu pun bukti transfer yang masuk, dikirim SEKALI sebagai DM pengingat ke CS pembuat pesanan itu (bukan ke grup). Jam kirim di sini cuma menentukan JAM PALING CEPAT pesan boleh terkirim hari itu — kalau pesanan baru lewat <span id="md-nobukti-note-days2">7</span> hari setelah jam ini, pesan tetap menunggu sampai jam ini besoknya, bukan langsung terkirim saat itu juga.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;" id="md-nobukti-note">Pesanan yang lebih dari <b id="md-nobukti-note-days">7</b> hari belum ada bukti transfer diingatkan sekali lewat DM ke CS pembuatnya. Jam kirim adalah jam paling awal; pesanan yang baru lewat <span id="md-nobukti-note-days2">7</span> hari setelah jam ini dikirim besok.</div>
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
           <input type="checkbox" id="md-nobukti-toggle" style="width:18px; height:18px;">
           <span>Aktifkan Peringatan Bukti Transfer Belum Ada</span>
@@ -6348,7 +6377,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <input type="time" id="md-nobukti-time" style="height:40px; border:1px solid var(--line); border-radius:9px; padding:0 10px; font-size:14px; background:var(--card);">
         </div>
         <div style="font-size:13.5px; color:var(--ink-soft); margin-bottom:8px;">Hari Aktif</div>
-        <div class="md-note" style="margin-bottom:8px;">Pilih hari di mana peringatan ini boleh dikirim. Hari yang tidak dicentang: pesanan tetap dihitung lewat 7 hari seperti biasa, tapi pesannya baru terkirim menunggu hari aktif berikutnya (bukan hilang/terlewat).</div>
+        <div class="md-note" style="margin-bottom:8px;">Pilih hari pengiriman. Pada hari yang tidak dicentang, pesan ditunda ke hari aktif berikutnya (tidak hilang).</div>
         <div id="md-nobukti-days" style="display:flex; flex-wrap:wrap; gap:6px;">
           <label style="display:flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px;"><input type="checkbox" class="md-nobukti-day" value="1" style="width:16px; height:16px;"><span>Senin</span></label>
           <label style="display:flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px;"><input type="checkbox" class="md-nobukti-day" value="2" style="width:16px; height:16px;"><span>Selasa</span></label>
@@ -6365,7 +6394,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M4 15h16" stroke="var(--primary-green)" stroke-width="1.6"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tombol mengambang (sticky)</div>
-            <div class="md-togglerow-sub">Aktif = tombol Simpan/Batal selalu terlihat di bawah layar, tidak perlu scroll cari-cari. Nonaktif = kembali ke perilaku lama, tombol diam di tempat ikut kescroll bersama form.</div>
+            <div class="md-togglerow-sub">Aktif: tombol Simpan/Batal selalu terlihat di bawah layar. Nonaktif: tombol ikut bergulir bersama form.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-stickyformbtns">
@@ -6375,7 +6404,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card">
         <h3>Autocomplete (cari-ketik)</h3>
-        <div class="md-note" style="margin-bottom:12px;">Aktif = field bisa diketik untuk mencari. Nonaktif = kembali jadi pilihan dropdown biasa.</div>
+        <div class="md-note" style="margin-bottom:12px;">Aktif: kolom pilihan bisa diketik untuk mencari. Nonaktif: dropdown biasa.</div>
         <div class="md-togglerow">
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M15 15l5 5" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
@@ -6405,7 +6434,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="var(--primary-green)"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tombol Bantuan mengambang (web)</div>
-            <div class="md-togglerow-sub">Aktif = tombol bulat di pojok kanan bawah: pilih Bantuan WhatsApp (tulis pesan di panel, diteruskan ke link di bawah) atau Chat langsung dengan bot PH (Logistik). Di HP, tombol hanya tampil kalau opsi "Tampilkan di HP" di bawah ini juga diaktifkan.</div>
+            <div class="md-togglerow-sub">Aktif: tombol bulat di pojok kanan bawah untuk Bantuan WhatsApp dan chat bot. Di HP tampil jika &ldquo;Tampilkan di HP&rdquo; juga aktif.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-bantuanfab">
@@ -6416,7 +6445,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M11 18.5h2" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tampilkan di HP</div>
-            <div class="md-togglerow-sub">Aktif = tombol kecil juga muncul di layar HP. Ramah layar kecil: naik di atas tombol/menu bawah, otomatis bersembunyi saat kolom isian lain dipakai (keyboard), dan chat terbuka sebagai panel di bawah layar.</div>
+            <div class="md-togglerow-sub">Aktif: tombol juga tampil di HP, otomatis bersembunyi saat mengetik.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-bantuanhp">
@@ -6440,7 +6469,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
             </select>
           </div>
         </div>
-        <div class="md-note" style="margin-bottom:10px;">Link tujuan tombol "Bantuan" di pojok kanan atas Beranda dan Bantuan WhatsApp di tombol mengambang. Pakai link chat WhatsApp (mis. https://wa.me/628xxxx) agar pesan yang ditulis di panel otomatis terisi di WhatsApp; link lain (grup/Telegram/FAQ) tetap dibuka dan pesan disalin.</div>
+        <div class="md-note" style="margin-bottom:10px;">Link tombol Bantuan. Pakai link WhatsApp (mis. https://wa.me/628xxxx) agar pesan langsung terisi; link lain akan dibuka dan pesan disalin.</div>
         <label>Link Bantuan (URL)</label>
         <input type="text" inputmode="url" id="md-bantuan-link" placeholder="https://...">
         <div class="md-pin-err" id="md-bantuan-err"></div>
@@ -6448,7 +6477,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card fabset" id="md-fabset">
         <h3>Tampilan Tombol Bantuan &amp; Chat</h3>
-        <div class="fabset-hint">Atur urutan pilihan, warna Chat Bot PH dan Min Ha, ikon tombol &amp; tiap pilihan, dan tulisan tiap pilihan. Pratinjau di bawah langsung ikut berubah. Pengaturan tersimpan ke server, jadi sama di semua perangkat.</div>
+        <div class="fabset-hint">Atur urutan, warna chat, ikon, dan tulisan tiap pilihan. Pratinjau langsung berubah dan berlaku di semua perangkat.</div>
         <div class="fabset-pv" id="fabset-pv">
           <div class="fabset-pv-col">
             <div class="fabset-pv-lbl">Pratinjau menu</div>
@@ -6476,7 +6505,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         </div>
 
         <div class="fabset-h">1. Urutan pilihan</div>
-        <div class="fabset-hint">Geser pilihan dengan tombol &uarr; &darr;. Urutan paling atas tampil paling atas di menu tombol Bantuan. Contoh: Bantuan, Min Ha, PH bisa diganti jadi Bantuan, PH, Min Ha.</div>
+        <div class="fabset-hint">Ubah urutan dengan tombol &uarr; &darr;. Paling atas tampil paling atas di menu Bantuan.</div>
         <div class="fabset-urut" id="fabset-urut" role="list"></div>
         <div class="fabset-err" id="fabset-urut-msg" role="status" aria-live="polite"></div>
 
@@ -6520,7 +6549,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         </div>
 
         <div class="fabset-h">4. Ikon tombol chat</div>
-        <div class="fabset-hint">Tempel link gambar (diawali https:// dan bisa dibuka tanpa login, mis. berakhiran .png / .jpg / .webp). Gambar akan ditampilkan bulat. Lebih bagus memakai gambar persegi.</div>
+        <div class="fabset-hint">Tempel link gambar publik (https://, .png/.jpg/.webp). Gambar ditampilkan bulat; sebaiknya persegi.</div>
         <label class="fabset-l" for="fabset-ikon-url">Link gambar</label>
         <input type="url" inputmode="url" id="fabset-ikon-url" placeholder="https://contoh.com/logo.png" autocomplete="off" maxlength="600">
         <div class="fabset-err" id="fabset-ikon-msg" role="status" aria-live="polite"></div>
@@ -6572,13 +6601,27 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <button type="button" class="md-btn md-lockable" id="fabset-teks-reset">Kembalikan tulisan bawaan</button>
         </div>
       </div>
+      <div class="md-card" id="md-webnotif-minha-card">
+        <h3>Notifikasi DM di Chat Min Ha</h3>
+        <div class="md-togglerow">
+          <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" stroke="var(--primary-green)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <div class="md-togglerow-text">
+            <div class="md-togglerow-label">Tampilkan notifikasi bot di Chat Min Ha</div>
+            <div class="md-togglerow-sub">Aktif: notifikasi yang bot kirim ke DM juga muncul di Chat Min Ha app, lengkap dengan tombol dan tanda belum dibaca. Nonaktif: hemat kuota database; Telegram tetap menerima seperti biasa.</div>
+          </div>
+          <label class="md-switch">
+            <input type="checkbox" id="md-toggle-webnotif-minha">
+            <span class="md-switch-track"><span class="md-switch-knob"></span></span>
+          </label>
+        </div>
+      </div>
       <div class="md-card">
         <h3>Bot Telegram</h3>
         <div class="md-togglerow">
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.7 7.3l-2.1 10.1c-.16.7-.58.87-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.65.32l.23-3.3 5.98-5.4c.26-.23-.06-.36-.4-.13l-7.4 4.66-3.18-1c-.69-.21-.7-.69.14-1.02l12.44-4.8c.58-.21 1.08.14.9 1.02z" fill="var(--primary-green)"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan Bot Telegram</div>
-            <div class="md-togglerow-sub">Bagian "& Kirim" di tombol Salin (toolbar & Review) — matikan untuk sembunyikan, tombol tetap ada tapi cuma "Salin"</div>
+            <div class="md-togglerow-sub">Tampilkan bagian &ldquo;&amp; Kirim&rdquo; di tombol Salin. Nonaktif: tombol hanya &ldquo;Salin&rdquo;.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-telegrambot">
@@ -6592,7 +6635,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M9 4V3.6c0-.66.54-1.2 1.2-1.2h3.6c.66 0 1.2.54 1.2 1.2V4" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M9 11h6M9 14h6M9 17h3" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan Tempel Pesanan (AI)</div>
-            <div class="md-togglerow-sub">Tombol "📋 Tempel Pesanan" di toolbar & wizard Input Penjualan — matikan untuk sembunyikan</div>
+            <div class="md-togglerow-sub">Tampilkan tombol &ldquo;📋 Tempel Pesanan&rdquo; di form Input Penjualan.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-pasteorder">
@@ -6615,12 +6658,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="md-lockwrap md-locked" id="md-rumus-lockwrap">
       <div class="md-card md-pinform">
         <h3>Batas tier diskon Grosir</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Tab <b>Penjualan (Grosir)</b> otomatis memilih tier diskon berdasarkan
-          <b>total jumlah karton</b> dalam satu pesanan (dijumlah dari semua produk).
-          Angka diskon &amp; subsidi ongkir tiap tier tetap diatur per produk lewat
-          ikon 🖼️ "Detail" di tab Produk — di sini cuma atur BATAS jumlahnya.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Tier diskon Grosir dipilih otomatis dari total karton per pesanan. Di sini hanya batas jumlahnya; nilai diskon diatur per produk (ikon 🖼️ Detail).</div>
         <label>Tier 1 berlaku untuk jumlah di bawah</label>
         <input type="number" inputmode="numeric" id="md-tier-batas1" min="1" style="max-width:140px;">
         <label>Tier 2 berlaku untuk jumlah di bawah</label>
@@ -6631,18 +6669,9 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="md-card md-pinform">
         <h3>Rumus lain yang bisa diatur</h3>
-        <div class="md-note">
-          Aturan <b>pembulatan berat</b>, <b>minimum charge (kg)</b>, dan <b>skema subsidi ongkir khusus</b>
-          diatur per ekspedisi — buka tab 🚚 Ekspedisi, lalu ketuk ikon 🧮 di baris ekspedisi yang mau diubah.
-        </div>
-        <div class="md-note" style="margin-top:8px;">
-          Isi per Karton (dipakai untuk pecahan harga per Sachet/Renteng/Pack di ringkasan Penjualan)
-          diatur per produk — buka tab 📦 Produk, lalu ketuk ikon 🖼️ Detail di baris produk yang mau diubah.
-        </div>
-        <div class="md-note" style="margin-top:8px;opacity:.75;">
-          Catatan: label tier "Reseller/Grosir" di rujukan lama file ini sudah tidak aktif sejak filenya dibuat
-          (selalu "Reseller" apa pun jumlah pesanannya) — bukan bug baru, sengaja direplikasi apa adanya.
-        </div>
+        <div class="md-note">Pembulatan berat, minimum kg, dan subsidi ongkir diatur per ekspedisi: kategori Ekspedisi &rarr; ikon 🧮.</div>
+        <div class="md-note" style="margin-top:8px;">Isi per karton (untuk harga per Sachet/Renteng/Pack) diatur per produk: kategori Produk → ikon 🖼️ Detail.</div>
+        <div class="md-note" style="margin-top:8px;opacity:.75;">Label tier selalu &ldquo;Reseller&rdquo; (sesuai aturan lama).</div>
       </div>
       </div>
     </div>
@@ -6670,7 +6699,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <button class="md-btn primary md-lockable" id="md-pin-save">Simpan PIN baru</button>
           <button class="md-btn danger md-lockable" id="md-pin-reset-btn">Reset ke PIN bawaan</button>
         </div>
-        <div class="md-note">Kalau PIN lupa, gunakan tombol "Lupa PIN?" di layar buka Master Data — otomatis kembali ke PIN bawaan (hubungi pengelola sistem kalau tidak tahu PIN bawaannya).</div>
+        <div class="md-note">Lupa PIN? Tekan &ldquo;Lupa PIN?&rdquo; di layar buka Master Data untuk kembali ke PIN bawaan.</div>
       </div>
       </div>
     </div>
@@ -6687,16 +6716,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="md-lockwrap md-locked" id="md-finance-lockwrap">
       <div class="md-card" id="md-finance-card">
         <h3>Daftar Finance</h3>
-        <div class="md-note" style="margin-bottom:12px;">
-          Orang yang balasan/reaksinya di grup Telegram (ke foto Rincian Pemesanan atau bukti transfer) dianggap sistem sebagai <b>konfirmasi pembayaran resmi</b> — dicatat waktunya untuk audit. Isi Telegram ID numerik masing-masing (bukan username), bisa didapat lewat bot seperti @userinfobot.
-        </div>
+        <div class="md-note" style="margin-bottom:12px;">Reaksi orang di daftar ini di grup dianggap konfirmasi pembayaran resmi dan dicatat waktunya. Isi ID Telegram berupa angka (cek lewat @userinfobot).</div>
         <div id="md-finance-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" id="md-finance-name" placeholder="Nama (mis. Fulanah)" style="flex:1; min-width:120px; height:44px; border:1px solid var(--line); border-radius:9px; padding:0 12px; font-size:14px; background:var(--card);">
           <input type="text" inputmode="numeric" id="md-finance-id" placeholder="Telegram ID (angka)" style="flex:1; min-width:140px; height:44px; border:1px solid var(--line); border-radius:9px; padding:0 12px; font-size:14px; background:var(--card);">
         </div>
         <input type="text" id="md-finance-ttd" placeholder="Link Tanda Tangan (URL gambar, opsional)" style="width:100%; box-sizing:border-box; height:44px; border:1px solid var(--line); border-radius:9px; padding:0 12px; font-size:14px; background:var(--card); margin-top:8px;">
-        <div class="md-note" style="margin-top:6px;">Tempel link gambar tanda tangan (bukan unggah file) — dipakai otomatis saat Finance ini dipilih di popup Kwitansi. Bisa dikosongkan dulu lalu diisi/diubah belakangan lewat kolom di tiap baris daftar di bawah.</div>
+        <div class="md-note" style="margin-top:6px;">Tempel link gambar tanda tangan (opsional) untuk Kwitansi. Bisa diisi nanti.</div>
         <div class="md-pin-err" id="md-finance-err"></div>
         <button class="md-btn primary md-lockable" id="md-finance-add" style="margin-top:10px;">+ Tambah Finance</button>
       </div>
@@ -6706,7 +6733,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Kirim otomatis terjadwal</div>
-            <div class="md-togglerow-sub">Aktif: bot kirim DM rekap invoice harian otomatis sesuai jadwal (default Senin-Kamis 15.30, Jumat 14.30, Sabtu 11.30 WIB, bisa diatur per-orang lewat "/aturjadwal" di DM bot). Nonaktif: kirim otomatis dimatikan — tapi CS/Finance TETAP bisa minta manual kapan saja lewat DM bot, cukup ketik "rekap"/"hasil"/"laporan"/"lapor"/"data".</div>
+            <div class="md-togglerow-sub">Aktif: rekap invoice dikirim otomatis sesuai jadwal (atur per orang dengan <code>/aturjadwal</code>). Rekap tetap bisa diminta kapan saja dengan mengetik &ldquo;rekap&rdquo; ke bot.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-dailyrecap">
@@ -6720,7 +6747,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="var(--primary-green)" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Ingatkan CS 1 jam sebelum rekap harian</div>
-            <div class="md-togglerow-sub">Aktif: 1 jam sebelum jadwal rekap harian tiap CS, bot kirim DM ke CS pembuat pesanan yang sudah Lunas atau kelebihan bayar (7 hari terakhir) tapi kolom Invoice di Rekap Pesanan masih "Belum". Maksimal 1 DM per CS per hari; tidak dikirim kalau tidak ada yang tertunda, di hari libur, atau untuk pesanan Void/Hoax. Jadwal khusus per-orang ("/aturjadwal") ikut diikuti untuk CS yang ada di Daftar CS. Nonaktif: pengingat tidak dikirim. Butuh Worker v464.</div>
+            <div class="md-togglerow-sub">Aktif: 1 jam sebelum jadwal rekap, CS diingatkan jika ada pesanan Lunas (7 hari terakhir) yang Invoice-nya masih &ldquo;Belum&rdquo;. Maks. 1 DM per hari, tidak di hari libur.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-invoicepengingat">
@@ -6734,7 +6761,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 1 8 8" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><path d="M4 12l3-3M4 12l3 3" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan pencocokan otomatis</div>
-            <div class="md-togglerow-sub">CS kirim bukti transfer ke chat pribadi bot → bot cocokkan ke pesanan pending by nominal & posting otomatis ke grup. Nonaktif = bot diam kalau ada foto masuk ke DM (CS tetap bisa pakai cara lama: reply foto ke pesan Rincian Pemesanan di grup).</div>
+            <div class="md-togglerow-sub">Aktif: bukti transfer yang dikirim CS ke DM bot dicocokkan otomatis ke pesanan dan diteruskan ke grup. Nonaktif: pakai cara lama (balas foto di grup).</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-dmautomatch">
@@ -6748,7 +6775,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M5 20c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan hapus &amp; kirim ulang otomatis</div>
-            <div class="md-togglerow-sub">Foto bukti transfer TANPA caption yang di-reply ke Rincian Pemesanan di grup dihapus lalu dikirim ulang bot dengan caption = nama customer. Nonaktif = foto tanpa caption dibiarkan APA ADANYA total (tidak dihapus/repost, tidak dibaca vision, tidak dapat reaction ✅/⚠️) — dan baris "Total: Rp..." di caption Rincian Pemesanan ikut disembunyikan. Foto yang SUDAH ada caption sendiri tidak terpengaruh toggle ini.</div>
+            <div class="md-togglerow-sub">Aktif: foto bukti transfer tanpa caption di grup dikirim ulang dengan nama customer. Nonaktif: foto dibiarkan apa adanya (tidak dibaca, tanpa reaksi). Foto ber-caption tidak terpengaruh.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-autorepostnocap">
@@ -6762,7 +6789,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M7 12h4M15 10v4M13 12h4" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tambahkan baris nominal</div>
-            <div class="md-togglerow-sub">Berlaku saat bot hapus &amp; kirim ulang foto bukti transfer tanpa caption (lihat toggle "Isi Nama Otomatis" di atas) — caption jadi 2 baris, contoh: "Fulan" lalu "BUKTI TRANSFER: Rp 737.000". Nonaktif = caption cuma nama seperti biasa. Kalau nominalnya tidak kebaca vision, baris ini tetap dilewati apapun nilai toggle ini.</div>
+            <div class="md-togglerow-sub">Aktif: caption foto yang dikirim ulang ditambah nominal, mis. &ldquo;BUKTI TRANSFER: Rp 737.000&rdquo;. Dilewati jika nominal tidak terbaca.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-shownominalcaption">
@@ -6776,14 +6803,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="var(--primary-green)" stroke-width="1.6"/><path d="M7 12h2M13 12h4M7 15h10" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Tampilkan tombol stiker cepat</div>
-            <div class="md-togglerow-sub">Muncul otomatis di bawah tiap bukti transfer di grup — Finance tap, bot balas stiker. Nonaktif = pesan tombol ini tidak dikirim sama sekali (proses pelacakan pembayaran tetap jalan normal).</div>
+            <div class="md-togglerow-sub">Tombol cepat di bawah tiap bukti transfer untuk Finance. Nonaktif: tombol tidak dikirim, pelacakan pembayaran tetap jalan.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-stickerbuttons">
             <span class="md-switch-track"><span class="md-switch-knob"></span></span>
           </label>
         </div>
-        <div class="md-note" style="margin:14px 0 8px;">Tombolnya sekarang cuma tampil 1 (⚡), Finance ketuk dulu baru muncul pilihan reaksi di bawah — grup jadi tidak berantakan. Atur reaksi mana yang mau dipakai:</div>
+        <div class="md-note" style="margin:14px 0 8px;">Finance menekan ⚡ untuk membuka pilihan. Pilih reaksi yang dipakai:</div>
         <div class="md-togglerow" style="padding:8px 0;">
           <div class="md-togglerow-text"><div class="md-togglerow-label" style="font-size:12.5px;">✅ Konfirmasi</div></div>
           <label class="md-switch">
@@ -6833,7 +6860,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div class="md-lockwrap md-locked" id="md-namacustomer-lockwrap">
       <div class="md-card">
         <h3>Master Nama Pelanggan</h3>
-        <div class="md-note" style="margin-bottom:12px;">Daftar Customer + CS terdaftar, dipakai sebagai rekomendasi otomatis di field "Nama Customer" (popup Kirim ke Grup Telegram) <b>DAN</b> otomatis disinkronkan ke Rekap Pesanan &amp; Follow Up: ganti nama di sini akan menggabungkan riwayat lama (sebagai alias) ke nama baru, dan "🙈 Sembunyikan" akan menyembunyikan customer itu dari Rekap Pesanan/Follow Up (bukan hapus permanen — bisa dipulihkan kapan saja).</div>
+        <div class="md-note" style="margin-bottom:12px;">Daftar customer dan CS, dipakai sebagai saran nama saat kirim ke grup. Ganti nama = riwayat lama digabung sebagai alias. &ldquo;Sembunyikan&rdquo; tidak menghapus data dan bisa dipulihkan.</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <button type="button" id="md-nama-check-suggest-btn" style="flex:1;min-width:160px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">🔍 Cek Saran Penggabungan</button>
           <button type="button" id="md-nama-autofill-cs-btn" class="md-lockable" style="flex:1;min-width:160px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">✨ Isi Otomatis CS</button>
@@ -6983,7 +7010,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.6</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.7</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7282,7 +7309,16 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.6 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.7 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Notifikasi DM Min Ha juga muncul di Chat Bot Min Ha</b> &mdash; pesan yang dikirim bot ke DM Anda (siap diproses, pengingat, rekap, dll.) ikut tampil di chat Min Ha di app. Tombolnya bisa ditekan dari app; ditekan di mana pun, semua salinan berubah sama. Tanda angka hilang di semua perangkat setelah chat dibuka di salah satunya. Bisa dimatikan di Master Data &rarr; Bantuan &amp; chat &rarr; &ldquo;Notifikasi DM di Chat Min Ha&rdquo; untuk menghemat kuota database. Butuh Worker Rincian v519.</li>
+            <li><b>Master Data dirombak per kategori</b> &mdash; di PC: menu samping berkelompok (Ringkasan, Data, Tim &amp; notifikasi, Aplikasi, Keamanan) dengan kategori baru Logistik, Grup Resi, CS, Bukti transfer, Tampilan &amp; tema, Menu &amp; beranda, Bantuan &amp; chat, Bot &amp; AI. Di HP: daftar kategori &rarr; ketuk &rarr; halaman pengaturannya (tombol Kategori untuk kembali). Warna hijau Rincian Pemesanan. Fungsi tiap pengaturan tidak berubah.</li>
+            <li><b>Keterangan Master Data diringkas</b> &mdash; lebih dari 50 teks penjelasan yang panjang ditulis ulang jadi singkat dan jelas (pola &ldquo;Aktif: &hellip; Nonaktif: &hellip;&rdquo;). Pengaturannya sendiri tidak berubah.</li>
+            <li><b>Semua tombol Master Data hanya aktif saat Mode Edit</b> &mdash; termasuk tombol yang muncul belakangan di daftar; tombol lihat-saja (mis. Tersembunyi) tetap bisa dipakai.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.6</div>
           <ul>
             <li><b>Dialog muat ulang tampilan sendiri</b> &mdash; menekan F5 / Ctrl+R saat ada isian pesanan yang belum dikirim kini menampilkan dialog &ldquo;Muat ulang halaman?&rdquo; dengan tombol Batal / Muat Ulang (bukan dialog bawaan browser). Muat ulang yang diminta aplikasi sendiri (update, simpan Kode Akses) tidak memunculkan dialog browser lagi. Tombol refresh browser, tarik-untuk-muat-ulang di HP, dan menutup tab tetap memakai dialog bawaan browser karena tidak bisa diganti.</li>
             <li><b>Versi tampil di layar masuk</b> &mdash; nomor versi sistem kini terlihat di bagian bawah kartu login.</li>
@@ -9094,7 +9130,7 @@ let TELEGRAM_SENDER_AUTO_DETECTED = false;
 })();
 
 const SETTINGS_KEY = "notaHalawa_settings";
-const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", renderNotaViaBrowserless:false};
+const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
 /* v2.93.19 -- urutan pilihan di tombol Bantuan mengambang: "wa" (Bantuan WhatsApp), "minha" (Chat Bot Min Ha), "ph" (Chat Bot PH).
    Selalu mengembalikan ketiganya, tanpa ganda; yang tidak dikenal dibuang, yang hilang ditaruh di belakang. */
 function fabUrutanBersih(v){
@@ -9136,6 +9172,7 @@ function loadSettings(){
     if(typeof s.customBlueThemeEnabled === "boolean") SETTINGS.customBlueThemeEnabled = s.customBlueThemeEnabled;
     if(typeof s.darkModeFeatureEnabled === "boolean") SETTINGS.darkModeFeatureEnabled = s.darkModeFeatureEnabled;
     if(typeof s.footerInfoEnabled === "boolean") SETTINGS.footerInfoEnabled = s.footerInfoEnabled;
+    if(typeof s.webchatNotifMinhaEnabled === "boolean") SETTINGS.webchatNotifMinhaEnabled = s.webchatNotifMinhaEnabled; // v2.94.7
     if(typeof s.dailyRecapAutoEnabled === "boolean") SETTINGS.dailyRecapAutoEnabled = s.dailyRecapAutoEnabled;
     if(typeof s.resiKemarinInfoEnabled === "boolean") SETTINGS.resiKemarinInfoEnabled = s.resiKemarinInfoEnabled;
     if(typeof s.accFinanceLogistikNotifEnabled === "boolean") SETTINGS.accFinanceLogistikNotifEnabled = s.accFinanceLogistikNotifEnabled;
@@ -16746,6 +16783,16 @@ if ("serviceWorker" in navigator) {
     noBuktiDayBoxes.forEach(box=> box.addEventListener("change", saveNoBukti));
   }
 
+  // v2.94.7 -- saklar salinan notifikasi DM Min Ha di Chat Min Ha (hemat D1)
+  const toggleWebNotifMinha = document.getElementById("md-toggle-webnotif-minha");
+  if(toggleWebNotifMinha){
+    toggleWebNotifMinha.checked = SETTINGS.webchatNotifMinhaEnabled !== false;
+    toggleWebNotifMinha.addEventListener("change", async ()=>{
+      SETTINGS.webchatNotifMinhaEnabled = toggleWebNotifMinha.checked;
+      saveSettings();
+      await confirmMasterDataSave(SETTINGS.webchatNotifMinhaEnabled ? "Notifikasi DM di Chat Min Ha dinyalakan." : "Notifikasi DM di Chat Min Ha dimatikan.");
+    });
+  }
   const toggleStickerButtons = document.getElementById("md-toggle-stickerbuttons");
   toggleStickerButtons.checked = SETTINGS.stickerButtonsEnabled;
   toggleStickerButtons.addEventListener("change", async ()=>{
@@ -19042,6 +19089,7 @@ if ("serviceWorker" in navigator) {
   document.getElementById("md-panel-close").addEventListener("click", ()=> panel.hidden = true);
   function openPanel(){
     panel.hidden = false;
+    if(window.__mdNavBuka) try{ window.__mdNavBuka(); }catch(e){} // v2.94.7 -- menu kategori (HP: mulai dari daftar kategori)
     mdProdukSnapshot = null;
     setMdProdukEditMode(false);
     if(ekspedisiEditLock) ekspedisiEditLock.setMode(false);
@@ -23879,7 +23927,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
             const bt = document.createElement("button"); bt.type = "button"; bt.textContent = b.teks;
             bt.addEventListener("click", () => {
               if(b.url){ window.open(b.url, "_blank", "noopener"); }
-              else if(b.data && o.callback){ o.callback(String(b.data), b.teks, m.teks); }
+              else if(b.data && o.callback){ o.callback(String(b.data), b.teks, m.teks, m.idServer); }
               else if(b.kirim && o.kirimTeks){ o.kirimTeks(String(b.kirim)); }   // tombol keyboard bot: ketuk = kirim teksnya
             });
             row.appendChild(bt);
@@ -23921,17 +23969,27 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   /* ---------- Chat bot (dipakai bersama: Bot PH -> Logistik, Bot Min Ha -> Worker Rincian) ---------- */
   function buatBot(o){
     const panel = $(o.panel), body = $(o.pfx + "-body"), input = $(o.pfx + "-input"), sendBtn = $(o.pfx + "-send"), konfirm = $(o.pfx + "-confirm");
-    let st = { msgs: [], cursor: "" };
-    try{ const r = JSON.parse(localStorage.getItem(o.key) || "null"); if(r && Array.isArray(r.msgs)) st = { msgs: r.msgs.slice(-200), cursor: String(r.cursor || "") }; }catch(e){}
+    let st = { msgs: [], cursor: "", ubah: "", baca: 0 };
+    try{ const r = JSON.parse(localStorage.getItem(o.key) || "null"); if(r && Array.isArray(r.msgs)) st = { msgs: r.msgs.slice(-200), cursor: String(r.cursor || ""), ubah: String(r.ubah || ""), baca: Number(r.baca) || 0, adaNotif: !!r.adaNotif }; }catch(e){}
     let unread = 0, waiting = false, waitUntil = 0, lastSentAt = 0, timer = null, polling = false, lastErrAt = 0;
     const gambarPenuh = {};   // gambar ukuran kirim: hanya di memori (tidak disimpan), dibuang setelah terkirim
     const save = () => {
       let n = 0; for(let i = st.msgs.length - 1; i >= 0; i--){ const x = st.msgs[i]; if(x.gambar){ x.adaGambar = true; if(++n > 8 || Date.now() - new Date(x.waktu).getTime() > 172800000) x.gambar = ""; } }   // thumbnail dibuang setelah 2 hari atau bila lebih dari 8, agar localStorage tidak penuh
-      try{ localStorage.setItem(o.key, JSON.stringify({ msgs: st.msgs.slice(-200), cursor: st.cursor })); }catch(e){}
+      try{ localStorage.setItem(o.key, JSON.stringify({ msgs: st.msgs.slice(-200), cursor: st.cursor, ubah: st.ubah || "", baca: st.baca || 0, adaNotif: !!st.adaNotif })); }catch(e){}
     };
     const setUnread = n => { unread = n; paintNotif(); };
+    // v2.94.7 -- (o.notif) tanda sudah dibaca bersama antar perangkat (server Logistik); belum dibaca = pesan bot ber-id > tanda
+    const maxIdBot = () => st.msgs.reduce((m, x) => (x.dari === "bot" && x.idServer > m) ? x.idServer : m, 0);
+    if(!st.baca) st.baca = maxIdBot();   // pertama kali (data lama): riwayat yang sudah ada dianggap sudah dibaca
+    const hitungUnread = () => { if(!panel.hidden) return setUnread(0); const b = st.baca || 0; setUnread(st.msgs.filter(x => x.dari === "bot" && x.idServer > b).length); };
+    async function tandaiBaca(){
+      if(!o.notif || !o.urlBaca) return;
+      const m = maxIdBot(); if(!m || m <= (st.baca || 0) || !sid() || !base()) return;
+      st.baca = m; save();
+      try{ await fetch(base() + o.urlBaca, { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ senderId: sid(), sampai: m }) }); }catch(e){}
+    }
     function render(){
-      renderInto(body, st.msgs, { kosong: o.kosong, sapa: o.sapa, nama: o.nama, waiting, retry, callback: (data, label, asal) => kirim("", data, label, asal), kirimTeks: t => kirim(t) });
+      renderInto(body, st.msgs, { kosong: o.kosong, sapa: o.sapa, nama: o.nama, waiting, retry, callback: (data, label, asal, idWeb) => kirim("", data, label, asal, null, idWeb), kirimTeks: t => kirim(t) });
     }
     // Pesan galat yang jelas per kode HTTP (sebelumnya cuma "Not found" / "HTTP 404")
     function pesanGalat(status, j){
@@ -23954,7 +24012,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
         res = await fetch(base() + o.urlKirim, {
           method: "POST",
           headers: workerHeaders({ "Content-Type": "application/json" }),
-          body: JSON.stringify(Object.assign({ senderId: sid(), pesan: m.callback ? "" : m.teks, callback: m.callback || "", idPesan: m.idLokal, asal: m.asal || "" },
+          body: JSON.stringify(Object.assign({ senderId: sid(), pesan: m.callback ? "" : m.teks, callback: m.callback || "", idPesan: m.idLokal, asal: m.asal || "", idWeb: m.idWeb || 0 },
             m.adaGambar ? { gambar: gambarPenuh[m.idLokal], gambarMime: "image/jpeg" } : {}))
         });
       }catch(err){ throw new Error("tidak bisa terhubung ke server, cek koneksi internet."); }
@@ -23963,11 +24021,11 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
         const e = new Error(pesanGalat(res.status, j)); e.status = res.status; throw e;
       }
     }
-    async function kirim(teksPesan, callback, labelTombol, asal, gambar){
+    async function kirim(teksPesan, callback, labelTombol, asal, gambar, idWeb){
       teksPesan = String(teksPesan || "").trim();
       if(!teksPesan && !callback && !gambar) return;
       if(!sid()){ sysNote("Isi dulu “ID Telegram Saya” (menu ID Telegram Saya di footer) supaya bot tahu ini kamu.", true); return; }
-      const m = { dari: "saya", teks: teksPesan || labelTombol || "", callback: callback || "", asal: String(asal || "").slice(0, 1000), idLokal: "w" + Date.now() + Math.random().toString(36).slice(2, 6), waktu: new Date().toISOString(), status: "mengirim" };
+      const m = { dari: "saya", teks: teksPesan || labelTombol || "", callback: callback || "", idWeb: Number(idWeb) || 0, asal: String(asal || "").slice(0, 1000), idLokal: "w" + Date.now() + Math.random().toString(36).slice(2, 6), waktu: new Date().toISOString(), status: "mengirim" };
       if(gambar){ m.gambar = gambar.kecil; m.adaGambar = true; gambarPenuh[m.idLokal] = gambar.besar; }
       st.msgs.push(m); save(); render();
       await coba(m);
@@ -23987,9 +24045,16 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
       if(polling || !sid() || !base() || document.hidden) return;
       polling = true;
       try{
-        const res = await fetch(base() + o.urlAmbil + "?senderId=" + encodeURIComponent(sid()) + "&setelah=" + encodeURIComponent(st.cursor), { headers: workerHeaders() });
+        const res = await fetch(base() + o.urlAmbil + "?senderId=" + encodeURIComponent(sid()) + "&setelah=" + encodeURIComponent(st.cursor) + (o.notif ? "&ubah=" + encodeURIComponent(st.ubah || "") : ""), { headers: workerHeaders() });
         const j = await res.json().catch(() => null);
         if(res.ok && j && j.ok !== false){
+          let ganti = false;
+          if(o.notif){   // v2.94.7 -- tombol notifikasi berubah (sudah dikonfirmasi di Telegram / perangkat lain) + tanda dibaca dari perangkat lain
+            if(Array.isArray(j.ubah)) j.ubah.forEach(u => { const m = st.msgs.find(x => x.dari === "bot" && x.idServer === u.id); if(m){ m.tombol = u.tombol || null; if(u.teks != null) m.teks = u.teks; ganti = true; } });
+            if(j.ubahCursor != null) st.ubah = String(j.ubahCursor);
+            if(Number(j.dibaca) > (st.baca || 0)){ st.baca = Number(j.dibaca); ganti = true; }
+            if(j.adaNotif != null) st.adaNotif = !!j.adaNotif;
+          }
           if(j.fitur && typeof j.fitur === "object"){ try{ localStorage.setItem(o.key + "_fitur", JSON.stringify(j.fitur)); }catch(e){} terapkanFitur(j.fitur); }   // v2.93.31
           const baru = (Array.isArray(j.pesan) ? j.pesan : []).filter(p => p && p.teks != null);
           if(baru.length){
@@ -23998,8 +24063,10 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
               st.msgs.push({ dari: "bot", teks: p.teks, tombol: p.tombol || null, waktu: p.waktu || new Date().toISOString(), idServer: p.id });
             });
             waiting = false; save(); render();
-            if(panel.hidden) setUnread(unread + baru.length);
-          } else if(waiting && Date.now() > waitUntil){ waiting = false; render(); sysNote(o.tanpaBalasan || "Bot belum membalas pesan ini.", true); }
+            if(o.notif){ hitungUnread(); if(!panel.hidden) tandaiBaca(); }
+            else if(panel.hidden) setUnread(unread + baru.length);
+          } else if(ganti){ save(); render(); hitungUnread(); }
+          else if(waiting && Date.now() > waitUntil){ waiting = false; render(); sysNote(o.tanpaBalasan || "Bot belum membalas pesan ini.", true); }
           if(j.cursor != null && !baru.length){ st.cursor = String(j.cursor); }
         } else if(waiting && Date.now() > waitUntil){
           waiting = false; render();
@@ -24010,7 +24077,8 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     }
     function interval(){
       if(!panel.hidden) return waiting ? 1800 : 5000;
-      return (Date.now() - lastSentAt < 600000) ? 15000 : 0; // tertutup: hanya cek bila baru saja chat
+      if(Date.now() - lastSentAt < 600000) return 15000;
+      return o.notif ? (st.adaNotif ? 60000 : 600000) : 0; // tertutup: hanya cek bila baru saja chat; v2.94.7 -- bot PH tetap cek tiap 60 dtk (notifikasi Logistik)
     }
     function loop(){
       const iv = interval();
@@ -24035,7 +24103,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     function open(){
       tutupLain(api);
       menu.hidden = true; panel.hidden = false; main.setAttribute("aria-expanded", "true"); panelClass();
-      setUnread(0); render(); startTimer(); poll();
+      setUnread(0); render(); startTimer(); poll(); tandaiBaca();
       if(!mq.matches) setTimeout(() => input.focus(), 50);   // di HP jangan fokus otomatis: keyboard muncul mendadak membuat layar melompat/berkedip
     }
     function close(){ panel.hidden = true; konfirm.hidden = true; main.setAttribute("aria-expanded", "false"); panelClass(); startTimer(); }
@@ -24103,6 +24171,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     $(o.item).addEventListener("click", open);
     const api = { panel, open, close, render, startTimer, stopTimer, unread: () => unread };
     bots.push(api);
+    if(o.notif){ setTimeout(() => { hitungUnread(); poll().then(startTimer, startTimer); }, 3000); }   // v2.94.7 -- mulai memantau notifikasi Logistik walau panel belum pernah dibuka
     return api;
   }
   // urutan penting: bots[0] = PH, bots[1] = Min Ha (dipakai paintNotif)
@@ -24110,7 +24179,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     nama: "Bot PH", minWorker: "v510", tanpaBalasan: "Bot PH belum membalas pesan ini. Coba ketik /menu.",
     kosong: "Halo, saya Pak Haji \u2014 PH. Assalamualaikum {nama} ada yang bisa Pak Haji bantu? Ketik pesan atau perintah (mis. /menu).",
     sapa: { gambar: "data:image/webp;base64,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", judul: "Halo, saya Pak Haji \u2014 PH", sub: "Assalamualaikum {nama} ada yang bisa Pak Haji bantu?", petunjuk: "Ketik /menu untuk lihat pilihan, atau tulis langsung pertanyaanmu." } });
-  buatBot({ panel: "fab-mh", pfx: "fab-mh", item: "fab-item-mh", key: "habit_chat_minha_v1", urlKirim: "/minha/chat/kirim", urlAmbil: "/minha/chat/ambil", urlHapus: "/minha/chat/hapus", gambar: true,
+  buatBot({ panel: "fab-mh", pfx: "fab-mh", item: "fab-item-mh", key: "habit_chat_minha_v1", urlKirim: "/minha/chat/kirim", urlAmbil: "/minha/chat/ambil", urlHapus: "/minha/chat/hapus", urlBaca: "/minha/chat/baca", notif: true, gambar: true,
     nama: "Min Ha", minWorker: "v504", tanpaBalasan: "Min Ha tidak membalas pesan ini. Bot hanya menanggapi perintah (/menu, /cek, /kirim) atau nama customer; sapaan biasa seperti “halo” tidak dibalas.",
     kosong: "Halo, saya Min Ha. Assalamualaikum {nama} ada yang bisa Min Ha bantu? Ketik perintah atau nama customer, mis. /menu, /cek, /kirim, atau “budi malang” untuk cek status pembayaran. Sapaan biasa seperti “halo” tidak dibalas bot. Bisa juga ketuk tombol pintasan di bawah.",
     sapa: { gambar: "data:image/webp;base64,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", judul: "Halo, saya Min Ha", sub: "Assalamualaikum {nama} ada yang bisa Min Ha bantu?", petunjuk: "Ketuk pintasan di bawah, atau ketik nama customer, mis. \u201Cbudi malang\u201D." } });
@@ -24187,6 +24256,154 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   paintNotif();
   syncVisible();
   setTimeout(syncVisible, 800); // setelah pengaturan dari server selesai ditarik
+})();
+</script>
+
+<script id="md-rapi-js">
+/* v2.94.7 -- Master Data: menu per kategori + kunci semua tombol di luar Mode Edit. Hanya tampilan; kartu, id, dan handler tidak diubah
+   (kecuali 1 kartu "Siap Diproses" yang dipindah ke bagian Ekspedisi & Logistik supaya satu kategori dengan Logistik). */
+(function(){
+  const panel = document.getElementById("md-panel"); if(!panel) return;
+  const sheet = panel.querySelector(".md-panel-sheet"), head = panel.querySelector(".md-panel-head"), tabs = panel.querySelector(".md-tabs");
+  if(!sheet || !head || !tabs) return;
+  const HP = window.matchMedia("(max-width:900px)");
+  const IK = {
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    truck:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/>',
+    resi:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    chat:'<path d="M4 5h16v11H8l-4 4z"/>',
+    coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.1-.5-2.6-1.6M12 6.5v11"/>',
+    bukti:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 13l3 3 5-6"/>',
+    palet:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+    menu:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+    help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+    bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/>',
+    calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+    lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'
+  };
+  const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[k] || IK.grid) + '</svg>';
+  // kategori: sec = bagian asli (kunci Mode Edit tetap per bagian), cocok = kata di judul kartu (kosong = semua kartu sisa di bagian itu)
+  const KAT = [
+    { grp:"Ringkasan", items:[
+      { id:"ringkasan", nama:"Ringkasan hari ini", ik:"grid", sec:"dashboard", ket:"Invoice hari ini, invoice menggantung, dan notifikasi terjadwal.", cocok:["ringkasan invoice","menggantung","notifikasi terjadwal"] },
+      { id:"sistem", nama:"Kesehatan sistem", ik:"pulse", sec:"dashboard", ket:"Kuota AI, status infrastruktur, Durable Object, retensi data.", cocok:[] } ]},
+    { grp:"Data", items:[
+      { id:"produk", nama:"Produk", ik:"box", sec:"produk", ket:"Daftar produk, harga, berat, urutan tampil.", cocok:[] },
+      { id:"ekspedisi", nama:"Ekspedisi", ik:"truck", sec:"ekspedisi", ket:"Daftar ekspedisi dan ambang cek ongkir.", cocok:["daftar ekspedisi","ambang"] },
+      { id:"logistik", nama:"Logistik", ik:"users", sec:"ekspedisi", ket:"Petugas Logistik dan notifikasi pengiriman.", cocok:["daftar logistik","peringatan logistik","konfirmasi pengiriman","siap diproses"] },
+      { id:"resi", nama:"Grup Resi", ik:"resi", sec:"ekspedisi", ket:"Topik grup Resi, reaksi otomatis, teguran foto.", cocok:[] },
+      { id:"namacustomer", nama:"Master Nama Pelanggan", ik:"user", sec:"namacustomer", ket:"Nama customer, CS, dan nama lama (alias).", cocok:[] } ]},
+    { grp:"Tim & notifikasi", items:[
+      { id:"cs", nama:"CS", ik:"chat", sec:"tampilan", ket:"Daftar CS, Master Nama CS, dan pesan otomatis ke CS.", cocok:["daftar cs","master nama cs","follow up ke cs","resi kemarin","bukti transfer belum"] },
+      { id:"finance", nama:"Finance", ik:"coin", sec:"finance", ket:"Daftar Finance, tombol cepat, rekap & pengingat invoice.", cocok:["daftar finance","tombol cepat","rekap invoice","pengingat invoice"] },
+      { id:"bukti", nama:"Bukti transfer", ik:"bukti", sec:"finance", ket:"Pencocokan otomatis dan caption bukti transfer.", cocok:[] } ]},
+    { grp:"Aplikasi", items:[
+      { id:"tampilan", nama:"Tampilan & tema", ik:"palet", sec:"tampilan", ket:"Mode gelap, tema warna, footer, form, render nota.", cocok:["mode gelap","tema warna","info footer","tombol simpan","autocomplete","render nota"] },
+      { id:"menu", nama:"Menu & beranda", ik:"menu", sec:"tampilan", ket:"Rekap Pesanan, Follow Up, running text Beranda.", cocok:["rekap pesanan","running text","menu \"follow up\"","menu “follow up”"] },
+      { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha"] },
+      { id:"bot", nama:"Bot & AI", ik:"bot", sec:"tampilan", ket:"Bot Telegram, Tempel Pesanan (AI), dan pengaturan lain.", cocok:[] },
+      { id:"rumus", nama:"Rumus & harga", ik:"calc", sec:"rumus", ket:"Batas tier diskon grosir dan rumus lain.", cocok:[] } ]},
+    { grp:"Keamanan", items:[
+      { id:"keamanan", nama:"Keamanan PIN", ik:"lock", sec:"keamanan", ket:"Ubah atau reset PIN Master Data.", cocok:[] },
+      { id:"hapus", nama:"Hapus data", ik:"trash", sec:"hapus", ket:"Hapus data lewat kode.", cocok:[] } ]}
+  ];
+  const semua = KAT.flatMap(g => g.items);
+  // 1 kartu pindah bagian: "Siap Diproses" (Tampilan -> Ekspedisi & Logistik)
+  try{
+    const kSiap = document.getElementById("md-accfinance-logistik-card"), wEks = document.getElementById("md-ekspedisi-lockwrap");
+    if(kSiap && wEks){
+      const ref = Array.from(wEks.querySelectorAll(".md-card")).find(c => /konfirmasi pengiriman/i.test((c.querySelector("h3") || {}).textContent || ""));
+      if(ref && ref.parentNode) ref.parentNode.insertBefore(kSiap, ref.nextSibling); else wEks.appendChild(kSiap);
+    }
+  }catch(e){}
+  // kartu tingkat atas per bagian -> kategori
+  const judul = c => String(((c.querySelector("h3") || {}).textContent) || "").toLowerCase();
+  const kartuBagian = sec => { const s = document.getElementById("md-sec-" + sec); if(!s) return []; return Array.from(s.querySelectorAll(".md-card")).filter(c => { const p = c.parentElement && c.parentElement.closest(".md-card"); return !p || !s.contains(p); }); };
+  const petaKartu = new Map();
+  [...new Set(semua.map(k => k.sec))].forEach(sec => {
+    const kat = semua.filter(k => k.sec === sec), sisa = kat.find(k => !k.cocok.length) || kat[kat.length - 1];
+    kartuBagian(sec).forEach(c => { const j = judul(c); const k = kat.find(x => x.cocok.some(w => j.includes(w))) || sisa; petaKartu.set(c, k.id); });
+  });
+  // bangun menu
+  const nav = document.createElement("nav"); nav.id = "md-nav"; nav.setAttribute("aria-label", "Kategori Master Data");
+  const inner = document.createElement("div"); inner.id = "md-nav-in"; nav.appendChild(inner);
+  KAT.forEach(g => {
+    const gl = document.createElement("div"); gl.className = "md-nav-grp"; gl.textContent = g.grp; inner.appendChild(gl);
+    const box = document.createElement("div"); box.className = "md-nav-box"; inner.appendChild(box);
+    g.items.forEach(k => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "md-nav-it"; b.dataset.kat = k.id;
+      b.innerHTML = '<span class="md-nav-ik">' + svg(k.ik) + '</span><span>' + k.nama + '</span><svg class="md-nav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="width:18px;height:18px"><path d="M9 6l6 6-6 6"/></svg>';
+      b.addEventListener("click", () => pilih(k.id, true));
+      box.appendChild(b);
+    });
+  });
+  tabs.parentNode.insertBefore(nav, tabs.nextSibling);
+  const kh = document.createElement("div"); kh.id = "md-cat-head"; kh.innerHTML = '<h3 id="md-cat-judul"></h3><p id="md-cat-ket"></p>';
+  nav.parentNode.insertBefore(kh, nav.nextSibling);
+  const back = document.createElement("button"); back.type = "button"; back.id = "md-back"; back.setAttribute("aria-label", "Kembali ke daftar kategori");
+  back.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Kategori';
+  head.insertBefore(back, head.firstChild);
+  const h2 = head.querySelector("h2");
+  back.addEventListener("click", () => modeHp(true));
+  let aktif = null, dariNav = false;
+  function modeHp(menu){
+    panel.classList.toggle("md-hp-menu", !!menu && HP.matches);
+    panel.classList.toggle("md-hp-detail", !menu && HP.matches);
+    if(h2) h2.textContent = (!menu && HP.matches) ? "" : "Master Data";
+    if(!menu) panel.scrollTop = 0;
+  }
+  function terapkanSaring(k){
+    kartuBagian(k.sec).forEach(c => c.classList.toggle("md-cat-sembunyi", petaKartu.get(c) !== k.id));
+  }
+  function pilih(id, dariKlik){
+    const k = semua.find(x => x.id === id); if(!k) return;
+    aktif = id;
+    const tb = tabs.querySelector('.md-tab[data-md-tab="' + k.sec + '"]');
+    const sedang = tb && tb.classList.contains("active");
+    if(tb && !sedang){ dariNav = true; try{ tb.click(); }finally{ dariNav = false; } }
+    terapkanSaring(k);
+    nav.querySelectorAll(".md-nav-it").forEach(b => b.classList.toggle("on", b.dataset.kat === id));
+    document.getElementById("md-cat-judul").textContent = k.nama;
+    document.getElementById("md-cat-ket").textContent = k.ket;
+    try{ localStorage.setItem("md_kat_terakhir", id); }catch(e){}
+    if(dariKlik) modeHp(false);
+  }
+  // tab lama diklik dari kode lain (mis. buka langsung ke tab tertentu) -> ikut pilih kategori pertama bagian itu
+  tabs.querySelectorAll(".md-tab").forEach(tb => tb.addEventListener("click", () => {
+    if(dariNav) return;
+    const k = semua.find(x => x.sec === tb.dataset.mdTab); if(k){ pilih(k.id, false); modeHp(false); }
+  }));
+  window.__mdNavBuka = function(){
+    let id = "produk"; try{ id = localStorage.getItem("md_kat_terakhir") || id; }catch(e){}
+    if(!semua.some(k => k.id === id)) id = "produk";
+    pilih(id, false); modeHp(true);
+  };
+  if(HP.addEventListener) HP.addEventListener("change", () => { if(!HP.matches){ panel.classList.remove("md-hp-menu", "md-hp-detail"); if(h2) h2.textContent = "Master Data"; } else modeHp(true); });
+  pilih((function(){ try{ return localStorage.getItem("md_kat_terakhir") || "produk"; }catch(e){ return "produk"; } })(), false);
+  modeHp(true);
+
+  /* ---- Mode Edit: SEMUA tombol di dalam bagian yang terkunci ikut nonaktif (kecuali .md-lock-exempt). Tombol yang
+     dinonaktifkan di sini diberi tanda data-mdk dan diaktifkan lagi saat Mode Edit menyala; tombol yang memang sudah
+     nonaktif karena alasan lain tidak disentuh. Tombol yang dibuat belakangan (daftar dirender ulang) ikut dikunci. ---- */
+  function kunciTombol(wrap){
+    const kunci = wrap.classList.contains("md-locked");
+    wrap.querySelectorAll("button").forEach(b => {
+      if(b.classList.contains("md-lock-exempt") || b.closest(".md-lock-exempt")) return;
+      if(kunci){ if(!b.disabled){ b.disabled = true; b.dataset.mdk = "1"; } }
+      else if(b.dataset.mdk){ b.disabled = false; delete b.dataset.mdk; }
+    });
+  }
+  document.querySelectorAll("#md-panel .md-lockwrap").forEach(w => {
+    let antre = false;
+    const jalan = () => { if(antre) return; antre = true; Promise.resolve().then(() => { antre = false; kunciTombol(w); }); };
+    new MutationObserver(jalan).observe(w, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true });
+    kunciTombol(w);
+  });
 })();
 </script>
 
