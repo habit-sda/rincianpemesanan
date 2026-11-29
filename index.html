@@ -5271,7 +5271,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
 #login-gate .lg-lupa:hover{text-decoration:underline}
 #login-gate .lg-lupa-info{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(0,132,95,.08);text-align:center}
 #login-gate .lg-lupa-info[hidden]{display:none}
-#login-gate .lg-lupa-info p{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--ink,#1c2430)}
+#login-gate .lg-lupa-info p{margin:0;font-size:13px;line-height:1.5;color:var(--ink,#1c2430)}
 #login-gate .lg-lupa-tg{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:999px;border:1px solid var(--primary-green,#0f6e56);color:var(--primary-green,#0f6e56);font-size:14px;font-weight:700;text-decoration:none}
 #login-gate .lg-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#dfe4ea);text-align:center;font-size:11.5px;color:var(--ink-soft,#5d6b7b)}
 #habit-reload-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,32,.5);font-family:inherit}
@@ -5305,12 +5305,11 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
       <button type="button" id="lg-lupa" class="lg-lupa">Lupa PIN?</button>
       <div id="lg-lupa-info" class="lg-lupa-info" hidden>
-        <p>Petunjuk mengatur PIN baru sudah dikirim ke Telegram Anda lewat <b>Min Ha</b>. Ikuti pesannya, lalu kembali ke sini untuk masuk.</p>
-        <a id="lg-lupa-tg" class="lg-lupa-tg" href="https://t.me/Rp_habit_bot" target="_blank" rel="noopener">Buka Telegram</a>
+        <p>Petunjuk atur ulang PIN telah dikirim ke Telegram Anda.</p>
       </div>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.38</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.40</span></div>
   </div>
 </div>
 <script>
@@ -5429,8 +5428,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     elLupa.disabled=true; status("Mengirim petunjuk…");
     post("/auth/lupa-pin",{id:id,ts:TS.token}).then(function(d){
       tsReset(); elLupa.disabled=false;
-      if(d&&d.ok){ status(""); if(d.bot){ document.getElementById("lg-lupa-tg").href="https://t.me/"+d.bot; } elLupaInfo.hidden=false; }
-      else status((d&&d.error)||"Gagal mengirim petunjuk. Coba lagi.","err");
+      if(d&&d.ok){ status(""); elLupaInfo.hidden=false; }
+      else { elLupaInfo.hidden=true; status((d&&d.error)||"Gagal mengirim petunjuk. Coba lagi.","err"); }
     }).catch(function(){ tsReset(); elLupa.disabled=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
   });
   /* v2.94.35 -- ikon mata: tampilkan/sembunyikan PIN */
@@ -7419,7 +7418,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.38</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.40</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7723,7 +7722,19 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.38 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.40 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Lupa PIN: peringatan ID tidak terdaftar</b> &mdash; ID terdaftar: &ldquo;Petunjuk atur ulang PIN telah dikirim ke Telegram Anda.&rdquo;; ID tidak terdaftar: peringatan merah &ldquo;ID Telegram Anda tidak terdaftar.&rdquo; Butuh Worker Rincian v528.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.39</div>
+          <ul>
+            <li><b>Lupa PIN lebih aman</b> &mdash; layar masuk tidak lagi menyebut nama bot maupun menampilkan tombol Buka Telegram.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.38</div>
           <ul>
             <li><b>Judul layar masuk</b> &mdash; tulisan &ldquo;Login to Rp&rdquo; di bawah logo.</li>
           </ul>
