@@ -5251,6 +5251,28 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 #login-gate .lg-status{text-align:center}
 #login-gate .lg-status:empty{min-height:0;margin-top:4px}
 #lg-ts{margin:14px 0 0}
+/* v2.94.36 -- layar masuk gaya sederhana: tanpa kartu, hanya logo, kolom & tombol bulat penuh */
+#login-gate{background:var(--card,#fff)!important}
+#login-gate .lg-card{max-width:360px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 4px!important}
+#login-gate .lg-brand{margin:0 0 22px!important}
+#login-gate .lg-logo{width:64px!important;height:64px!important;margin:0 auto!important}
+#login-gate .lg-brand h1.lg-judul{margin:14px 0 0!important;font-size:17px!important;font-weight:600!important;line-height:1.3;color:var(--ink,#1c2430)}
+#login-gate .lg-sub{margin:0 0 10px!important;font-size:13px}
+#login-gate .lg-sub:empty{display:none}
+#login-gate .lg-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
+#login-gate .lg-field{margin-top:12px}
+#login-gate .lg-field input{height:54px!important;border-radius:16px!important;padding-left:18px!important;font-size:16px!important;border-color:var(--line,#d6dbe1)!important}
+#login-gate #lg-kode{padding-right:52px!important}
+#login-gate .lg-eye{right:8px!important}
+#login-gate .lg-btn-go{height:50px!important;border-radius:999px!important;margin-top:16px!important;font-size:16px!important}
+#login-gate .lg-foot{border-top:0!important;margin-top:18px!important;padding-top:0!important}
+html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
+#login-gate .lg-lupa{display:block;width:auto!important;height:auto!important;margin:14px auto 0!important;padding:6px 10px!important;background:none!important;color:var(--ink,#1c2430)!important;font-size:14px!important;font-weight:600!important;border-radius:8px}
+#login-gate .lg-lupa:hover{text-decoration:underline}
+#login-gate .lg-lupa-info{margin-top:12px;padding:14px 16px;border-radius:16px;background:rgba(0,132,95,.08);text-align:center}
+#login-gate .lg-lupa-info[hidden]{display:none}
+#login-gate .lg-lupa-info p{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--ink,#1c2430)}
+#login-gate .lg-lupa-tg{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:999px;border:1px solid var(--primary-green,#0f6e56);color:var(--primary-green,#0f6e56);font-size:14px;font-weight:700;text-decoration:none}
 #login-gate .lg-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#dfe4ea);text-align:center;font-size:11.5px;color:var(--ink-soft,#5d6b7b)}
 #habit-reload-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,32,.5);font-family:inherit}
 #habit-reload-dlg[hidden]{display:none !important}
@@ -5265,28 +5287,30 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 <div id="login-gate" hidden>
   <div class="lg-card" role="dialog" aria-label="Masuk">
     <div class="lg-brand">
-      <img src="habit-logo.png" alt="" class="lg-logo" width="52" height="52">
-      <h1>Rincian Pemesanan (Rp)<span class="lg-sys">System</span></h1>
-      <p class="lg-tagline">Rapi dari pesanan hingga pengiriman.</p>
+      <img src="habit-logo.png" alt="Habit" class="lg-logo" width="64" height="64">
+      <h1 class="lg-judul">Login to Rp</h1>
     </div>
-    <p class="lg-sub" id="lg-sub">Masukkan ID Telegram dan PIN.</p>
+    <p class="lg-sub" id="lg-sub"></p>
     <div id="lg-form">
-      <label for="lg-id">ID Telegram</label>
+      <label for="lg-id" class="lg-sr">ID Telegram</label>
       <div class="lg-field">
-        <svg class="lg-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 4.5 2.8 11.4c-.9.4-.9 1.2 0 1.5l4.6 1.5 1.8 5.6c.2.6.9.8 1.4.4l2.6-2.1 4.7 3.5c.6.4 1.4.1 1.5-.6L22 5.6c.2-.9-.4-1.4-1-1.1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Mis. 216663781">
+        <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="ID Telegram">
       </div>
-      <label for="lg-kode">PIN</label>
+      <label for="lg-kode" class="lg-sr">PIN</label>
       <div class="lg-field">
-        <svg class="lg-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN">
+        <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
         <button type="button" id="lg-lihat" class="lg-eye" aria-label="Tampilkan PIN" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path class="lg-eye-x" d="M4 4l16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       </div>
       <div id="lg-ts" hidden></div>
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
+      <button type="button" id="lg-lupa" class="lg-lupa">Lupa PIN?</button>
+      <div id="lg-lupa-info" class="lg-lupa-info" hidden>
+        <p>Petunjuk mengatur PIN baru sudah dikirim ke Telegram Anda lewat <b>Min Ha</b>. Ikuti pesannya, lalu kembali ke sini untuk masuk.</p>
+        <a id="lg-lupa-tg" class="lg-lupa-tg" href="https://t.me/Rp_habit_bot" target="_blank" rel="noopener">Buka Telegram</a>
+      </div>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.35</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.38</span></div>
   </div>
 </div>
 <script>
@@ -5381,7 +5405,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     elForm.hidden=true; elSub.textContent="Masuk otomatis dari Telegram…"; status("");
     post("/auth/mini",{initData:initData}).then(function(d){
       if(d&&d.ok){ simpan(d); muatUlang(); return; }
-      elForm.hidden=false; elSub.textContent="Masukkan ID Telegram dan PIN.";
+      elForm.hidden=false; elSub.textContent="";
       status((d&&d.error)||"Masuk otomatis gagal. Masuk dengan ID dan PIN.","err");
       tsMulai();
     }).catch(function(){ elForm.hidden=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
@@ -5396,6 +5420,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       else{ tsReset(); status((d&&d.error)||"ID atau PIN salah.","err"); elGo.disabled=false; if(!(d&&d.turnstile)){ elKode.value=""; elKode.focus(); } }
     }).catch(function(){ tsReset(); status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
   }
+  /* v2.94.37 -- Lupa PIN: bot Min Ha mengirim DM "Atur PIN baru Anda di sini" ke ID yang diisi */
+  var elLupa=document.getElementById("lg-lupa"), elLupaInfo=document.getElementById("lg-lupa-info");
+  if(elLupa) elLupa.addEventListener("click",function(){
+    var id=elId.value.replace(/\D/g,"");
+    if(!id){ status("Isi ID Telegram dulu, lalu ketuk Lupa PIN.","err"); elId.focus(); return; }
+    if(TS.aktif && !TS.token){ status("Tunggu verifikasi keamanan selesai (tanda centang), lalu ketuk Lupa PIN.","err"); return; }
+    elLupa.disabled=true; status("Mengirim petunjuk…");
+    post("/auth/lupa-pin",{id:id,ts:TS.token}).then(function(d){
+      tsReset(); elLupa.disabled=false;
+      if(d&&d.ok){ status(""); if(d.bot){ document.getElementById("lg-lupa-tg").href="https://t.me/"+d.bot; } elLupaInfo.hidden=false; }
+      else status((d&&d.error)||"Gagal mengirim petunjuk. Coba lagi.","err");
+    }).catch(function(){ tsReset(); elLupa.disabled=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
+  });
   /* v2.94.35 -- ikon mata: tampilkan/sembunyikan PIN */
   var elLihat=document.getElementById("lg-lihat");
   if(elLihat) elLihat.addEventListener("click",function(){ var on=elKode.type==="password"; elKode.type=on?"text":"password"; elLihat.setAttribute("aria-pressed",on?"true":"false"); elLihat.setAttribute("aria-label",on?"Sembunyikan PIN":"Tampilkan PIN"); try{ elKode.focus(); }catch(e){} });
@@ -7382,7 +7419,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.35</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.38</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7686,7 +7723,25 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.35 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.38 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Judul layar masuk</b> &mdash; tulisan &ldquo;Login to Rp&rdquo; di bawah logo.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.37</div>
+          <ul>
+            <li><b>Lupa PIN?</b> &mdash; tautan di bawah tombol Masuk. Isi ID Telegram lalu ketuk <b>Lupa PIN?</b>: Min Ha mengirim pesan &ldquo;Atur PIN baru Anda di sini&rdquo; beserta caranya ke Telegram Anda, dan layar masuk menampilkan tombol <b>Buka Telegram</b>. Butuh Worker Rincian v525.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.36</div>
+          <ul>
+            <li><b>Layar masuk lebih sederhana</b> &mdash; hanya logo Habit di atas, kolom ID Telegram &amp; PIN bersudut bulat tanpa label, kotak verifikasi Cloudflare, dan tombol Masuk bulat penuh. Tanpa kartu/bingkai.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.35</div>
           <ul>
             <li><b>Layar masuk baru</b> &mdash; logo Habit, judul &ldquo;Rincian Pemesanan (Rp)&rdquo; dengan &ldquo;System&rdquo; di bawahnya, tagline &ldquo;Rapi dari pesanan hingga pengiriman.&rdquo;, kolom ID &amp; PIN berikon, dan tombol mata untuk melihat PIN.</li>
           </ul>

@@ -4,7 +4,10 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v495";
+const CACHE_VERSION = "v498";
+/* v498 -- (app v2.94.38) Judul "Login to Rp" di layar masuk. Hanya index.html. Alur normal. */
+/* v497 -- (app v2.94.37) Tombol Lupa PIN di layar masuk (butuh Worker Rincian v525). Alur normal. */
+/* v496 -- (app v2.94.36) Layar masuk gaya sederhana (hanya logo). Hanya index.html. Alur normal. */
 /* v495 -- (app v2.94.35) Desain layar masuk baru. Hanya index.html. Alur normal. */
 /* v494 -- (app v2.94.34) Turnstile di layar login + Master Data dijaga di Worker (butuh Worker Rincian v524). Alur normal. */
 /* v493 -- (app v2.94.33) Salin & Kirim menolak nama yang hanya berisi (KOTA). Hanya index.html. Alur normal. */
