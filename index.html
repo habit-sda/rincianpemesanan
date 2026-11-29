@@ -5274,6 +5274,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
 #login-gate .lg-lupa-info p{margin:0;font-size:13px;line-height:1.5;color:var(--ink,#1c2430)}
 #login-gate .lg-lupa-tg{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:999px;border:1px solid var(--primary-green,#0f6e56);color:var(--primary-green,#0f6e56);font-size:14px;font-weight:700;text-decoration:none}
 #login-gate .lg-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#dfe4ea);text-align:center;font-size:11.5px;color:var(--ink-soft,#5d6b7b)}
+/* v2.94.41 -- versi dipindah ke luar kartu; PC (>=768px) diberi bingkai Ref B: garis tepi tipis tanpa bayangan. HP tetap polos. */
+#login-gate{flex-direction:column}
+#login-gate .lg-foot{width:100%;max-width:360px;border-top:0!important;margin-top:14px!important;padding-top:0!important}
+@media (min-width:768px){
+  #login-gate{background:#fafafa!important}
+  #login-gate .lg-card{max-width:400px!important;background:var(--card,#fff)!important;border:1px solid #dadce0!important;border-radius:16px!important;box-shadow:none!important;padding:36px 32px 26px!important}
+  html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
+  html[data-theme="dark"] #login-gate .lg-card{background:var(--card,#171b1f)!important;border-color:var(--line,#2a3138)!important}
+}
 #habit-reload-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,32,.5);font-family:inherit}
 #habit-reload-dlg[hidden]{display:none !important}
 #habit-reload-dlg .hr-card{width:100%;max-width:360px;background:var(--card,#fff);color:var(--ink,#1c2430);border:1px solid var(--line,#dfe4ea);border-radius:16px;padding:22px 20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center}
@@ -5309,8 +5318,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.40</span></div>
   </div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.41</span></div>
 </div>
 <script>
 (function(){
@@ -7418,7 +7427,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.40</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.41</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7722,7 +7731,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.40 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.41 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Layar masuk berbingkai (PC)</b> &mdash; di layar lebar, form masuk kini dibungkus kartu putih dengan garis tepi tipis di atas latar abu-abu sangat muda. Di HP tetap polos. Keterangan versi dipindah ke luar kartu.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.40</div>
           <ul>
             <li><b>Lupa PIN: peringatan ID tidak terdaftar</b> &mdash; ID terdaftar: &ldquo;Petunjuk atur ulang PIN telah dikirim ke Telegram Anda.&rdquo;; ID tidak terdaftar: peringatan merah &ldquo;ID Telegram Anda tidak terdaftar.&rdquo; Butuh Worker Rincian v528.</li>
           </ul>
