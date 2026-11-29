@@ -4881,6 +4881,15 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 .ftc-copy{flex:none;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:9px;background:#e6f1fb;color:#185fa5;cursor:pointer;padding:0}
 .ftc-copy svg{width:16px;height:16px}
 .ftc-copy.ftc-copied{background:#e1f5ee;color:#0f6e56}
+.ftc-copy{position:relative}
+.ftc-copy .ftc-ck{display:none}
+.ftc-copy.ftc-copied svg:not(.ftc-ck){display:none}
+.ftc-copy.ftc-copied .ftc-ck{display:block}
+.ftc-tip{position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;background:#1f2933;color:#fff;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:5}
+.ftc-copy.ftc-copied .ftc-tip,.ftc-copy.ftc-gagal .ftc-tip{opacity:1;transform:none}
+.ftc-copy.ftc-gagal .ftc-tip{background:#a32d2d}
+.ftc-copy.ftc-copied{color:#0f6e56!important}
+@media (min-width:901px){.ftc-tip{right:50%;transform:translate(50%,4px)}.ftc-copy.ftc-copied .ftc-tip,.ftc-copy.ftc-gagal .ftc-tip{transform:translate(50%,0)}}
 .ftc-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .ftc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ftc-btn svg{width:15px;height:15px;flex:none}
@@ -5057,7 +5066,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.17</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.18</span></div>
   </div>
 </div>
 <script>
@@ -7105,10 +7114,10 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.17</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.18</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
-          <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
         </div>
       </div>
       <div class="ftc-acts">
@@ -7409,7 +7418,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.17 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.18 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Perbaikan tombol salin ID Telegram</b> &mdash; setelah ditekan, ikon berubah jadi centang hijau dan muncul tulisan kecil &ldquo;ID disalin&rdquo; (sebelumnya tidak ada tanda apa pun, terutama di PC).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.17</div>
           <ul>
             <li><b>Footer Beranda di PC sejajar kolom kiri</b> &mdash; posisinya kini rata tengah terhadap kartu &ldquo;Mau buat nota&rdquo; dan Penjualan/Custom, bukan tengah layar.</li>
           </ul>
@@ -11083,8 +11098,11 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     try{ await navigator.clipboard.writeText(v); ok = true; }catch(e){
       try{ const t=document.createElement("textarea"); t.value=v; t.setAttribute("readonly",""); t.style.position="absolute"; t.style.left="-9999px"; document.body.appendChild(t); t.select(); ok=document.execCommand("copy"); t.remove(); }catch(e2){}
     }
-    btnCopyId.classList.toggle("ftc-copied", ok); setTimeout(()=>btnCopyId.classList.remove("ftc-copied"), 1600);
-    try{ showMsg(ok ? "ID Telegram disalin." : "Gagal menyalin ID Telegram.", !ok); }catch(e){}
+    const tip = btnCopyId.querySelector(".ftc-tip");
+    if(tip) tip.textContent = ok ? "ID disalin" : "Gagal menyalin";
+    btnCopyId.classList.remove("ftc-copied","ftc-gagal"); void btnCopyId.offsetWidth;
+    btnCopyId.classList.add(ok ? "ftc-copied" : "ftc-gagal");
+    clearTimeout(btnCopyId._t); btnCopyId._t = setTimeout(()=>btnCopyId.classList.remove("ftc-copied","ftc-gagal"), 1800);
   });
   refreshCopyBtn();
   const refreshSubAsli = refreshSub;
