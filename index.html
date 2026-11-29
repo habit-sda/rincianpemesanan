@@ -4892,6 +4892,28 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 #md-panel .md-produk-editbar{position:sticky;top:67px;z-index:5;border-radius:12px;margin:8px 0 12px}
 #md-panel .md-produk-editbtn.primary,#md-panel .md-btn.primary{background:var(--md-hj);border-color:var(--md-hj)}
 #md-panel .md-lockwrap.md-locked button[data-mdk]:disabled{opacity:.35;cursor:not-allowed}
+/* saklar & centang saat terkunci (Mode Edit belum aktif): abu-abu, tidak hijau */
+#md-panel .md-lockwrap.md-locked .md-switch{cursor:not-allowed}
+#md-panel .md-lockwrap.md-locked .md-switch input{cursor:not-allowed}
+#md-panel .md-lockwrap.md-locked .md-switch input:checked + .md-switch-track{background:#b9bfc7}
+#md-panel .md-lockwrap.md-locked .md-switch-track{opacity:.75}
+#md-panel .md-lockwrap.md-locked input[type=checkbox]:not(.md-switch input),#md-panel .md-lockwrap.md-locked input[type=radio]{accent-color:#9aa1aa;filter:grayscale(1)}
+#md-panel .md-lockwrap.md-locked .md-togglerow-icon{filter:grayscale(1);opacity:.7}
+/* v2.94.8 -- keterangan ON / OFF di dalam saklar (ikut status saklar, termasuk yang diubah dari kode) */
+#md-panel .md-switch{width:58px;height:28px}
+#md-panel .md-switch-knob{top:3px;left:3px;width:22px;height:22px}
+#md-panel .md-switch input:checked + .md-switch-track .md-switch-knob{left:33px}
+#md-panel .md-switch-track::before{content:"OFF";position:absolute;top:50%;right:8px;transform:translateY(-50%);font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#5f6670;line-height:1;pointer-events:none}
+#md-panel .md-switch input:checked + .md-switch-track::before{content:"ON";right:auto;left:9px;color:#fff}
+/* centang biasa (mis. "Aktifkan ...") -> lencana ON / OFF di ujung teks */
+#md-panel label:has(> input[type=checkbox]:not(.md-nobukti-day))::after{content:"OFF";display:inline-flex;align-items:center;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:1.4;background:#eceef1;color:#5f6670;flex:none}
+#md-panel label:has(> input[type=checkbox]:not(.md-nobukti-day):checked)::after{content:"ON";background:var(--md-hjs);color:var(--md-hj)}
+#md-panel .md-lockwrap.md-locked label:has(> input[type=checkbox]:not(.md-nobukti-day):checked)::after{background:#e3e6ea;color:#5f6670}
+#md-panel label.md-switch::after{content:none!important}
+/* v2.94.9: semua tombol saat Mode Edit belum aktif -> abu-abu seragam (bukan hijau/merah pudar) */
+#md-panel .md-lockwrap.md-locked button:disabled:not(.fabset-sw),#md-panel #md-produk-list.md-locked button:disabled{background:#eceef1!important;color:#8a919b!important;border-color:#d9dde2!important;box-shadow:none!important;opacity:1!important;filter:grayscale(1);cursor:not-allowed!important;text-shadow:none!important}
+#md-panel .md-lockwrap.md-locked button.fabset-sw:disabled{filter:grayscale(1);opacity:.5!important;cursor:not-allowed!important}
+[data-theme="dark"] #md-panel .md-lockwrap.md-locked button:disabled:not(.fabset-sw),[data-theme="dark"] #md-panel #md-produk-list.md-locked button:disabled{background:#2b3036!important;color:#7d858f!important;border-color:#3a4047!important}
 @media (min-width:901px){
   #md-panel{padding:24px 18px}
   #md-panel .md-panel-sheet{max-width:1180px;padding:0;display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start;column-gap:26px;overflow:visible;border-radius:16px}
@@ -4968,7 +4990,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.7</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.9</span></div>
   </div>
 </div>
 <script>
@@ -6621,7 +6643,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.7 7.3l-2.1 10.1c-.16.7-.58.87-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.65.32l.23-3.3 5.98-5.4c.26-.23-.06-.36-.4-.13l-7.4 4.66-3.18-1c-.69-.21-.7-.69.14-1.02l12.44-4.8c.58-.21 1.08.14.9 1.02z" fill="var(--primary-green)"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Aktifkan Bot Telegram</div>
-            <div class="md-togglerow-sub">Tampilkan bagian &ldquo;&amp; Kirim&rdquo; di tombol Salin. Nonaktif: tombol hanya &ldquo;Salin&rdquo;.</div>
+            <div class="md-togglerow-sub">Aktif: tombol &ldquo;Salin &amp; Kirim&rdquo; bisa langsung mengirim ke grup Telegram. Nonaktif: tombol hanya &ldquo;Salin&rdquo;.</div>
           </div>
           <label class="md-switch">
             <input type="checkbox" id="md-toggle-telegrambot">
@@ -7010,7 +7032,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.7</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.9</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7309,7 +7331,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.7 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.9 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol Master Data abu-abu saat terkunci</b> &mdash; selama Mode Edit belum aktif, semua tombol (Simpan, Tambah, Reset, pilihan warna, dll.) tampil abu-abu seragam agar jelas tidak bisa ditekan. Setelah Mode Edit aktif, warnanya kembali normal.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.8</div>
+          <ul>
+            <li><b>Keterangan ON / OFF di Master Data</b> &mdash; setiap saklar menampilkan ON atau OFF di dalamnya, dan setiap kotak centang &ldquo;Aktifkan &hellip;&rdquo; diberi lencana ON / OFF. Saat Mode Edit belum aktif, saklar berwarna abu-abu. Fungsi tidak berubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.7</div>
           <ul>
             <li><b>Notifikasi DM Min Ha juga muncul di Chat Bot Min Ha</b> &mdash; pesan yang dikirim bot ke DM Anda (siap diproses, pengingat, rekap, dll.) ikut tampil di chat Min Ha di app. Tombolnya bisa ditekan dari app; ditekan di mana pun, semua salinan berubah sama. Tanda angka hilang di semua perangkat setelah chat dibuka di salah satunya. Bisa dimatikan di Master Data &rarr; Bantuan &amp; chat &rarr; &ldquo;Notifikasi DM di Chat Min Ha&rdquo; untuk menghemat kuota database. Butuh Worker Rincian v519.</li>
             <li><b>Master Data dirombak per kategori</b> &mdash; di PC: menu samping berkelompok (Ringkasan, Data, Tim &amp; notifikasi, Aplikasi, Keamanan) dengan kategori baru Logistik, Grup Resi, CS, Bukti transfer, Tampilan &amp; tema, Menu &amp; beranda, Bantuan &amp; chat, Bot &amp; AI. Di HP: daftar kategori &rarr; ketuk &rarr; halaman pengaturannya (tombol Kategori untuk kembali). Warna hijau Rincian Pemesanan. Fungsi tiap pengaturan tidak berubah.</li>

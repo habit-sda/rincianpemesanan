@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v467";
+const CACHE_VERSION = "v469";
+/* v469 -- (app v2.94.9) Semua tombol Master Data abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil, tidak dipaksa). */
+/* v468 -- (app v2.94.8) Keterangan ON / OFF pada saklar & centang Master Data; saklar abu-abu saat Mode Edit belum aktif. Hanya index.html. Alur pembaruan normal (patch kecil diterapkan diam-diam, tidak dipaksa). */
 /* v467 -- (app v2.94.7) Notifikasi DM Min Ha juga di Chat Bot Min Ha (butuh Worker Rincian v519) + Master Data dirombak per kategori (menu samping di PC, daftar -> halaman di HP), keterangan diringkas, semua tombol hanya aktif saat Mode Edit. Hanya index.html. */
 /* v466 -- (app v2.94.6) Dialog muat ulang buatan sendiri (F5/Ctrl+R saat ada isian), muat ulang oleh app tanpa dialog bawaan browser, versi sistem di footer layar masuk. Hanya index.html. */
 /* v465 -- (app v2.94.5) Placeholder kolom ID Telegram (layar masuk & ID Telegram Saya) diganti teks umum, contoh angka dihapus. Hanya index.html. */
