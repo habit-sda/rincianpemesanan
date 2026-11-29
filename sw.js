@@ -4,7 +4,12 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v484";
+const CACHE_VERSION = "v489";
+/* v489 -- (app v2.94.29) Pilihan Input Nama/Manual kembali ke kartu besar. Hanya index.html. Alur normal. */
+/* v488 -- (app v2.94.28) Ringkasan ekspedisi terpilih di atas tombol Lihat review (HP). Hanya index.html. Alur normal. */
+/* v487 -- (app v2.94.27) Pilihan Cari nama/kota diingat; perbaikan mode gelap. Hanya index.html. Alur normal. */
+/* v486 -- (app v2.94.26) Pilih Ekspedisi web = gaya HP; Cari kota -> nama kota otomatis ke Salin & Kirim. Hanya index.html. Alur normal. */
+/* v485 -- (app v2.94.25) Langkah Kirim HP: sakelar ringkas, Cari nama/Cari kota, keadaan kosong rapi. Hanya index.html. Alur normal. */
 /* v484 -- (app v2.94.24) Pilihan ekspedisi (Input Nama) lebih rapi di HP. Hanya index.html. Alur normal. */
 /* v483 -- (app v2.94.23) Halaman Pengaturan PC rata tengah. Hanya index.html. Alur normal. */
 /* v482 -- (app v2.94.22) Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka. Hanya index.html. Alur normal. */

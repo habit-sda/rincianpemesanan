@@ -4863,6 +4863,63 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   border-color: #6b3232;
 }
 </style>
+<style id="ws-pilih-v29428">
+/* v2.94.28 -- ringkasan ekspedisi terpilih di atas tombol "Lihat review" (khusus HP) */
+.ws-pilih{display:none}
+@media (max-width:600px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  .ws-pilih:not([hidden]){display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:40px;padding:8px 12px;margin:0 0 -6px;border:0;border-radius:10px;background:#e1f5ee;color:#085041;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+  .ws-pilih svg{width:18px;height:18px;flex:none}
+  .ws-pilih-nama{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ws-pilih b{flex:none;font-weight:800}
+  html[data-theme="dark"] .ws-pilih:not([hidden]){background:rgba(61,220,151,.14);color:#9fe1cb}
+}
+</style>
+<style id="dark-v29427">
+/* v2.94.27 -- perbaikan mode gelap untuk tampilan baru (footer, Pengaturan, Master Produk/Pelanggan HP, Pilih Ekspedisi) */
+html[data-theme="dark"] .ftc-upd,
+html[data-theme="dark"] .ep-cari-btn.on,
+html[data-theme="dark"] .ep-tujuan.ok.ep-ubah-on .ep-ubah{color:#06281c!important}
+html[data-theme="dark"] .md-kode-badge,
+html[data-theme="dark"] .md-p-sum-kode{background:rgba(61,220,151,.14)!important;color:#7ee2b8!important;border-color:transparent!important}
+html[data-theme="dark"] .ep-badge.warn{background:rgba(226,75,74,.18);color:#f7a3a3}
+html[data-theme="dark"] #md-nama-toggle-hidden{color:var(--ink)}
+html[data-theme="dark"] .ep-tujuan.ok .ep-ubah{background:transparent}
+html[data-theme="dark"] .ftc-tip{background:#e8eaed;color:#111}
+html[data-theme="dark"] .ftc-copy.ftc-gagal .ftc-tip{background:#f09595;color:#2a0a0a}
+</style>
+<style id="ep-hp-v29425">
+/* v2.94.25 -- langkah Kirim di HP (Referensi C): sakelar Input nama/Manual ringkas, tombol Cari nama/Cari kota, satu kolom, keadaan kosong rapi */
+.ep-cari,.ep-kosong{display:none}
+.ep-nama::placeholder{text-transform:none}
+@media all{ /* v2.94.26: berlaku juga di PC (Referensi A web) */
+  .ep-body{margin-top:12px}
+  .ep-cari{display:flex;gap:6px;margin:0 0 8px}
+  .ep-cari-btn{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .ep-cari-btn.on{background:var(--primary-green);border-color:var(--primary-green);color:#fff}
+  .ep-field-nama > label{display:none}
+  .ep.ep-cari-kota .ep-field-nama,.ep.ep-cari-kota .ep-warn{display:none!important}
+  .ep-input{height:48px;border-radius:12px;font-size:15px}
+  .ep-tujuan.kosong{border:0;background:none;padding:18px 8px 10px;justify-content:center;text-align:center}
+  .ep-tujuan.kosong .ep-hint-pc{display:none}
+  .ep-tujuan.kosong .ep-kosong{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft)}
+  .ep-kosong svg{width:30px;height:30px;color:var(--primary-green);opacity:.55}
+  .ep .ep-input{border-radius:12px}
+  .ep.ep-cari-kota .ep-body{display:flex;flex-direction:column}
+  .ep.ep-cari-kota .ep-cari{order:-2}
+  .ep.ep-cari-kota .ep-kota{order:-1}
+}
+@media (max-width:600px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  [id^="ws-"].wiz-disclose{padding:9px 12px;gap:10px;border-radius:12px;min-height:0}
+  [id^="ws-"].wiz-disclose .wiz-disclose-icon{width:30px;height:30px;border-radius:9px}
+  [id^="ws-"].wiz-disclose .wiz-disclose-icon svg{width:16px;height:16px}
+  [id^="ws-"].wiz-disclose .wiz-disclose-sub{display:none}
+  [id^="ws-"].wiz-disclose .wiz-disclose-label{font-size:13.5px}
+  .sheet > .grid:not(:has(> .nota-col.wiz-show)){border-color:transparent!important}
+  .sheet:has(> .grid):not(:has(> .grid > .nota-col.wiz-show)){border-color:transparent!important;box-shadow:none!important}
+}
+@media (min-width:601px){ .ep-input{height:44px} }
+/* v2.94.29 -- pilihan Input Nama / Manual kembali ke KARTU PILIHAN besar (ikon, judul, keterangan, bulatan centang) di semua layar */
+</style>
 <style id="ep-hp-v29424">
 /* v2.94.24 -- pilih ekspedisi: label di baris sendiri (semua layar) + tampilan HP lebih rapi */
 .ep-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
@@ -4871,7 +4928,7 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 .ep-tj-txt{display:flex;align-items:flex-start;gap:6px;min-width:0}
 .ep-tj-isi{min-width:0}
 .ep-tj-berat{display:none}
-@media (max-width:600px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+@media all{ /* v2.94.26: berlaku juga di PC (Referensi A web) */
   .ep-tujuan.ok{flex-wrap:wrap;align-items:center;padding:10px 12px;border-radius:12px;gap:6px 10px}
   .ep-tujuan.ok .ep-tj-txt{flex:1 1 0}
   .ep-tujuan.ok .ep-tj-isi{display:flex;flex-direction:column}
@@ -5196,7 +5253,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.24</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.29</span></div>
   </div>
 </div>
 <script>
@@ -7266,7 +7323,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.24</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.29</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7570,7 +7627,39 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.24 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.29 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Pilihan Input Nama / Manual kembali ke kartu besar</b> &mdash; dua kartu pilihan penuh dengan ikon, keterangan (&ldquo;Cari dari riwayat kirim&rdquo; / &ldquo;Isi tujuan sendiri&rdquo;), dan bulatan centang, sama di PC dan HP.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.28</div>
+          <ul>
+            <li><b>Ekspedisi terpilih selalu terlihat (HP)</b> &mdash; di langkah Kirim, nama ekspedisi dan ongkir yang dipilih tampil di atas tombol &ldquo;Lihat review&rdquo;, mis. &ldquo;✓ Sentral Cargo · Rp40.000&rdquo;. Ketuk untuk kembali ke kartunya.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.27</div>
+          <ul>
+            <li><b>Pilihan Cari nama / Cari kota diingat</b> &mdash; pilihan terakhir tersimpan di perangkat ini, jadi nota berikutnya langsung memakai cara cari yang sama.</li>
+            <li><b>Perbaikan mode gelap</b> &mdash; tombol Cek pembaruan, Cari nama/Cari kota, Ubah, kode produk (P01, P02, …), label &ldquo;Belum di Master Rincian&rdquo;, dan tombol Tersembunyi kini terbaca jelas di mode gelap.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.26</div>
+          <ul>
+            <li><b>Pilih Ekspedisi di web memakai tampilan yang sama dengan HP</b> &mdash; sakelar Input nama / Manual, tombol Cari nama / Cari kota, satu kolom pencarian, kotak tujuan ringkas dengan tombol Ubah.</li>
+            <li><b>Cari kota &rarr; nama kota otomatis masuk ke Salin &amp; Kirim</b> &mdash; bila tujuan dipilih lewat Cari kota, saat membuka Salin &amp; Kirim nama kota/kecamatan langsung ditambahkan ke Nama Customer, mis. &ldquo;TOKO BERKAH (GARUT KOTA)&rdquo;. Bila nama sudah punya (KOTA) di belakangnya, tidak diubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.25</div>
+          <ul>
+            <li><b>Langkah Kirim di HP lebih rapi</b> &mdash; pilihan Input nama / Manual jadi sakelar ringkas; ada tombol <b>Cari nama</b> / <b>Cari kota</b> dengan satu kolom pencarian; petunjuk panjang diganti keterangan &ldquo;Ekspedisi rekomendasi muncul di sini&rdquo;; baris ongkir manual &amp; kelebihan bayar dibuat lebih tipis.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.24</div>
           <ul>
             <li><b>Pilihan ekspedisi lebih rapi</b> &mdash; nama ekspedisi dan total ongkir selalu sebaris, rincian tarif di bawahnya, dan label (Termurah, sering dipakai, Belum di Master) pindah ke baris sendiri. Di HP, kotak tujuan jadi ringkas (alamat + berat pesanan) dengan satu tombol &ldquo;Ubah&rdquo; untuk ganti kecamatan/kota.</li>
           </ul>
@@ -13060,7 +13149,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   }
   async function pilihKota(w){
     const my = ++EP.seq;
-    EP.kotaManual = true;
+    EP.kotaManual = true; EP.kotaPilihNama = String(w.nama || "");
     EP.tujuan = { kab: w.kode, kabNama: w.nama, kota: "", sumber: "manual" };
     EP.loading = "Memuat tarif…"; EP.err = "";
     inst.forEach(i=>{ i.showKota = false; if(i.kotaInput) i.kotaInput.value = ""; });
@@ -13253,6 +13342,18 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         // (popup mereset penanda itu saat dibuka; tanpa ini customer lama bisa terdaftar ulang sebagai customer baru).
         const dipilih = !!EP.dipilihNama && EP.dipilihNama === EP.nama;
         const r = asli.apply(this, arguments);
+        // v2.94.26 -- tujuan dipilih lewat "Cari kota": nama kota/kecamatan otomatis ditambahkan ke Nama Customer, mis. "TOKO BERKAH (GARUT KOTA)".
+        // Bila nama sudah punya (KOTA) di belakangnya, dibiarkan apa adanya.
+        try{
+          if(EP.kotaManual && EP.kotaPilihNama){
+            const label = "(" + EP.kotaPilihNama.toUpperCase().trim() + ")";
+            const cur = String(ktDesc.get.call(kt) || "").trim();
+            if(!/\([^()]*\)\s*$/.test(cur)){
+              ktDesc.set.call(kt, cur ? cur + " " + label : label);
+              if(!cur) setTimeout(()=>{ try{ kt.setSelectionRange(0, 0); }catch(e){} }, 60);
+            }
+          }
+        }catch(e){}
         try{
           if(kt.value.trim()){
             kt.dispatchEvent(new Event("input", { bubbles: true })); // jalankan semua pengecekan seperti saat diketik
@@ -13433,7 +13534,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       <button type="button" class="ep-tab" data-mode="manual" role="tab"><span class="ep-tab-ic" aria-hidden="true">✍️</span><span class="ep-tab-tx"><span class="ep-tab-tt">Manual</span><span class="ep-tab-cp">Isi tujuan sendiri</span></span><span class="ep-tab-rd" aria-hidden="true">✓</span></button>
     </div>
     <div class="ep-body" hidden>
-      <div class="ep-field">
+      <div class="ep-cari" role="tablist" aria-label="Cara cari tujuan">
+        <button type="button" class="ep-cari-btn on" data-cari="nama" role="tab" aria-selected="true">Cari nama</button>
+        <button type="button" class="ep-cari-btn" data-cari="kota" role="tab" aria-selected="false">Cari kota</button>
+      </div>
+      <div class="ep-field ep-field-nama">
         <label>Nama customer</label>
         <input type="text" class="ep-input ep-nama" placeholder="Ketik nama customer, mis. TOKO BERKAH (MADIUN)" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <div class="ep-suggest ep-nama-suggest" hidden></div>
@@ -13450,6 +13555,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       <div class="ep-hasil"></div>
     </div>`;
 
+  const EP_HP = { matches: true }; // v2.94.26 -- tampilan Cari nama/Cari kota dipakai di HP & PC (Referensi A web)
   function mount(sheet, host){
     if(!host) return;
     let parent, before, modeHost;
@@ -13480,7 +13586,17 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       kotaSug: root.querySelector(".ep-kota-suggest"),
       sumEl: root.querySelector(".ep-sum"),
       hasilEl: root.querySelector(".ep-hasil"),
+      cari: (function(){ try{ return localStorage.getItem("habit_ep_cari") === "kota" ? "kota" : "nama"; }catch(e){ return "nama"; } })(), cariBtns: [...root.querySelectorAll(".ep-cari-btn")], // v2.94.27 -- pilihan terakhir diingat per perangkat
     };
+    // v2.94.25 -- HP: placeholder singkat + tombol "Cari nama / Cari kota" (satu kolom yang berganti)
+    if(EP_HP.matches){ it.nameInput.placeholder = "Ketik nama customer"; it.kotaInput.placeholder = "Ketik kota atau kecamatan"; }
+    it.cariBtns.forEach(b=> b.addEventListener("click", ()=>{
+      it.cari = b.dataset.cari;
+      try{ localStorage.setItem("habit_ep_cari", it.cari); }catch(e){}
+      inst.forEach(o=>{ if(o !== it) o.cari = it.cari; });
+      render(it);
+      setTimeout(()=>{ try{ (it.cari === "kota" ? it.kotaInput : it.nameInput).focus(); }catch(e){} }, 30);
+    }));
     inst.push(it);
     wire(it);
     wireKec(it); // v2.93.12
@@ -13614,7 +13730,8 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     Promise.resolve(api.muat()).then(renderAll).catch(()=>{ terakhirMuat = 0; });
   }
   function renderKota(it){
-    const perlu = MODE[it.sheet] === "nama" && (it.showKota || (!EP.tujuan && !EP.loading)); // tanpa nama pun kolom cari kota tampil: cari kota/kecamatan langsung dapat rekomendasi ekspedisi
+    const cariKota = EP_HP.matches && it.cari === "kota"; // v2.94.25 -- HP: kolom kota tampil lewat tombol "Cari kota"
+    const perlu = MODE[it.sheet] === "nama" && (cariKota || it.showKota || (!EP.tujuan && !EP.loading && (!EP_HP.matches || EP.nama.trim().length >= 3))); // tanpa nama pun kolom cari kota tampil (PC): cari kota/kecamatan langsung dapat rekomendasi ekspedisi
     it.kotaWrap.hidden = !perlu;
     const buka = perlu && it.kotaList.length > 0;
     it.kotaSug.hidden = !buka;
@@ -13648,8 +13765,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       const pl = EP.pelanggan, ada = (EP.pakaiCustomer || []).length;
       tj = `<span>Kota tujuan belum ketemu dari nama ini.${pl && pl.kota ? ` Kota tercatat di riwayat: <b>${esc(pl.kota)}</b> (belum cocok dgn database wilayah).` : ""}${ada ? " Di bawah ini ekspedisi yang biasa dipakai customer ini; cari kota untuk melihat semua ekspedisi beserta total ongkirnya." : " Cari kota di bawah."}</span>`;
     }
-    else tj = `<span class="ep-hint">Ketik nama customer (tujuan diambil dari riwayat kirim, atau dari (KOTA) di belakang nama) — atau langsung cari kota / kecamatan tujuan di bawah untuk melihat ekspedisi rekomendasi.</span>`;
-    it.tujuanEl.className = "ep-tujuan" + (EP.tujuan && !EP.err && !EP.loading ? " ok" : "") + (EP.err ? " bad" : "");
+    else tj = `<span class="ep-hint ep-hint-pc">Ketik nama customer (tujuan diambil dari riwayat kirim, atau dari (KOTA) di belakang nama) — atau langsung cari kota / kecamatan tujuan di bawah untuk melihat ekspedisi rekomendasi.</span><span class="ep-kosong"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17.5" r="1.8" stroke="currentColor" stroke-width="1.6"/></svg>Ekspedisi rekomendasi muncul di sini</span>`;
+    const kosong = !EP.loading && !EP.err && !EP.tujuan && EP.nama.trim().length < 3;
+    it.root.classList.toggle("ep-cari-kota", it.cari === "kota");
+    (it.cariBtns || []).forEach(b=>{ const on = b.dataset.cari === it.cari; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    it.tujuanEl.className = "ep-tujuan" + (EP.tujuan && !EP.err && !EP.loading ? " ok" : "") + (EP.err ? " bad" : "") + (kosong ? " kosong" : "");
     it.tujuanEl.innerHTML = tj;
     renderKota(it);
     renderSug(it);
@@ -13714,6 +13834,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     return h;
   }
   function renderHasil(it){
+    try{ updPilih(it.sheet); }catch(e){}
     if(MODE[it.sheet] !== "nama") return;
     const pfx = pfxOf(it.sheet);
     const sel = document.getElementById(pfx + "-ekspedisi");
@@ -13797,7 +13918,25 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     setNama("", null); // kosongkan nama (kolom Input Nama + #kt-customer-name) & hasil rekomendasi
     renderAll();
   };
+  /* v2.94.28 -- HP: ringkasan ekspedisi terpilih menempel di atas tombol "Lihat review" (ketuk = gulir ke kartunya) */
+  function updPilih(sheet){
+    const el = document.getElementById("ws-pilih-" + sheet); if(!el) return;
+    const pfx = pfxOf(sheet), sel = document.getElementById(pfx + "-ekspedisi");
+    const ongkir = ((document.getElementById(pfx + "-ongkir") || {}).textContent || "").trim();
+    const ada = !!(sel && sel.value && ongkir && ongkir !== "–" && ongkir !== "-");
+    el.hidden = !ada;
+    if(ada) el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.3l2.7 2.7L16 9.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ws-pilih-nama">' + esc(sel.value) + '</span><b>' + esc(ongkir) + '</b>';
+    if(!el.dataset.ok){
+      el.dataset.ok = "1";
+      el.addEventListener("click", ()=>{
+        const host = el.closest(".wiz-step") || document;
+        const t = host.querySelector(".ep-card.on") || host.querySelector(".ep") || host;
+        try{ t.scrollIntoView({ behavior: "smooth", block: "center" }); }catch(e){ t.scrollIntoView(); }
+      });
+    }
+  }
   window.__ekspPickRefresh = function(sheet){
+    try{ updPilih(sheet); }catch(e){}
     inst = inst.filter(i=> i.root.isConnected);
     inst.forEach(i=>{ if(i.sheet === sheet && MODE[sheet] === "nama") renderHasil(i); });
   };
@@ -16244,6 +16383,7 @@ if ("serviceWorker" in navigator) {
           </div>` : ``}
         </div>
         <div class="wiz-cta-bar">
+          <button type="button" class="ws-pilih" id="ws-pilih-${sheet}" hidden aria-label="Lihat ekspedisi terpilih"></button>
           <button class="wiz-btn-primary" id="ws-next-${sheet}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#fff" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
             Lihat review & ringkasan pesanan
@@ -16310,6 +16450,7 @@ if ("serviceWorker" in navigator) {
           </div>
         </div>` : ``}
         <div class="wiz-cta-bar">
+          <button type="button" class="ws-pilih" id="ws-pilih-${sheet}" hidden aria-label="Lihat ekspedisi terpilih"></button>
           <button class="wiz-btn-primary" id="ws-next-${sheet}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="#fff" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
             Lihat review & ringkasan pesanan
