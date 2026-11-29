@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v457";
+const CACHE_VERSION = "v458";
+/* v458 -- (app v2.94.2) Login: muat ulang setelah masuk/keluar tanpa dialog peringatan browser. Hanya index.html. */
 /* v457 -- (app v2.94.1) Login otomatis masuk saat 6 digit terisi + dukungan PIN darurat (butuh Worker Rincian v512). Hanya index.html. */
 /* v456 -- (app v2.94.0) Halaman login ID Telegram + kode (token 5 jam, 1 perangkat); Mini App masuk otomatis. Hanya index.html (butuh Worker Rincian v511). Rute /auth/* adalah POST lintas domain sehingga tidak pernah disentuh service worker ini. */
 /* v455 -- (app v2.93.32) Tombol Cek Baraka / Cek Retail di Chat Bot PH mengikuti toggle "Tampilkan di form pesanan" (butuh Logistik v1.10.6). Hanya index.html. */

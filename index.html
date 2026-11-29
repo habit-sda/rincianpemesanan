@@ -4932,13 +4932,17 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     });
   };
   function tampil(pesan){ root.classList.add("login-pending"); gate.hidden=false; elId.value=ls(K_ID); if(pesan) status(pesan,"err"); }
-  function keluar(reload){ ls(K_TOK,null); ls(K_EXP,null); if(reload) location.reload(); }
+  /* Muat ulang TANPA dialog peringatan browser ("Muat ulang situs?") -- pendengar ini terpasang lebih dulu dari pendengar draft isian di app, jadi bisa memotongnya. */
+  var __reloading=false;
+  window.addEventListener("beforeunload",function(e){ if(__reloading) e.stopImmediatePropagation(); },true);
+  function muatUlang(){ __reloading=true; location.reload(); }
+  function keluar(reload){ ls(K_TOK,null); ls(K_EXP,null); if(reload) muatUlang(); }
   window.__habitLogout=function(){ keluar(true); };
   window.__habitSessionValid=valid;
   function loginMini(){
     elForm.hidden=true; elSub.textContent="Masuk otomatis dari Telegram…"; status("");
     post("/auth/mini",{initData:initData}).then(function(d){
-      if(d&&d.ok){ simpan(d); location.reload(); return; }
+      if(d&&d.ok){ simpan(d); muatUlang(); return; }
       elForm.hidden=false; elSub.textContent="Masukkan ID Telegram, minta kode, lalu isi kode dari bot.";
       status((d&&d.error)||"Masuk otomatis gagal. Masuk manual dengan kode.","err");
     }).catch(function(){ elForm.hidden=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
@@ -4958,7 +4962,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     if(!id){ status("Isi ID Telegram dulu.","err"); return; } if(kode.length<6){ status("Isi kode dari Telegram.","err"); return; }
     elGo.disabled=true; status("Memeriksa…");
     post("/auth/verifikasi",{id:id,kode:kode}).then(function(d){
-      if(d&&d.ok){ simpan(d); status("Berhasil masuk…","ok"); location.reload(); }
+      if(d&&d.ok){ simpan(d); status("Berhasil masuk…","ok"); muatUlang(); }
       else{ status((d&&d.error)||"Kode salah.","err"); elGo.disabled=false; elKode.value=""; elKode.focus(); }
     }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
   }
@@ -6941,7 +6945,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.1</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.2</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7240,7 +7244,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.1 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.2 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Login langsung masuk</b> &mdash; setelah kode benar, halaman langsung dibuka tanpa dialog &ldquo;Muat ulang situs?&rdquo; dari browser (sebelumnya muncul bila ada isian yang belum dikirim).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.1</div>
           <ul>
             <li><b>Login lebih cepat</b> &mdash; kode diperiksa otomatis tanpa menekan tombol Masuk.</li>
           </ul>
