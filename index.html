@@ -4874,7 +4874,6 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 #login-gate input{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line,#dfe4ea);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card,#fff);color:var(--ink,#1c2430)}
 #login-gate input:focus{outline:2px solid var(--primary-green,#1a73e8);outline-offset:0}
 #login-gate button{width:100%;height:46px;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
-#login-gate .lg-btn-send{background:transparent;border:1px solid var(--primary-green,#1a73e8);color:var(--primary-green,#1a73e8)}
 #login-gate .lg-btn-go{background:var(--primary-green,#1a73e8);color:#fff}
 #login-gate button:disabled{opacity:.55;cursor:default}
 #login-gate .lg-status{min-height:18px;font-size:12.5px;margin-top:12px;color:var(--ink-soft,#5d6b7b)}
@@ -4884,13 +4883,12 @@ html.login-pending body > *:not(#login-gate){display:none !important}
 <div id="login-gate" hidden>
   <div class="lg-card" role="dialog" aria-label="Masuk">
     <h1>Masuk</h1>
-    <p class="lg-sub" id="lg-sub">Masukkan ID Telegram, minta kode, lalu isi kode dari bot.</p>
+    <p class="lg-sub" id="lg-sub">Masukkan ID Telegram dan PIN.</p>
     <div id="lg-form">
       <label for="lg-id">ID Telegram</label>
       <input id="lg-id" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 216663781">
-      <button type="button" id="lg-send" class="lg-btn-send">Minta Kode</button>
-      <label for="lg-kode">Kode Telegram</label>
-      <input id="lg-kode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Kode">
+      <label for="lg-kode">PIN</label>
+      <input id="lg-kode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
@@ -4912,7 +4910,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   }
   function valid(){ return !!ls(K_TOK) && Number(ls(K_EXP))>Date.now(); }
   var root=document.documentElement, gate=document.getElementById("login-gate");
-  var elId=document.getElementById("lg-id"), elKode=document.getElementById("lg-kode"), elSend=document.getElementById("lg-send"), elGo=document.getElementById("lg-go"), elSt=document.getElementById("lg-status"), elForm=document.getElementById("lg-form"), elSub=document.getElementById("lg-sub");
+  var elId=document.getElementById("lg-id"), elKode=document.getElementById("lg-kode"), elGo=document.getElementById("lg-go"), elSt=document.getElementById("lg-status"), elForm=document.getElementById("lg-form"), elSub=document.getElementById("lg-sub");
   var tg=window.Telegram&&window.Telegram.WebApp, initData=(tg&&tg.initData)||"";
   function status(t,c){ elSt.textContent=t||""; elSt.className="lg-status"+(c?" "+c:""); }
   function post(path,body){
@@ -4943,34 +4941,24 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     elForm.hidden=true; elSub.textContent="Masuk otomatis dari Telegram…"; status("");
     post("/auth/mini",{initData:initData}).then(function(d){
       if(d&&d.ok){ simpan(d); muatUlang(); return; }
-      elForm.hidden=false; elSub.textContent="Masukkan ID Telegram, minta kode, lalu isi kode dari bot.";
-      status((d&&d.error)||"Masuk otomatis gagal. Masuk manual dengan kode.","err");
+      elForm.hidden=false; elSub.textContent="Masukkan ID Telegram dan PIN.";
+      status((d&&d.error)||"Masuk otomatis gagal. Masuk dengan ID dan PIN.","err");
     }).catch(function(){ elForm.hidden=false; status("Server tidak bisa dihubungi. Coba lagi.","err"); });
   }
-  var cd=null;
-  function cooldown(n){ clearInterval(cd); elSend.disabled=true; function tick(){ if(n<=0){ clearInterval(cd); elSend.disabled=false; elSend.textContent="Minta Kode"; } else { elSend.textContent="Minta Kode ("+n+")"; n--; } } tick(); cd=setInterval(tick,1000); }
-  elSend.addEventListener("click",function(){
-    var id=elId.value.replace(/\D/g,""); if(!id){ status("Isi ID Telegram dulu.","err"); return; }
-    elSend.disabled=true; status("Mengirim kode ke Telegram…");
-    post("/auth/minta-kode",{id:id}).then(function(d){
-      if(d&&d.ok){ ls(K_ID,id); status("Kode dikirim. Cek chat bot di Telegram lalu isi kode di bawah.","ok"); elKode.focus(); cooldown(45); }
-      else{ status((d&&d.error)||"Gagal meminta kode.","err"); elSend.disabled=false; }
-    }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elSend.disabled=false; });
-  });
   function masuk(){
     var id=elId.value.replace(/\D/g,""), kode=elKode.value.replace(/\D/g,"");
-    if(!id){ status("Isi ID Telegram dulu.","err"); return; } if(kode.length<6){ status("Isi kode dari Telegram.","err"); return; }
+    if(!id){ status("Isi ID Telegram dulu.","err"); return; } if(kode.length<6){ status("Isi PIN.","err"); return; }
     elGo.disabled=true; status("Memeriksa…");
     post("/auth/verifikasi",{id:id,kode:kode}).then(function(d){
       if(d&&d.ok){ simpan(d); status("Berhasil masuk…","ok"); muatUlang(); }
-      else{ status((d&&d.error)||"Kode salah.","err"); elGo.disabled=false; elKode.value=""; elKode.focus(); }
+      else{ status((d&&d.error)||"ID atau PIN salah.","err"); elGo.disabled=false; elKode.value=""; elKode.focus(); }
     }).catch(function(){ status("Server tidak bisa dihubungi. Coba lagi.","err"); elGo.disabled=false; });
   }
   elGo.addEventListener("click",masuk);
   elKode.addEventListener("keydown",function(e){ if(e.key==="Enter") masuk(); });
   /* Periksa otomatis saat isian lengkap. */
   elKode.addEventListener("input",function(){ var v=elKode.value.replace(/\D/g,"").slice(0,6); if(v!==elKode.value) elKode.value=v; if(v.length===6&&!elGo.disabled) masuk(); });
-  elId.addEventListener("keydown",function(e){ if(e.key==="Enter") elSend.click(); });
+  elId.addEventListener("keydown",function(e){ if(e.key==="Enter") elKode.focus(); });
   deviceId();
   if(valid()){
     setTimeout(function(){ keluar(true); }, Math.max(1000, Number(ls(K_EXP))-Date.now()));
@@ -6945,7 +6933,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.2</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.94.3</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7244,7 +7232,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.2 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.3 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Login memakai PIN pribadi</b> &mdash; cukup ID Telegram + PIN. Kode via Telegram dihapus. Atur PIN sendiri lewat chat pribadi dengan bot (perintah <code>pin</code> diikuti angka). Butuh Worker Rincian v516.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.2</div>
           <ul>
             <li><b>Login langsung masuk</b> &mdash; setelah kode benar, halaman langsung dibuka tanpa dialog &ldquo;Muat ulang situs?&rdquo; dari browser (sebelumnya muncul bila ada isian yang belum dikirim).</li>
           </ul>
