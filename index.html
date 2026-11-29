@@ -6825,7 +6825,7 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.31</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.32</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7124,7 +7124,13 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.31 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.93.32 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Cek Baraka &amp; Cek Retail di Chat Bot PH mengikuti pengaturan &ldquo;Tampilkan di form pesanan&rdquo;</b> &mdash; bila dimatikan di Logistik (Pengaturan &gt; Cek tarif), tombolnya tidak muncul di chat. Butuh Worker Logistik v1.10.6. Hanya index.html.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.31</div>
           <ul>
             <li><b>Tombol Cek Baraka &amp; Cek Retail di Chat Bot PH ikut hilang bila fiturnya dimatikan</b> &mdash; status fitur diambil dari Logistik setiap chat dibuka. Selama status belum diketahui, kedua tombol disembunyikan. Butuh Worker Logistik v1.10.5. Hanya index.html.</li>
           </ul>
@@ -23435,8 +23441,8 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     <div class="fab-chips" id="fab-chat-chips" role="group" aria-label="Pintasan perintah">
       <button type="button" data-kirim="/menu">📋 Menu</button>
       <button type="button" data-kirim="🔎 Cari customer / kota">🔎 Cari</button>
-      <button type="button" data-kirim="🔎 Cek Baraka" data-fitur="baBot" hidden>🔎 Cek Baraka</button>
-      <button type="button" data-kirim="🛍️ Cek Retail" data-fitur="ongkirBot" hidden>🛍️ Cek Retail</button>
+      <button type="button" data-kirim="🔎 Cek Baraka" data-fitur="baForm" hidden>🔎 Cek Baraka</button>
+      <button type="button" data-kirim="🛍️ Cek Retail" data-fitur="ongkirForm" hidden>🛍️ Cek Retail</button>
       <button type="button" data-kirim="/ekspedisi">🚚 Ekspedisi</button>
       <button type="button" data-kirim="/bantuan">❓ Bantuan</button>
     </div>
