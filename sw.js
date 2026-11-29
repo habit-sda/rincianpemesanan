@@ -4,9 +4,18 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v444";
-/* v444 -- (app v2.93.21) Chat Bot Min Ha di tombol Bantuan mengambang bisa menerima GAMBAR (tombol klip, pratinjau, keterangan opsional). Butuh Worker Rincian v506. Hanya index.html. */
-/* v443 -- (app v2.93.20) Warna latar chat baru "Merah Kuning" untuk Chat Bot PH & Min Ha. Hanya index.html.  */
+const CACHE_VERSION = "v447";
+/* v447 -- (app v2.93.24) Kartu sapaan bermaskot di Chat Bot Min Ha & PH saat chat kosong. Hanya index.html. */
+/* v446 -- (app v2.93.23) Latar chat "Min Ha" (merah/emas/krem) + tombol kirim gambar gaya chat profesional (klip bulat, tombol kirim ikon, tempel & seret gambar). Hanya index.html. */
+/* v445 -- (app v2.93.22) PERBAIKAN PEMBARUAN: dialog "versi baru" tidak lagi muncul terus-menerus & "Cek Pembaruan" benar-benar memuat versi terbaru.
+   Penyebab yang ditutup di sw.js: (1) halaman HTML (index.html / "./" / navigasi) dulu dilayani CACHE-DULU (stale-while-revalidate), jadi setelah
+   "Perbarui Sekarang" + reload yang tampil masih index.html LAMA (versi baru baru muncul di reload berikutnya) -> app mengira masih ada update -> dialog
+   muncul lagi. Sekarang HTML = JARINGAN-DULU (revalidasi ke server, lewati cache HTTP), cache hanya cadangan saat offline. (2) caches.match() dulu mencari di
+   SEMUA cache, termasuk cache versi baru yang belum aktif -> halaman lama bisa kecampur berkas baru. Sekarang hanya membaca CACHE_NAME sendiri.
+   (3) index.html wajib berhasil diunduh saat install (sebelumnya kegagalan diabaikan -> worker baru bisa aktif dengan cache kosong). (4) penyimpanan cache di
+   latar belakang kini dijaga event.waitUntil. (5) balasan pesan GET_VERSION utk diagnosa. Sisi index.html: footer = Riwayat Update teratas, tombol update
+   memuat ulang sungguhan. Versi ini DIPAKSA aktif (lihat FORCE_ACTIVATE_VERSIONS) supaya HP yang masih terjebak dialog lama langsung keluar dari siklusnya.
+   Tidak butuh Worker baru. */
 /* v442 -- (app v2.93.19) Tombol Bantuan mengambang: Chat Bot Min Ha (@Rp_habit_bot) di dalam app dengan pengaturan sama seperti Chat Bot PH (warna, tulisan, hapus pesan, notifikasi), urutan pilihan bisa digeser (Master Data > Tampilan), ikon tiap pilihan bisa diganti lewat link gambar. Butuh Worker Rincian v504 (rute /minha/chat/*). Hanya index.html.  */
 /* v441 -- (app v2.93.18) Tombol Bantuan mengambang: 7 pilihan warna latar Chat Bot PH (Master Data > Tampilan), ikon tombol bisa diganti link gambar, judul & keterangan tiap pilihan bisa diubah, tampilan lebih ramah & mudah dibaca (huruf/area ketuk lebih besar, pratinjau). Tidak butuh perubahan Worker. Hanya index.html. */
 /* v440 -- (app v2.93.17) Tombol Bantuan mengambang: notif angka juga di tombol pilihan, panel Bantuan WhatsApp, opsi tampil di HP (sisi & tinggi), tombol Hapus pesan Chat Bot PH. Butuh Worker Rincian v501 & Logistik v1.7.7. Hanya index.html. */
@@ -932,7 +941,7 @@ const CACHE_NAME = "habit-" + CACHE_VERSION;
    Beranda jadi SAMA SEKALI tidak bisa dipakai selama bug ini aktif,
    termasuk kemungkinan menutupi popup "Perbarui Sekarang" itu sendiri
    -- menunggu user klik update normal tidak bisa diandalkan di sini. ---- */
-const FORCE_ACTIVATE_VERSIONS = new Set(["v310"]);
+const FORCE_ACTIVATE_VERSIONS = new Set(["v310", "v445"]); // v445: perbaikan siklus dialog update -- lihat catatan v445
 // File same-origin yang wajib ada supaya app bisa dibuka offline.
 const CORE_ASSETS = [
   "./",
@@ -953,43 +962,39 @@ const CORE_ASSETS = [
 /* ---------- INSTALL: simpan app-shell ke cache ---------- */
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // addAll akan gagal total kalau salah satu URL 404 —
-      // jadi kita tambahkan satu per satu dan abaikan yang gagal,
-      // supaya instalasi tidak batal hanya karena 1 file hilang.
-      // PENTING: cache.add(url) biasa TUNDUK ke HTTP cache browser, jadi
-      // bisa diam-diam menyimpan versi LAMA index.html/asset lain ke cache
-      // baru walau nama cache-nya (CACHE_NAME) sudah berubah — inilah
-      // penyebab "klik Perbarui Sekarang tapi tetap versi lama setelah
-      // reload". Fix: pakai Request dengan {cache:"reload"} supaya fetch
-      // ini SELALU ambil langsung dari server, bukan dari HTTP cache.
-      return Promise.all(
-        CORE_ASSETS.map((url) =>
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // cache.add(url) biasa TUNDUK ke HTTP cache browser, jadi bisa diam-diam menyimpan versi LAMA ke cache baru walau
+      // CACHE_NAME sudah berubah. Pakai Request {cache:"reload"} supaya SELALU ambil langsung dari server.
+      // index.html WAJIB berhasil (kalau gagal, install dibatalkan & dicoba lagi di pengecekan berikutnya -- lebih baik
+      // tetap di worker lama daripada mengaktifkan worker baru yang cache-nya kosong).
+      await cache.add(new Request("./index.html", { cache: "reload" }));
+      // sisanya "best effort": 1 file hilang tidak boleh membatalkan instalasi.
+      await Promise.all(
+        CORE_ASSETS.filter((url) => url !== "./index.html").map((url) =>
           cache.add(new Request(url, { cache: "reload" })).catch((err) => {
             console.log("SW: gagal cache", url, err);
           })
         )
       );
     }).then(() => {
-      // Lihat catatan FORCE_ACTIVATE_VERSIONS di atas — cuma versi yang
-      // sengaja didaftarkan di situ yang langsung skipWaiting sendiri.
+      // Hanya versi yang didaftarkan di FORCE_ACTIVATE_VERSIONS yang langsung skipWaiting sendiri.
       if (FORCE_ACTIVATE_VERSIONS.has(CACHE_VERSION)) self.skipWaiting();
     })
   );
-  // Untuk versi SELAIN yang ada di FORCE_ACTIVATE_VERSIONS: TIDAK panggil
-  // self.skipWaiting() di sini — worker baru akan diam menunggu ("waiting")
-  // sampai halaman mengirim pesan SKIP_WAITING (dipicu saat user klik
-  // tombol "Perbarui Sekarang" di popup notifikasi). Ini yang bikin update
-  // tidak lagi otomatis langsung reload, tapi menunggu persetujuan user dulu.
+  // Selain itu: worker baru MENUNGGU ("waiting") sampai halaman mengirim SKIP_WAITING (klik "Perbarui Sekarang").
 });
-/* ---------- MESSAGE: terima sinyal "SKIP_WAITING" dari halaman ----------
-   Ini SEKARANG SATU-SATUNYA jalur yang membuat worker baru aktif —
-   dikirim index.html begitu user klik "Perbarui Sekarang" di popup. */
+
+/* ---------- MESSAGE ---------- */
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
+  const d = event.data;
+  if (!d) return;
+  if (d.type === "SKIP_WAITING") {
     self.skipWaiting();
+  } else if (d.type === "GET_VERSION" && event.source && event.source.postMessage) {
+    event.source.postMessage({ type: "VERSION", version: CACHE_VERSION });
   }
 });
+
 /* ---------- ACTIVATE: bersihkan cache versi lama ---------- */
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -1001,46 +1006,72 @@ self.addEventListener("activate", (event) => {
             .map((key) => caches.delete(key))
         )
       )
-      // clients.claim() digabung ke rantai waitUntil yang sama (bukan
-      // dipanggil terpisah di luar) supaya activate dijamin benar-benar
-      // selesai — termasuk claim-nya — sebelum browser boleh mematikan SW.
+      // clients.claim() digabung ke rantai waitUntil yang sama supaya activate dijamin selesai (termasuk claim-nya).
       .then(() => self.clients.claim())
   );
 });
-/* ---------- FETCH: cache-first untuk same-origin, ---------- 
-   fallback ke network. Untuk request lintas domain (font, cdnjs,
-   dll) biarkan lewat langsung ke network — tidak dipaksa cache,
-   supaya tidak ada masalah CORS/opaque response. */
+
+/* ---------- FETCH ----------
+   - Halaman (HTML / navigasi): JARINGAN-DULU. Selalu minta ke server (melewati cache HTTP) supaya setelah update yang
+     tampil adalah versi terbaru; cache hanya cadangan saat offline / server tak terjangkau.
+   - Berkas lain satu domain (ikon, gambar, manifest): cache-dulu + perbarui di belakang layar.
+   - Lintas domain (font, cdnjs, Worker API): dibiarkan langsung ke jaringan. */
+function adalahDokumen(req, url) {
+  return req.mode === "navigate" || req.destination === "document" || url.pathname.endsWith("/") || /\.html?$/i.test(url.pathname);
+}
+
+async function dokumenJaringanDulu(event) {
+  const req = event.request;
+  const cache = await caches.open(CACHE_NAME);
+  const cadangan = () =>
+    cache.match(req, { ignoreSearch: true })
+      .then((r) => r || cache.match("./index.html"))
+      .then((r) => r || cache.match("./"));
+  try {
+    let res;
+    try {
+      // no-cache = tanya server dulu (If-None-Match), jangan percaya cache HTTP. Request(req, init) mempertahankan redirect "manual"
+      // milik navigasi, jadi aman dikembalikan ke browser.
+      res = await fetch(new Request(req, { cache: "no-cache" }));
+    } catch (e) {
+      res = await fetch(req);
+    }
+    if (res && res.status === 200 && res.type === "basic") {
+      const salinan = res.clone();
+      event.waitUntil(cache.put(req, salinan).catch(() => {}));
+    }
+    if (res && (res.ok || res.type === "opaqueredirect")) return res;
+    const lama = await cadangan();   // server error (5xx/404) -> lebih baik halaman lama daripada halaman galat
+    return lama || res;
+  } catch (e) {
+    const lama = await cadangan();
+    return lama || new Response("Sedang offline dan halaman belum tersimpan. Sambungkan internet lalu muat ulang.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+}
+
+async function berkasCacheDulu(event) {
+  const req = event.request;
+  const cache = await caches.open(CACHE_NAME);   // HANYA cache versi ini (tidak bercampur dengan versi lain)
+  const cached = await cache.match(req);
+  const jaringan = fetch(req)
+    .then((res) => {
+      if (res && res.status === 200 && res.type === "basic") cache.put(req, res.clone());
+      return res;
+    })
+    .catch(() => null);
+  if (cached) {
+    event.waitUntil(jaringan);   // perbarui di belakang layar, dijaga supaya tidak terpotong
+    return cached;
+  }
+  return (await jaringan) || new Response("", { status: 503, statusText: "Offline" });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  // hanya tangani GET
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const isSameOrigin = url.origin === self.location.origin;
-  if (!isSameOrigin) {
-    // biarkan browser yang urus (font Google, cdnjs html2canvas, dst)
-    return;
-  }
-  // Request khusus pengecekan update (dari getUpdateInfo() di index.html)
-  // sengaja DILEWATKAN dari cache sama sekali, supaya selalu ambil versi
-  // TERBARU dari jaringan — bukan versi lama yang kebetulan sudah tercache.
-  if (url.searchParams.has("_swbypass")) {
-    return;
-  }
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          // simpan salinan terbaru ke cache (stale-while-revalidate ringan)
-          if (res && res.status === 200) {
-            const resClone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
-          }
-          return res;
-        })
-        .catch(() => cached); // offline & tidak ada di cache -> gagal senyap
-      // tampilkan versi cache dulu kalau ada (cepat), sambil update di belakang layar
-      return cached || networkFetch;
-    })
-  );
+  if (url.origin !== self.location.origin) return;            // lintas domain: biarkan browser
+  if (url.searchParams.has("_swbypass")) return;              // pengecekan versi dari index.html: selalu langsung ke jaringan
+  if (req.headers.has("range")) return;                       // audio/video berbagian: jangan disentuh
+  event.respondWith(adalahDokumen(req, url) ? dokumenJaringanDulu(event) : berkasCacheDulu(event));
 });
