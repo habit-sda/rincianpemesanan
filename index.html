@@ -4943,7 +4943,13 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
   html body #md-cat-head{padding:24px 32px 6px}
   html body #md-panel .md-section{padding:0 32px 40px;max-width:980px}
   html body #md-panel .md-produk-editbar{top:90px}
+  /* v2.94.23 -- isi halaman Pengaturan di tengah (kolom kategori + isi, maks. ~1220px) */
+  html body #md-panel .md-panel-sheet{grid-template-columns:minmax(0,1fr) 236px minmax(0,980px) minmax(0,1fr)}
+  html body #md-nav{grid-column:2}
+  html body #md-cat-head{grid-column:3}
+  html body #md-panel .md-section{grid-column:3;max-width:none}
 }
+@media (min-width:1480px){ html body #md-nav{border-left:1px solid var(--line)} }
 html[data-theme="dark"] #md-panel{background:var(--paper,#0e1113)}
 </style>
 <style id="ftc-v29412">
@@ -5159,7 +5165,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.22</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.23</span></div>
   </div>
 </div>
 <script>
@@ -7229,7 +7235,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.22</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.23</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7533,7 +7539,13 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.22 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.23 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Halaman Pengaturan di PC rata tengah</b> &mdash; kolom kategori dan isi pengaturan kini berada di tengah layar, tidak lagi menempel ke kiri pada layar lebar.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.22</div>
           <ul>
             <li><b>Master Produk &amp; Master Nama Pelanggan di HP lebih ringkas</b> &mdash; tiap produk/pelanggan tampil satu baris (produk: kode, nama, harga, berat, satuan; pelanggan: nama &amp; CS). Ketuk untuk membuka: produk menampilkan isian berlabel, Gambar &amp; diskon, dan tombol urutan; pelanggan menampilkan nama lama serta tombol Edit/Sembunyikan. Tampilan PC tidak berubah.</li>
           </ul>
