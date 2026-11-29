@@ -656,6 +656,15 @@
   .ep-stat.min{background:#fff3c4;border-color:#e0b400;}
   .ep-stat.min span{color:#6b4e00;} .ep-stat.min b{color:#4a3500;}
   .ep-riw-info{font-size:12px;color:var(--ink-soft);}
+  /* v2.93.25 -- Cek Baraka (hanya tampil bila fitur Baraka web menyala di Logistik) */
+  .ep-bk{margin:12px 0 0;}
+  .ep-bk-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;padding:12px;border:1px dashed var(--primary-green);border-radius:12px;background:transparent;color:var(--primary-green);font-weight:800;font-size:14px;cursor:pointer;text-align:left;font-family:inherit;}
+  .ep-bk-go small{font-weight:500;font-size:11.5px;color:var(--ink-soft);}
+  .ep-bk-go:hover:not(:disabled){background:#eaf6ee;}
+  .ep-bk-go:disabled{opacity:.55;cursor:default;}
+  .ep-bk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;padding:12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);}
+  .ep-bk-row.err{border-color:#e0a800;background:#fff6e0;color:#5c3d00;}
+  .ep-bk-wait{padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--ink-soft);}
   html[data-theme="dark"] .ep-stat{background:rgba(255,255,255,.06);}
   html[data-theme="dark"] .ep-stat.min{background:rgba(224,180,0,.18);border-color:rgba(224,180,0,.5);}
   html[data-theme="dark"] .ep-stat.min span{color:#f3d36b;} html[data-theme="dark"] .ep-stat.min b{color:#ffe9a0;}
@@ -664,6 +673,8 @@
   html[data-theme="dark"] .ep-badge.cheap{background:rgba(224,180,0,.18);color:#f3d36b;}
   html[data-theme="dark"] .ep-badge.fav{background:rgba(240,100,130,.18);color:#ff9db1;}
   html[data-theme="dark"] .ep-note{background:rgba(224,168,0,.14);color:#f3d36b;}
+  html[data-theme="dark"] .ep-bk-go:hover:not(:disabled){background:rgba(0,132,95,.16);}
+  html[data-theme="dark"] .ep-bk-row.err{background:rgba(224,168,0,.14);color:#f3d36b;}
 
   /* ============ COMBOBOX (dropdown produk/ekspedisi dengan pencarian) ============
      Menggantikan tampilan <select> polos dengan kotak ketik + daftar saran
@@ -6812,7 +6823,7 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       <div id="berlaku" style="margin-top:6px;"></div>
     </div>
     <div style="margin-top:8px;opacity:.6;">
-      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.24</span>
+      <span id="md-secret-tap" style="cursor:default;">Habit</span> &nbsp;·&nbsp; versi <span id="app-current-version">2.93.25</span>
       <span class="footer-changelog-wrap footer-changelog-dup">&nbsp;·&nbsp; <button id="btn-changelog" class="changelog-link">Riwayat Update</button></span>
       <span class="footer-changelog-wrap">&nbsp;·&nbsp; <button type="button" id="btn-check-update" class="changelog-link">Cek Pembaruan</button></span>
       <span class="footer-changelog-wrap telegram-bot-ui">&nbsp;·&nbsp; <button type="button" id="home-link-tgid" class="changelog-link">ID Telegram Saya</button></span>
@@ -7111,7 +7122,13 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.93.24 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.93.25 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol &ldquo;Cek Baraka&rdquo; di menu Ekspedisi &gt; Input Nama</b> &mdash; di bawah daftar ekspedisi muncul tombol untuk mengecek tarif Baraka langsung dari web Baraka (berat pesanan dibulatkan ke atas, asal Sidoarjo). Hasilnya hanya untuk dilihat, tidak mengisi form. Tarif baru diambil saat tombol diketuk. <b>Tombol ini punya saklar sendiri di Logistik (Pengaturan &gt; Cek tarif Baraka &gt; Tampilkan di form pesanan), terpisah dari web dan bot; dimatikan = tombol hilang.</b> Butuh Worker Rincian v508 + Worker Logistik v1.9.1.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.93.24</div>
           <ul>
             <li><b>Sapaan baru di Chat Bot Min Ha &amp; Chat Bot PH</b> &mdash; saat chat masih kosong (pertama dipakai atau setelah hapus pesan) muncul kartu sapaan dengan maskot: &ldquo;Halo, saya Min Ha&rdquo; dan &ldquo;Halo, saya Pak Haji &mdash; PH&rdquo;, lengkap dengan petunjuk singkat. Hilang sendiri begitu ada pesan. Hanya index.html.</li>
           </ul>
@@ -12177,7 +12194,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
 (function(){
   "use strict";
   const kt = document.getElementById("kt-customer-name");
-  const EP = { nama:"", dipilihNama:"", tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", kecBuka:false };
+  const EP = { nama:"", dipilihNama:"", tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", bk:null, kecBuka:false };
   const MODE = { penjualan:"manual", custom:"manual" };
   const PICK = { penjualan:null, custom:null };
   let inst = [];
@@ -12203,6 +12220,63 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     else { d = await lg("/logistik/tarif", { kode }); EP.cache.set(kode, { t: Date.now(), d }); }
     if(my !== EP.seq) return;
     EP.tarif = d;
+  }
+  /* ---------- Cek Baraka (v2.93.25) ----------
+     Kartu hanya muncul bila Logistik melaporkan baraka=true (Jembatan terpasang DAN toggle web Baraka menyala).
+     Dimatikan di Pengaturan Logistik -> flag false -> kartu hilang. Tarif diambil HANYA saat tombol diketuk. */
+  function matikanBaraka(){
+    EP.cache.forEach(v=>{ if(v && v.d) v.d.baraka = false; });
+    if(EP.tarif) EP.tarif.baraka = false;
+    EP.bk = null;
+    renderAll();
+  }
+  async function cekBaraka(it){
+    const t = EP.tujuan;
+    if(!t || !EP.tarif || !EP.tarif.baraka) return;
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    if(!(kg >= 1)) return;
+    const kode = t.kec || t.kab, key = kode + "|" + kg;
+    EP.bk = { key, status: "loading" };
+    renderAll();
+    try{
+      const d = await lg("/logistik/tarif-web", { kode, kg });
+      if(!EP.bk || EP.bk.key !== key) return;
+      if(d.mati){ matikanBaraka(); return; }
+      EP.bk = { key, status: "ok", d };
+    }catch(e){
+      if(!EP.bk || EP.bk.key !== key) return;
+      EP.bk = { key, status: "err", msg: e.message || String(e) };
+    }
+    renderAll();
+  }
+  function blokBaraka(it){
+    if(!(EP.tarif && EP.tarif.baraka && EP.tujuan)) return "";
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
+    const bk = (EP.bk && EP.bk.key === key) ? EP.bk : null;
+    if(bk && bk.status === "loading") return `<div class="ep-bk"><div class="ep-bk-wait">Mengambil tarif Baraka…</div></div>`;
+    const tombol = kg >= 1
+      ? `<button type="button" class="ep-bk-go"><span>🔎 Cek Baraka</span><small>${bk ? "Cek ulang" : "Tarif langsung dari web Baraka"} · ${kgf(kg)} kg</small></button>`
+      : `<button type="button" class="ep-bk-go" disabled><span>🔎 Cek Baraka</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
+    if(!bk) return `<div class="ep-bk">${tombol}</div>`;
+    if(bk.status === "err") return `<div class="ep-bk"><div class="ep-bk-row err"><span class="ep-main"><span class="ep-name">Baraka</span><span class="ep-meta">${esc(bk.msg)}</span></span></div>${tombol}</div>`;
+    const d = bk.d || {};
+    const umur = (j)=> j.umur_jam == null ? "" : (j.umur_jam < 1 ? "baru saja" : j.umur_jam < 48 ? Math.round(j.umur_jam) + " jam lalu" : Math.round(j.umur_jam / 24) + " hari lalu");
+    const baris = (d.hasil || []).map(j=>{
+      const judul = `<span class="ep-name">Baraka${(d.hasil || []).length > 1 ? " · " + esc((j.titik || [])[0] || j.zona || "") : ""}</span>`; // v2.93.25 -- fokus kota: tanpa kode zona & daftar titik
+      const titik = "";
+      if(j.ok && j.harga != null){
+        const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
+        const info = est ? "Estimasi " + est : "";
+        return `<div class="ep-bk-row"><span class="ep-main">${judul}${titik}${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Data lama: ${esc(j.catatan || "Baraka sedang tidak dapat dihubungi")}</span>` : ""}</span><span class="ep-total">${rpf(j.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></div>`;
+      }
+      const pesan = j.kode === "dibekukan" ? "Pengambilan dari Baraka dihentikan sementara" + (j.alasan ? " (" + j.alasan + ")" : "") + ". Coba lagi nanti."
+        : j.kode === "batas" ? "Batas pengambilan per jam tercapai. Coba lagi nanti."
+        : j.kode === "tidak_ada" ? "Baraka tidak memberi tarif untuk rute ini" + (j.pesan ? " (" + j.pesan + ")" : "") + "."
+        : "Belum berhasil: " + (j.alasan || j.error || j.kode || "tidak diketahui");
+      return `<div class="ep-bk-row err"><span class="ep-main">${judul}${titik}<span class="ep-meta">${esc(pesan)}</span></span></div>`;
+    }).join("");
+    return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka (hanya cek, tidak mengisi form):</div>${baris}${tombol}</div>`;
   }
   async function cariTujuan(){
     const my = ++EP.seq;
@@ -12750,6 +12824,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(e.target.closest(".ep-ganti")){ it.showKota = !it.showKota; render(it); if(it.showKota) setTimeout(()=>{ try{ it.kotaInput.focus(); }catch(x){} }, 30); }
     });
     it.hasilEl.addEventListener("click", (e)=>{
+      if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
       const card = e.target.closest(".ep-card");
       if(!card) return;
       if(card.classList.contains("ep-riw")){ const r = (it.listRiw || [])[Number(card.dataset.r)]; if(r) pilihRiwayat(it, r); return; }
@@ -12960,6 +13035,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         const tanpa = (EP.tarif.tanpaTarif || []).slice(0, 4);
         if(tanpa.length) h += `<div class="ep-berat">Pernah dipakai, belum ada tarif: ${tanpa.map(p=> esc(p.ekspedisi) + " (" + p.n + "x)").join(", ")}</div>`;
       }
+      h += blokBaraka(it); // v2.93.25 -- hilang otomatis bila Baraka dimatikan di Logistik
     }
     it.hasilEl.innerHTML = h;
   }

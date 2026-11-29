@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v447";
+const CACHE_VERSION = "v448";
+/* v448 -- (app v2.93.25) Tombol "Cek Baraka" di menu Ekspedisi > Input Nama (ikut hilang bila Baraka dimatikan di Logistik). Hanya index.html. */
 /* v447 -- (app v2.93.24) Kartu sapaan bermaskot di Chat Bot Min Ha & PH saat chat kosong. Hanya index.html. */
 /* v446 -- (app v2.93.23) Latar chat "Min Ha" (merah/emas/krem) + tombol kirim gambar gaya chat profesional (klip bulat, tombol kirim ikon, tempel & seret gambar). Hanya index.html. */
 /* v445 -- (app v2.93.22) PERBAIKAN PEMBARUAN: dialog "versi baru" tidak lagi muncul terus-menerus & "Cek Pembaruan" benar-benar memuat versi terbaru.
