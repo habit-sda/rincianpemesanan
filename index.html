@@ -1582,6 +1582,8 @@
     .home-actionrow.rekap .home-actionrow-label{color:#0f6e56;}
     .home-actionrow.followup .home-actionrow-icon{background:#1976d2;}
     .home-actionrow.followup .home-actionrow-label{color:#1976d2;}
+    .home-actionrow.pengaturan .home-actionrow-icon{background:#4b5563;}
+    .home-actionrow.pengaturan .home-actionrow-label{color:#374151;}
     /* BARU -- "Rekap Pesanan" & "Follow Up" di "Aksi cepat" KHUSUS mobile
        (di desktop menu ini sudah ada di sidebar kiri, jadi tidak perlu
        dobel). !important supaya tetap tersembunyi di desktop walau toggle
@@ -4862,6 +4864,14 @@ html[data-theme="dark"] .wiz-reset-proxy:hover{
 }
 </style>
 <style id="ftc-v29412">
+/* v2.94.19 -- menu Pengaturan admin: di PC lewat menu samping, di HP lewat Aksi cepat */
+#home-link-pengaturan[hidden],#sb-pengaturan[hidden],#sb-md-label[hidden]{display:none!important}
+@media (min-width:901px){ #home-link-pengaturan{display:none!important} }
+.home-actionrow.pengaturan .home-actionrow-sub{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:500;margin-top:1px}
+.home-actionrow.pengaturan .home-actionrow-textwrap{display:flex;flex-direction:column}
+[data-theme="dark"] .home-actionrow.pengaturan .home-actionrow-label{color:#d1d5db}
+#sb-pengaturan.habit-admin-on,#sb-md-label.habit-admin-on{display:flex!important}
+#sb-md-label.habit-admin-on{display:block!important}
 /* v2.94.14 -- footer: logo (ketuk 3x = Master Data), kotak Versi & ID Telegram berdampingan, 2 tombol */
 .ftc{text-align:left;color:var(--ink);font-size:13px;line-height:1.35}
 .ftc [hidden]{display:none!important}
@@ -5066,7 +5076,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       <button type="button" id="lg-go" class="lg-btn-go">Masuk</button>
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
-    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.18</span></div>
+    <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.20</span></div>
   </div>
 </div>
 <script>
@@ -5092,7 +5102,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     body.deviceId=deviceId();
     return fetch(WORKER+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ d._status=r.status; return d; }); });
   }
-  function simpan(d){ ls(K_TOK,d.token); ls(K_EXP,String(d.exp)); if(d.id) ls(K_ID,String(d.id)); }
+  var K_ADM="habit_session_admin";
+  function simpan(d){ ls(K_TOK,d.token); ls(K_EXP,String(d.exp)); if(d.id) ls(K_ID,String(d.id)); ls(K_ADM, d.admin ? "1" : "0"); }
+  /* v2.94.19 -- status administrator (ID di TELEGRAM_ADMIN_CHAT_ID / LOGIN_ADMIN_IDS Worker). Dicek ulang sekali tiap app dibuka
+     lewat GET /auth/cek (hanya tanda tangan HMAC di Worker, tanpa KV/D1). */
+  window.__habitIsAdmin=function(){ return ls(K_ADM)==="1" && valid(); };
+  function cekAdmin(){
+    if(!valid()) return;
+    _fetch(WORKER+"/auth/cek",{headers:{"X-Session-Token":ls(K_TOK),"X-Device-Id":deviceId()}}).then(function(r){ return r.json(); }).then(function(d){
+      if(!d||!d.ok||typeof d.admin!=="boolean") return;
+      var lama=ls(K_ADM); ls(K_ADM, d.admin ? "1" : "0");
+      if(lama!==ls(K_ADM)) try{ window.dispatchEvent(new Event("habit-admin")); }catch(e){}
+    }).catch(function(){});
+  }
   var _fetch=window.fetch.bind(window);
   /* Sebelum login: permintaan ke server (selain /auth) dijawab 401 lokal -> tidak menghabiskan jatah percobaan. */
   window.fetch=function(input,init){
@@ -5114,7 +5136,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
   window.__habitReloadNow=function(){ try{ if(window.__notaHalawaDraft&&window.__notaHalawaDraft.allowNextUnload) window.__notaHalawaDraft.allowNextUnload(); }catch(e){} muatUlang(); };
   /* Pengaman loop: keluar+muat ulang otomatis maksimal 1x per 30 detik. Kalau terulang, cukup tampilkan layar masuk (tanpa reload) supaya tidak berkedip terus. */
   function keluar(reload){
-    ls(K_TOK,null); ls(K_EXP,null);
+    ls(K_TOK,null); ls(K_EXP,null); ls(K_ADM,null);
     if(!reload) return;
     var t=0; try{ t=Number(sessionStorage.getItem("habit_lg_ts"))||0; }catch(e){}
     if(Date.now()-t<30000){ tampil("Sesi ditolak server. Silakan masuk lagi."); return; }
@@ -5122,6 +5144,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     muatUlang();
   }
   window.__habitLogout=function(){ keluar(true); };
+  setTimeout(cekAdmin, 0);
   window.__habitSessionValid=valid;
   function loginMini(){
     elForm.hidden=true; elSub.textContent="Masuk otomatis dari Telegram…"; status("");
@@ -5258,7 +5281,6 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       Custom
     </button>
 
-    <div class="habit-sidebar-group-label habit-md-hidden" id="sb-md-label" hidden>Master Data</div>
     <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-produk" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
       Produk
@@ -5266,10 +5288,6 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-ekspedisi" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 11h3l3 2.5V15h-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7" cy="15.5" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="15.5" cy="15.5" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg>
       Ekspedisi
-    </button>
-    <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-pengaturan" hidden>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.02-1.57-2-3.46-2.38.96a7 7 0 0 0-2.42-1.4L13.6 3h-3.2l-.48 2.13a7 7 0 0 0-2.42 1.4l-2.38-.96-2 3.46L5.14 10.6A7 7 0 0 0 5 12c0 .48.05.94.14 1.4l-2.02 1.57 2 3.46 2.38-.96a7 7 0 0 0 2.42 1.4L10.4 21h3.2l.48-2.13a7 7 0 0 0 2.42-1.4l2.38.96 2-3.46-2.02-1.57c.09-.46.14-.92.14-1.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-      Pengaturan
     </button>
 
     <div class="habit-sidebar-group-label">Alat Bantu</div>
@@ -5288,6 +5306,12 @@ html.login-pending body > *:not(#login-gate){display:none !important}
     <button type="button" class="habit-sidebar-link" id="sb-kwitansi">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 2.5h9l3 3V21.5H6V2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10.5h6M9 14h6M9 17.5h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       Kwitansi
+    </button>
+
+    <div class="habit-sidebar-group-label habit-md-hidden" id="sb-md-label" hidden>Master Data</div>
+    <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-pengaturan" hidden>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.02-1.57-2-3.46-2.38.96a7 7 0 0 0-2.42-1.4L13.6 3h-3.2l-.48 2.13a7 7 0 0 0-2.42 1.4l-2.38-.96-2 3.46L5.14 10.6A7 7 0 0 0 5 12c0 .48.05.94.14 1.4l-2.02 1.57 2 3.46 2.38-.96a7 7 0 0 0 2.42 1.4L10.4 21h3.2l.48-2.13a7 7 0 0 0 2.42-1.4l2.38.96 2-3.46-2.02-1.57c.09-.46.14-.92.14-1.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      Pengaturan
     </button>
   </nav>
   <div class="habit-sidebar-version">Rp · versi <span id="sb-app-version">2.24.9</span></div>
@@ -5443,6 +5467,14 @@ html.login-pending body > *:not(#login-gate){display:none !important}
               <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.5" r="3.3" stroke="#fff" stroke-width="1.5"/><path d="M5 20c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M16 4.5l1.2 1.2L20 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
             <span class="home-actionrow-textwrap"><span class="home-actionrow-label">Follow Up</span></span>
+            <span class="home-actionrow-arrow">›</span>
+          </button>
+          <!-- v2.94.19 -- Pengaturan (Master Data) khusus ID administrator; di PC lewat menu samping -->
+          <button type="button" class="home-actionrow pengaturan" id="home-link-pengaturan" hidden>
+            <span class="home-actionrow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="1.6"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.02-1.57-2-3.46-2.38.96a7 7 0 0 0-2.42-1.4L13.6 3h-3.2l-.48 2.13a7 7 0 0 0-2.42 1.4l-2.38-.96-2 3.46L5.14 10.6A7 7 0 0 0 5 12c0 .48.05.94.14 1.4l-2.02 1.57 2 3.46 2.38-.96a7 7 0 0 0 2.42 1.4L10.4 21h3.2l.48-2.13a7 7 0 0 0 2.42-1.4l2.38.96 2-3.46-2.02-1.57c.09-.46.14-.92.14-1.4z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="home-actionrow-textwrap"><span class="home-actionrow-label">Pengaturan</span><span class="home-actionrow-sub">Master Data &middot; khusus admin</span></span>
             <span class="home-actionrow-arrow">›</span>
           </button>
           <button type="button" class="home-actionrow reset" id="home-link-reset">
@@ -7114,7 +7146,7 @@ html.login-pending body > *:not(#login-gate){display:none !important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.18</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.20</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7418,7 +7450,19 @@ html.login-pending body > *:not(#login-gate){display:none !important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.18 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.20 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Menu Pengaturan di PC dipindah ke paling bawah</b> menu samping (di bawah Kwitansi).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.19</div>
+          <ul>
+            <li><b>Menu Pengaturan untuk administrator</b> &mdash; Master Data kini dibuka dari menu &ldquo;Pengaturan&rdquo;: di PC pada menu samping (kelompok Admin), di HP pada Aksi cepat. Menu hanya muncul bila ID yang login terdaftar sebagai administrator di Worker, dan admin langsung masuk tanpa PIN. Cara lama (ketuk logo 3x) dihapus. Butuh Worker Rincian v520.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.18</div>
           <ul>
             <li><b>Perbaikan tombol salin ID Telegram</b> &mdash; setelah ditekan, ikon berubah jadi centang hijau dan muncul tulisan kecil &ldquo;ID disalin&rdquo; (sebelumnya tidak ada tanda apa pun, terutama di PC).</li>
           </ul>
@@ -19238,20 +19282,8 @@ if ("serviceWorker" in navigator) {
     });
   });
 
-  // Gestur tersembunyi: ketuk teks "Rp" di footer 3x dalam 2 detik.
-  // Sengaja tanpa tombol/ikon supaya cuma admin yang tahu caranya.
-  let tapCount = 0, tapTimer = null;
-  trigger.addEventListener("click", ()=>{
-    tapCount++;
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(()=>{ tapCount = 0; }, 2000);
-    if(tapCount >= 3){
-      tapCount = 0;
-      clearTimeout(tapTimer);
-      clearPinDigits(); pinErr.textContent = "";
-      pinOverlay.hidden = false; pinDigits[0].focus();
-    }
-  });
+  // v2.94.19 -- gestur rahasia (ketuk 3x) DIHAPUS. Master Data dibuka dari menu "Pengaturan" (khusus ID administrator, tanpa PIN).
+  window.__mdBukaAdmin = function(){ mdPendingTab = null; openPanel(); };
   document.getElementById("md-pin-cancel").addEventListener("click", ()=>{ pinOverlay.hidden = true; mdPendingTab = null; });
   document.getElementById("md-pin-forgot").addEventListener("click", ()=>{
     // BARU -- ganti confirm() bawaan browser dgn popup kustom. Ini PENTING
@@ -20543,9 +20575,20 @@ if ("serviceWorker" in navigator) {
   if(sbEkspedisi) sbEkspedisi.addEventListener("click", ()=>{
     if(window.__openMasterDataSection) window.__openMasterDataSection("ekspedisi");
   });
-  if(sbPengaturan) sbPengaturan.addEventListener("click", ()=>{
-    if(window.__openMasterDataSection) window.__openMasterDataSection("tampilan");
-  });
+  /* v2.94.19 -- Pengaturan (Master Data) hanya untuk ID administrator; admin langsung masuk tanpa PIN */
+  const homePengaturan = byId("home-link-pengaturan");
+  const sbMdLabel = byId("sb-md-label");
+  function bukaPengaturan(){ if(window.__habitIsAdmin && window.__habitIsAdmin() && window.__mdBukaAdmin) window.__mdBukaAdmin(); }
+  function terapkanAdmin(){
+    const a = !!(window.__habitIsAdmin && window.__habitIsAdmin());
+    if(sbPengaturan){ sbPengaturan.hidden = !a; sbPengaturan.classList.toggle("habit-admin-on", a); }
+    if(sbMdLabel){ sbMdLabel.textContent = "Admin"; sbMdLabel.hidden = !a; sbMdLabel.classList.toggle("habit-admin-on", a); }
+    if(homePengaturan) homePengaturan.hidden = !a;
+  }
+  if(sbPengaturan) sbPengaturan.addEventListener("click", bukaPengaturan);
+  if(homePengaturan) homePengaturan.addEventListener("click", bukaPengaturan);
+  window.addEventListener("habit-admin", terapkanAdmin);
+  terapkanAdmin();
   if(sbKalkulator) sbKalkulator.addEventListener("click", ()=>{
     const el = byId("btn-calc-toggle");
     if(el) el.click();

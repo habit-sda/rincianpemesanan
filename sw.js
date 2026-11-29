@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v478";
+const CACHE_VERSION = "v480";
+/* v480 -- (app v2.94.20) Menu Pengaturan di menu samping PC dipindah ke paling bawah. Hanya index.html. Alur normal. */
+/* v479 -- (app v2.94.19) Menu Pengaturan (Master Data) khusus administrator di menu samping (PC) & Aksi cepat (HP); gestur rahasia dihapus. Butuh Worker Rincian v520. Alur normal. */
 /* v478 -- (app v2.94.18) Tombol salin ID Telegram di footer kini memberi tanda (centang + "ID disalin"). Hanya index.html. Alur normal. */
 /* v477 -- (app v2.94.17) Footer Beranda PC rata tengah terhadap kolom kiri. Hanya index.html. Alur normal. */
 /* v476 -- (app v2.94.16) Footer PC gaya website (rata tengah, tanpa kartu). Hanya index.html. Alur normal. */
