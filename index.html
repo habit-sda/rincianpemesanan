@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.50</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.51</span></div>
 </div>
 <script>
 (function(){
@@ -7430,7 +7430,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.50</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.51</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7734,7 +7734,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.50 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.51 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Hasil Cek Baraka &amp; Cek Raja Ongkir bisa diketuk</b> &mdash; seperti kartu ekspedisi lain: Ekspedisi terisi (nama dari Master Data Ekspedisi) dan Ongkir terisi total harganya. Bila ekspedisi/kurir itu belum ada di Master Data, muncul catatan untuk menambahkannya dulu.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.50</div>
           <ul>
             <li><b>Tombol pintasan &ldquo;Cek Raja Ongkir&rdquo;</b> &mdash; di chat Bot PH, tombol &ldquo;Cek Retail&rdquo; kini bertuliskan &ldquo;Cek Raja Ongkir&rdquo; (fungsi sama).</li>
           </ul>
@@ -13270,13 +13276,14 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(bk.status === "err") return `<div class="ep-bk"><div class="ep-bk-row err"><span class="ep-main"><span class="ep-name">Baraka</span><span class="ep-meta">${esc(bk.msg)}</span></span></div>${tombol}</div>`;
     const d = bk.d || {};
     const umur = (j)=> j.umur_jam == null ? "" : (j.umur_jam < 1 ? "baru saja" : j.umur_jam < 48 ? Math.round(j.umur_jam) + " jam lalu" : Math.round(j.umur_jam / 24) + " hari lalu");
-    const baris = (d.hasil || []).map(j=>{
+    const baris = (d.hasil || []).map((j, idx)=>{
       const judul = `<span class="ep-name">Baraka${(d.hasil || []).length > 1 ? " · " + esc((j.titik || [])[0] || j.zona || "") : ""}</span>`; // v2.93.25 -- fokus kota: tanpa kode zona & daftar titik
       const titik = "";
       if(j.ok && j.harga != null){
         const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
         const info = est ? "Estimasi " + est : "";
-        return `<div class="ep-bk-row"><span class="ep-main">${judul}${titik}${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan, karena web Baraka sedang tidak bisa dihubungi.</span>` : ""}</span><span class="ep-total">${rpf(j.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></div>`;
+        const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "bk:" + key + ":" + idx; // v2.94.51 -- bisa diketuk untuk mengisi form
+        return `<button type="button" class="ep-card ep-bk-pilih${on ? " on" : ""}" data-bk="${idx}"><span class="ep-main">${judul}${titik}${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan, karena web Baraka sedang tidak bisa dihubungi.</span>` : ""}</span><span class="ep-total">${rpf(j.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
       }
       // v2.94.49 -- bahasa sehari-hari (tanpa kode HTTP / teks teknis)
       const jamLagi = j.sampai ? (()=>{ try{ return new Date(j.sampai).toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta" }).replace(":", "."); }catch(e){ return ""; } })() : "";
@@ -13286,7 +13293,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         : "Tarif Baraka belum bisa diambil sekarang. Coba lagi beberapa saat lagi.";
       return `<div class="ep-bk-row err"><span class="ep-main">${judul}${titik}<span class="ep-meta">${esc(pesan)}</span></span></div>`;
     }).join("");
-    return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka (hanya cek, tidak mengisi form):</div>${baris}${tombol}</div>`;
+    return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka — ketuk untuk memilih:</div>${baris}${tombol}</div>`;
   }
   /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
      RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet Custom (atau Penjualan) DAN semua produk berat > 0 bersatuan "Pack" (v2.93.27: tab Custom ikut, karena produk Pack ada di sana).
@@ -13334,8 +13341,8 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
     const ro = (EP.ro && EP.ro.key === key) ? EP.ro : null;
     const judul = penjualanPack(it.sheet)
-      ? `<div class="ep-berat">🛍️ <b>Rekomendasi retail — Raja Ongkir</b> (khusus penjualan Pack · hanya cek, tidak mengisi form):</div>`
-      : `<div class="ep-berat">🛍️ <b>Tarif kurir paket — Raja Ongkir</b> (pengiriman Karton · hanya cek, tidak mengisi form):</div>`; // v2.94.49
+      ? `<div class="ep-berat">🛍️ <b>Rekomendasi retail — Raja Ongkir</b> (khusus penjualan Pack · ketuk untuk memilih):</div>`
+      : `<div class="ep-berat">🛍️ <b>Tarif kurir paket — Raja Ongkir</b> (pengiriman Karton · ketuk untuk memilih):</div>`; // v2.94.49 / v2.94.51
     const tombol = kg >= 1
       ? `<button type="button" class="ep-bk-go ep-ro-go"><span>🛍️ Cek Raja Ongkir</span><small>${ro ? "Cek ulang" : "Tarif kurir paket (JNE, J&amp;T, SiCepat, dll.)"} · ${kgf(kg)} kg</small></button>`
       : `<button type="button" class="ep-bk-go ep-ro-go" disabled><span>🛍️ Cek Raja Ongkir</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
@@ -13350,10 +13357,11 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const etd = (v)=> String(v || "").replace(/\bdays?\b/gi, "hari").trim();
     const baris = lay.slice(0, 5).map((x, i)=> {
       const meta = [x.estimasi ? "Estimasi " + etd(x.estimasi) : "", x.deskripsi || ""].filter(Boolean).join(" · ");
-      return `<div class="ep-bk-row"><span class="ep-main"><span class="ep-name">${esc(x.nama || String(x.kurir || "").toUpperCase())}${x.layanan ? " " + esc(x.layanan) : ""}${i === 0 ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${meta ? `<span class="ep-meta">${esc(meta)}</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></div>`;
+      const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "ro:" + key + ":" + i; // v2.94.51 -- bisa diketuk untuk mengisi form
+      return `<button type="button" class="ep-card ep-ro-pilih${on ? " on" : ""}" data-ro="${i}"><span class="ep-main"><span class="ep-name">${esc(x.nama || String(x.kurir || "").toUpperCase())}${x.layanan ? " " + esc(x.layanan) : ""}${i === 0 ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${meta ? `<span class="ep-meta">${esc(meta)}</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
     }).join("");
     const lok = (j.tujuan && j.tujuan.label) ? `<div class="ep-meta" style="margin:0 0 8px;">📍 Titik tujuan di Raja Ongkir: ${esc(j.tujuan.label)} · dari ${esc(d.asal || "")}</div>` : "";
-    const basi = j.basi ? `<div class="ep-meta ep-stale" style="margin:0 0 8px;">Data lama: ${esc(j.catatan || "Raja Ongkir sedang tidak dapat dihubungi")}</div>` : "";
+    const basi = j.basi ? `<div class="ep-meta ep-stale" style="margin:0 0 8px;">Ini harga terakhir yang tersimpan, karena Raja Ongkir sedang tidak bisa dihubungi.</div>` : "";
     return `<div class="ep-bk">${judul}${baris}${lok}${basi}${tombol}</div>`;
   }
   async function cariTujuan(){
@@ -13763,6 +13771,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       rateEl.value = c.rate.toLocaleString("id-ID"); rateEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
     PICK[sheet] = { id: c.t.ekspedisi_id, total: c.total };
+    EP.pilihLuar = null; // v2.94.51
     it.note = c.total == null ? "Ekspedisi dipilih. Isi produk dulu agar ongkir terhitung, lalu ketuk lagi kartunya untuk memperbarui." : "";
     syncMirror(sheet);
     // catat "foto" pilihan ini: dipakai tombol Kirim untuk tahu apakah ekspedisi dipilih dari rekomendasi (berdasarkan NAMA tertentu)
@@ -13771,6 +13780,54 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     renderAll();
   }
 
+  /* ---------- v2.94.51 -- hasil Cek Baraka / Cek Raja Ongkir bisa diketuk seperti kartu ekspedisi lain ----------
+     Ekspedisi diisi dengan nama yang SUDAH ADA di Master Data Ekspedisi (Rincian) -- dicocokkan dgn aturan yang sama (nama persis,
+     lalu inti nama tanpa kata umum bila tidak ambigu). Belum ada di Master = catatan, form tidak diubah (sama seperti kartu lain).
+     Ongkir diisi sebagai ongkir manual = total harga untuk berat pesanan. */
+  function cariRinciNama(nama2){
+    const R = daftarRincian(), kunci = new Set(nama2.filter(Boolean).map(normNama));
+    const persis = R.find(x=> kunci.has(normNama(x.name)));
+    if(persis) return persis;
+    const tok = nama2.filter(Boolean).map(intiToken).filter(a=> a.length);
+    const cs = R.filter(x=> tok.some(a=> sebagianSama(a, intiToken(x.name))));
+    return cs.length === 1 ? cs[0] : null;
+  }
+  function pilihHargaLuar(it, nama2, label, total, kunciPilih){
+    const sheet = it.sheet, pfx = pfxOf(sheet);
+    const rinci = cariRinciNama(nama2);
+    if(!rinci){
+      it.note = label + " belum ada di Master Data Ekspedisi (Rincian). Tambahkan dulu lewat Master Data → Ekspedisi, atau pakai tombol Manual.";
+      renderAll(); return;
+    }
+    if(!(total > 0)){ it.note = "Harga belum tersedia. Ketuk Cek ulang."; renderAll(); return; }
+    const sel = document.getElementById(pfx + "-ekspedisi"), rateEl = document.getElementById(pfx + "-rate"), manEl = document.getElementById(pfx + "-ongkir-manual");
+    sel.value = rinci.name;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    manEl.value = Math.round(total).toLocaleString("id-ID"); manEl.dispatchEvent(new Event("input", { bubbles: true })); // ongkir manual -> tarif/kg otomatis dikosongkan
+    PICK[sheet] = { id: null, total: Math.round(total), nama: EP.nama, eksp: sel.value, rate: rateEl.value, man: manEl.value };
+    EP.pilihLuar = { sheet, key: kunciPilih };
+    it.note = "";
+    syncMirror(sheet);
+    renderAll();
+  }
+  function pilihBaraka(it, idx){
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan ? (EP.tujuan.kec || EP.tujuan.kab) : "") + "|" + kg;
+    const bk = (EP.bk && EP.bk.key === key && EP.bk.status === "ok") ? EP.bk : null;
+    const j = bk && bk.d && (bk.d.hasil || [])[idx];
+    if(!j || !j.ok) return;
+    pilihHargaLuar(it, ["Baraka Express", "Baraka"], "Baraka Express", Number(j.harga), "bk:" + key + ":" + idx);
+  }
+  function pilihRO(it, i){
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan ? (EP.tujuan.kec || EP.tujuan.kab) : "") + "|" + kg;
+    const ro = (EP.ro && EP.ro.key === key && EP.ro.status === "ok") ? EP.ro : null;
+    const lay = ro && ro.d && ro.d.hasil && Array.isArray(ro.d.hasil.layanan) ? ro.d.hasil.layanan : [];
+    const x = lay[i];
+    if(!x) return;
+    const nama = String(x.nama || "").trim(), kode = String(x.kurir || "").toUpperCase();
+    pilihHargaLuar(it, [nama, kode, (nama || kode) + (x.layanan ? " " + x.layanan : "")], nama || kode || "Kurir ini", Number(x.harga), "ro:" + key + ":" + i);
+  }
   /* ---------- cek & hapus pilihan ekspedisi saat nama diganti (dipanggil tombol Kirim di popup Salin & Kirim) ---------- */
   function sheetAktif(){
     const b = document.querySelector(".tab-btn.active");
@@ -13951,6 +14008,9 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     it.hasilEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
       if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
+      const bkPil = e.target.closest(".ep-bk-pilih"), roPil = e.target.closest(".ep-ro-pilih"); // v2.94.51 -- hasil Baraka / Raja Ongkir bisa diketuk
+      if(bkPil){ pilihBaraka(it, Number(bkPil.dataset.bk)); return; }
+      if(roPil){ pilihRO(it, Number(roPil.dataset.ro)); return; }
       const card = e.target.closest(".ep-card");
       if(!card) return;
       if(card.classList.contains("ep-riw")){ const r = (it.listRiw || [])[Number(card.dataset.r)]; if(r) pilihRiwayat(it, r); return; }

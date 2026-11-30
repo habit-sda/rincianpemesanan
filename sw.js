@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v510";
+const CACHE_VERSION = "v511";
+/* v511 -- (app v2.94.51) Hasil Cek Baraka / Raja Ongkir bisa diketuk untuk mengisi Ekspedisi & Ongkir. Hanya index.html. Alur normal. */
 /* v510 -- (app v2.94.50) Tombol pintasan Bot PH "Cek Raja Ongkir". Hanya index.html. Alur normal. */
 /* v509 -- (app v2.94.49) Raja Ongkir untuk Karton (butuh Logistik v1.10.11) + pesan tarif lebih manusiawi. Hanya index.html. Alur normal. */
 /* v508 -- (app v2.94.48) Warna digabung ke Menu Bantuan + tema Bantuan WhatsApp. Hanya index.html. Alur normal. */
