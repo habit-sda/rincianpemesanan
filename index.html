@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.54</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.55</span></div>
 </div>
 <script>
 (function(){
@@ -7431,7 +7431,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.54</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.55</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7735,7 +7735,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.54 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.55 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Satu tombol &ldquo;Cek tarif web&rdquo;</b> &mdash; Cek Baraka dan Cek Sentral Cargo digabung: sekali ketuk, tarif keduanya diambil bersamaan dan ditampilkan dalam satu daftar urut termurah. Ketuk hasil untuk mengisi Ekspedisi &amp; Ongkir.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.54</div>
           <ul>
             <li><b>Cek Sentral Cargo</b> &mdash; di menu Ekspedisi (Input Nama) ada tombol baru di bawah Cek Baraka: tarif Darat &amp; Udara langsung dari web Sentral Cargo untuk berat pesanan. Ketuk hasilnya untuk mengisi Ekspedisi &amp; Ongkir. Bisa dinyalakan/dimatikan di Pengaturan Logistik, sama seperti Baraka.</li>
           </ul>
@@ -13366,6 +13372,69 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const lok = j.perkiraan ? `<div class="ep-berat">Kecamatan tujuan tidak ada di Sentral Cargo — dipakai tarif kab/kota.</div>` : "";
     return `<div class="ep-bk"><div class="ep-berat">Tarif Sentral Cargo — ketuk untuk memilih:</div>${baris}${lok}${tombol}</div>`;
   }
+  /* ---------- v2.94.55 -- SATU TOMBOL "Cek tarif web": Baraka + Sentral Cargo sekaligus, hasil jadi SATU daftar urut termurah ----------
+     (permintaan admin 30/11, pilihan B). Yang diambil hanya yang menyala di Pengaturan Logistik (flag baraka / sentral).
+     Salah satu gagal -> yang lain tetap tampil + keterangan singkat. Hasil tetap diketuk untuk mengisi form
+     (kelas .ep-bk-pilih / .ep-sc-pilih -> pilihBaraka / pilihSentral, tidak berubah). blokBaraka/blokSentral lama tidak dipakai lagi. */
+  function cekWeb(it){
+    const pakaiBk = !!(EP.tarif && EP.tarif.baraka), pakaiSc = !!(EP.tarif && EP.tarif.sentral);
+    if(pakaiBk) cekBaraka(it);
+    if(pakaiSc) cekSentral(it);
+  }
+  function pesanBarakaGagal(j){
+    const jamLagi = j.sampai ? (()=>{ try{ return new Date(j.sampai).toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta" }).replace(":", "."); }catch(e){ return ""; } })() : "";
+    return j.kode === "tidak_ada" ? "Baraka belum melayani area ini."
+      : j.kode === "dibekukan" ? "Cek Baraka sedang istirahat sebentar. " + (jamLagi ? "Coba lagi setelah pukul " + jamLagi + "." : "Coba lagi nanti.")
+      : j.kode === "batas" ? "Sudah terlalu sering cek Baraka dalam satu jam ini."
+      : "Tarif Baraka belum bisa diambil sekarang.";
+  }
+  function blokWeb(it){
+    const adaBk = !!(EP.tarif && EP.tarif.baraka), adaSc = !!(EP.tarif && EP.tarif.sentral);
+    if(!(adaBk || adaSc) || !EP.tujuan) return "";
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
+    const bk = adaBk && EP.bk && EP.bk.key === key ? EP.bk : null;
+    const sc = adaSc && EP.sc && EP.sc.key === key ? EP.sc : null;
+    const nama = [adaBk ? "Baraka" : "", adaSc ? "Sentral Cargo" : ""].filter(Boolean).join(" + ");
+    const sudah = bk || sc;
+    const tombol = kg >= 1
+      ? `<button type="button" class="ep-bk-go ep-web-go"><span>🔎 Cek tarif web</span><small>${sudah ? "Cek ulang" : nama} · ${kgf(kg)} kg</small></button>`
+      : `<button type="button" class="ep-bk-go ep-web-go" disabled><span>🔎 Cek tarif web</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
+    if(!sudah) return `<div class="ep-bk">${tombol}</div>`;
+    const tunggu = [bk && bk.status === "loading" ? "Baraka" : "", sc && sc.status === "loading" ? "Sentral Cargo" : ""].filter(Boolean);
+    const item = [], catat = [];
+    if(bk && bk.status === "err") catat.push("Baraka: " + bk.msg);
+    if(bk && bk.status === "ok"){
+      const H = (bk.d && bk.d.hasil) || [];
+      H.forEach((j, idx)=>{
+        if(j.ok && j.harga != null){
+          const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
+          item.push({ cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
+        } else catat.push(pesanBarakaGagal(j));
+      });
+    }
+    if(sc && sc.status === "err") catat.push("Sentral Cargo: " + sc.msg);
+    if(sc && sc.status === "ok"){
+      const j = (sc.d && sc.d.hasil) || {};
+      if(j.ok){
+        (j.layanan || []).forEach((x, i)=>{
+          const pendek = String(x.nama || "").replace(/\s*·\s*Non Elektronik$/i, "");
+          const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
+          item.push({ cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+        });
+        if(j.perkiraan) catat.push("Sentral Cargo: kecamatan tujuan tidak ada, dipakai tarif kab/kota.");
+      } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
+    }
+    item.sort((a, b)=> a.harga - b.harga);
+    const baris = item.map((x, n)=>{
+      const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
+      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && item.length > 1 ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small></span></button>`;
+    }).join("");
+    const judul = item.length ? `<div class="ep-berat">Tarif web — urut termurah, ketuk untuk memilih:</div>` : "";
+    const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
+    const notes = catat.length ? `<div class="ep-berat">${catat.map(esc).join("<br>")}</div>` : "";
+    return `<div class="ep-bk">${judul}${baris}${wait}${notes}${tombol}</div>`;
+  }
   /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
      RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet Custom (atau Penjualan) DAN semua produk berat > 0 bersatuan "Pack" (v2.93.27: tab Custom ikut, karena produk Pack ada di sana).
      Kartu hanya muncul bila Logistik melaporkan ongkir=true (Jembatan terpasang DAN saklar "Tampilkan di form pesanan" Raja Ongkir menyala).
@@ -14086,6 +14155,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     });
     it.hasilEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
+      if(e.target.closest(".ep-web-go")){ cekWeb(it); return; } // v2.94.55 -- satu tombol Baraka + Sentral
       if(e.target.closest(".ep-sc-go")){ cekSentral(it); return; } // v2.94.54 -- juga sebelum .ep-bk-go
       { const scPil = e.target.closest(".ep-sc-pilih"); if(scPil){ pilihSentral(it, Number(scPil.dataset.sc)); return; } } // v2.94.54
       if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
@@ -14311,8 +14381,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         if(tanpa.length) h += `<div class="ep-berat">Pernah dipakai, belum ada tarif: ${tanpa.map(p=> esc(p.ekspedisi) + " (" + p.n + "x)").join(", ")}</div>`;
       }
       h += blokRO(it); // v2.93.26 -- khusus penjualan Pack; hilang otomatis bila Raja Ongkir dimatikan di Logistik
-      h += blokBaraka(it); // v2.93.25 -- hilang otomatis bila Baraka dimatikan di Logistik
-      h += blokSentral(it); // v2.94.54 -- hilang otomatis bila Sentral Cargo dimatikan di Logistik
+      h += blokWeb(it); // v2.94.55 -- satu tombol "Cek tarif web" (Baraka + Sentral Cargo, urut termurah); dulu blokBaraka(it) + blokSentral(it)
     }
     it.hasilEl.innerHTML = h;
   }

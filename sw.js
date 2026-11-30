@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v514";
+const CACHE_VERSION = "v515";
+/* v515 -- (app v2.94.55) Satu tombol "Cek tarif web" (Baraka + Sentral Cargo, urut termurah). Hanya index.html. Alur normal. */
 /* v514 -- (app v2.94.54) Cek Sentral Cargo di menu Ekspedisi (butuh Worker Rincian v539 + Logistik v1.13.0 + Jembatan v1.4). Hanya index.html. Alur normal. */
 /* v513 -- (app v2.94.53) Master Ekspedisi mengikuti Logistik (butuh Worker Rincian v538 + Logistik v1.12.0). Hanya index.html. Alur normal. */
 /* v512 -- (app v2.94.52) Nama customer tidak lagi dicetak di gambar "Rincian pemesanan". Hanya index.html. Alur normal. */
