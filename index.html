@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.47</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.48</span></div>
 </div>
 <script>
 (function(){
@@ -7430,7 +7430,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.47</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.48</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7734,7 +7734,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.47 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.48 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Warna digabung ke Menu Bantuan</b> &mdash; warna tiap pilihan (Bantuan WhatsApp, Chat Bot Min Ha, Chat Bot PH) kini diatur langsung di barisnya masing-masing, lengkap dengan pratinjau.</li>
+            <li><b>Bantuan WhatsApp bisa diganti warna</b> &mdash; warna ikon di menu dan panel &ldquo;Tulis pesan&rdquo; WhatsApp mengikuti warna pilihan (bawaan: Hijau, sama seperti sebelumnya).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.47</div>
           <ul>
             <li><b>Pilihan warna chat lebih ringkas</b> &mdash; warna dipilih dari bulatan kecil; cukup satu pratinjau chat di atasnya yang langsung berubah sesuai warna terpilih.</li>
           </ul>
@@ -9799,7 +9806,7 @@ let TELEGRAM_SENDER_AUTO_DETECTED = false;
 })();
 
 const SETTINGS_KEY = "notaHalawa_settings";
-const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
+const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanWaTema:"hijau", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
 /* v2.93.19 -- urutan pilihan di tombol Bantuan mengambang: "wa" (Bantuan WhatsApp), "minha" (Chat Bot Min Ha), "ph" (Chat Bot PH).
    Selalu mengembalikan ketiganya, tanpa ganda; yang tidak dikenal dibuang, yang hilang ditaruh di belakang. */
 function fabUrutanBersih(v){
@@ -9829,6 +9836,7 @@ function loadSettings(){
     // v2.93.19 -- chat bot Min Ha: urutan pilihan, warna, tulisan, ikon tiap pilihan (link gambar)
     if(typeof s.bantuanUrutan === "string") SETTINGS.bantuanUrutan = fabUrutanBersih(s.bantuanUrutan).join(",");
     if(["biru","langit","indigo","teal","ungu","hijau","slate","merah","merahmarun","merahmuda","kuning","kuningemas","oranye","merahkuning","minha"].includes(s.chatMinhaTema)) SETTINGS.chatMinhaTema = s.chatMinhaTema;
+    if(["biru","langit","indigo","teal","ungu","hijau","slate","merah","merahmarun","merahmuda","kuning","kuningemas","oranye","merahkuning"].includes(s.bantuanWaTema)) SETTINGS.bantuanWaTema = s.bantuanWaTema;   // v2.94.48 -- warna Bantuan WhatsApp
     ["bantuanMinhaJudul","bantuanMinhaKet"].forEach(k=>{ if(typeof s[k] === "string") SETTINGS[k] = s[k].trim().slice(0, 60); });
     ["bantuanWaIkonUrl","bantuanMinhaIkonUrl","bantuanPhIkonUrl"].forEach(k=>{ if(typeof s[k] === "string") SETTINGS[k] = s[k].trim().slice(0, 600); });
     if(typeof s.tierBatas1 === "number" && s.tierBatas1 > 0) SETTINGS.tierBatas1 = s.tierBatas1;
@@ -19518,8 +19526,20 @@ if ("serviceWorker" in navigator) {
     const root = document.getElementById("md-fabset");
     if(!root) return;
     const $ = id => document.getElementById(id);
+    // v2.94.48 -- warna Bantuan WhatsApp: pilihan warna & pratinjau dibuat dari milik Chat Bot PH
+    if(!$("fabset-sw-wa") && $("fabset-sw-ph")){
+      const g = $("fabset-sw-ph").cloneNode(true); g.id = "fabset-sw-wa"; g.setAttribute("aria-label", "Warna Bantuan WhatsApp");
+      g.querySelectorAll(".fabset-sw").forEach(b => { b.dataset.bot = "wa"; });
+      $("fabset-sw-ph").parentNode.appendChild(g);
+    }
+    if(!$("fabset-pv-wachat") && $("fabset-pv-phchat")){
+      const c = $("fabset-pv-phchat").cloneNode(true); c.id = "fabset-pv-wachat";
+      const h = c.querySelector(".h"); if(h) h.id = "fabset-pv-wa-h";
+      const b = c.querySelector(".b"); if(b) b.innerHTML = '<div class="m bot">Tulis pesan Anda, nanti diteruskan ke WhatsApp.</div><div class="m me">Mau tanya stok</div>';
+      $("fabset-pv-phchat").parentNode.appendChild(c);
+    }
     const TEMA = { biru:"Biru", langit:"Biru Langit", indigo:"Indigo", teal:"Hijau Tosca", ungu:"Ungu", hijau:"Hijau", slate:"Abu Biru", merah:"Merah", merahmarun:"Merah Marun", merahmuda:"Merah Muda", kuning:"Kuning", kuningemas:"Kuning Emas", oranye:"Oranye", merahkuning:"Merah Kuning", minha:"Min Ha" };
-    const BOT = { ph:{ key:"chatPhTema", nama:"Chat Bot PH", awal:"biru" }, minha:{ key:"chatMinhaTema", nama:"Chat Bot Min Ha", awal:"hijau" } };
+    const BOT = { ph:{ key:"chatPhTema", nama:"Chat Bot PH", awal:"biru" }, minha:{ key:"chatMinhaTema", nama:"Chat Bot Min Ha", awal:"hijau" }, wa:{ key:"bantuanWaTema", nama:"Bantuan WhatsApp", awal:"hijau" } };
     const DEF = { waJudul:"Bantuan WhatsApp", waKet:"Tulis pesan, diteruskan ke WhatsApp", mhJudul:"Chat Bot Min Ha", mhKet:"Tanya soal pesanan, dibalas bot", chatJudul:"Chat Bot PH (Logistik)", chatKet:"Tanya langsung, dibalas bot" };
     const KEY = { waJudul:"bantuanWaJudul", waKet:"bantuanWaKet", mhJudul:"bantuanMinhaJudul", mhKet:"bantuanMinhaKet", chatJudul:"bantuanChatJudul", chatKet:"bantuanChatKet" };
     const IN = { waJudul:$("fabset-in-wa-t"), waKet:$("fabset-in-wa-k"), mhJudul:$("fabset-in-mh-t"), mhKet:$("fabset-in-mh-k"), chatJudul:$("fabset-in-chat-t"), chatKet:$("fabset-in-chat-k") };
@@ -19545,12 +19565,14 @@ if ("serviceWorker" in navigator) {
       const tp = temaBot("ph"), tm = temaBot("minha");
       setTema($("fabset-pv-row-ph"), tp); setTema($("fabset-pv-phchat"), tp);
       setTema($("fabset-pv-row-minha"), tm); setTema($("fabset-pv-mhchat"), tm);
+      const tw = temaBot("wa"); setTema($("fabset-pv-row-wa"), tw); setTema($("fabset-pv-wachat"), tw);
       swatches.forEach(b => { const on = b.dataset.tema === temaBot(b.dataset.bot); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
     }
     function paintTeks(){
       Object.keys(PV).forEach(k => { PV[k].textContent = nilai(k) || DEF[k]; });
       $("fabset-pv-chat-h").textContent = nilai("chatJudul") || DEF.chatJudul;
       $("fabset-pv-mh-h").textContent = nilai("mhJudul") || DEF.mhJudul;
+      if($("fabset-pv-wa-h")) $("fabset-pv-wa-h").textContent = nilai("waJudul") || DEF.waJudul;
     }
     function muatGambar(box, u){   // pasang gambar ke kotak ikon; gagal dimuat = ikon bawaan
       const im = box.querySelector("img"), sv = box.querySelector("svg");
@@ -19635,7 +19657,7 @@ if ("serviceWorker" in navigator) {
       SETTINGS[BOT[bot].key] = t; saveSettings(); applySettingsToDom(); render(false);
       await confirmMasterDataSave("Warna " + BOT[bot].nama + ": " + TEMA[t] + ".");
     }
-    ["fabset-sw-ph", "fabset-sw-mh"].forEach(gid => {
+    ["fabset-sw-ph", "fabset-sw-mh", "fabset-sw-wa"].forEach(gid => {
       const grup = Array.from($(gid).querySelectorAll(".fabset-sw"));
       grup.forEach((b, i) => {
         b.addEventListener("click", () => pilihTema(b.dataset.bot, b.dataset.tema));
@@ -19815,10 +19837,29 @@ if ("serviceWorker" in navigator) {
     const k2 = kartu("Menu Bantuan");
     k2.c.querySelector("h3").insertAdjacentHTML("beforeend", ' <span class="bc-h-sub">&middot; seret <span class="bc-grip-mini">' + GRIP + '</span> untuk mengubah urutan</span>');
     const PIL = {
-      wa:    { pv:"wa",   ti:"fabset-in-wa-t",   ki:"fabset-in-wa-k",   ik:"fabset-pik-wa" },
-      minha: { pv:"mh",   ti:"fabset-in-mh-t",   ki:"fabset-in-mh-k",   ik:"fabset-pik-mh" },
-      ph:    { pv:"chat", ti:"fabset-in-chat-t", ki:"fabset-in-chat-k", ik:"fabset-pik-ph" }
+      wa:    { pv:"wa",   ti:"fabset-in-wa-t",   ki:"fabset-in-wa-k",   ik:"fabset-pik-wa", sw:"fabset-sw-wa", chat:"fabset-pv-wachat" },
+      minha: { pv:"mh",   ti:"fabset-in-mh-t",   ki:"fabset-in-mh-k",   ik:"fabset-pik-mh", sw:"fabset-sw-mh", chat:"fabset-pv-mhchat" },
+      ph:    { pv:"chat", ti:"fabset-in-chat-t", ki:"fabset-in-chat-k", ik:"fabset-pik-ph", sw:"fabset-sw-ph", chat:"fabset-pv-phchat" }
     };
+    // v2.94.48 -- warna tiap pilihan digabung ke barisnya: 1 pratinjau + bulatan warna
+    function bagianWarna(panel, swId, pvId, kanan){
+      const sw = $(swId), pv = $(pvId);
+      if(!sw && !pv) return;
+      panel.appendChild(el("div", "bc-pv-lbl", "Warna &amp; pratinjau"));
+      if(pv){ pv.classList.add("bc-pv-chat"); panel.appendChild(pv); }
+      if(sw){
+        sw.classList.add("bc-swatches"); panel.appendChild(sw);
+        sw.querySelectorAll(".fabset-sw").forEach(x => { x.title = String(x.getAttribute("aria-label") || "").replace(/^Warna\s+/, ""); });
+        sw.addEventListener("click", e => {
+          if(!e.target.closest(".fabset-sw")) return;
+          setTimeout(() => tersimpan(kanan), 0);
+          if(!pv) return;
+          const rc = pv.getBoundingClientRect();
+          if(rc.top < 70) pv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          pv.classList.remove("bc-pv-kedip"); void pv.offsetWidth; pv.classList.add("bc-pv-kedip");
+        });
+      }
+    }
     const itemMenu = {};
     Object.keys(PIL).forEach(k => {
       const P = PIL[k];
@@ -19829,6 +19870,7 @@ if ("serviceWorker" in navigator) {
       b.item.dataset.k = k;
       const ti = $(P.ti), ki = $(P.ki), ik = $(P.ik);
       [ti, ki, ik].forEach(i => { if(i) i.className = "bc-in"; });
+      bagianWarna(b.p, P.sw, P.chat, b.kanan);
       if(ti){ b.p.appendChild(label("Judul (maks. 30 huruf)", P.ti)); b.p.appendChild(ti); }
       if(ki){ b.p.appendChild(label("Keterangan (maks. 50 huruf)", P.ki)); b.p.appendChild(ki); }
       if(ik){ b.p.appendChild(label("Ikon (link gambar https://, kosong = bawaan)", P.ik)); b.p.appendChild(ik); }
@@ -19898,30 +19940,7 @@ if ("serviceWorker" in navigator) {
     });
 
     /* ===== 3. Chat Bot & notifikasi ===== */
-    const k3 = kartu("Chat Bot &amp; notifikasi");
-    function barisWarna(t1, swId, pvId){
-      const b = barisBuka(k3.l, t1, null);
-      const sw = $(swId), pv = $(pvId);
-      if(pv){ b.p.appendChild(el("div", "bc-pv-lbl", "Pratinjau")); pv.classList.add("bc-pv-chat"); b.p.appendChild(pv); }
-      if(sw){ sw.classList.add("bc-swatches"); b.p.appendChild(sw); sw.querySelectorAll(".fabset-sw").forEach(x => { x.title = String(x.getAttribute("aria-label") || "").replace(/^Warna\s+/, ""); }); }
-      b.kanan.__isi = () => {
-        const on = sw && sw.querySelector('.fabset-sw[aria-checked="true"]');
-        b.kanan.replaceChildren();
-        if(on){ const chip = on.querySelector(".fabset-sw-chip"); const host = el("span", "bc-dot-host " + on.className.replace(/\bmd-lockable\b|\bfabset-sw\b/g, "")); if(chip){ const c = chip.cloneNode(true); c.className = "fabset-sw-chip bc-dot"; host.appendChild(c); } b.kanan.appendChild(host); b.kanan.appendChild(document.createTextNode((on.querySelector(".fabset-sw-name") || {}).textContent || "")); }
-      };
-      if(sw) sw.addEventListener("click", e => {
-        setTimeout(b.kanan.__isi, 0);
-        // v2.94.46 -- pratinjau langsung terlihat saat warna dipilih: digulir ke pandangan + kedip singkat
-        if(!pv || !e.target.closest(".fabset-sw")) return;
-        const rc = pv.getBoundingClientRect();
-        if(rc.top < 70) pv.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        pv.classList.remove("bc-pv-kedip"); void pv.offsetWidth; pv.classList.add("bc-pv-kedip");
-      });
-      b.kanan.__isi();
-      return b;
-    }
-    const bWm = barisWarna("Warna Chat Bot Min Ha", "fabset-sw-mh", "fabset-pv-mhchat");
-    const bWp = barisWarna("Warna Chat Bot PH", "fabset-sw-ph", "fabset-pv-phchat");
+    const k3 = kartu("Ikon tombol &amp; notifikasi");
     const bIk = barisBuka(k3.l, "Ikon tombol chat", null);
     const ikUrl = $("fabset-ikon-url"), ikMsg = $("fabset-ikon-msg"), ikReset = $("fabset-ikon-reset"), ikFab = $("fabset-pv-fab");
     if(ikFab){ const w = el("div", "bc-fab-pv"); w.appendChild(ikFab); bIk.p.appendChild(w); }
@@ -19944,7 +19963,7 @@ if ("serviceWorker" in navigator) {
     induk.insertBefore(k3.c, kartuTombol);
     [kartuTombol, kartuFab, kartuNotif].forEach(c => { c.classList.add("bc-asal"); c.hidden = true; });
     // hasil pilihan / simpan lain (mis. pengaturan server ditarik) -> segarkan isi baris
-    const segarkan = () => { lukisMenu(); [bWm, bWp, bIk].forEach(b => b.kanan.__isi && b.kanan.__isi()); if(!bLink.p.contains(document.activeElement)) isiLink(); };
+    const segarkan = () => { lukisMenu(); [bIk].forEach(b => b.kanan.__isi && b.kanan.__isi()); if(!bLink.p.contains(document.activeElement)) isiLink(); };
     let antre = false;
     const pvMenu = $("fabset-pv-menu");
     if(pvMenu) new MutationObserver(() => { if(antre) return; antre = true; requestAnimationFrame(() => { antre = false; segarkan(); }); }).observe(pvMenu, { subtree: true, childList: true, characterData: true, attributes: true });
@@ -24689,9 +24708,16 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   #fab-bantuan #fab-mh .fab-btns button:hover{ background:var(--cp-bg,#e7f5ee); }
   #fab-bantuan #fab-mh .fab-chat-head{ background:var(--cp-head,#00845f); }
   #fab-bantuan #fab-mh .fab-chat-body{ background:var(--cp-bg,#e7f5ee); }
+  /* v2.94.48 -- tema Bantuan WhatsApp */
+  #fab-bantuan .fab-wa .fab-chat-head{ background:var(--cp-head,var(--primary-green,#00845f)); border-bottom:3px solid var(--cp-acc,transparent); }
+  #fab-bantuan .fab-wa .fab-chat-head, #fab-bantuan .fab-wa .fab-chat-head *{ color:var(--cp-on,#fff); }
+  #fab-bantuan .fab-wa .fab-chat-body{ background:var(--cp-bg,var(--paper-dark,#f8f9fa)); }
+  #fab-bantuan .fab-wa .fab-msg.saya, #fab-bantuan .fab-wa .fab-chat-foot button{ background:var(--cp-head,var(--primary-green,#00845f)); color:var(--cp-on,#fff); }
+  #fab-bantuan #fab-item-bantuan .fab-item-ic{ background:var(--cp-bg,rgba(0,132,95,.12)); color:var(--cp-link,var(--primary-green,#00845f)); }
   #fab-bantuan #fab-mh .fab-chat-foot button{ background:var(--cp-head,#00845f); }
   #fab-bantuan #fab-mh .fab-chat-foot textarea:focus-visible{ outline:2px solid var(--cp-head,#00845f); outline-offset:0; }
   .fabset-pv-row.mh .fabset-pv-ic{ background:var(--cp-bg); color:var(--cp-link); }
+  .fabset-pv-row.wa[class*="fab-tema-"] .fabset-pv-ic{ background:var(--cp-bg); color:var(--cp-link); }
   .fabset-pv-ic{ position:relative; overflow:hidden; }
   .fabset-pv-ic img{ display:block; width:100%; height:100%; object-fit:cover; }
   .fabset-pv-ic img[hidden]{ display:none; }
@@ -24884,6 +24910,9 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     if(TEMA_OK.indexOf(t) < 0) t = "biru";
     if(TEMA_OK.indexOf(m) < 0) m = "minha";
     setTema(fab, t); setTema(mhPanel, m); setTema($("fab-item-mh"), m);
+    let w = ""; try{ w = String(cfg().bantuanWaTema || ""); }catch(e){}   // v2.94.48 -- warna Bantuan WhatsApp (panel & pilihannya)
+    if(TEMA_OK.indexOf(w) < 0 || w === "minha") w = "hijau";
+    setTema(wa, w); setTema($("fab-item-bantuan"), w);
   }
   function ikonAman(v){ v = String(v == null ? "" : v).trim(); return (v.length <= 600 && /^https:\/\/[^\s"'<>]+$/i.test(v)) ? v : ""; }
   function terapkanIkon(){
@@ -25384,7 +25413,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     { grp:"Aplikasi", items:[
       { id:"tampilan", nama:"Tampilan & tema", ik:"palet", sec:"tampilan", ket:"Mode gelap, tema warna, footer, form, render nota.", cocok:["mode gelap","tema warna","info footer","tombol simpan","autocomplete","render nota"] },
       { id:"menu", nama:"Menu & beranda", ik:"menu", sec:"tampilan", ket:"Rekap Pesanan, Follow Up, running text Beranda.", cocok:["rekap pesanan","running text","menu \"follow up\"","menu “follow up”"] },
-      { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha","chat bot"] },
+      { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha","chat bot","ikon tombol"] },
       { id:"bot", nama:"Bot & AI", ik:"bot", sec:"tampilan", ket:"Bot Telegram, Tempel Pesanan (AI), dan pengaturan lain.", cocok:[] },
       { id:"rumus", nama:"Rumus & harga", ik:"calc", sec:"rumus", ket:"Batas tier diskon grosir dan rumus lain.", cocok:[] } ]},
     { grp:"Keamanan", items:[
@@ -25532,11 +25561,12 @@ button.bc-row:focus-visible{outline:2px solid var(--primary-green);outline-offse
 .bc-ik{display:block!important;padding:0!important;flex:none;width:36px;height:36px;border-radius:10px}
 .bc-ik .fabset-pv-ic{width:36px;height:36px;flex:none;border-radius:10px}
 .bc-ik .fabset-pv-ic svg{width:20px;height:20px}
+.bc-ik.wa .fabset-pv-ic,.bc-ik.mh .fabset-pv-ic,.bc-ik.chat .fabset-pv-ic{background:var(--cp-bg)!important;color:var(--cp-link)!important}
 .bc-dot-host{display:inline-flex}
 .bc-dot{width:16px!important;height:16px!important;border-radius:50%!important;display:inline-block}
 .bc-swatches{margin-top:12px}
 /* v2.94.47 -- pilihan warna jadi bulatan kecil (pratinjau di atas sudah menunjukkan warna terpilih) */
-#md-panel .bc-swatches{display:flex!important;flex-wrap:wrap;gap:12px;margin-top:14px}
+#md-panel .bc-swatches{display:flex!important;flex-wrap:wrap;gap:12px;margin:14px 0 8px}
 #md-panel .bc-swatches .fabset-sw{width:36px;height:36px;padding:0!important;border-radius:50%!important;border:3px solid var(--card,#fff)!important;background:var(--cp-head)!important;box-shadow:0 0 0 1px var(--line,#dfe4ea)!important;gap:0;flex:none}
 #md-panel .bc-swatches .fabset-sw.fab-tema-merahkuning{background:linear-gradient(135deg,var(--cp-head) 50%,var(--cp-acc) 50%)!important}
 #md-panel .bc-swatches .fabset-sw .fabset-sw-chip,#md-panel .bc-swatches .fabset-sw .fabset-sw-name{display:none!important}
@@ -25545,7 +25575,7 @@ button.bc-row:focus-visible{outline:2px solid var(--primary-green);outline-offse
 #md-panel .bc-swatches .fabset-sw:hover{transform:scale(1.08)}
 .bc-sw-nama{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
 .bc-pv-chat{max-width:320px;margin:6px 0 0}
-.bc-pv-lbl{font-size:12px;font-weight:600;color:var(--ink-soft);margin:8px 0 0}
+.bc-pv-lbl{font-size:12px;font-weight:600;color:var(--ink-soft);margin:10px 0 0}
 .bc-pv-kedip{animation:bcKedip .6s ease}
 @keyframes bcKedip{0%{box-shadow:0 0 0 0 rgba(0,132,95,.45)}100%{box-shadow:0 0 0 10px rgba(0,132,95,0)}}
 @media (prefers-reduced-motion:reduce){.bc-pv-kedip{animation:none}}

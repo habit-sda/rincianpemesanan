@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v507";
+const CACHE_VERSION = "v508";
+/* v508 -- (app v2.94.48) Warna digabung ke Menu Bantuan + tema Bantuan WhatsApp. Hanya index.html. Alur normal. */
 /* v507 -- (app v2.94.47) Pilihan warna chat berupa bulatan kecil + 1 pratinjau. Hanya index.html. Alur normal. */
 /* v506 -- (app v2.94.46) Pratinjau warna chat terlihat saat warna dipilih. Hanya index.html. Alur normal. */
 /* v505 -- (app v2.94.45) Bantuan & chat gaya daftar baris tanpa Mode Edit. Hanya index.html. Alur normal. */
