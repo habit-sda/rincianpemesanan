@@ -652,6 +652,7 @@
   .ep-badge.warn{background:#fdecea;color:var(--danger-red);}
   .ep-total{text-align:right;font-weight:800;font-size:17px;white-space:nowrap;}
   .ep-total small{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);}
+  .ep-meta.ep-upd{font-size:11.5px} .ep-meta.ep-upd.lama{color:#a35a00} html[data-theme="dark"] .ep-meta.ep-upd.lama{color:#f0b45a} /* v2.94.58 -- terakhir update */
   .ep-total small.ep-src{font-weight:600;margin-top:1px} .ep-total small.ep-src.web{color:#185FA5} html[data-theme="dark"] .ep-total small.ep-src.web{color:#85B7EB} /* v2.94.57 -- sumber tarif */
   .ep-stats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;}
   .ep-stat{display:flex;flex-direction:column;gap:1px;padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.045);border:1px solid var(--line);min-width:0;}
@@ -5322,7 +5323,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.57</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.58</span></div>
 </div>
 <script>
 (function(){
@@ -7432,7 +7433,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.57</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.58</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7736,7 +7737,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.57 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.58 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Terakhir update tarif</b> &mdash; tiap pilihan ekspedisi kini punya baris <b>🕒 Update &lt;tanggal&gt;</b>: untuk tarif tersimpan beserta siapa yang terakhir mengubahnya (warna oranye bila lebih dari 3 bulan, perlu dicek ulang), untuk tarif web kapan harga diambil dari web Baraka / Sentral Cargo.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.57</div>
           <ul>
             <li><b>Tanda sumber tarif</b> &mdash; di bawah harga tiap pilihan ekspedisi kini tertulis <b>🗄️ Tarif tersimpan</b> (data Logistik) atau <b>🌐 Web · baru saja / 3 jam lalu</b> (diambil langsung dari web Baraka / Sentral Cargo), supaya jelas asal angkanya.</li>
           </ul>
@@ -13411,6 +13418,25 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(EP.tarif && EP.tarif.sentral && EP.sc && EP.sc.key === key && EP.sc.status === "ok"){ const j = (EP.sc.d && EP.sc.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); }
     return h.length ? Math.min(...h) : null;
   }
+  /* v2.94.58 -- baris "🕒 Update <tanggal> · <oleh / dari web X>". Tarif tersimpan > 90 hari diberi warna oranye (perlu dicek ulang). */
+  function tglUpdate(iso, pakaiJam){
+    const t = Date.parse(iso || "");
+    if(!t) return "";
+    try{
+      const tgl = new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: pakaiJam ? undefined : "numeric", timeZone: "Asia/Jakarta" });
+      if(!pakaiJam) return tgl;
+      const jam = new Date(t).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".");
+      return tgl + " " + jam;
+    }catch(e){ return ""; }
+  }
+  function barisUpdate(iso, ekor, web){
+    const t = Date.parse(iso || "");
+    if(!t) return web ? "" : `<span class="ep-meta ep-upd">🕒 Update belum tercatat</span>`;
+    const hari = (Date.now() - t) / 864e5;
+    const lama = !web && hari > 90;
+    const rel = hari < 1 ? "" : hari < 60 ? Math.round(hari) + " hari lalu" : Math.round(hari / 30) + " bulan lalu";
+    return `<span class="ep-meta ep-upd${lama ? " lama" : ""}">🕒 Update ${esc(tglUpdate(iso, web))}${lama && rel ? " · " + rel : ""}${ekor ? " · " + esc(ekor) : ""}</span>`;
+  }
   function umurWeb(j){ // v2.94.57 -- "baru saja" / "3 jam lalu" / "2 hari lalu" (dari umur simpanan Jembatan)
     const u = j && j.umur_jam;
     if(u == null || !(u >= 1)) return "baru saja";
@@ -13442,7 +13468,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       H.forEach((j, idx)=>{
         if(j.ok && j.harga != null){
           const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
-          item.push({ umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
+          item.push({ diambil: j.diambil, sumber: "Baraka", umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
         } else if(!adaBkOk) catat.push(pesanBarakaGagal(j));
       });
     }
@@ -13453,7 +13479,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         (j.layanan || []).forEach((x, i)=>{
           const pendek = String(x.nama || "").replace(/\s*·\s*Non Elektronik$/i, "");
           const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
-          item.push({ umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+          item.push({ diambil: j.diambil, sumber: "Sentral Cargo", umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
         });
         if(j.perkiraan) catat.push("Sentral Cargo: kecamatan tujuan tidak ada, dipakai tarif kab/kota.");
       } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
@@ -13462,7 +13488,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const minDaftar = hargaDaftarMin(it); // v2.94.56
     const baris = item.map((x, n)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
-      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
+      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
     }).join("");
     const judul = item.length ? `<div class="ep-berat">Tarif web (Baraka / Sentral Cargo) — ketuk untuk memilih:</div>` : "";
     const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
@@ -14407,6 +14433,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
               <span class="ep-meta">${esc(meta)}</span>
               ${pakai || t.catatan ? `<span class="ep-meta">${esc([pakai, t.catatan].filter(Boolean).join(" · "))}</span>` : ""}
               ${usang ? '<span class="ep-meta ep-stale">Berat berubah — ketuk untuk memperbarui ongkir</span>' : ""}
+              ${barisUpdate(t.diubah, t.oleh ? "oleh " + t.oleh : "", false)}
               ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
             <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small></span>
