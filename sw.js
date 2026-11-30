@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v503";
+const CACHE_VERSION = "v504";
+/* v504 -- (app v2.94.44) Petunjuk singkat di form Edit Master Nama Pelanggan. Hanya index.html. Alur normal. */
 /* v503 -- (app v2.94.43) Tanpa dialog/muat ulang pembaruan selama layar masuk; dialog versi baru sesudah masuk. Hanya index.html. Alur normal. */
 /* v502 -- (app v2.94.42) Lupa PIN: "Cek ulang ID Anda"; layar masuk tanpa dialog muat ulang bawaan browser. Hanya index.html. Alur normal. */
 /* v501 -- (app v2.94.41) Layar masuk berbingkai di PC (Ref B). Hanya index.html. Alur normal. */
