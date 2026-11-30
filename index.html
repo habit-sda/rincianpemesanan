@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.55</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.56</span></div>
 </div>
 <script>
 (function(){
@@ -7431,7 +7431,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.55</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.56</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7735,7 +7735,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.55 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.56 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Label &ldquo;Termurah&rdquo; hanya satu</b> &mdash; dibandingkan dari seluruh pilihan (daftar ekspedisi + hasil Cek tarif web), jadi tidak muncul dua label lagi. Keterangan &ldquo;Baraka belum melayani area ini&rdquo; tidak tampil bila zona Baraka lain sudah ada harganya.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.55</div>
           <ul>
             <li><b>Satu tombol &ldquo;Cek tarif web&rdquo;</b> &mdash; Cek Baraka dan Cek Sentral Cargo digabung: sekali ketuk, tarif keduanya diambil bersamaan dan ditampilkan dalam satu daftar urut termurah. Ketuk hasil untuk mengisi Ekspedisi &amp; Ongkir.</li>
           </ul>
@@ -13388,6 +13394,20 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       : j.kode === "batas" ? "Sudah terlalu sering cek Baraka dalam satu jam ini."
       : "Tarif Baraka belum bisa diambil sekarang.";
   }
+  /* v2.94.56 -- satu "Termurah" untuk SELURUH pilihan (daftar ekspedisi + tarif web), bukan per daftar */
+  function hargaWebMin(it){
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    if(!EP.tujuan) return null;
+    const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
+    const h = [];
+    if(EP.tarif && EP.tarif.baraka && EP.bk && EP.bk.key === key && EP.bk.status === "ok") ((EP.bk.d && EP.bk.d.hasil) || []).forEach(j=>{ if(j.ok && j.harga != null) h.push(Number(j.harga)); });
+    if(EP.tarif && EP.tarif.sentral && EP.sc && EP.sc.key === key && EP.sc.status === "ok"){ const j = (EP.sc.d && EP.sc.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); }
+    return h.length ? Math.min(...h) : null;
+  }
+  function hargaDaftarMin(it){
+    const t = (it.list || []).map(c=> c.total).filter(v=> v != null).map(Number);
+    return t.length ? Math.min(...t) : null;
+  }
   function blokWeb(it){
     const adaBk = !!(EP.tarif && EP.tarif.baraka), adaSc = !!(EP.tarif && EP.tarif.sentral);
     if(!(adaBk || adaSc) || !EP.tujuan) return "";
@@ -13406,11 +13426,12 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(bk && bk.status === "err") catat.push("Baraka: " + bk.msg);
     if(bk && bk.status === "ok"){
       const H = (bk.d && bk.d.hasil) || [];
+      const adaBkOk = H.some(j=> j.ok && j.harga != null); // v2.94.56 -- zona lain yang gagal tidak perlu diberi keterangan bila ada zona yang berhasil
       H.forEach((j, idx)=>{
         if(j.ok && j.harga != null){
           const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
           item.push({ cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
-        } else catat.push(pesanBarakaGagal(j));
+        } else if(!adaBkOk) catat.push(pesanBarakaGagal(j));
       });
     }
     if(sc && sc.status === "err") catat.push("Sentral Cargo: " + sc.msg);
@@ -13426,11 +13447,12 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
     }
     item.sort((a, b)=> a.harga - b.harga);
+    const minDaftar = hargaDaftarMin(it); // v2.94.56
     const baris = item.map((x, n)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
-      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && item.length > 1 ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small></span></button>`;
+      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small></span></button>`;
     }).join("");
-    const judul = item.length ? `<div class="ep-berat">Tarif web — urut termurah, ketuk untuk memilih:</div>` : "";
+    const judul = item.length ? `<div class="ep-berat">Tarif web (Baraka / Sentral Cargo) — ketuk untuk memilih:</div>` : "";
     const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
     const notes = catat.length ? `<div class="ep-berat">${catat.map(esc).join("<br>")}</div>` : "";
     return `<div class="ep-bk">${judul}${baris}${wait}${notes}${tombol}</div>`;
@@ -14358,9 +14380,10 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         h += `<div class="ep-legend">⭐ termurah &nbsp;·&nbsp; ❤️ sering dipakai</div>`;
         h += `<div class="ep-berat${berat ? " ep-berat-info" : ""}">${berat ? "Berat pesanan " + kgf(berat) + " Kg (dibulatkan sesuai aturan tiap ekspedisi)" : "Isi produk dulu — total ongkir dihitung dari berat pesanan."}</div>`;
         let cheap = true;
+        const webMin = hargaWebMin(it); // v2.94.56 -- "Termurah" hanya satu di seluruh pilihan
         h += it.list.map((c, i)=>{
           const t = c.t, aktif = PICK[it.sheet] && PICK[it.sheet].id === t.ekspedisi_id && sel && c.rinci && sel.value === c.rinci.name;
-          const murah = cheap && c.total != null; if(murah) cheap = false;
+          const murah = cheap && c.total != null && (webMin == null || Number(c.total) <= webMin); if(c.total != null) cheap = false;
           const est = (t.est_min && t.est_max && t.est_min !== t.est_max) ? t.est_min + "–" + t.est_max + " hari" : (t.est_min || t.est_max) ? (t.est_min || t.est_max) + " hari" : "";
           const meta = [t.hargaLabel, (c.rinci && (c.fuzzy || normNama(c.rinci.name) !== normNama(t.eks))) ? "di Logistik: " + t.eks : "", c.min ? "min " + kgf(c.min) + " kg" : "", est].filter(Boolean).join(" · ");
           const sering = seringDipakai(t, c.rinci);
