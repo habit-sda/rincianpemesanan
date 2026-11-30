@@ -653,6 +653,18 @@
   .ep-total{text-align:right;font-weight:800;font-size:17px;white-space:nowrap;}
   .ep-total small{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);}
   .ep-meta.ep-upd{font-size:11.5px} .ep-meta.ep-upd.lama{color:#a35a00} html[data-theme="dark"] .ep-meta.ep-upd.lama{color:#f0b45a} /* v2.94.58 -- terakhir update */
+  /* v2.94.59 -- saklar Pembaca grup resi (pilihan B: dua kartu + foto profil dari Bantuan/Chat) */
+  .md-rp-list{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
+  .md-rp-opsi{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--card,#fff)}
+  .md-rp-opsi input{position:absolute;opacity:0;pointer-events:none}
+  .md-rp-opsi.aktif{border:2px solid var(--primary-green,#00845f);background:rgba(0,132,95,.08);padding:9px 11px}
+  .md-rp-av{flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;background:#7a5af5}
+  .md-rp-av.ph{background:#2f6fd6} .md-rp-av img{width:100%;height:100%;object-fit:cover;display:block}
+  .md-rp-tx{flex:1;min-width:0} .md-rp-tx b{display:block;font-size:14px} .md-rp-tx small{display:block;font-size:12px;color:var(--ink-soft)}
+  .md-rp-cek{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff}
+  .md-rp-opsi.aktif .md-rp-cek{background:var(--primary-green,#00845f);border-color:var(--primary-green,#00845f)}
+  .md-rp-opsi.aktif .md-rp-tx b{color:var(--primary-green,#00845f)}
+  .md-rp-opsi:focus-within{outline:2px solid var(--primary-green,#00845f);outline-offset:2px}
   .ep-total small.ep-src{font-weight:600;margin-top:1px} .ep-total small.ep-src.web{color:#185FA5} html[data-theme="dark"] .ep-total small.ep-src.web{color:#85B7EB} /* v2.94.57 -- sumber tarif */
   .ep-stats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;}
   .ep-stat{display:flex;flex-direction:column;gap:1px;padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.045);border:1px solid var(--line);min-width:0;}
@@ -5323,7 +5335,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.58</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.59</span></div>
 </div>
 <script>
 (function(){
@@ -6478,7 +6490,12 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="md-card" id="md-resi-topik-card">
         <h3>🗂️ Topik Grup Resi</h3>
-        <div class="md-note" style="margin-bottom:12px;">Isi ID topik jika grup Resi memakai topik terpisah (mis. Tagihan dan Resi Aja). Kosongkan jika tidak memakai topik.</div>
+        <div style="font-size:13px; font-weight:700; margin-top:2px;">Pembaca grup resi</div>
+        <div class="md-rp-list" id="md-resi-pembaca" role="radiogroup" aria-label="Pembaca grup resi">
+          <label class="md-rp-opsi" data-v="minha"><input type="radio" name="md-resi-pembaca" value="minha"><span class="md-rp-av" id="md-rp-av-minha">MH</span><span class="md-rp-tx"><b>Min Ha</b><small>Cara lama: caption ongkir + CS</small></span><span class="md-rp-cek" aria-hidden="true">✓</span></label>
+          <label class="md-rp-opsi" data-v="ph"><input type="radio" name="md-resi-pembaca" value="ph"><span class="md-rp-av ph" id="md-rp-av-ph">PH</span><span class="md-rp-tx"><b>Bot PH (Logistik)</b><small>Baca nominal + no. resi, hitung selisih, tombol Batalkan</small></span><span class="md-rp-cek" aria-hidden="true">✓</span></label>
+        </div>
+        <div class="md-note" style="margin-bottom:12px;">Bot yang tidak dipilih tetap di grup tapi diam. Bot PH butuh Worker Rincian v541 &amp; Logistik v1.14.1, dan harus admin grup (izin hapus pesan). Isi ID topik jika grup Resi memakai topik terpisah (mis. Tagihan dan Resi Aja). Kosongkan jika tidak memakai topik.</div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <div style="flex:1; min-width:160px;">
             <label for="md-resi-topik-tagihan" style="font-size:13px; color:var(--ink-soft); display:block; margin-bottom:4px;">ID Topik "Tagihan"</label>
@@ -7433,7 +7450,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.58</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.59</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7737,7 +7754,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.58 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.59 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Saklar pembaca grup resi</b> &mdash; di Master Data &gt; Topik Grup Resi kini ada pilihan <b>Min Ha</b> atau <b>Bot PH (Logistik)</b> (dengan foto profil dari Bantuan/Chat). Bot yang tidak dipilih tetap di grup tapi diam. Bot PH membaca nominal &amp; nomor resi, menghitung selisih dengan ongkir rincian, dan di topik Tagihan mengubah status jadi Terbayar saat ada balasan foto bukti transfer. Butuh Worker Rincian v541 &amp; Logistik v1.14.1.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.58</div>
           <ul>
             <li><b>Terakhir update tarif</b> &mdash; tiap pilihan ekspedisi kini punya baris <b>🕒 Update &lt;tanggal&gt;</b>: untuk tarif tersimpan beserta siapa yang terakhir mengubahnya (warna oranye bila lebih dari 3 bulan, perlu dicek ulang), untuk tarif web kapan harga diambil dari web Baraka / Sentral Cargo.</li>
           </ul>
@@ -9870,7 +9893,7 @@ let TELEGRAM_SENDER_AUTO_DETECTED = false;
 })();
 
 const SETTINGS_KEY = "notaHalawa_settings";
-const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanWaTema:"hijau", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
+const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanWaTema:"hijau", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", resiPembaca:"minha", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
 /* v2.93.19 -- urutan pilihan di tombol Bantuan mengambang: "wa" (Bantuan WhatsApp), "minha" (Chat Bot Min Ha), "ph" (Chat Bot PH).
    Selalu mengembalikan ketiganya, tanpa ganda; yang tidak dikenal dibuang, yang hilang ditaruh di belakang. */
 function fabUrutanBersih(v){
@@ -9926,6 +9949,7 @@ function loadSettings(){
     if(typeof s.invoicePengingatEnabled === "boolean") SETTINGS.invoicePengingatEnabled = s.invoicePengingatEnabled; // v2.92.0
     if(typeof s.resiTagihanTopicId === "string") SETTINGS.resiTagihanTopicId = s.resiTagihanTopicId.trim();
     if(typeof s.resiAjaTopicId === "string") SETTINGS.resiAjaTopicId = s.resiAjaTopicId.trim();
+    if(s.resiPembaca === "ph" || s.resiPembaca === "minha") SETTINGS.resiPembaca = s.resiPembaca; // v2.94.59 -- saklar pembaca grup resi
     if(typeof s.noBuktiTransferReminderEnabled === "boolean") SETTINGS.noBuktiTransferReminderEnabled = s.noBuktiTransferReminderEnabled;
     if(typeof s.rekapPesananEnabled === "boolean") SETTINGS.rekapPesananEnabled = s.rekapPesananEnabled;
     if(typeof s.rekapPesananHari === "number" && s.rekapPesananHari >= 1 && s.rekapPesananHari <= 90) SETTINGS.rekapPesananHari = s.rekapPesananHari;
@@ -17816,6 +17840,35 @@ if ("serviceWorker" in navigator) {
     };
     inputResiTopikTagihan.addEventListener("change", saveResiTopik);
     inputResiTopikAja.addEventListener("change", saveResiTopik);
+  }
+
+  /* ---------- v2.94.59 -- saklar "Pembaca grup resi": Min Ha / Bot PH ----------
+     Disimpan di SETTINGS.resiPembaca ("minha" | "ph"). Dibaca Worker Rincian (Min Ha diam bila "ph")
+     dan Worker Logistik lewat /logistik/resi/pengaturan (PH membaca bila "ph"). Foto profil diambil
+     dari ikon Bantuan mengambang: bantuanMinhaIkonUrl & bantuanPhIkonUrl (kosong -> inisial). */
+  const rpBox = document.getElementById("md-resi-pembaca");
+  if(rpBox){
+    const rpAman = (v)=>{ v = String(v == null ? "" : v).trim(); return (v.length <= 600 && /^https:\/\/[^\s"'<>]+$/i.test(v)) ? v : ""; };
+    const rpAvatar = (id, url, inisial)=>{
+      const el = document.getElementById(id); if(!el) return;
+      const u = rpAman(url);
+      if(!u){ el.textContent = inisial; return; }
+      const im = document.createElement("img"); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.draggable = false;
+      im.onerror = ()=>{ el.textContent = inisial; };
+      im.src = u; el.textContent = ""; el.appendChild(im);
+    };
+    rpAvatar("md-rp-av-minha", SETTINGS.bantuanMinhaIkonUrl, "MH");
+    rpAvatar("md-rp-av-ph", SETTINGS.bantuanPhIkonUrl, "PH");
+    const rpTampil = (v)=>{ rpBox.querySelectorAll(".md-rp-opsi").forEach(l=>{ const on = l.dataset.v === v; l.classList.toggle("aktif", on); l.querySelector("input").checked = on; }); };
+    rpTampil(SETTINGS.resiPembaca === "ph" ? "ph" : "minha");
+    rpBox.querySelectorAll('input[name="md-resi-pembaca"]').forEach(inp=> inp.addEventListener("change", async ()=>{
+      if(!inp.checked) return;
+      const v = inp.value === "ph" ? "ph" : "minha";
+      if(v === (SETTINGS.resiPembaca === "ph" ? "ph" : "minha")){ rpTampil(v); return; }
+      SETTINGS.resiPembaca = v; rpTampil(v);
+      saveSettings();
+      await confirmMasterDataSave(v === "ph" ? "Grup resi sekarang dibaca Bot PH (berlaku ± 1 menit)." : "Grup resi sekarang dibaca Min Ha.");
+    }));
   }
 
   /* ---------- toggle + jam: Peringatan Bukti Transfer Belum Ada (Tampilan) ----------
