@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v516";
+const CACHE_VERSION = "v517";
+/* v517 -- (app v2.94.57) Tanda sumber tarif (Tarif tersimpan / Web) di bawah harga pilihan ekspedisi. Hanya index.html. Alur normal. */
 /* v516 -- (app v2.94.56) Satu label Termurah untuk seluruh pilihan ekspedisi + tarif web. Hanya index.html. Alur normal. */
 /* v515 -- (app v2.94.55) Satu tombol "Cek tarif web" (Baraka + Sentral Cargo, urut termurah). Hanya index.html. Alur normal. */
 /* v514 -- (app v2.94.54) Cek Sentral Cargo di menu Ekspedisi (butuh Worker Rincian v539 + Logistik v1.13.0 + Jembatan v1.4). Hanya index.html. Alur normal. */
