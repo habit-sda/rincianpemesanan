@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v508";
+const CACHE_VERSION = "v510";
+/* v510 -- (app v2.94.50) Tombol pintasan Bot PH "Cek Raja Ongkir". Hanya index.html. Alur normal. */
+/* v509 -- (app v2.94.49) Raja Ongkir untuk Karton (butuh Logistik v1.10.11) + pesan tarif lebih manusiawi. Hanya index.html. Alur normal. */
 /* v508 -- (app v2.94.48) Warna digabung ke Menu Bantuan + tema Bantuan WhatsApp. Hanya index.html. Alur normal. */
 /* v507 -- (app v2.94.47) Pilihan warna chat berupa bulatan kecil + 1 pratinjau. Hanya index.html. Alur normal. */
 /* v506 -- (app v2.94.46) Pratinjau warna chat terlihat saat warna dipilih. Hanya index.html. Alur normal. */
