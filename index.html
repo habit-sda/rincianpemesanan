@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.52</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.54</span></div>
 </div>
 <script>
 (function(){
@@ -6459,6 +6459,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <h3>Daftar ekspedisi</h3>
         <div class="md-note" style="margin-bottom:10px;">Ketuk 🧮 di tiap baris untuk mengatur pembulatan berat, minimum kg, dan subsidi ongkir ekspedisi itu.</div>
         <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="margin-bottom:10px;">
+        <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar &amp; nama ekspedisi diambil otomatis dari Logistik.</b> Tambah, ganti nama, atau nonaktifkan ekspedisi lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
         <div id="md-ekspedisi-list"></div>
         <button class="md-addrow md-lockable" id="md-ekspedisi-add">+ Tambah ekspedisi</button>
       </div>
@@ -7430,7 +7431,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.52</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.54</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7734,7 +7735,19 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.52 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.54 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Cek Sentral Cargo</b> &mdash; di menu Ekspedisi (Input Nama) ada tombol baru di bawah Cek Baraka: tarif Darat &amp; Udara langsung dari web Sentral Cargo untuk berat pesanan. Ketuk hasilnya untuk mengisi Ekspedisi &amp; Ongkir. Bisa dinyalakan/dimatikan di Pengaturan Logistik, sama seperti Baraka.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.53</div>
+          <ul>
+            <li><b>Master Ekspedisi terhubung ke Logistik</b> &mdash; daftar &amp; nama ekspedisi di pilihan CS kini mengikuti sistem Logistik (yang aktif saja). Tambah, ganti nama, atau nonaktifkan ekspedisi cukup di Logistik; di Master Data Rincian tinggal atur kategori dan rumus 🧮 (pembulatan, minimum, subsidi). Label &ldquo;Belum di Master Rincian&rdquo; tidak muncul lagi untuk ekspedisi Logistik. Pesanan lama tetap memakai nama lamanya.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.52</div>
           <ul>
             <li><b>Nama customer tidak lagi tercetak di gambar "Rincian pemesanan"</b> &mdash; gambar yang dibagikan cukup berisi produk, total, dan ekspedisi. Nama customer tetap tersimpan di pesanan seperti biasa.</li>
           </ul>
@@ -13302,6 +13315,57 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     }).join("");
     return `<div class="ep-bk"><div class="ep-berat">Tarif Baraka — ketuk untuk memilih:</div>${baris}${tombol}</div>`;
   }
+  /* ---------- Cek Sentral Cargo (v2.94.54) -- sama persis dengan Cek Baraka ----------
+     Kartu hanya muncul bila Logistik melaporkan sentral=true (Jembatan terpasang DAN saklar "Tampilkan di form pesanan"
+     Sentral Cargo menyala, Logistik v1.13.0). Tarif diambil HANYA saat tombol diketuk; hasil bisa diketuk untuk mengisi form. */
+  function matikanSentral(){
+    EP.cache.forEach(v=>{ if(v && v.d) v.d.sentral = false; });
+    if(EP.tarif) EP.tarif.sentral = false;
+    EP.sc = null;
+    renderAll();
+  }
+  async function cekSentral(it){
+    const t = EP.tujuan;
+    if(!t || !EP.tarif || !EP.tarif.sentral) return;
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    if(!(kg >= 1)) return;
+    const kode = t.kec || t.kab, key = kode + "|" + kg;
+    EP.sc = { key, status: "loading" };
+    renderAll();
+    try{
+      const d = await lg("/logistik/sentral", { kode, kg });
+      if(!EP.sc || EP.sc.key !== key) return;
+      if(d.mati){ matikanSentral(); return; }
+      EP.sc = { key, status: "ok", d };
+    }catch(e){
+      if(!EP.sc || EP.sc.key !== key) return;
+      EP.sc = { key, status: "err", msg: e.message || String(e) };
+    }
+    renderAll();
+  }
+  function blokSentral(it){
+    if(!(EP.tarif && EP.tarif.sentral && EP.tujuan)) return "";
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
+    const sc = (EP.sc && EP.sc.key === key) ? EP.sc : null;
+    if(sc && sc.status === "loading") return `<div class="ep-bk"><div class="ep-bk-wait">Mengambil tarif Sentral Cargo…</div></div>`;
+    const tombol = kg >= 1
+      ? `<button type="button" class="ep-bk-go ep-sc-go"><span>🚚 Cek Sentral Cargo</span><small>${sc ? "Cek ulang" : "Tarif langsung dari web Sentral Cargo"} · ${kgf(kg)} kg</small></button>`
+      : `<button type="button" class="ep-bk-go ep-sc-go" disabled><span>🚚 Cek Sentral Cargo</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
+    if(!sc) return `<div class="ep-bk">${tombol}</div>`;
+    if(sc.status === "err") return `<div class="ep-bk"><div class="ep-bk-row err"><span class="ep-main"><span class="ep-name">Sentral Cargo</span><span class="ep-meta">${esc(sc.msg)}</span></span></div>${tombol}</div>`;
+    const r = sc.d || {}, j = r.hasil || {};
+    if(!j.ok){
+      return `<div class="ep-bk"><div class="ep-bk-row err"><span class="ep-main"><span class="ep-name">Sentral Cargo</span><span class="ep-meta">${esc(j.pesanTampil || "Tarif Sentral Cargo belum bisa diambil sekarang. Coba lagi beberapa saat lagi.")}</span></span></div>${tombol}</div>`;
+    }
+    const baris = (j.layanan || []).map((x, i)=>{
+      const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "sc:" + key + ":" + i;
+      const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
+      return `<button type="button" class="ep-card ep-sc-pilih${on ? " on" : ""}" data-sc="${i}"><span class="ep-main"><span class="ep-name">Sentral Cargo · ${esc(x.nama)}</span>${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kg || kg)} kg</small></span></button>`;
+    }).join("");
+    const lok = j.perkiraan ? `<div class="ep-berat">Kecamatan tujuan tidak ada di Sentral Cargo — dipakai tarif kab/kota.</div>` : "";
+    return `<div class="ep-bk"><div class="ep-berat">Tarif Sentral Cargo — ketuk untuk memilih:</div>${baris}${lok}${tombol}</div>`;
+  }
   /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
      RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet Custom (atau Penjualan) DAN semua produk berat > 0 bersatuan "Pack" (v2.93.27: tab Custom ikut, karena produk Pack ada di sana).
      Kartu hanya muncul bila Logistik melaporkan ongkir=true (Jembatan terpasang DAN saklar "Tampilkan di form pesanan" Raja Ongkir menyala).
@@ -13825,6 +13889,14 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(!j || !j.ok) return;
     pilihHargaLuar(it, ["Baraka Express", "Baraka"], "Baraka Express", Number(j.harga), "bk:" + key + ":" + idx);
   }
+  function pilihSentral(it, i){ // v2.94.54
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan ? (EP.tujuan.kec || EP.tujuan.kab) : "") + "|" + kg;
+    const sc = (EP.sc && EP.sc.key === key && EP.sc.status === "ok") ? EP.sc : null;
+    const x = sc && sc.d && sc.d.hasil && Array.isArray(sc.d.hasil.layanan) ? sc.d.hasil.layanan[i] : null;
+    if(!x) return;
+    pilihHargaLuar(it, ["Sentral Cargo", "Sentral"], "Sentral Cargo", Number(x.harga), "sc:" + key + ":" + i);
+  }
   function pilihRO(it, i){
     const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
     const key = (EP.tujuan ? (EP.tujuan.kec || EP.tujuan.kab) : "") + "|" + kg;
@@ -14014,6 +14086,8 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     });
     it.hasilEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
+      if(e.target.closest(".ep-sc-go")){ cekSentral(it); return; } // v2.94.54 -- juga sebelum .ep-bk-go
+      { const scPil = e.target.closest(".ep-sc-pilih"); if(scPil){ pilihSentral(it, Number(scPil.dataset.sc)); return; } } // v2.94.54
       if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
       const bkPil = e.target.closest(".ep-bk-pilih"), roPil = e.target.closest(".ep-ro-pilih"); // v2.94.51 -- hasil Baraka / Raja Ongkir bisa diketuk
       if(bkPil){ pilihBaraka(it, Number(bkPil.dataset.bk)); return; }
@@ -14193,7 +14267,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(it.note) h += `<div class="ep-note">${esc(it.note)}</div>`;
     if(it.linkFor){
       const dipakai = new Set(it.list.filter(c=> c.rinci).map(c=> c.rinci.name));
-      const opsi = daftarRincian().filter(e=> !dipakai.has(e.name) && e.name !== "Diambil Sendiri").map(e=> `<option value="${esc(e.name)}">${esc(e.name)}</option>`).join("");
+      const opsi = daftarRincian().filter(e=> !dipakai.has(e.name) && String(e.name).toLowerCase() !== "diambil sendiri").map(e=> `<option value="${esc(e.name)}">${esc(e.name)}</option>`).join("");
       h += `<div class="ep-note"><b>${esc(it.linkFor.eks)}</b> belum cocok dengan Master Data Ekspedisi (Rincian). Pilih ekspedisi Rincian yang sama — cukup sekali, tersimpan di Logistik.<div class="ep-link"><select class="ep-link-sel"><option value="">— pilih ekspedisi —</option>${opsi}</select><button type="button" class="ep-ganti ep-link-ok">Tautkan</button><button type="button" class="ep-ganti ep-link-batal">Batal</button></div></div>`;
     }
     it.listRiw = [];
@@ -14238,6 +14312,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       }
       h += blokRO(it); // v2.93.26 -- khusus penjualan Pack; hilang otomatis bila Raja Ongkir dimatikan di Logistik
       h += blokBaraka(it); // v2.93.25 -- hilang otomatis bila Baraka dimatikan di Logistik
+      h += blokSentral(it); // v2.94.54 -- hilang otomatis bila Sentral Cargo dimatikan di Logistik
     }
     it.hasilEl.innerHTML = h;
   }
@@ -17204,6 +17279,10 @@ if ("serviceWorker" in navigator) {
     if(!remote) return;
     if(Array.isArray(remote.products) && remote.products.length) PRODUCTS.splice(0, PRODUCTS.length, ...remote.products);
     if(Array.isArray(remote.ekspedisi) && remote.ekspedisi.length) EKSPEDISI.splice(0, EKSPEDISI.length, ...remote.ekspedisi);
+    // v2.94.53 -- daftar & nama ekspedisi dari Logistik (Worker Rincian v538): kunci tambah/ganti nama di sini
+    window.__eksDariLogistik = !!remote.ekspedisiDariLogistik;
+    try{ localStorage.setItem("habit_eks_logistik", window.__eksDariLogistik ? "1" : "0"); }catch(e){}
+    if(window.__renderEkspedisiList) window.__renderEkspedisiList();
     if(remote.settings && typeof remote.settings === "object") Object.assign(SETTINGS, remote.settings);
     if(typeof remote.pin === "string" && /^\d{6}$/.test(remote.pin)) setPin(remote.pin);
     // Data dari server bisa juga versi lama (belum ada kode) — migrasi lagi,
@@ -20724,6 +20803,12 @@ if ("serviceWorker" in navigator) {
   // Sama seperti produk: ekspedisi TIDAK bisa dihapus dari sini lagi —
   // hanya lewat tab "Hapus Data" pakai kodenya (mis. E01).
   function renderEkspedisiList(){
+    // v2.94.53 -- nama & daftar dari Logistik: nama tidak bisa diubah, tombol Tambah disembunyikan
+    if(window.__eksDariLogistik === undefined){ try{ window.__eksDariLogistik = localStorage.getItem("habit_eks_logistik") === "1"; }catch(e){ window.__eksDariLogistik = false; } }
+    const dariLogistik = !!window.__eksDariLogistik;
+    const noteLog = document.getElementById("md-ekspedisi-logistik-note"), addBtn = document.getElementById("md-ekspedisi-add");
+    if(noteLog) noteLog.hidden = !dariLogistik;
+    if(addBtn) addBtn.style.display = dariLogistik ? "none" : "";
     const list = document.getElementById("md-ekspedisi-list");
     const searchInput = document.getElementById("md-ekspedisi-search");
     const q = (searchInput && searchInput.value || "").trim().toLowerCase();
@@ -20737,7 +20822,7 @@ if ("serviceWorker" in navigator) {
         <div class="md-eksrow" data-idx="${i}">
           <div class="md-e-namewrap">
             <span class="md-kode-badge" data-copy-kode="${e.kode}" title="Klik untuk salin kode">${e.kode}</span>
-            <input type="text" class="md-e-name" data-idx="${i}" value="${e.name}">
+            <input type="text" class="md-e-name" data-idx="${i}" value="${e.name}"${dariLogistik ? ' readonly title="Nama mengikuti Logistik — ubah di web/bot Logistik" style="background:transparent;"' : ""}>
             <select class="md-e-kategori" data-idx="${i}" title="Kategori ekspedisi: Mitra (pihak luar) atau Internal (armada sendiri)" aria-label="Kategori ekspedisi" style="flex:0 0 108px;width:108px;min-width:108px;max-width:108px;height:38px;border:1px solid var(--line);border-radius:7px;padding:0 6px;font-size:13px;font-family:inherit;background:var(--card);">
               <option value="mitra"${e.kategori === "internal" ? "" : " selected"}>Mitra</option>
               <option value="internal"${e.kategori === "internal" ? " selected" : ""}>Internal</option>
@@ -20753,6 +20838,7 @@ if ("serviceWorker" in navigator) {
       const i = +inp.dataset.idx;
       bindAutoSelect(inp);
       inp.addEventListener("change", ()=>{
+        if(dariLogistik){ inp.value = EKSPEDISI[i].name; return; } // v2.94.53 -- nama dari Logistik
         EKSPEDISI[i].name = inp.value.trim() || EKSPEDISI[i].name;
         refreshAfterDataChange();
         renderEkspedisiList();
@@ -20771,6 +20857,7 @@ if ("serviceWorker" in navigator) {
     bindKodeBadgeCopy(list);
     reapplyMdLock("ekspedisi"); // BARU -- input/tombol yang baru dirender ikut kunci status terkini
   }
+  window.__renderEkspedisiList = renderEkspedisiList; // v2.94.53 -- dipanggil ulang setelah tarik master dari server
   const ekspedisiSearchInput = document.getElementById("md-ekspedisi-search");
   if(ekspedisiSearchInput) ekspedisiSearchInput.addEventListener("input", renderEkspedisiList);
   document.getElementById("md-ekspedisi-add").addEventListener("click", ()=>{
