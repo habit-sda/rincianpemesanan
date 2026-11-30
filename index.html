@@ -5321,7 +5321,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.44</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.47</span></div>
 </div>
 <script>
 (function(){
@@ -6877,8 +6877,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
           <div>
             <label for="md-bantuanhp-naik" style="font-size:12px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:4px;">Tinggi dari bawah</label>
             <select id="md-bantuanhp-naik" style="width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-size:14px;background:var(--card);color:var(--ink);">
-              <option value="16">Rendah (dekat tepi)</option>
-              <option value="84">Sedang (di atas menu bawah)</option>
+              <option value="16">Rendah</option>
+              <option value="84">Sedang</option>
               <option value="150">Tinggi</option>
             </select>
           </div>
@@ -7430,7 +7430,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.44</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.47</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7734,7 +7734,25 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.44 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.47 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Pilihan warna chat lebih ringkas</b> &mdash; warna dipilih dari bulatan kecil; cukup satu pratinjau chat di atasnya yang langsung berubah sesuai warna terpilih.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.46</div>
+          <ul>
+            <li><b>Pratinjau warna chat</b> &mdash; saat memilih warna latar Chat Bot, pratinjau langsung digulir ke pandangan dan berkedip singkat, jadi perubahan warnanya terlihat seketika (juga di HP).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.45</div>
+          <ul>
+            <li><b>Pengaturan &ldquo;Bantuan &amp; chat&rdquo; lebih ringkas</b> &mdash; tampil sebagai daftar baris (Tombol Bantuan, Menu Bantuan, Chat Bot &amp; notifikasi) tanpa Mode Edit: saklar dan pilihan langsung tersimpan, isian tersimpan otomatis setelah selesai diketik (tanda &ldquo;&#10003; Tersimpan&rdquo;). Urutan menu diubah dengan menyeret. Pratinjau warna chat dan ikon muncul saat barisnya dibuka.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.44</div>
           <ul>
             <li><b>Master Nama Pelanggan &mdash; petunjuk saat Edit</b> &mdash; label &ldquo;Nama Customer (utama)&rdquo;, &ldquo;Nama lain / lama&rdquo;, dan satu baris keterangan singkat di bawah tiap kolom.</li>
           </ul>
@@ -19558,7 +19576,7 @@ if ("serviceWorker" in navigator) {
         muatGambar($(SLOT[k].pv), u);
       });
     }
-    const fabTerkunci = () => { const w = document.getElementById("md-tampilan-lockwrap"); return !w || w.classList.contains("md-locked"); };
+    const fabTerkunci = () => false;   // v2.94.45 -- Bantuan & chat tanpa Mode Edit: perubahan langsung tersimpan
     document.addEventListener("mdlockchange", e => { if(e.detail && e.detail.sectionKey === "tampilan"){ try{ paintUrut(); }catch(err){} } });
     function paintUrut(fokus){
       const urut = urutan(), box = $("fabset-urut"), menuPv = $("fabset-pv-menu");
@@ -19703,6 +19721,238 @@ if ("serviceWorker" in navigator) {
     });
 
     render(true);
+  })();
+
+  /* ---------- v2.94.45 -- "Bantuan & chat" gaya daftar baris (Ref A): tanpa Mode Edit, tiap perubahan langsung tersimpan.
+     Elemen asli (id & pendengar lama) DIPINDAH ke baris baru, jadi fungsi simpan tidak berubah. Kartu "Tampilan Tombol Bantuan & Chat"
+     dan "Notifikasi DM di Chat Min Ha" disembunyikan setelah isinya dipindah. ---------- */
+  (function(){
+    const $ = id => document.getElementById(id);
+    const kartuTombol = $("md-toggle-bantuanfab") && $("md-toggle-bantuanfab").closest(".md-card");
+    const kartuFab = $("md-fabset"), kartuNotif = $("md-webnotif-minha-card");
+    if(!kartuTombol || !kartuFab || !kartuNotif) return;
+    const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; };
+    const CHEV = '<svg class="bc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    const CEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+    const GRIP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+    function teks(t1, t2){ const d = el("div", "bc-tx"); d.appendChild(el("div", "bc-t1", t1)); if(t2 != null){ const s = el("div", "bc-t2"); s.innerHTML = t2; d.appendChild(s); } return d; }
+    function kartu(judul){ const c = el("div", "md-card bc-card md-lock-exempt"); c.appendChild(el("h3", "", judul)); const l = el("div", "bc-list"); c.appendChild(l); return { c, l }; }
+    function barisSaklar(list, t1, t2, inputId){
+      const inp = $(inputId); const sw = inp && inp.closest(".md-switch"); if(!sw) return;
+      const r = el("div", "bc-row bc-row-saklar");
+      r.appendChild(teks(t1, t2)); r.appendChild(sw); list.appendChild(r);
+      r.addEventListener("click", e => { if(e.target.closest(".md-switch")) return; inp.click(); });
+    }
+    function barisPilih(list, t1, selId){
+      const s = $(selId); if(!s) return;
+      const r = el("div", "bc-row"); const t = teks(t1); r.appendChild(t);
+      s.removeAttribute("style"); s.className = "bc-sel"; s.setAttribute("aria-label", t1);
+      r.appendChild(s); list.appendChild(r);
+    }
+    // baris yang bisa dibuka (rincian di bawahnya)
+    function barisBuka(list, t1, t2){
+      const item = el("div", "bc-item");
+      const r = el("button", "bc-row bc-buka"); r.type = "button"; r.setAttribute("aria-expanded", "false");
+      const tx = teks(t1, t2); r.appendChild(tx);
+      const kanan = el("span", "bc-val"); r.appendChild(kanan); r.insertAdjacentHTML("beforeend", CHEV);
+      const p = el("div", "bc-panel"); p.hidden = true;
+      r.addEventListener("click", () => { const buka = p.hidden; p.hidden = !buka; r.setAttribute("aria-expanded", buka ? "true" : "false"); if(buka && item.__onBuka) item.__onBuka(); });
+      item.appendChild(r); item.appendChild(p); list.appendChild(item);
+      return { item, r, p, kanan, tx };
+    }
+    function tersimpan(kanan){
+      const t = el("span", "bc-ok", CEK + "Tersimpan"); kanan.replaceChildren(t);
+      clearTimeout(kanan.__tm); kanan.__tm = setTimeout(() => { if(kanan.__isi) kanan.__isi(); }, 2500);
+    }
+    function label(teksL, forId){ const l = el("label", "bc-l", teksL); if(forId) l.setAttribute("for", forId); return l; }
+    // simpan otomatis: setelah selesai mengetik (blur/Enter) bila nilainya berubah -> tekan tombol simpan lama (disembunyikan)
+    function otoSimpan(inputs, btnId, msgId, kanan){
+      const btn = $(btnId); if(!btn) return;
+      inputs.forEach(i => {
+        if(!i) return;
+        i.__awal = i.value;
+        i.addEventListener("focus", () => { i.__awal = i.value; });
+        i.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); i.blur(); } });
+        i.addEventListener("blur", () => {
+          if(i.value === i.__awal) return;
+          i.__awal = i.value;
+          const m = msgId && $(msgId);
+          btn.click();
+          if(kanan && m){
+            const cek = () => { if(m.classList.contains("fabset-ok") && /tersimpan|kembali/i.test(m.textContent)) tersimpan(kanan); };
+            setTimeout(cek, 300); setTimeout(cek, 1500); setTimeout(cek, 6000);
+          }
+        });
+      });
+    }
+
+    /* ===== 1. Tombol Bantuan ===== */
+    const k1 = kartu("Tombol Bantuan");
+    barisSaklar(k1.l, "Tombol Bantuan di web", "Tombol bulat di pojok bawah layar", "md-toggle-bantuanfab");
+    barisSaklar(k1.l, "Tampilkan di HP", "Sembunyi otomatis saat mengetik", "md-toggle-bantuanhp");
+    barisPilih(k1.l, "Posisi di HP", "md-bantuanhp-posisi");
+    barisPilih(k1.l, "Tinggi dari bawah", "md-bantuanhp-naik");
+    const bLink = barisBuka(k1.l, "Link Bantuan", "");
+    const inpLink = $("md-bantuan-link"), errLink = $("md-bantuan-err"), btnLink = $("md-bantuan-save");
+    const isiLink = () => { bLink.tx.querySelector(".bc-t2").textContent = String(SETTINGS.bantuanLink || "").replace(/^https?:\/\//i, "") || "Belum diisi"; bLink.kanan.textContent = ""; };
+    bLink.kanan.__isi = isiLink; isiLink();
+    if(inpLink && errLink && btnLink){
+      inpLink.className = "bc-in";
+      bLink.p.appendChild(label("Link (WhatsApp disarankan, mis. https://wa.me/628xxxx)", "md-bantuan-link"));
+      bLink.p.appendChild(inpLink); errLink.className = "bc-msg"; bLink.p.appendChild(errLink);
+      btnLink.hidden = true; btnLink.classList.add("bc-tersembunyi");
+      inpLink.__awal = inpLink.value;
+      inpLink.addEventListener("focus", () => { inpLink.__awal = inpLink.value; });
+      inpLink.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); inpLink.blur(); } });
+      inpLink.addEventListener("blur", () => {
+        if(inpLink.value.trim() === String(inpLink.__awal).trim()) return;
+        btnLink.click();
+        if(/tersimpan/i.test(errLink.textContent)){ inpLink.__awal = inpLink.value; errLink.textContent = ""; isiLink(); tersimpan(bLink.kanan); }
+      });
+    }
+
+    /* ===== 2. Menu Bantuan (urutan, judul, keterangan, ikon tiap pilihan) ===== */
+    const k2 = kartu("Menu Bantuan");
+    k2.c.querySelector("h3").insertAdjacentHTML("beforeend", ' <span class="bc-h-sub">&middot; seret <span class="bc-grip-mini">' + GRIP + '</span> untuk mengubah urutan</span>');
+    const PIL = {
+      wa:    { pv:"wa",   ti:"fabset-in-wa-t",   ki:"fabset-in-wa-k",   ik:"fabset-pik-wa" },
+      minha: { pv:"mh",   ti:"fabset-in-mh-t",   ki:"fabset-in-mh-k",   ik:"fabset-pik-mh" },
+      ph:    { pv:"chat", ti:"fabset-in-chat-t", ki:"fabset-in-chat-k", ik:"fabset-pik-ph" }
+    };
+    const itemMenu = {};
+    Object.keys(PIL).forEach(k => {
+      const P = PIL[k];
+      const b = barisBuka(k2.l, "", "");
+      const grip = el("span", "bc-grip", GRIP); grip.setAttribute("aria-hidden", "true");
+      const ikHost = el("span", "bc-ik");
+      b.r.insertBefore(ikHost, b.tx); b.r.insertBefore(grip, ikHost);
+      b.item.dataset.k = k;
+      const ti = $(P.ti), ki = $(P.ki), ik = $(P.ik);
+      [ti, ki, ik].forEach(i => { if(i) i.className = "bc-in"; });
+      if(ti){ b.p.appendChild(label("Judul (maks. 30 huruf)", P.ti)); b.p.appendChild(ti); }
+      if(ki){ b.p.appendChild(label("Keterangan (maks. 50 huruf)", P.ki)); b.p.appendChild(ki); }
+      if(ik){ b.p.appendChild(label("Ikon (link gambar https://, kosong = bawaan)", P.ik)); b.p.appendChild(ik); }
+      b.item.__onBuka = () => { ["fabset-teks-msg", "fabset-pik-msg"].forEach(id => { const m = $(id); if(m){ m.classList.add("bc-msg"); b.p.appendChild(m); } }); };
+      b.kanan.__isi = () => { b.kanan.textContent = ""; };
+      otoSimpan([ti, ki], "fabset-teks-save", "fabset-teks-msg", b.kanan);
+      otoSimpan([ik], "fabset-pik-save", "fabset-pik-msg", b.kanan);
+      itemMenu[k] = { b, ikHost, P };
+    });
+    function lukisMenu(){
+      Object.keys(itemMenu).forEach(k => {
+        const { b, ikHost, P } = itemMenu[k];
+        const pvRow = $("fabset-pv-row-" + k), ic = $("fabset-pv-ic-" + k);
+        const t = $("fabset-pv-" + P.pv + "-t"), d = $("fabset-pv-" + P.pv + "-k");
+        b.tx.querySelector(".bc-t1").textContent = t ? t.textContent : "";
+        b.tx.querySelector(".bc-t2").textContent = d ? d.textContent : "";
+        if(pvRow && ic){
+          ikHost.className = "bc-ik " + pvRow.className.replace(/\bfabset-pv-row\b/, "");
+          const c = ic.cloneNode(true); c.removeAttribute("id"); ikHost.replaceChildren(c);
+        }
+      });
+      if(!seret) urutDom();
+    }
+    function urutDom(){ fabUrutanBersih(SETTINGS.bantuanUrutan).forEach(k => { if(itemMenu[k]) k2.l.appendChild(itemMenu[k].b.item); }); }
+    // seret untuk mengubah urutan (mouse & sentuh)
+    let seret = null;
+    k2.l.addEventListener("pointerdown", e => {
+      const g = e.target.closest(".bc-grip"); if(!g) return;
+      const item = g.closest(".bc-item"); if(!item) return;
+      e.preventDefault();
+      seret = { item, awal: Array.from(k2.l.children).map(x => x.dataset.k).join(",") };
+      item.classList.add("bc-seret");
+      try{ g.setPointerCapture(e.pointerId); }catch(_){}
+    });
+    document.addEventListener("pointermove", e => {
+      if(!seret) return;
+      const lain = Array.from(k2.l.children).filter(x => x !== seret.item);
+      let sebelum = null;
+      for(const x of lain){ const rc = x.getBoundingClientRect(); if(e.clientY < rc.top + rc.height / 2){ sebelum = x; break; } }
+      if(sebelum){ if(seret.item.nextSibling !== sebelum) k2.l.insertBefore(seret.item, sebelum); }
+      else if(k2.l.lastElementChild !== seret.item) k2.l.appendChild(seret.item);
+    });
+    async function selesaiSeret(){
+      if(!seret) return;
+      const s = seret; seret = null; s.item.classList.remove("bc-seret");
+      const baru = Array.from(k2.l.children).map(x => x.dataset.k).join(",");
+      if(baru === s.awal) return;
+      SETTINGS.bantuanUrutan = baru; saveSettings(); applySettingsToDom();
+      try{ if(window.__fabsetRefresh) window.__fabsetRefresh(); }catch(_){}
+      tersimpan(itemMenu[s.item.dataset.k].b.kanan);
+      await confirmMasterDataSave("Urutan pilihan tombol Bantuan disimpan.");
+    }
+    document.addEventListener("pointerup", selesaiSeret);
+    document.addEventListener("pointercancel", selesaiSeret);
+    // keyboard: Alt + panah atas/bawah pada baris
+    k2.l.addEventListener("keydown", async e => {
+      if(!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+      const item = e.target.closest(".bc-item"); if(!item) return;
+      e.preventDefault();
+      const u = fabUrutanBersih(SETTINGS.bantuanUrutan), i = u.indexOf(item.dataset.k), j = i + (e.key === "ArrowUp" ? -1 : 1);
+      if(i < 0 || j < 0 || j >= u.length) return;
+      [u[i], u[j]] = [u[j], u[i]];
+      SETTINGS.bantuanUrutan = u.join(","); saveSettings(); applySettingsToDom();
+      try{ if(window.__fabsetRefresh) window.__fabsetRefresh(); }catch(_){}
+      urutDom(); item.querySelector(".bc-buka").focus();
+      await confirmMasterDataSave("Urutan pilihan tombol Bantuan disimpan.");
+    });
+
+    /* ===== 3. Chat Bot & notifikasi ===== */
+    const k3 = kartu("Chat Bot &amp; notifikasi");
+    function barisWarna(t1, swId, pvId){
+      const b = barisBuka(k3.l, t1, null);
+      const sw = $(swId), pv = $(pvId);
+      if(pv){ b.p.appendChild(el("div", "bc-pv-lbl", "Pratinjau")); pv.classList.add("bc-pv-chat"); b.p.appendChild(pv); }
+      if(sw){ sw.classList.add("bc-swatches"); b.p.appendChild(sw); sw.querySelectorAll(".fabset-sw").forEach(x => { x.title = String(x.getAttribute("aria-label") || "").replace(/^Warna\s+/, ""); }); }
+      b.kanan.__isi = () => {
+        const on = sw && sw.querySelector('.fabset-sw[aria-checked="true"]');
+        b.kanan.replaceChildren();
+        if(on){ const chip = on.querySelector(".fabset-sw-chip"); const host = el("span", "bc-dot-host " + on.className.replace(/\bmd-lockable\b|\bfabset-sw\b/g, "")); if(chip){ const c = chip.cloneNode(true); c.className = "fabset-sw-chip bc-dot"; host.appendChild(c); } b.kanan.appendChild(host); b.kanan.appendChild(document.createTextNode((on.querySelector(".fabset-sw-name") || {}).textContent || "")); }
+      };
+      if(sw) sw.addEventListener("click", e => {
+        setTimeout(b.kanan.__isi, 0);
+        // v2.94.46 -- pratinjau langsung terlihat saat warna dipilih: digulir ke pandangan + kedip singkat
+        if(!pv || !e.target.closest(".fabset-sw")) return;
+        const rc = pv.getBoundingClientRect();
+        if(rc.top < 70) pv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        pv.classList.remove("bc-pv-kedip"); void pv.offsetWidth; pv.classList.add("bc-pv-kedip");
+      });
+      b.kanan.__isi();
+      return b;
+    }
+    const bWm = barisWarna("Warna Chat Bot Min Ha", "fabset-sw-mh", "fabset-pv-mhchat");
+    const bWp = barisWarna("Warna Chat Bot PH", "fabset-sw-ph", "fabset-pv-phchat");
+    const bIk = barisBuka(k3.l, "Ikon tombol chat", null);
+    const ikUrl = $("fabset-ikon-url"), ikMsg = $("fabset-ikon-msg"), ikReset = $("fabset-ikon-reset"), ikFab = $("fabset-pv-fab");
+    if(ikFab){ const w = el("div", "bc-fab-pv"); w.appendChild(ikFab); bIk.p.appendChild(w); }
+    if(ikUrl){ ikUrl.className = "bc-in"; bIk.p.appendChild(label("Link gambar (https://, sebaiknya persegi)", "fabset-ikon-url")); bIk.p.appendChild(ikUrl); }
+    if(ikMsg){ ikMsg.classList.add("bc-msg"); bIk.p.appendChild(ikMsg); }
+    if(ikReset){ ikReset.className = "bc-link-btn"; bIk.p.appendChild(ikReset); ikReset.addEventListener("click", () => setTimeout(() => { if(ikUrl) ikUrl.__awal = ikUrl.value; tersimpan(bIk.kanan); }, 0)); }
+    bIk.kanan.__isi = () => { bIk.kanan.textContent = SETTINGS.bantuanIkonUrl ? "Gambar sendiri" : "Bawaan"; };
+    bIk.kanan.__isi();
+    otoSimpan([ikUrl], "fabset-ikon-save", "fabset-ikon-msg", bIk.kanan);
+    barisSaklar(k3.l, "Notifikasi DM di Chat Min Ha", "Pesan bot di DM ikut tampil di app", "md-toggle-webnotif-minha");
+
+    // tombol simpan lama (dipicu otomatis) dipindah ke wadah tersembunyi di bagian bebas kunci, supaya tidak ikut terkunci Mode Edit
+    const simpanan = el("div", "bc-tersembunyi"); simpanan.hidden = true; simpanan.setAttribute("aria-hidden", "true");
+    ["md-bantuan-save", "fabset-teks-save", "fabset-teks-reset", "fabset-pik-save", "fabset-pik-reset", "fabset-ikon-save"].forEach(id => { const b = $(id); if(b) simpanan.appendChild(b); });
+    k3.c.appendChild(simpanan);
+    // pasang kartu baru, sembunyikan sisa kartu lama
+    const induk = kartuTombol.parentNode;
+    induk.insertBefore(k1.c, kartuTombol);
+    induk.insertBefore(k2.c, kartuTombol);
+    induk.insertBefore(k3.c, kartuTombol);
+    [kartuTombol, kartuFab, kartuNotif].forEach(c => { c.classList.add("bc-asal"); c.hidden = true; });
+    // hasil pilihan / simpan lain (mis. pengaturan server ditarik) -> segarkan isi baris
+    const segarkan = () => { lukisMenu(); [bWm, bWp, bIk].forEach(b => b.kanan.__isi && b.kanan.__isi()); if(!bLink.p.contains(document.activeElement)) isiLink(); };
+    let antre = false;
+    const pvMenu = $("fabset-pv-menu");
+    if(pvMenu) new MutationObserver(() => { if(antre) return; antre = true; requestAnimationFrame(() => { antre = false; segarkan(); }); }).observe(pvMenu, { subtree: true, childList: true, characterData: true, attributes: true });
+    const asliRefresh = window.__fabsetRefresh;
+    window.__fabsetRefresh = function(){ try{ if(asliRefresh) asliRefresh(); }finally{ try{ segarkan(); }catch(_){} } };
+    // kunci Mode Edit yang mungkin sudah terpasang sebelum baris dipindah -> lepas (bagian ini bebas kunci)
+    [k1.c, k2.c, k3.c].forEach(c => c.querySelectorAll("input, select, textarea, button").forEach(x => { x.disabled = false; delete x.dataset.mdk; }));
+    segarkan();
   })();
 
   /* ---------- batas tier diskon Grosir (Rumus) ---------- */
@@ -19993,10 +20243,10 @@ if ("serviceWorker" in navigator) {
     if(!wrap) return;
     const editMode = !wrap.classList.contains("md-locked");
     wrap.querySelectorAll("input, select, textarea").forEach(el=>{
-      if(el.classList.contains("md-lock-exempt")) return;
+      if(el.classList.contains("md-lock-exempt") || el.closest(".md-lock-exempt")) return;   // v2.94.45 -- bagian bebas kunci
       el.disabled = !editMode;
     });
-    wrap.querySelectorAll("button.md-lockable").forEach(el=>{ el.disabled = !editMode; });
+    wrap.querySelectorAll("button.md-lockable").forEach(el=>{ if(el.closest(".md-lock-exempt")) return; el.disabled = !editMode; });
   }
   function setupSectionEditLock(sectionKey, opts){
     opts = opts || {};
@@ -25134,7 +25384,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     { grp:"Aplikasi", items:[
       { id:"tampilan", nama:"Tampilan & tema", ik:"palet", sec:"tampilan", ket:"Mode gelap, tema warna, footer, form, render nota.", cocok:["mode gelap","tema warna","info footer","tombol simpan","autocomplete","render nota"] },
       { id:"menu", nama:"Menu & beranda", ik:"menu", sec:"tampilan", ket:"Rekap Pesanan, Follow Up, running text Beranda.", cocok:["rekap pesanan","running text","menu \"follow up\"","menu “follow up”"] },
-      { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha"] },
+      { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha","chat bot"] },
       { id:"bot", nama:"Bot & AI", ik:"bot", sec:"tampilan", ket:"Bot Telegram, Tempel Pesanan (AI), dan pengaturan lain.", cocok:[] },
       { id:"rumus", nama:"Rumus & harga", ik:"calc", sec:"rumus", ket:"Batas tier diskon grosir dan rumus lain.", cocok:[] } ]},
     { grp:"Keamanan", items:[
@@ -25196,7 +25446,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
   }
   function pilih(id, dariKlik){
     const k = semua.find(x => x.id === id); if(!k) return;
-    aktif = id;
+    aktif = id; panel.dataset.mdKat = id;   // v2.94.45 -- dipakai CSS (mis. Bantuan & chat tanpa bilah Mode Edit)
     const tb = tabs.querySelector('.md-tab[data-md-tab="' + k.sec + '"]');
     const sedang = tb && tb.classList.contains("active");
     if(tb && !sedang){ dariNav = true; try{ tb.click(); }finally{ dariNav = false; } }
@@ -25241,5 +25491,70 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
 })();
 </script>
 
+<style id="bc-v29445">
+/* v2.94.45 -- Bantuan & chat gaya daftar baris (Ref A) */
+#md-panel .md-card.bc-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:16px 0 20px!important}
+#md-panel .md-lockwrap.md-locked .md-lock-exempt .md-switch input:checked + .md-switch-track{background:var(--primary-green)}
+#md-panel .md-card.bc-card > h3{font-size:12.5px!important;font-weight:600!important;color:var(--ink-soft)!important;margin:0 4px 8px!important;letter-spacing:0;text-transform:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.bc-h-sub{font-weight:400;display:inline-flex;align-items:center;gap:3px}
+.bc-grip-mini svg{width:13px;height:13px;vertical-align:-2px;color:var(--ink-soft)}
+.bc-list{background:var(--card,#fff);border:1px solid var(--line,#dfe4ea);border-radius:14px;overflow:hidden}
+.bc-list > .bc-row, .bc-list > .bc-item{border-top:1px solid var(--line,#dfe4ea)}
+.bc-list > :first-child{border-top:0}
+.bc-row{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:58px;box-sizing:border-box;width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit}
+.bc-row-saklar{cursor:pointer}
+button.bc-row{cursor:pointer}
+button.bc-row:hover,.bc-row-saklar:hover{background:var(--paper,rgba(0,0,0,.02))}
+button.bc-row:focus-visible{outline:2px solid var(--primary-green);outline-offset:-2px}
+.bc-tx{flex:1;min-width:0}
+.bc-t1{font-size:14.5px;color:var(--ink,#1c2430);line-height:1.35}
+.bc-t2{font-size:12.5px;color:var(--ink-soft,#5d6b7b);line-height:1.4;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-t2:empty{display:none}
+.bc-val{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-soft,#5d6b7b);flex:none;max-width:45%}
+.bc-chev{width:18px;height:18px;color:var(--ink-soft);flex:none;transition:transform .15s}
+.bc-buka[aria-expanded="true"] .bc-chev{transform:rotate(90deg)}
+.bc-ok{display:inline-flex;align-items:center;gap:4px;color:var(--primary-green,#0f6e56);font-size:13px}
+.bc-ok svg{width:15px;height:15px}
+.bc-sel{appearance:none;-webkit-appearance:none;border:0!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6b7b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center/16px!important;padding:6px 22px 6px 6px!important;font-size:13.5px!important;color:var(--ink-soft,#5d6b7b)!important;text-align:right;text-align-last:right;cursor:pointer;height:auto!important;width:auto!important;max-width:55%;box-shadow:none!important}
+.bc-sel:focus-visible{outline:2px solid var(--primary-green);border-radius:6px}
+.bc-panel{padding:4px 16px 16px;background:var(--card,#fff)}
+.bc-panel[hidden]{display:none!important}
+.bc-l{display:block;font-size:12px!important;font-weight:600!important;color:var(--ink-soft)!important;margin:10px 0 5px!important;text-transform:none!important}
+.bc-in{width:100%!important;box-sizing:border-box;height:42px!important;border:1px solid var(--line,#dfe4ea)!important;border-radius:10px!important;padding:0 12px!important;font-size:14px!important;background:var(--card,#fff)!important;color:var(--ink)!important;margin:0!important}
+.bc-in:focus{outline:2px solid var(--primary-green);outline-offset:-1px;border-color:transparent!important}
+.bc-msg{font-size:12.5px;margin-top:6px;min-height:0;color:var(--danger-red,#d93025)}
+.bc-msg:empty{display:none}
+.bc-msg.fabset-ok{color:var(--primary-green)}
+.bc-grip{display:flex;align-items:center;justify-content:center;width:22px;height:34px;margin-left:-6px;color:var(--ink-soft);cursor:grab;touch-action:none;flex:none;opacity:.7}
+.bc-grip svg{width:16px;height:16px}
+.bc-seret{background:var(--card,#fff);box-shadow:0 6px 18px rgba(0,0,0,.12);position:relative;z-index:2}
+.bc-seret .bc-grip{cursor:grabbing}
+.bc-ik{display:block!important;padding:0!important;flex:none;width:36px;height:36px;border-radius:10px}
+.bc-ik .fabset-pv-ic{width:36px;height:36px;flex:none;border-radius:10px}
+.bc-ik .fabset-pv-ic svg{width:20px;height:20px}
+.bc-dot-host{display:inline-flex}
+.bc-dot{width:16px!important;height:16px!important;border-radius:50%!important;display:inline-block}
+.bc-swatches{margin-top:12px}
+/* v2.94.47 -- pilihan warna jadi bulatan kecil (pratinjau di atas sudah menunjukkan warna terpilih) */
+#md-panel .bc-swatches{display:flex!important;flex-wrap:wrap;gap:12px;margin-top:14px}
+#md-panel .bc-swatches .fabset-sw{width:36px;height:36px;padding:0!important;border-radius:50%!important;border:3px solid var(--card,#fff)!important;background:var(--cp-head)!important;box-shadow:0 0 0 1px var(--line,#dfe4ea)!important;gap:0;flex:none}
+#md-panel .bc-swatches .fabset-sw.fab-tema-merahkuning{background:linear-gradient(135deg,var(--cp-head) 50%,var(--cp-acc) 50%)!important}
+#md-panel .bc-swatches .fabset-sw .fabset-sw-chip,#md-panel .bc-swatches .fabset-sw .fabset-sw-name{display:none!important}
+#md-panel .bc-swatches .fabset-sw[aria-checked="true"]{box-shadow:0 0 0 2px var(--ink,#1c2430)!important}
+#md-panel .bc-swatches .fabset-sw[aria-checked="true"]::after{content:"\2713";position:static;width:auto;height:auto;background:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;font-size:15px;font-weight:700;top:auto;right:auto;box-shadow:none;border:0}
+#md-panel .bc-swatches .fabset-sw:hover{transform:scale(1.08)}
+.bc-sw-nama{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+.bc-pv-chat{max-width:320px;margin:6px 0 0}
+.bc-pv-lbl{font-size:12px;font-weight:600;color:var(--ink-soft);margin:8px 0 0}
+.bc-pv-kedip{animation:bcKedip .6s ease}
+@keyframes bcKedip{0%{box-shadow:0 0 0 0 rgba(0,132,95,.45)}100%{box-shadow:0 0 0 10px rgba(0,132,95,0)}}
+@media (prefers-reduced-motion:reduce){.bc-pv-kedip{animation:none}}
+.bc-fab-pv{display:flex;justify-content:flex-start;margin:6px 0 2px}
+.bc-fab-pv .fabset-pv-fab{position:static!important;margin:0!important}
+.bc-link-btn{background:none!important;border:0!important;padding:8px 0 0!important;color:var(--primary-green)!important;font-size:13px!important;font-weight:600!important;cursor:pointer;width:auto!important;height:auto!important;box-shadow:none!important}
+.bc-asal,.bc-tersembunyi{display:none!important}
+#md-panel[data-md-kat="bantuan"] #md-tampilan-editbar{display:none!important}
+@media (max-width:640px){ .bc-row{padding:12px 14px} .bc-panel{padding:4px 14px 14px} }
+</style>
 </body>
 </html>

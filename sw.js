@@ -4,7 +4,10 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v504";
+const CACHE_VERSION = "v507";
+/* v507 -- (app v2.94.47) Pilihan warna chat berupa bulatan kecil + 1 pratinjau. Hanya index.html. Alur normal. */
+/* v506 -- (app v2.94.46) Pratinjau warna chat terlihat saat warna dipilih. Hanya index.html. Alur normal. */
+/* v505 -- (app v2.94.45) Bantuan & chat gaya daftar baris tanpa Mode Edit. Hanya index.html. Alur normal. */
 /* v504 -- (app v2.94.44) Petunjuk singkat di form Edit Master Nama Pelanggan. Hanya index.html. Alur normal. */
 /* v503 -- (app v2.94.43) Tanpa dialog/muat ulang pembaruan selama layar masuk; dialog versi baru sesudah masuk. Hanya index.html. Alur normal. */
 /* v502 -- (app v2.94.42) Lupa PIN: "Cek ulang ID Anda"; layar masuk tanpa dialog muat ulang bawaan browser. Hanya index.html. Alur normal. */
