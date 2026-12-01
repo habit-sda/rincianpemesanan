@@ -5344,7 +5344,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.63</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.64</span></div>
 </div>
 <script>
 (function(){
@@ -6054,7 +6054,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
 
     /* ---- Daftar pengiriman (desktop: kartu per baris) ---- */
     .tk-list{margin-top:12px;}
-    .tk-h,.tk-r{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr) 112px 136px; gap:14px; align-items:start;}
+    .tk-h,.tk-r{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr) 136px; gap:14px; align-items:start;}
     .tk-h>*,.tk-r>*{min-width:0;}
     .tk-h{padding:4px 20px 6px; font-size:13.5px; font-weight:600; color:var(--ink-soft);}
     .tk-r{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--tk-line-strong); border-radius:12px; padding:14px 16px; margin-top:8px; box-shadow:0 1px 2px rgba(16,24,20,.04); font-size:15px; line-height:1.4;}
@@ -6074,7 +6074,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-flag{display:inline-block; margin-left:6px; font-size:12.5px; font-weight:700; color:var(--ink-soft);}
     .tk-flag.err{color:var(--tk-err);}
     .tk-flag.warn{color:var(--tk-warn);}
-    .tk-c-byr{display:flex; flex-direction:column; align-items:flex-start; gap:4px;}
+    .tk-c-byr{display:none;} /* v2.94.64 -- kolom Bayar dihapus; sel dipakai HP hanya utk tombol "Aksi" */
     .tk-c-act{display:flex; flex-direction:column; gap:6px; align-items:stretch;}
     .tk-stat{display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 10px; border-radius:8px; font-size:13.5px; font-weight:700; text-align:center;}
     .tk-stat.belum{background:var(--tk-warnbg); color:var(--tk-warn);}
@@ -6156,8 +6156,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       .tk-lok-n.kosong{font-size:13.5px;}
       .tk-lok-t{display:inline; font-size:13.5px;}
       .tk-lok-t::before{content:" · ";}
-      .tk-c-byr{grid-area:byr; flex-direction:row; align-items:center; flex-wrap:wrap; gap:8px;}
-      .tk-c-byr .tk-byr0{display:none;}
+      .tk-c-byr{grid-area:byr; display:none;}
+      .tk-r.ada-aksi .tk-c-byr{display:flex; justify-content:flex-end;}
       .tk-r.ada-aksi .tk-c-byr::after{content:"Aksi ▾"; margin-left:auto; font-size:13px; font-weight:700; color:var(--primary-green);}
       .tk-r.ada-aksi.buka .tk-c-byr::after{content:"Tutup ▴";}
       .tk-c-act{grid-area:act; display:none; flex-direction:row; flex-wrap:wrap; gap:8px; margin-top:4px;}
@@ -7713,7 +7713,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.63</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.64</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -8017,7 +8017,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.63 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.64 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: kolom Bayar dihapus</b> &mdash; tabel (web) dan kartu (HP) kini hanya menampilkan ekspedisi &amp; resi, lokasi terakhir, estimasi tiba, dan status. Hanya index.html.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.63</div>
           <ul>
             <li><b>Menu baru: Tracking</b> &mdash; cari satu nama customer (saran muncul saat mengetik), pilih, lalu semua pengirimannya tampil: ekspedisi, nomor resi, lokasi terakhir, estimasi tiba, status bayar, dan status tiba. Tombol <b>Cek resi</b> dan <b>Buka lacak</b> tersedia untuk ekspedisi yang bisa dilacak. Tampilan HP disamakan dengan Tracking follow up di Logistik. Halaman ini <b>hanya untuk melihat</b>: menandai Tiba dan mengisi lokasi manual tetap hanya di Logistik. Butuh Worker Rincian v548 + Logistik v1.21.21.</li>
           </ul>
@@ -25257,14 +25264,6 @@ if ("serviceWorker" in navigator) {
     $("tracking-meta").innerHTML = metaText(h);
     $("tracking-chips").innerHTML = chipsHtml(h, cur.filter);
   }
-  function bayarHtml(r){
-    if(r.topik_resi !== "tagihan") return '<span class="tk-mut tk-byr0">-</span>';
-    if(r.bayar === "lunas"){
-      const via = r.bayar_via === "cash" ? "Cash" : r.bayar_via === "internal" ? "Internal" : r.bayar_via ? "Transfer" : "";
-      return '<span class="tk-pill ok">✓ Lunas</span>' + (via ? `<span class="tk-mut">${via}</span>` : "");
-    }
-    return '<span class="tk-pill warn">Belum bayar</span>';
-  }
   function rowHtml(r, hari){
     const belum = r.status !== "tiba";
     const lewat = belum && r.jatuh && r.jatuh < hari, kini = belum && r.jatuh && r.jatuh === hari;
@@ -25282,14 +25281,14 @@ if ("serviceWorker" in navigator) {
         <div class="tk-sub">${resi}${r.tgl_kirim ? " · kirim " + tgl(r.tgl_kirim) : ""}</div>${r.tujuan ? `<div class="tk-tujuan">Tujuan: ${esc(r.tujuan)}</div>` : ""}</div>
       <div class="tk-c-lok">${lok}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
-      <div class="tk-c-byr">${bayarHtml(r)}</div>
+      <div class="tk-c-byr"></div>
       <div class="tk-c-act">${stat}${aksi}</div></div>`;
   }
   function renderList(){
     const c = cur, el = $("tracking-list"); if(!el) return;
     const rows = c.data.filter(r => c.filter === "semua" || (c.filter === "tiba" ? r.status === "tiba" : r.status !== "tiba"));
     el.innerHTML = rows.length
-      ? '<div class="tk-h" aria-hidden="true"><span>Ekspedisi &amp; resi</span><span>Lokasi terakhir</span><span>Estimasi tiba</span><span>Bayar</span><span>Status</span></div>' + rows.map(r => rowHtml(r, c.hari)).join("")
+      ? '<div class="tk-h" aria-hidden="true"><span>Ekspedisi &amp; resi</span><span>Lokasi terakhir</span><span>Estimasi tiba</span><span>Status</span></div>' + rows.map(r => rowHtml(r, c.hari)).join("")
       : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman berstatus “${c.filter === "tiba" ? "Tiba" : "Belum tiba"}” untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
   }
   function tickUpdated(){
