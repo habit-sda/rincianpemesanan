@@ -1603,6 +1603,8 @@
     .home-actionrow.rekap .home-actionrow-label{color:#0f6e56;}
     .home-actionrow.followup .home-actionrow-icon{background:#1976d2;}
     .home-actionrow.followup .home-actionrow-label{color:#1976d2;}
+    .home-actionrow.tracking .home-actionrow-icon{background:#0b7285;}
+    .home-actionrow.tracking .home-actionrow-label{color:#0b7285;}
     .home-actionrow.pengaturan .home-actionrow-icon{background:#4b5563;}
     .home-actionrow.pengaturan .home-actionrow-label{color:#374151;}
     /* BARU -- "Rekap Pesanan" & "Follow Up" di "Aksi cepat" KHUSUS mobile
@@ -5342,7 +5344,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.60</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.63</span></div>
 </div>
 <script>
 (function(){
@@ -5604,6 +5606,10 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H8.4A3.4 3.4 0 0 0 5 18.4V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.7" cy="7.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M16 8.2c1.1.2 2 1.1 2 2.3M19 4.5c1.3.3 2.3 1.5 2.3 2.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       Follow Up
     </button>
+    <button type="button" class="habit-sidebar-link" id="sb-tracking">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+      Tracking
+    </button>
     <button type="button" class="habit-sidebar-link" id="sb-kalkulator">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 7h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8.3" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.7" cy="12" r="1" fill="currentColor"/><circle cx="8.3" cy="15.6" r="1" fill="currentColor"/><circle cx="12" cy="15.6" r="1" fill="currentColor"/><circle cx="15.7" cy="15.6" r="1" fill="currentColor"/></svg>
       Kalkulator
@@ -5774,6 +5780,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
             <span class="home-actionrow-textwrap"><span class="home-actionrow-label">Follow Up</span></span>
             <span class="home-actionrow-arrow">›</span>
           </button>
+          <!-- v2.94.63 -- Tracking (hanya lihat), data dari Logistik -->
+          <button type="button" class="home-actionrow tracking" id="home-link-tracking">
+            <span class="home-actionrow-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.4" stroke="#fff" stroke-width="1.6"/></svg>
+            </span>
+            <span class="home-actionrow-textwrap"><span class="home-actionrow-label">Tracking</span><span class="home-actionrow-sub">Posisi paket customer</span></span>
+            <span class="home-actionrow-arrow">›</span>
+          </button>
           <!-- v2.94.19 -- Pengaturan (Master Data) khusus ID administrator; di PC lewat menu samping -->
           <button type="button" class="home-actionrow pengaturan" id="home-link-pengaturan" hidden>
             <span class="home-actionrow-icon" aria-hidden="true">
@@ -5939,6 +5953,244 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     <!-- BARU -- versi kartu utk layar mobile (≤700px), tabel di atas disembunyikan
          lewat CSS & kartu ini yang ditampilkan gantinya (lihat .followup-mobile-cards). -->
     <div id="followup-cards" class="followup-mobile-cards fu-pane-followup"></div>
+  </div>
+
+  <!-- ================= TRACKING (halaman penuh, HANYA LIHAT) =================
+       v2.94.63 -- pola SAMA dgn Rekap Pesanan / Follow Up (body.showing-tracking).
+       Data dari sistem Logistik lewat Worker Rincian (/logistik/tracking/nama,
+       /logistik/tracking, /logistik/tracking/cek; butuh Worker Rincian v548 +
+       Logistik v1.21.21). TIDAK ada tombol Tandai Tiba / isi lokasi manual:
+       itu hanya di Logistik. Tampilan HP disamakan dgn Tracking follow up Logistik
+       (daftar ringkas, garis warna di kiri, ketuk baris untuk membuka aksi). -->
+  <style id="tracking-style">
+    #tracking-fullpage{display:none;}
+    body.showing-tracking .home-screen,
+    body.showing-tracking .tabs,
+    body.showing-tracking .toolbar,
+    body.showing-tracking .panel,
+    body.showing-tracking details.region{display:none !important;}
+    body.showing-tracking #tracking-fullpage{display:block;}
+
+    #tracking-fullpage{
+      --tk-ok:#188038; --tk-okbg:#e6f4ea;
+      --tk-warn:#8a5300; --tk-warnbg:#fdf1dc;
+      --tk-err:#c5221f; --tk-errbg:#fdecea;
+      --tk-info:#1a56a8; --tk-infobg:#e8f0fc;
+      --tk-soft:#f4f7f5; --tk-line-strong:#b9c0c7;
+      --tk-chip-on-bg:var(--primary-green); --tk-chip-on-tx:#fff;
+      --tk-btn-pri-bg:#00845f; --tk-btn-pri-tx:#fff;
+      max-width:980px; margin:0 auto; font-size:16px; color:var(--ink);
+    }
+    html[data-theme="dark"] #tracking-fullpage{
+      --tk-ok:#5fe3a8; --tk-okbg:#16241c;
+      --tk-warn:#f2b45a; --tk-warnbg:#2c2314;
+      --tk-err:#ff8a84; --tk-errbg:#3a2020;
+      --tk-info:#8ab4f8; --tk-infobg:#17222c;
+      --tk-soft:#1a1f23; --tk-line-strong:#48515a;
+      --tk-chip-on-tx:#0e1113;
+      --tk-btn-pri-bg:#3ddc9a; --tk-btn-pri-tx:#0e1113;
+    }
+    #tracking-fullpage *{box-sizing:border-box;}
+    #tracking-fullpage button{font-family:inherit;}
+    #tracking-fullpage :focus-visible{outline:3px solid rgba(0,132,95,.45); outline-offset:2px;}
+
+    /* ---- Bagian atas ---- */
+    .tk-top{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+    .tk-top .tab-btn{flex:0 0 auto;}
+    .tk-top-sub{flex:1; color:var(--ink-soft); font-size:15px; line-height:1.4;}
+
+    /* ---- Kartu pencarian ---- */
+    .tk-search{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 2px rgba(16,24,20,.05);}
+    .tk-label{display:block; font-size:15px; font-weight:700; margin:0 0 8px; color:var(--ink);}
+    .tk-combo{position:relative;}
+    .tk-field{position:relative; display:flex; align-items:center;}
+    .tk-field > svg.tk-ico{position:absolute; left:15px; width:20px; height:20px; color:var(--ink-soft); pointer-events:none;}
+    #tracking-search{width:100%; height:52px; border:1.5px solid var(--line); border-radius:12px; padding:0 46px 0 46px; font-size:16px; font-family:inherit; background:var(--paper); color:var(--ink); appearance:none; -webkit-appearance:none;}
+    #tracking-search::placeholder{color:var(--ink-soft); opacity:.85;}
+    #tracking-search:focus{outline:none; border-color:var(--primary-green); box-shadow:0 0 0 3px rgba(0,132,95,.2);}
+    .tk-clear{position:absolute; right:7px; width:38px; height:38px; border:0; border-radius:50%; background:transparent; color:var(--ink-soft); font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+    .tk-clear:hover{background:var(--tk-soft); color:var(--ink);}
+    .tk-clear[hidden]{display:none;}
+    .tk-hint{margin:10px 2px 0; font-size:14px; color:var(--ink-soft); line-height:1.45;}
+    .tk-hint[hidden]{display:none;}
+
+    .tk-suggest{position:absolute; z-index:40; left:0; right:0; top:calc(100% + 6px); background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 34px rgba(0,0,0,.18); max-height:min(360px, 55vh); overflow-y:auto; overscroll-behavior:contain;}
+    .tk-suggest[hidden]{display:none;}
+    .tk-opt{display:flex; align-items:center; gap:12px; padding:10px 14px; min-height:60px; cursor:pointer; border-top:1px solid var(--line);}
+    .tk-opt:first-child{border-top:0;}
+    .tk-opt:hover,.tk-opt[aria-selected="true"]{background:var(--tk-soft);}
+    .tk-opt-av{flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--tk-okbg); color:var(--tk-ok); font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center;}
+    .tk-opt-main{flex:1; min-width:0;}
+    .tk-opt-name{display:block; font-size:16px; line-height:1.3; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .tk-opt-name mark{background:none; color:var(--primary-green); font-weight:700;}
+    .tk-opt-meta{display:block; font-size:13px; color:var(--ink-soft); margin-top:2px;}
+    .tk-sg-state{padding:16px 14px; font-size:15px; color:var(--ink-soft); line-height:1.45;}
+    .tk-sg-state.err{color:var(--tk-err);}
+
+    /* ---- Pil / lencana ---- */
+    .tk-pill{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:600; line-height:1.2; padding:3px 9px; border-radius:7px; background:var(--tk-soft); color:var(--ink-soft); border:1px solid var(--line); white-space:nowrap;}
+    .tk-pill.ok{background:var(--tk-okbg); color:var(--tk-ok); border-color:transparent;}
+    .tk-pill.warn{background:var(--tk-warnbg); color:var(--tk-warn); border-color:transparent;}
+    .tk-pill.err{background:var(--tk-errbg); color:var(--tk-err); border-color:transparent;}
+    .tk-pill.info{background:var(--tk-infobg); color:var(--tk-info); border-color:transparent;}
+
+    /* ---- Kartu customer + filter ---- */
+    #tracking-result{margin-top:14px;}
+    .tk-cust{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 1px 2px rgba(16,24,20,.05);}
+    .tk-cust-top{display:flex; align-items:center; gap:14px;}
+    .tk-cust-av{flex:0 0 auto; width:48px; height:48px; border-radius:50%; background:var(--primary-green); color:#fff; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center;}
+    html[data-theme="dark"] .tk-cust-av{color:#0e1113;}
+    .tk-cust-info{flex:1; min-width:0;}
+    .tk-cust-name{margin:0; font-size:20px; font-weight:700; line-height:1.25; color:var(--ink); word-break:break-word;}
+    .tk-cust-meta{margin-top:3px; font-size:14.5px; color:var(--ink-soft); line-height:1.4;}
+    .tk-cust-meta .tk-late{color:var(--tk-err); font-weight:600;}
+    .tk-refresh{flex:0 0 auto; height:44px; white-space:nowrap;}
+    .tk-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+    .tk-chip{min-height:42px; padding:0 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:15px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:8px;}
+    .tk-chip b{font-weight:700;}
+    .tk-chip:hover{border-color:var(--tk-line-strong);}
+    .tk-chip[aria-pressed="true"]{background:var(--tk-chip-on-bg); border-color:var(--tk-chip-on-bg); color:var(--tk-chip-on-tx);}
+    .tk-updated{margin-top:12px; font-size:13.5px; color:var(--ink-soft);}
+
+    /* ---- Daftar pengiriman (desktop: kartu per baris) ---- */
+    .tk-list{margin-top:12px;}
+    .tk-h,.tk-r{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1fr) 112px 136px; gap:14px; align-items:start;}
+    .tk-h>*,.tk-r>*{min-width:0;}
+    .tk-h{padding:4px 20px 6px; font-size:13.5px; font-weight:600; color:var(--ink-soft);}
+    .tk-r{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--tk-line-strong); border-radius:12px; padding:14px 16px; margin-top:8px; box-shadow:0 1px 2px rgba(16,24,20,.04); font-size:15px; line-height:1.4;}
+    .tk-r.lwt{border-left-color:var(--tk-err);}
+    .tk-r.kini{border-left-color:#d98a00;}
+    .tk-r.tb{border-left-color:var(--tk-ok);}
+    .tk-eks{font-weight:700; font-size:16px; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+    .tk-sub{margin-top:3px; font-size:14px; color:var(--ink-soft); word-break:break-word;}
+    .tk-resi{color:var(--ink); font-weight:600; cursor:copy; border-bottom:1px dashed var(--tk-line-strong); word-break:break-all;}
+    .tk-resi:hover{color:var(--primary-green); border-bottom-color:var(--primary-green);}
+    .tk-tujuan{margin-top:3px; font-size:13.5px; color:var(--ink-soft);}
+    .tk-mut{font-size:13.5px; color:var(--ink-soft);}
+    .tk-lok-n{font-size:15px; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word;}
+    .tk-lok-n.kosong{color:var(--ink-soft); font-size:14px;}
+    .tk-lok-t{margin-top:2px; font-size:13.5px; color:var(--ink-soft);}
+    .tk-est b{font-weight:700; font-size:16px;}
+    .tk-flag{display:inline-block; margin-left:6px; font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+    .tk-flag.err{color:var(--tk-err);}
+    .tk-flag.warn{color:var(--tk-warn);}
+    .tk-c-byr{display:flex; flex-direction:column; align-items:flex-start; gap:4px;}
+    .tk-c-act{display:flex; flex-direction:column; gap:6px; align-items:stretch;}
+    .tk-stat{display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 10px; border-radius:8px; font-size:13.5px; font-weight:700; text-align:center;}
+    .tk-stat.belum{background:var(--tk-warnbg); color:var(--tk-warn);}
+    .tk-stat.tiba{background:var(--tk-okbg); color:var(--tk-ok);}
+    .tk-btn{display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:4px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:13.5px; font-weight:600; line-height:1.2; text-align:center; text-decoration:none; cursor:pointer;}
+    .tk-btn:hover{border-color:var(--primary-green); color:var(--primary-green);}
+    .tk-btn.pri{background:var(--tk-btn-pri-bg); border-color:var(--tk-btn-pri-bg); color:var(--tk-btn-pri-tx);}
+    .tk-btn.pri:hover{filter:brightness(1.08); color:var(--tk-btn-pri-tx);}
+    .tk-btn:disabled{opacity:.65; cursor:default; filter:none;}
+    .tk-tibatag{display:none;}
+    .tk-empty{padding:34px 18px; text-align:center; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; line-height:1.5;}
+    .tk-empty svg{width:44px; height:44px; color:var(--tk-line-strong); margin-bottom:8px;}
+    .tk-empty b{display:block; color:var(--ink); font-size:17px; margin-bottom:4px;}
+    .tk-empty .tk-btn{margin-top:12px; min-height:42px; padding:0 18px;}
+    .tk-note{margin:14px 2px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+    .tk-note .tk-hp{display:none;}
+
+    /* ---- Memuat (kerangka) ---- */
+    .tk-skel{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:8px;}
+    .tk-skel i{display:block; height:12px; border-radius:6px; background:var(--tk-soft); margin-bottom:10px;}
+    .tk-skel i:last-child{margin-bottom:0; width:45%;}
+    .tk-skel i:nth-child(1){width:60%; height:15px;}
+    .tk-skel i:nth-child(2){width:85%;}
+    @keyframes tkPulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+    .tk-skel{animation:tkPulse 1.4s ease-in-out infinite;}
+    @media (prefers-reduced-motion:reduce){ .tk-skel{animation:none;} }
+
+    /* ---- Lembar hasil Cek resi ---- */
+    .tk-sheetbg{position:fixed; inset:0; z-index:10001; background:rgba(15,23,20,.5); display:flex; align-items:flex-end; justify-content:center;}
+    .tk-sheet{background:var(--card); color:var(--ink); width:100%; max-width:560px; max-height:90vh; max-height:90dvh; overflow-y:auto; border-radius:18px 18px 0 0; padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px)); box-shadow:0 -8px 30px rgba(0,0,0,.25);}
+    .tk-sheet h2{margin:0; font-size:18px; font-weight:700;}
+    .tk-sheet-sub{margin:3px 0 0; font-size:14px; color:var(--ink-soft); word-break:break-word;}
+    .tk-sheet-stat{display:flex; align-items:center; gap:10px; margin:16px 0 0; flex-wrap:wrap;}
+    .tk-prog{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin:12px 0;}
+    .tk-prog div{height:100%; background:var(--primary-green); border-radius:999px;}
+    .tk-sheet p{margin:8px 0; font-size:15px; line-height:1.5;}
+    .tk-tl{list-style:none; margin:14px 0 0; padding:0;}
+    .tk-tl li{position:relative; padding:0 0 14px 22px; font-size:14.5px; line-height:1.45;}
+    .tk-tl li::before{content:""; position:absolute; left:4px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--tk-line-strong);}
+    .tk-tl li::after{content:""; position:absolute; left:8px; top:15px; bottom:-6px; width:2px; background:var(--line);}
+    .tk-tl li:last-child{padding-bottom:0;}
+    .tk-tl li:last-child::after{display:none;}
+    .tk-tl li:first-child::before{background:var(--primary-green); box-shadow:0 0 0 4px rgba(0,132,95,.18);}
+    .tk-tl-t{display:block; font-size:13px; color:var(--ink-soft);}
+    .tk-sheet-note{margin-top:12px; font-size:13px; color:var(--ink-soft);}
+    .tk-sheet-auto{margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--tk-okbg); color:var(--tk-ok); font-size:14px;}
+    .tk-sheet .tk-btn{width:100%; min-height:46px; margin-top:16px; font-size:15px;}
+    @media (min-width:641px){ .tk-sheetbg{align-items:center;} .tk-sheet{border-radius:16px; max-height:84vh;} }
+
+    #tracking-toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,12px); z-index:10002; max-width:min(92vw,440px); padding:11px 16px; border-radius:10px; background:#1f2a24; color:#fff; font-size:14.5px; line-height:1.4; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;}
+    #tracking-toast.show{opacity:1; transform:translate(-50%,0);}
+    #tracking-toast.is-error{background:#a4201c;}
+    @media (prefers-reduced-motion:reduce){ #tracking-toast{transition:none;} }
+
+    /* ---- HP: sama dgn Tracking follow up di Logistik (daftar ringkas, ketuk untuk aksi) ---- */
+    @media (max-width:640px){
+      .tk-top-sub{display:none;}
+      .tk-search{padding:14px; border-radius:12px;}
+      .tk-cust{padding:14px; border-radius:12px;}
+      .tk-cust-top{flex-wrap:wrap; gap:12px;}
+      .tk-cust-info{flex:1 1 calc(100% - 70px);}
+      .tk-refresh{flex:1 1 100%; width:100%;}
+      .tk-chip{flex:1 1 0; justify-content:center; padding:0 8px; min-width:0;}
+      .tk-h{display:none;}
+      .tk-list{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,20,.05);}
+      .tk-r{grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"nm est" "lok lok" "byr byr" "act act"; gap:6px 12px; padding:13px 14px 13px 11px; border:0; border-top:1px solid var(--line); border-left:3px solid transparent; border-radius:0; margin:0; box-shadow:none; background:transparent;}
+      .tk-h + .tk-r{border-top:0;}
+      .tk-r.lwt{border-left-color:var(--tk-err);}
+      .tk-r.kini{border-left-color:#d98a00;}
+      .tk-r.tb{border-left-color:var(--tk-ok);}
+      .tk-r.ada-aksi{cursor:pointer;}
+      .tk-r.buka{background:var(--tk-soft);}
+      .tk-c-nm{grid-area:nm;}
+      .tk-c-est{grid-area:est; text-align:right; white-space:nowrap;}
+      .tk-c-est .tk-mut{display:none;}
+      .tk-flag{display:block; margin:1px 0 0; font-size:12.5px;}
+      .tk-c-lok{grid-area:lok;}
+      .tk-lok-n{display:inline; -webkit-line-clamp:unset; font-size:14px; color:var(--ink);}
+      .tk-lok-n.kosong{font-size:13.5px;}
+      .tk-lok-t{display:inline; font-size:13.5px;}
+      .tk-lok-t::before{content:" · ";}
+      .tk-c-byr{grid-area:byr; flex-direction:row; align-items:center; flex-wrap:wrap; gap:8px;}
+      .tk-c-byr .tk-byr0{display:none;}
+      .tk-r.ada-aksi .tk-c-byr::after{content:"Aksi ▾"; margin-left:auto; font-size:13px; font-weight:700; color:var(--primary-green);}
+      .tk-r.ada-aksi.buka .tk-c-byr::after{content:"Tutup ▴";}
+      .tk-c-act{grid-area:act; display:none; flex-direction:row; flex-wrap:wrap; gap:8px; margin-top:4px;}
+      .tk-r.buka .tk-c-act{display:flex;}
+      .tk-c-act .tk-stat{display:none;}
+      .tk-c-act .tk-btn{flex:1 1 0; min-height:42px; font-size:14px;}
+      .tk-tibatag{display:inline-flex;}
+      .tk-note .tk-hp{display:inline;}
+      .tk-note .tk-dk{display:none;}
+    }
+  </style>
+
+  <div id="tracking-fullpage" hidden>
+    <div class="tk-top">
+      <button type="button" id="tracking-back-btn" class="tab-btn">← Kembali</button>
+      <div class="tk-top-sub">Lihat posisi paket customer. Datanya diambil dari sistem Logistik.</div>
+    </div>
+
+    <div class="tk-search">
+      <label class="tk-label" for="tracking-search">Cari customer</label>
+      <div class="tk-combo" id="tracking-combo">
+        <div class="tk-field">
+          <svg class="tk-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input type="text" id="tracking-search" role="combobox" aria-expanded="false" aria-controls="tracking-suggest" aria-autocomplete="list" aria-describedby="tracking-hint" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Ketik nama customer…">
+          <button type="button" class="tk-clear" id="tracking-clear" aria-label="Hapus pencarian" hidden>&times;</button>
+        </div>
+        <div class="tk-suggest" id="tracking-suggest" role="listbox" aria-label="Saran nama customer" hidden></div>
+      </div>
+      <div class="tk-hint" id="tracking-hint">Ketik minimal 2 huruf, lalu pilih satu nama dari daftar.</div>
+    </div>
+
+    <div id="tracking-result" aria-live="polite"></div>
+    <div id="tracking-toast" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Detail 1 customer (klik baris di tabel Follow Up) -->
@@ -6482,7 +6734,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <div style="display:flex;gap:8px;align-items:stretch;margin-bottom:10px;">
           <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="flex:1;min-width:0;margin-bottom:0;">
           <button type="button" id="md-ekspedisi-sync" class="md-btn md-lock-exempt" title="Ambil daftar & nama ekspedisi terbaru dari Logistik sekarang" style="flex:0 0 auto;white-space:nowrap;">🔄 Sinkron</button>
-        </div><!-- v2.94.62 -->
+        </div><!-- v2.94.63 -->
         <div class="md-note" id="md-ekspedisi-sync-status" role="status" aria-live="polite" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);"></div>
         <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar &amp; nama ekspedisi diambil otomatis dari Logistik.</b> Tambah, ganti nama, atau nonaktifkan ekspedisi lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
         <div id="md-ekspedisi-list"></div>
@@ -7461,7 +7713,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.60</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.63</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7765,7 +8017,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.62 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.63 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Menu baru: Tracking</b> &mdash; cari satu nama customer (saran muncul saat mengetik), pilih, lalu semua pengirimannya tampil: ekspedisi, nomor resi, lokasi terakhir, estimasi tiba, status bayar, dan status tiba. Tombol <b>Cek resi</b> dan <b>Buka lacak</b> tersedia untuk ekspedisi yang bisa dilacak. Tampilan HP disamakan dengan Tracking follow up di Logistik. Halaman ini <b>hanya untuk melihat</b>: menandai Tiba dan mengisi lokasi manual tetap hanya di Logistik. Butuh Worker Rincian v548 + Logistik v1.21.21.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.62</div>
           <ul>
             <li><b>Tombol pintasan di bubble chat sama dengan tombol bot di HP</b> &mdash; chip di bawah Chat Bot PH dan Chat Bot Min Ha kini mengikuti keyboard bot Telegram untuk <b>ID Telegram masing-masing</b>: Bot PH (Cari, Cek web ekspedisi, Cek Retail, Ekspedisi, Master Data, SCM, Bantuan &mdash; tombol yang dimatikan di Logistik atau tidak berhak ikut hilang) dan Min Ha (kategori / peran / tombol sesuai akses ID: Kas Karyawan, Rincian Pemesanan Finance/Logistik/CS, SCM). Disegarkan paling sering tiap 5 menit dan otomatis saat ganti ID. Worker lama: chip bawaan tetap tampil. Butuh Worker Rincian v547 dan Logistik v1.21.9.</li>
           </ul>
@@ -15962,6 +16220,10 @@ if ("serviceWorker" in navigator) {
       if(window.__leaveRekapView) window.__leaveRekapView();
     }
     document.body.classList.remove("showing-followup");
+    if(document.body.classList.contains("showing-tracking")){ // v2.94.63
+      document.body.classList.remove("showing-tracking");
+      if(window.__leaveTrackingView) window.__leaveTrackingView();
+    }
   }
   function applyHomeView(){
     leaveFullPageViews(); // BARU -- tutup rapi Rekap Pesanan/Follow Up dulu kalau lagi aktif
@@ -16013,6 +16275,12 @@ if ("serviceWorker" in navigator) {
       leaveFullPageViews();
       body.classList.remove("showing-home");
       if(window.__applyFollowUpView) window.__applyFollowUpView();
+      return;
+    }
+    if(state.view === "tracking"){ // v2.94.63
+      leaveFullPageViews();
+      body.classList.remove("showing-home");
+      if(window.__applyTrackingView) window.__applyTrackingView();
       return;
     }
   }
@@ -21966,19 +22234,22 @@ if ("serviceWorker" in navigator) {
     const showingHome = document.body.classList.contains("showing-home");
     const showingRekap = document.body.classList.contains("showing-rekap");
     const showingFollowUp = document.body.classList.contains("showing-followup");
+    const showingTracking = document.body.classList.contains("showing-tracking"); // v2.94.63
     const activeTabBtn = document.querySelector(".tab-btn.active[data-tab]");
     const activeTab = activeTabBtn ? activeTabBtn.dataset.tab : null;
 
     if(sbBeranda) sbBeranda.classList.toggle("active", showingHome);
-    if(sbPenjualan) sbPenjualan.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && activeTab === "penjualan");
-    if(sbCustom) sbCustom.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && activeTab === "custom");
+    if(sbPenjualan) sbPenjualan.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "penjualan");
+    if(sbCustom) sbCustom.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "custom");
     const sbRekap = document.getElementById("sb-rekappesanan");
     if(sbRekap) sbRekap.classList.toggle("active", showingRekap);
     const sbFU = document.getElementById("sb-followup");
     if(sbFU) sbFU.classList.toggle("active", showingFollowUp);
+    const sbTK = document.getElementById("sb-tracking"); // v2.94.63
+    if(sbTK) sbTK.classList.toggle("active", showingTracking);
     const mdBuka = document.body.classList.contains("md-page-open");
     if(sbPengaturan) sbPengaturan.classList.toggle("active", mdBuka);
-    if(mdBuka){ [sbBeranda, sbPenjualan, sbCustom, sbRekap, sbFU].forEach(x=>{ if(x) x.classList.remove("active"); }); }
+    if(mdBuka){ [sbBeranda, sbPenjualan, sbCustom, sbRekap, sbFU, sbTK].forEach(x=>{ if(x) x.classList.remove("active"); }); }
 
     // Judul di header (cuma teks, tidak menyentuh logika apa pun) ikut
     // berubah sesuai menu yang lagi aktif — mengikuti gambar acuan.
@@ -21987,6 +22258,7 @@ if ("serviceWorker" in navigator) {
       let judul = null;
       if(showingRekap) judul = "Rekap Pesanan";
       else if(showingFollowUp) judul = "Follow Up";
+      else if(showingTracking) judul = "Tracking"; // v2.94.63
       else if(showingHome) judul = "Beranda";
       else if(activeTab === "penjualan") judul = "Penjualan (Grosir)";
       else if(activeTab === "custom") judul = "Custom";
@@ -22490,6 +22762,7 @@ if ("serviceWorker" in navigator) {
       }
       return;
     }
+    if(document.body.classList.contains("showing-tracking")){ document.body.classList.remove("showing-tracking"); if(window.__leaveTrackingView) window.__leaveTrackingView(); } // v2.94.63
     document.body.classList.remove("showing-followup"); // BARU (fix bug) -- kalau sebelumnya lagi di Follow Up, class-nya wajib dilepas dulu, kalau tidak dua halaman full-page nyangkut aktif berbarengan dan Follow Up jadi tidak bisa dibuka lagi setelahnya.
     applyRekapView();
     // BARU -- tambah 1 entri riwayat browser, ditangkap oleh popstate &
@@ -23567,6 +23840,7 @@ if ("serviceWorker" in navigator) {
     // berbarengan (salah satunya jadi tidak bisa dibuka lagi setelahnya).
     if(document.body.classList.contains("showing-rekap") && window.__leaveRekapView) window.__leaveRekapView();
     document.body.classList.remove("showing-rekap");
+    if(document.body.classList.contains("showing-tracking")){ document.body.classList.remove("showing-tracking"); if(window.__leaveTrackingView) window.__leaveTrackingView(); } // v2.94.63
     applyFollowUpView();
     // BARU -- tambah 1 entri riwayat browser, ditangkap oleh popstate &
     // applyNavState di script navigasi utama (lewat window.
@@ -24785,6 +25059,346 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <script>
+/* ============================================================
+   TRACKING (v2.94.63) -- halaman penuh, HANYA LIHAT. Pola SAMA dgn
+   Rekap Pesanan / Follow Up (body.classList showing-tracking).
+   Alur: ketik nama customer (autocomplete, min. 2 huruf) -> pilih satu
+   nama -> semua pengiriman customer itu dari Tracking follow up Logistik.
+   Rute (Worker Rincian v548 -> Logistik v1.21.21, dijaga login):
+     GET  /logistik/tracking/nama?q=      saran nama
+     GET  /logistik/tracking?nama=[&segar=1]  data pengiriman 1 customer
+     POST /logistik/tracking/cek {id}     tombol "Cek resi" (hanya membaca posisi)
+   Sengaja TIDAK ada Tandai Tiba / isi lokasi manual / baca foto: itu hanya di Logistik.
+   Tanpa auto-refresh (sama dgn Follow Up): data dimuat saat nama dipilih atau
+   saat tombol "Muat ulang" ditekan.
+   ============================================================ */
+(function(){
+  const root = document.getElementById("tracking-fullpage");
+  if(!root) return;
+  const $ = (id)=> document.getElementById(id);
+  const inputEl = $("tracking-search"), clearEl = $("tracking-clear"), sugEl = $("tracking-suggest");
+  const hintEl = $("tracking-hint"), resEl = $("tracking-result"), toastEl = $("tracking-toast");
+  const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  const esc = (s)=> String(s == null ? "" : s).replace(/[&<>"']/g, c=> ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const hpMq = window.matchMedia("(max-width:640px)");
+
+  let sugSeq = 0, loadSeq = 0, sugTimer = null, sugItems = [], sugIdx = -1;
+  const sugCache = new Map();           // q (huruf kecil) -> { t, d }
+  let cur = null;                       // { nama, hari, data, filter, at, buka:Set }
+  let tickTimer = null, toastTimer = null, sheetOpener = null, sheetKey = null;
+
+  /* ---------- util ---------- */
+  function tgl(iso){ const p = String(iso || "").slice(0,10).split("-"); return p.length === 3 && Number(p[1]) ? Number(p[2]) + " " + BULAN[Number(p[1]) - 1] : "-"; }
+  function tglThn(iso){ const t = tgl(iso); const y = String(iso || "").slice(0,4); return t === "-" ? "" : t + " " + y; }
+  function wkt(ms){ const n = Number(ms); if(!n) return ""; const iso = new Date(n + 7 * 36e5).toISOString(); return Number(iso.slice(8,10)) + " " + BULAN[Number(iso.slice(5,7)) - 1] + " " + iso.slice(11,16); } // WIB
+  function selisih(a, b){ return Math.round((Date.parse(a) - Date.parse(b)) / 864e5); }
+  function hariIniWib(){ return new Date(Date.now() + 7 * 36e5).toISOString().slice(0,10); }
+  function lalu(ms){
+    const d = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if(d < 10) return "baru saja";
+    if(d < 60) return d + " detik yang lalu";
+    const m = Math.floor(d / 60); if(m < 60) return m + " menit yang lalu";
+    const j = Math.floor(m / 60); return j < 24 ? j + " jam yang lalu" : Math.floor(j / 24) + " hari yang lalu";
+  }
+  function inisial(nama){ const m = String(nama || "").trim().match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : "?"; }
+  function toast(msg, isErr){
+    toastEl.textContent = msg; toastEl.classList.toggle("is-error", !!isErr); toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=> toastEl.classList.remove("show"), 3000);
+  }
+  async function api(path, opts){
+    const o = opts || {};
+    const ctl = new AbortController(); const to = setTimeout(()=> ctl.abort(), 30000);
+    const init = { headers: workerHeaders(o.body ? { "Content-Type": "application/json" } : null), signal: ctl.signal };
+    if(o.body){ init.method = "POST"; init.body = JSON.stringify(o.body); }
+    let res;
+    try{ res = await fetch(MASTER_DATA_WORKER_URL + path, init); }
+    catch(e){ clearTimeout(to); throw new Error(e && e.name === "AbortError" ? "Waktu habis. Coba lagi sebentar lagi." : "Tidak bisa terhubung. Periksa sinyal internet lalu coba lagi."); }
+    clearTimeout(to);
+    const d = await res.json().catch(()=> null);
+    if(!res.ok || !d || d.ok === false) throw new Error((d && (d.error || d.message)) || ("Gagal memuat (" + res.status + ")."));
+    return d;
+  }
+  function salin(t){
+    t = String(t || ""); if(!t) return;
+    const ok = ()=> toast("Resi " + t + " tersalin");
+    const lama = ()=>{ try{ const x = document.createElement("textarea"); x.value = t; x.setAttribute("readonly",""); x.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(x); x.select(); const r = document.execCommand("copy"); x.remove(); return r; }catch(e){ return false; } };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>{ lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true); });
+    else lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true);
+  }
+
+  /* ---------- autocomplete nama customer ---------- */
+  function setExpanded(v){ inputEl.setAttribute("aria-expanded", v ? "true" : "false"); if(!v) inputEl.removeAttribute("aria-activedescendant"); }
+  function closeSug(){ sugEl.hidden = true; sugEl.innerHTML = ""; sugItems = []; sugIdx = -1; setExpanded(false); }
+  function sugState(msg, isErr){ sugItems = []; sugIdx = -1; sugEl.hidden = false; setExpanded(false); sugEl.innerHTML = `<div class="tk-sg-state${isErr ? " err" : ""}">${esc(msg)}</div>`; }
+  function sorot(nama, q){
+    const i = nama.toLowerCase().indexOf(q.toLowerCase());
+    if(i < 0) return esc(nama);
+    return esc(nama.slice(0, i)) + "<mark>" + esc(nama.slice(i, i + q.length)) + "</mark>" + esc(nama.slice(i + q.length));
+  }
+  function showSug(q, arr){
+    sugItems = arr; sugIdx = -1;
+    if(!arr.length){ sugState("Tidak ada customer dengan nama “" + q + "” di Tracking. Coba kata lain atau ejaan yang lebih pendek."); return; }
+    sugEl.hidden = false; setExpanded(true);
+    sugEl.innerHTML = arr.map((it, i)=>{
+      const meta = [(it.n || 0) + " pengiriman", it.terakhir ? "terakhir " + tglThn(it.terakhir) : ""].filter(Boolean).join(" · ");
+      return `<div class="tk-opt" role="option" id="tracking-opt-${i}" data-i="${i}" aria-selected="false"><span class="tk-opt-av" aria-hidden="true">${esc(inisial(it.nama))}</span><span class="tk-opt-main"><span class="tk-opt-name">${sorot(String(it.nama || ""), q)}</span><span class="tk-opt-meta">${esc(meta)}</span></span>${it.belum ? `<span class="tk-pill warn">${it.belum} belum tiba</span>` : ""}</div>`;
+    }).join("");
+  }
+  function moveSel(delta){
+    if(!sugItems.length) return;
+    sugIdx = (sugIdx + delta + sugItems.length) % sugItems.length;
+    sugEl.querySelectorAll(".tk-opt").forEach((el, i)=> el.setAttribute("aria-selected", i === sugIdx ? "true" : "false"));
+    const el = $("tracking-opt-" + sugIdx);
+    if(el){ inputEl.setAttribute("aria-activedescendant", el.id); el.scrollIntoView({ block: "nearest" }); }
+  }
+  async function cariSaran(q){
+    const my = ++sugSeq, key = q.toLowerCase(), c = sugCache.get(key);
+    if(c && Date.now() - c.t < 60000){ showSug(q, c.d); return; }
+    sugState("Mencari…");
+    try{
+      const d = await api("/logistik/tracking/nama?q=" + encodeURIComponent(q));
+      if(my !== sugSeq) return;
+      const arr = (Array.isArray(d.data) ? d.data : []).filter(x => x && x.nama);
+      sugCache.set(key, { t: Date.now(), d: arr });
+      showSug(q, arr);
+    }catch(e){ if(my === sugSeq) sugState(e.message, true); }
+  }
+  function onInput(){
+    const q = inputEl.value.trim();
+    clearEl.hidden = !inputEl.value;
+    clearTimeout(sugTimer); sugSeq++;
+    if(q.length < 2){ closeSug(); hintEl.hidden = false; return; }
+    hintEl.hidden = true;
+    sugTimer = setTimeout(()=> cariSaran(q), 250);
+  }
+  function pilih(i){
+    const it = sugItems[i]; if(!it) return;
+    inputEl.value = it.nama; clearEl.hidden = false; hintEl.hidden = true;
+    closeSug(); inputEl.blur();   // tutup keyboard HP supaya hasil langsung terlihat
+    muat(it.nama, false);
+  }
+  inputEl.addEventListener("input", onInput);
+  inputEl.addEventListener("focus", ()=>{
+    const q = inputEl.value.trim();
+    if(q.length >= 2 && !(cur && cur.nama === inputEl.value) && sugCache.has(q.toLowerCase())) showSug(q, sugCache.get(q.toLowerCase()).d);
+  });
+  inputEl.addEventListener("keydown", (e)=>{
+    if(e.key === "ArrowDown"){ e.preventDefault(); if(sugEl.hidden && sugItems.length === 0) onInput(); else moveSel(1); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); moveSel(-1); }
+    else if(e.key === "Enter"){ if(sugItems.length){ e.preventDefault(); pilih(sugIdx >= 0 ? sugIdx : 0); } }
+    else if(e.key === "Escape"){ if(!sugEl.hidden){ e.preventDefault(); closeSug(); } }
+  });
+  sugEl.addEventListener("mousedown", (e)=> e.preventDefault());   // jaga fokus input sampai klik diproses
+  sugEl.addEventListener("click", (e)=>{ const o = e.target.closest(".tk-opt"); if(o) pilih(Number(o.dataset.i)); });
+  document.addEventListener("pointerdown", (e)=>{ if(!sugEl.hidden && !e.target.closest("#tracking-combo")) closeSug(); });
+  clearEl.addEventListener("click", ()=>{
+    inputEl.value = ""; clearEl.hidden = true; closeSug(); hintEl.hidden = false;
+    loadSeq++; cur = null; resEl.innerHTML = ""; inputEl.focus();
+  });
+  $("tracking-back-btn").addEventListener("click", ()=> history.back());
+
+  /* ---------- muat data 1 customer ---------- */
+  function ikonKosong(){ return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 10.5h3l3 2.5V15h-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="16.5" r="1.8" stroke="currentColor" stroke-width="1.5"/></svg>'; }
+  function skeleton(){ return `<div class="tk-cust" aria-busy="true"><div class="tk-cust-top"><div class="tk-cust-info"><div class="tk-cust-meta">Memuat data pengiriman…</div></div></div></div><div class="tk-list">${'<div class="tk-skel"><i></i><i></i><i></i></div>'.repeat(3)}</div>`; }
+  function errorBox(msg, nama){
+    resEl.innerHTML = `<div class="tk-empty"><b>Data belum bisa dimuat</b>${esc(msg)}<br><button type="button" class="tk-btn pri" data-a="ulang" data-nama="${esc(nama)}">Coba lagi</button></div>`;
+  }
+  async function muat(nama, segar){
+    const my = ++loadSeq, prev = cur;
+    if(!segar){ cur = null; resEl.innerHTML = skeleton(); }
+    else { const b = $("tracking-refresh"); if(b){ b.disabled = true; b.textContent = "Memuat…"; } }
+    try{
+      const d = await api("/logistik/tracking?nama=" + encodeURIComponent(nama) + (segar ? "&segar=1" : ""));
+      if(my !== loadSeq) return;
+      const y = window.scrollY;
+      cur = { nama: d.nama || nama, hari: d.hari || hariIniWib(), data: Array.isArray(d.data) ? d.data : [], filter: segar && prev ? prev.filter : "semua", at: Date.now(), buka: segar && prev ? prev.buka : new Set() };
+      renderShell();
+      if(segar){ window.scrollTo(0, y); toast("Data diperbarui"); }
+    }catch(e){
+      if(my !== loadSeq) return;
+      if(segar && prev){ cur = prev; const b = $("tracking-refresh"); if(b){ b.disabled = false; b.textContent = "🔄 Muat ulang"; } toast(e.message, true); }
+      else errorBox(e.message, nama);
+    }
+  }
+
+  /* ---------- tampilan ---------- */
+  function hitung(c){
+    const belum = c.data.filter(r => r.status !== "tiba");
+    return { semua: c.data.length, belum: belum.length, tiba: c.data.length - belum.length, lewat: belum.filter(r => r.jatuh && r.jatuh < c.hari).length };
+  }
+  function metaText(h){
+    let t = h.semua + " pengiriman";
+    if(h.belum) t += " · " + h.belum + " belum tiba";
+    if(h.semua && !h.belum) t += " · semua sudah tiba";
+    return esc(t) + (h.lewat ? ` · <span class="tk-late">${h.lewat} lewat estimasi</span>` : "");
+  }
+  function chipsHtml(h, f){
+    return [["semua","Semua",h.semua],["belum","Belum tiba",h.belum],["tiba","Tiba",h.tiba]]
+      .map(([k, t, n])=> `<button type="button" class="tk-chip" data-f="${k}" aria-pressed="${f === k}">${t} <b>${n}</b></button>`).join("");
+  }
+  function renderShell(){
+    const c = cur, h = hitung(c);
+    if(!c.data.length){
+      resEl.innerHTML = `<div class="tk-empty">${ikonKosong()}<b>Belum ada pengiriman</b>Customer “${esc(c.nama)}” belum punya data pengiriman di Tracking Logistik (data disimpan 45 hari).</div>`;
+      return;
+    }
+    resEl.innerHTML = `<section class="tk-cust" aria-label="Customer ${esc(c.nama)}">
+      <div class="tk-cust-top"><div class="tk-cust-av" aria-hidden="true">${esc(inisial(c.nama))}</div>
+        <div class="tk-cust-info"><h2 class="tk-cust-name">${esc(c.nama)}</h2><div class="tk-cust-meta" id="tracking-meta">${metaText(h)}</div></div>
+        <button type="button" class="md-btn tk-refresh" id="tracking-refresh">🔄 Muat ulang</button></div>
+      <div class="tk-chips" id="tracking-chips" role="group" aria-label="Saring pengiriman">${chipsHtml(h, c.filter)}</div>
+      <div class="tk-updated" id="tracking-updated"></div></section>
+      <div class="tk-list" id="tracking-list"></div>
+      <p class="tk-note"><span class="tk-hp">Ketuk baris untuk membuka aksi. </span>Estimasi tiba = estimasi terlama tarif ekspedisi ke kota tujuan. Halaman ini hanya untuk melihat; lokasi dan status pengiriman diperbarui oleh tim Logistik. Data disimpan 45 hari.</p>`;
+    renderList(); tickUpdated();
+  }
+  function updateHead(){
+    const h = hitung(cur);
+    $("tracking-meta").innerHTML = metaText(h);
+    $("tracking-chips").innerHTML = chipsHtml(h, cur.filter);
+  }
+  function bayarHtml(r){
+    if(r.topik_resi !== "tagihan") return '<span class="tk-mut tk-byr0">-</span>';
+    if(r.bayar === "lunas"){
+      const via = r.bayar_via === "cash" ? "Cash" : r.bayar_via === "internal" ? "Internal" : r.bayar_via ? "Transfer" : "";
+      return '<span class="tk-pill ok">✓ Lunas</span>' + (via ? `<span class="tk-mut">${via}</span>` : "");
+    }
+    return '<span class="tk-pill warn">Belum bayar</span>';
+  }
+  function rowHtml(r, hari){
+    const belum = r.status !== "tiba";
+    const lewat = belum && r.jatuh && r.jatuh < hari, kini = belum && r.jatuh && r.jatuh === hari;
+    const tlt = lewat ? Math.max(1, selisih(hari, r.jatuh)) : 0, sisa = belum && r.jatuh && r.jatuh > hari ? selisih(r.jatuh, hari) : 0;
+    const flag = lewat ? `<span class="tk-flag err">lewat ${tlt} hr</span>` : kini ? '<span class="tk-flag warn">hari ini</span>' : sisa ? `<span class="tk-flag">${sisa} hr lagi</span>` : "";
+    const lokN = r.lokasi || r.lacak_label || "", lokW = wkt(r.lokasi_at || r.lacak_at);
+    const lok = lokN ? `<div class="tk-lok-n">📍 ${esc(lokN)}</div>${lokW ? `<div class="tk-lok-t">${lokW}</div>` : ""}` : `<div class="tk-lok-n kosong">${r.bisa_lacak && r.no_resi ? "Belum dicek. Ketuk Cek resi." : "Belum ada info lokasi."}</div>`;
+    let aksi = "";
+    if(r.bisa_lacak && r.no_resi) aksi += '<button type="button" class="tk-btn pri" data-a="cek">📍 Cek resi</button>';
+    if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Buka lacak</a>`;
+    const resi = r.no_resi ? `<span class="tk-resi" role="button" tabindex="0" data-salin="${esc(r.no_resi)}" title="Ketuk untuk menyalin resi">${esc(r.no_resi)}</span>` : '<span class="tk-mut">Resi belum ada</span>';
+    const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? "Belum tiba" : esc("Tiba" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? "Belum tiba" : "✓ Tiba"}</span>`;
+    return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
+      <div class="tk-c-nm"><div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Tiba</span>'}</div>
+        <div class="tk-sub">${resi}${r.tgl_kirim ? " · kirim " + tgl(r.tgl_kirim) : ""}</div>${r.tujuan ? `<div class="tk-tujuan">Tujuan: ${esc(r.tujuan)}</div>` : ""}</div>
+      <div class="tk-c-lok">${lok}</div>
+      <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
+      <div class="tk-c-byr">${bayarHtml(r)}</div>
+      <div class="tk-c-act">${stat}${aksi}</div></div>`;
+  }
+  function renderList(){
+    const c = cur, el = $("tracking-list"); if(!el) return;
+    const rows = c.data.filter(r => c.filter === "semua" || (c.filter === "tiba" ? r.status === "tiba" : r.status !== "tiba"));
+    el.innerHTML = rows.length
+      ? '<div class="tk-h" aria-hidden="true"><span>Ekspedisi &amp; resi</span><span>Lokasi terakhir</span><span>Estimasi tiba</span><span>Bayar</span><span>Status</span></div>' + rows.map(r => rowHtml(r, c.hari)).join("")
+      : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman berstatus “${c.filter === "tiba" ? "Tiba" : "Belum tiba"}” untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
+  }
+  function tickUpdated(){
+    const el = $("tracking-updated");
+    if(el && cur) el.textContent = "Diperbarui " + lalu(cur.at) + ".";
+  }
+  function startTick(){ stopTick(); tickTimer = setInterval(()=>{ if(!document.hidden && document.body.classList.contains("showing-tracking")) tickUpdated(); }, 20000); }
+  function stopTick(){ if(tickTimer){ clearInterval(tickTimer); tickTimer = null; } }
+
+  /* ---------- Cek resi + lembar hasil ---------- */
+  function closeSheet(){
+    const bg = $("tracking-sheet"); if(!bg) return;
+    bg.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", sheetKey);
+    if(sheetOpener && document.contains(sheetOpener)){ try{ sheetOpener.focus({ preventScroll: true }); }catch(e){} }
+    sheetOpener = null;
+  }
+  function openSheet(x, auto, r, opener){
+    closeSheet(); sheetOpener = opener || null;
+    let isi;
+    if(!x) isi = '<p>Tidak ada hasil dari ekspedisi.</p>';
+    else if(!x.ada) isi = `<p>Resi belum ditemukan di sistem ekspedisi${x.pesan ? ": " + esc(x.pesan) : ""}. Coba lagi nanti.</p>`;
+    else{
+      const pr = Math.max(0, Math.min(100, Number(x.persen) || 0)), sel = /diterima|terkirim|selesai/i.test(x.label || "") || pr >= 100;
+      isi = `<div class="tk-sheet-stat"><span class="tk-pill ${sel ? "ok" : "info"}">${esc(x.label || "-")}</span><span class="tk-mut">${pr}%</span></div>
+        <div class="tk-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr}"><div style="width:${pr}%"></div></div>
+        ${x.uraian ? `<p>${esc(x.uraian)}</p>` : ""}${x.tujuan ? `<p class="tk-mut">Tujuan: <b>${esc(x.tujuan)}</b></p>` : ""}
+        ${(x.riwayat || []).length ? `<ol class="tk-tl">${x.riwayat.slice(0, 10).map(h => `<li><span class="tk-tl-t">${esc(h.tampil || ((h.tgl || "") + " " + (h.jam || "")).trim())}</span>${esc(h.ket || "")}</li>`).join("")}</ol>` : ""}
+        ${auto ? '<div class="tk-sheet-auto">✅ Status diterima. Otomatis ditandai <b>Tiba</b> oleh sistem.</div>' : ""}`;
+    }
+    const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
+    bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><h2 id="tracking-sheet-h">📍 Posisi paket</h2>
+      <p class="tk-sheet-sub">${esc((r && r.ekspedisi) || "")}${r && r.no_resi ? " · " + esc(r.no_resi) : ""}</p>${isi}
+      <p class="tk-sheet-note">${x && x.dari_cache && x.umur_menit ? "Dicek " + x.umur_menit + " menit yang lalu." : "Baru saja dicek."}</p>
+      <button type="button" class="tk-btn pri" id="tracking-sheet-x">Tutup</button></div>`;
+    root.appendChild(bg); document.body.style.overflow = "hidden";
+    sheetKey = (e)=>{ if(e.key === "Escape") closeSheet(); };
+    document.addEventListener("keydown", sheetKey);
+    bg.addEventListener("click", (e)=>{ if(e.target === bg) closeSheet(); });
+    $("tracking-sheet-x").addEventListener("click", closeSheet);
+    $("tracking-sheet-x").focus({ preventScroll: true });
+  }
+  async function cek(id, btn){
+    const r = cur && cur.data.find(x => x.id === id);
+    if(!r || btn.disabled) return;
+    btn.disabled = true; const lama = btn.textContent; btn.textContent = "Mengecek…";
+    try{
+      const d = await api("/logistik/tracking/cek", { body: { id } });
+      if(!cur || !cur.data.includes(r)) return;
+      if(d.status) r.status = d.status;
+      r.tiba_oleh = d.tiba_oleh || r.tiba_oleh;
+      if(d.lokasi) r.lokasi = d.lokasi;
+      if(d.lokasi_at) r.lokasi_at = d.lokasi_at;
+      if(d.lacak_label) r.lacak_label = d.lacak_label;
+      renderList(); updateHead();
+      const nb = root.querySelector(`.tk-r[data-id="${CSS.escape(id)}"] [data-a="cek"]`);
+      openSheet(d.lacak, d.status === "tiba" && /sistem/i.test(d.tiba_oleh || ""), r, nb);
+    }catch(e){ toast(e.message, true); }
+    finally{ if(btn.isConnected){ btn.disabled = false; btn.textContent = lama; } }
+  }
+
+  /* ---------- klik di area hasil (delegasi) ---------- */
+  resEl.addEventListener("click", (e)=>{
+    const f = e.target.closest("[data-f]");
+    if(f && cur){ cur.filter = f.dataset.f; $("tracking-chips").innerHTML = chipsHtml(hitung(cur), cur.filter); renderList(); return; }
+    if(e.target.closest("#tracking-refresh")){ if(cur) muat(cur.nama, true); return; }
+    const ul = e.target.closest('[data-a="ulang"]');
+    if(ul){ muat(ul.dataset.nama, false); return; }
+    const ck = e.target.closest('[data-a="cek"]');
+    if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
+    const sl = e.target.closest("[data-salin]");
+    if(sl){ if(sl.dataset.salin) salin(sl.dataset.salin); return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
+    const row = e.target.closest(".tk-r");
+    if(row && hpMq.matches && row.classList.contains("ada-aksi") && cur){
+      const buka = row.classList.toggle("buka");
+      buka ? cur.buka.add(row.dataset.id) : cur.buka.delete(row.dataset.id);
+    }
+  });
+  resEl.addEventListener("keydown", (e)=>{
+    const sl = e.target.closest && e.target.closest(".tk-resi");
+    if(sl && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); salin(sl.dataset.salin); }
+  });
+
+  /* ---------- navigasi (pola sama dgn Follow Up) ---------- */
+  function applyView(){
+    document.body.classList.remove("showing-home");
+    document.body.classList.add("showing-tracking");
+    window.scrollTo(0, 0);
+    startTick();
+    if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !cur){ setTimeout(()=>{ try{ inputEl.focus({ preventScroll: true }); }catch(e){} }, 60); }
+  }
+  function openTracking(){
+    const b = document.body.classList;
+    if(b.contains("showing-rekap") && window.__leaveRekapView) window.__leaveRekapView();
+    b.remove("showing-rekap"); b.remove("showing-followup");
+    applyView();
+    try{ history.pushState({ view: "tracking" }, ""); }catch(e){}
+  }
+  function leaveView(){ stopTick(); closeSheet(); closeSug(); }
+  window.__openTracking = openTracking;
+  window.__applyTrackingView = applyView;
+  window.__leaveTrackingView = leaveView;
+  const sb = $("sb-tracking"); if(sb) sb.addEventListener("click", openTracking);
+  const hm = $("home-link-tracking"); if(hm) hm.addEventListener("click", openTracking);
+})();
+</script>
+
+
+
+<script>
   /* ============================================================
      TOMBOL BACK TELEGRAM MINI APP
      Tanpa ini, tombol back bawaan WebView Telegram (panah kembali di
@@ -24910,7 +25524,7 @@ if ("serviceWorker" in navigator) {
       // di memori, TIDAK ada fetch jaringan sama sekali, jadi tetap aman
       // dipulihkan seperti biasa (supaya draft pesanan yang lagi diisi
       // tidak hilang kalau app tidak sengaja tertutup).
-      if(state.view === "rekap" || state.view === "followup") return; // biarkan default ke Beranda
+      if(state.view === "rekap" || state.view === "followup" || state.view === "tracking") return; // biarkan default ke Beranda
 
       // Samakan riwayat browser dgn tampilan yang mau dipulihkan, supaya
       // tombol/gesture back sesudahnya tetap konsisten mundur ke
@@ -25042,7 +25656,7 @@ if ("serviceWorker" in navigator) {
     #fab-bantuan.fab-sembunyi-ketik{ display:none !important; }
     /* v2.93.20 -- di HP, saat layar "Review" (Penjualan/Grosir atau Custom) sedang terbuka, tombol bantuan mengambang
        disembunyikan supaya tidak menutupi tombol Unduh/Bagikan/Salin/Kirim. Otomatis muncul lagi di langkah lain. */
-    body:not(.showing-home):not(.showing-rekap):not(.showing-followup):has(.panel.active .wiz-step.active[data-wstep="review"]) #fab-bantuan{ display:none !important; }
+    body:not(.showing-home):not(.showing-rekap):not(.showing-followup):not(.showing-tracking):has(.panel.active .wiz-step.active[data-wstep="review"]) #fab-bantuan{ display:none !important; }
   }
 
   /* ===== v2.93.18 -- warna Chat Bot PH (7 pilihan), ikon gambar, keterbacaan lebih baik ===== */

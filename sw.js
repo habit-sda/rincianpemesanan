@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v522";
+const CACHE_VERSION = "v523";
+/* v523 -- (app v2.94.63) Menu baru Tracking (hanya lihat): cari 1 nama customer (autocomplete) -> semua pengirimannya dari Tracking follow up Logistik; tampilan HP sama dgn Logistik. Butuh Worker Rincian v548 + Logistik v1.21.21. Hanya index.html. Alur normal. */
 /* v522 -- (app v2.94.62) Chip pintasan bubble chat Bot PH & Min Ha disamakan dengan keyboard bot di HP per ID (butuh Worker Rincian v547 + Logistik v1.21.9). Hanya index.html. Alur normal. */
 /* v521 -- (app v2.94.61) Tombol 🔄 Sinkron di Pengaturan > Ekspedisi (tarik daftar & nama ekspedisi terbaru dari Logistik sekarang). Butuh Worker Rincian v545. Alur normal. */
 /* v520 -- (app v2.94.60) Tombol tarif web per ekspedisi (Baraka, Sentral, 313 Express, Calista), hasil satu daftar urut termurah. Hanya index.html. Alur normal. */
