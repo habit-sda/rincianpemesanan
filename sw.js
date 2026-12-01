@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v524";
+const CACHE_VERSION = "v525";
+/* v525 -- (app v2.94.65) Tanpa dialog "Keluar dari situs?" di Tracking / Rekap / Follow Up (draft nota di belakangnya sudah tersimpan otomatis). Hanya index.html. Alur normal. */
 /* v524 -- (app v2.94.64) Tracking: kolom Bayar dihapus (web & HP). Hanya index.html. Alur normal. */
 /* v523 -- (app v2.94.63) Menu baru Tracking (hanya lihat): cari 1 nama customer (autocomplete) -> semua pengirimannya dari Tracking follow up Logistik; tampilan HP sama dgn Logistik. Butuh Worker Rincian v548 + Logistik v1.21.21. Hanya index.html. Alur normal. */
 /* v522 -- (app v2.94.62) Chip pintasan bubble chat Bot PH & Min Ha disamakan dengan keyboard bot di HP per ID (butuh Worker Rincian v547 + Logistik v1.21.9). Hanya index.html. Alur normal. */

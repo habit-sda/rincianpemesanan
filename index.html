@@ -5344,7 +5344,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.64</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.65</span></div>
 </div>
 <script>
 (function(){
@@ -7713,7 +7713,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.64</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.65</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -8017,7 +8017,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.64 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.65 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Perbaikan: dialog &ldquo;Keluar dari situs?&rdquo; di Tracking, Rekap Pesanan, dan Follow Up</b> &mdash; peringatan bawaan browser tidak lagi muncul saat refresh atau menutup tab di halaman lihat-saja ini. Isian nota tetap tersimpan otomatis sebagai draft. Peringatan tetap ada di halaman nota. Hanya index.html.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.64</div>
           <ul>
             <li><b>Tracking: kolom Bayar dihapus</b> &mdash; tabel (web) dan kartu (HP) kini hanya menampilkan ekspedisi &amp; resi, lokasi terakhir, estimasi tiba, dan status. Hanya index.html.</li>
           </ul>
@@ -15000,6 +15007,8 @@ calc("penjualan"); calc("custom");
   let allowNextUnload = false;
   window.addEventListener("beforeunload", (e)=>{
     if(allowNextUnload) return;
+    // v2.94.65 -- di halaman lihat-saja (Tracking / Rekap / Follow Up) tidak ada isian yang sedang diedit; draft nota di belakangnya sudah tersimpan otomatis
+    if(document.body.classList.contains("showing-tracking") || document.body.classList.contains("showing-rekap") || document.body.classList.contains("showing-followup")) return;
     if(hasUnsavedData()){
       e.preventDefault();
       e.returnValue = "";
