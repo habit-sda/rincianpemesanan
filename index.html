@@ -6479,7 +6479,11 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       <div class="md-card">
         <h3>Daftar ekspedisi</h3>
         <div class="md-note" style="margin-bottom:10px;">Ketuk 🧮 di tiap baris untuk mengatur pembulatan berat, minimum kg, dan subsidi ongkir ekspedisi itu.</div>
-        <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="margin-bottom:10px;">
+        <div style="display:flex;gap:8px;align-items:stretch;margin-bottom:10px;">
+          <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="flex:1;min-width:0;margin-bottom:0;">
+          <button type="button" id="md-ekspedisi-sync" class="md-btn md-lock-exempt" title="Ambil daftar & nama ekspedisi terbaru dari Logistik sekarang" style="flex:0 0 auto;white-space:nowrap;">🔄 Sinkron</button>
+        </div><!-- v2.94.61 -->
+        <div class="md-note" id="md-ekspedisi-sync-status" role="status" aria-live="polite" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);"></div>
         <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar &amp; nama ekspedisi diambil otomatis dari Logistik.</b> Tambah, ganti nama, atau nonaktifkan ekspedisi lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
         <div id="md-ekspedisi-list"></div>
         <button class="md-addrow md-lockable" id="md-ekspedisi-add">+ Tambah ekspedisi</button>
@@ -7761,7 +7765,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.60 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.61 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol 🔄 Sinkron di Pengaturan &gt; Ekspedisi</b> &mdash; ekspedisi baru, ganti nama, atau nonaktif di Logistik kini bisa langsung ditarik tanpa membuka ulang app. Hasilnya dilaporkan singkat (baru / ganti nama / tidak aktif). Kategori dan rumus 🧮 yang sudah diatur tidak berubah. Butuh Worker Rincian v545.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.60</div>
           <ul>
             <li><b>Tombol tarif web per ekspedisi</b> &mdash; tombol &ldquo;Cek tarif web&rdquo; kembali dipisah per ekspedisi: <b>Baraka</b>, <b>Sentral</b>, <b>313 Express</b> dan <b>Calista</b> berjejer. Hanya ekspedisi yang diketuk yang dicek tarifnya, hasilnya tetap satu daftar urut termurah dengan satu label Termurah. Harga sudah dikurangi <b>diskon khusus</b> per ekspedisi bila diisi di Pengaturan Logistik (tertulis &ldquo;🏷️ diskon khusus&rdquo; + harga web aslinya). Butuh Worker Rincian v544, Logistik v1.20.0 dan Jembatan v1.10.</li>
           </ul>
@@ -21102,6 +21112,68 @@ if ("serviceWorker" in navigator) {
     reapplyMdLock("ekspedisi"); // BARU -- input/tombol yang baru dirender ikut kunci status terkini
   }
   window.__renderEkspedisiList = renderEkspedisiList; // v2.94.53 -- dipanggil ulang setelah tarik master dari server
+
+  /* ---------- v2.94.61 -- tombol Sinkron Ekspedisi ----------
+     Menarik ulang daftar & nama ekspedisi dari Logistik SEKARANG (melewati cache Worker),
+     jadi ekspedisi baru / ganti nama / nonaktif langsung ikut tanpa menunggu app dibuka ulang.
+     Butuh Worker Rincian v545 (?sinkron=1). Pengaturan rumus & kategori per ekspedisi tidak berubah. */
+  (function(){
+    const btn = document.getElementById("md-ekspedisi-sync");
+    const stat = document.getElementById("md-ekspedisi-sync-status");
+    if(!btn) return;
+    let jalan = false;
+    function info(teks, galat){
+      if(stat){ stat.hidden = false; stat.textContent = teks; stat.style.background = galat ? "var(--soft-red,#fdecea)" : "var(--soft-green,#e8f5ee)"; }
+      try{ showToast(teks, !!galat); }catch(e){}
+    }
+    btn.addEventListener("click", async ()=>{
+      if(jalan) return;
+      if(!MASTER_DATA_WORKER_URL){ info("Alamat Worker belum diisi.", true); return; }
+      jalan = true; const label = btn.textContent; btn.disabled = true; btn.textContent = "⏳ Menyinkronkan...";
+      try{
+        const res = await fetch(MASTER_DATA_WORKER_URL + "/master-data?sinkron=1", { headers: workerHeaders(), cache: "no-store" });
+        if(res.status === 401){ info("Kode Akses / sesi tidak valid. Login ulang lalu coba lagi.", true); return; }
+        if(!res.ok){ info("Gagal menghubungi server (" + res.status + "). Coba lagi sebentar.", true); return; }
+        const remote = await res.json();
+        if(!remote || !Array.isArray(remote.ekspedisi) || !remote.ekspedisi.length){ info("Server tidak mengirim daftar ekspedisi. Daftar lama tetap dipakai.", true); return; }
+        if(!remote.ekspedisiDariLogistik){ info("Logistik belum bisa dihubungi, daftar lama tetap dipakai. Coba lagi sebentar.", true); return; }
+        // bandingkan daftar lama vs baru (per kode) untuk laporan singkat
+        const lama = new Map(EKSPEDISI.map(e=> [e.kode, e.name]));
+        const baru = new Map(remote.ekspedisi.map(e=> [e.kode, e.name]));
+        const tambah = [], ganti = [], hilang = [];
+        baru.forEach((nm, kd)=>{ if(!lama.has(kd)) tambah.push(nm); else if(lama.get(kd) !== nm) ganti.push(lama.get(kd) + " → " + nm); });
+        lama.forEach((nm, kd)=>{ if(!baru.has(kd)) hilang.push(nm); });
+        const adaUbah = tambah.length || ganti.length || hilang.length;
+        EKSPEDISI.splice(0, EKSPEDISI.length, ...remote.ekspedisi);
+        window.__eksDariLogistik = true;
+        try{ localStorage.setItem("habit_eks_logistik", "1"); }catch(e){}
+        const migrated = migrateMasterData();
+        sortEkspedisi();
+        syncPenjualanSlice();
+        saveMasterData();
+        buildEkspedisi("penjualan"); buildEkspedisi("custom");
+        calc("penjualan"); calc("custom");
+        if(window.wizRefreshPos){ window.wizRefreshPos("penjualan"); window.wizRefreshPos("custom"); }
+        if(window.__refreshAutocompleteFields) window.__refreshAutocompleteFields();
+        renderEkspedisiList();
+        // kode E.. untuk ekspedisi baru perlu tersimpan di server agar sama di semua HP
+        if(adaUbah || migrated){ try{ await pushMasterDataToServer(); }catch(e){} }
+        if(!adaUbah){ info("Sudah sinkron — " + EKSPEDISI.length + " ekspedisi, tidak ada perubahan."); }
+        else {
+          const bag = [];
+          if(tambah.length) bag.push("baru: " + tambah.join(", "));
+          if(ganti.length) bag.push("ganti nama: " + ganti.join(", "));
+          if(hilang.length) bag.push("tidak aktif: " + hilang.join(", "));
+          info("Tersinkron — " + EKSPEDISI.length + " ekspedisi (" + bag.join("; ") + ").");
+        }
+      }catch(e){
+        console.log("Sinkron ekspedisi gagal:", e);
+        info("Sinkron gagal (offline?). Coba lagi.", true);
+      }finally{
+        jalan = false; btn.disabled = false; btn.textContent = label;
+      }
+    });
+  })();
   const ekspedisiSearchInput = document.getElementById("md-ekspedisi-search");
   if(ekspedisiSearchInput) ekspedisiSearchInput.addEventListener("input", renderEkspedisiList);
   document.getElementById("md-ekspedisi-add").addEventListener("click", ()=>{
