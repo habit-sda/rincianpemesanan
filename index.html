@@ -6482,7 +6482,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <div style="display:flex;gap:8px;align-items:stretch;margin-bottom:10px;">
           <input type="text" id="md-ekspedisi-search" class="kt-input md-lock-exempt" placeholder="🔍 Cari nama ekspedisi..." autocomplete="off" style="flex:1;min-width:0;margin-bottom:0;">
           <button type="button" id="md-ekspedisi-sync" class="md-btn md-lock-exempt" title="Ambil daftar & nama ekspedisi terbaru dari Logistik sekarang" style="flex:0 0 auto;white-space:nowrap;">🔄 Sinkron</button>
-        </div><!-- v2.94.61 -->
+        </div><!-- v2.94.62 -->
         <div class="md-note" id="md-ekspedisi-sync-status" role="status" aria-live="polite" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);"></div>
         <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar &amp; nama ekspedisi diambil otomatis dari Logistik.</b> Tambah, ganti nama, atau nonaktifkan ekspedisi lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
         <div id="md-ekspedisi-list"></div>
@@ -7765,7 +7765,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.61 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.62 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol pintasan di bubble chat sama dengan tombol bot di HP</b> &mdash; chip di bawah Chat Bot PH dan Chat Bot Min Ha kini mengikuti keyboard bot Telegram untuk <b>ID Telegram masing-masing</b>: Bot PH (Cari, Cek web ekspedisi, Cek Retail, Ekspedisi, Master Data, SCM, Bantuan &mdash; tombol yang dimatikan di Logistik atau tidak berhak ikut hilang) dan Min Ha (kategori / peran / tombol sesuai akses ID: Kas Karyawan, Rincian Pemesanan Finance/Logistik/CS, SCM). Disegarkan paling sering tiap 5 menit dan otomatis saat ganti ID. Worker lama: chip bawaan tetap tampil. Butuh Worker Rincian v547 dan Logistik v1.21.9.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.61</div>
           <ul>
             <li><b>Tombol 🔄 Sinkron di Pengaturan &gt; Ekspedisi</b> &mdash; ekspedisi baru, ganti nama, atau nonaktif di Logistik kini bisa langsung ditarik tanpa membuka ulang app. Hasilnya dilaporkan singkat (baru / ganti nama / tidak aktif). Kategori dan rumus 🧮 yang sudah diatur tidak berubah. Butuh Worker Rincian v545.</li>
           </ul>
@@ -25095,6 +25101,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
 #fab-bantuan #fab-chat .fab-msg.saya{ max-width:86%; }
 #fab-bantuan .fab-chips{ display:flex; gap:6px; padding:8px 10px 2px; overflow-x:auto; background:var(--card,#fff); border-top:1px solid var(--line,#d3d6db); scrollbar-width:none; }
 #fab-bantuan .fab-chips::-webkit-scrollbar{ display:none; }
+#fab-bantuan .fab-chips[hidden]{ display:none; }
   #fab-bantuan .fab-chips button[hidden]{ display:none; }
 #fab-bantuan .fab-chips button{ flex:0 0 auto; border:1px solid var(--cp-head,#00845f); background:var(--cp-bg,#e7f5ee); color:var(--cp-link,#00704f); border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; font-weight:600; min-height:34px; cursor:pointer; white-space:nowrap; }
 #fab-bantuan .fab-chips button:hover{ border-color:var(--cp-link,#00704f); }
@@ -25646,7 +25653,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
       if(polling || !sid() || !base() || document.hidden) return;
       polling = true;
       try{
-        const res = await fetch(base() + o.urlAmbil + "?senderId=" + encodeURIComponent(sid()) + "&setelah=" + encodeURIComponent(st.cursor) + (o.notif ? "&ubah=" + encodeURIComponent(st.ubah || "") : ""), { headers: workerHeaders() });
+        const res = await fetch(base() + o.urlAmbil + "?senderId=" + encodeURIComponent(sid()) + "&setelah=" + encodeURIComponent(st.cursor) + (o.notif ? "&ubah=" + encodeURIComponent(st.ubah || "") : "") + (menuPerluSegar() ? "&menu=1" : ""), { headers: workerHeaders() });
         const j = await res.json().catch(() => null);
         if(res.ok && j && j.ok !== false){
           let ganti = false;
@@ -25657,6 +25664,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
             if(j.adaNotif != null) st.adaNotif = !!j.adaNotif;
           }
           if(j.fitur && typeof j.fitur === "object"){ try{ localStorage.setItem(o.key + "_fitur", JSON.stringify(j.fitur)); }catch(e){} terapkanFitur(j.fitur); }   // v2.93.31
+          if(Array.isArray(j.menu)){ try{ localStorage.setItem(o.key + "_menu", JSON.stringify({ id: String(sid()), t: Date.now(), d: j.menu })); }catch(e){} terapkanMenu(j.menu); }   // v2.94.62 -- chip = keyboard bot di HP untuk ID ini
           const baru = (Array.isArray(j.pesan) ? j.pesan : []).filter(p => p && p.teks != null);
           if(baru.length){
             baru.forEach(p => {
@@ -25768,7 +25776,17 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
     // v2.93.31 -- tombol yang butuh fitur (data-fitur) hanya tampil bila Logistik melaporkan fiturnya aktif; belum diketahui = tersembunyi
     const terapkanFitur = (f) => { if(chips) chips.querySelectorAll("button[data-fitur]").forEach(b => { b.hidden = !(f && f[b.dataset.fitur]); }); };
     try{ terapkanFitur(JSON.parse(localStorage.getItem(o.key + "_fitur") || "null")); }catch(e){}
-    if(chips) chips.querySelectorAll("button[data-kirim]").forEach(b => b.addEventListener("click", () => kirim(b.dataset.kirim)));
+    // v2.94.62 -- chip pintasan dibangun dari menu bot di HP (per ID Telegram). Sebelum menu dari server tiba / Worker lama: chip bawaan di HTML tetap dipakai.
+    const terapkanMenu = (d) => {
+      if(!chips || !Array.isArray(d)) return;
+      chips.textContent = "";
+      d.forEach(t => { const tx = String(t == null ? "" : t).trim(); if(!tx) return; const b = document.createElement("button"); b.type = "button"; b.dataset.kirim = tx; b.textContent = tx; chips.appendChild(b); });
+      chips.hidden = !chips.children.length;
+    };
+    const menuTersimpan = () => { try{ const m = JSON.parse(localStorage.getItem(o.key + "_menu") || "null"); return (m && m.id === String(sid()) && Array.isArray(m.d)) ? m : null; }catch(e){ return null; } };
+    const menuPerluSegar = () => { if(!chips) return false; const m = menuTersimpan(); return !m || (Date.now() - (m.t || 0) > 300000); };   // maks 1x / 5 menit per bubble; ganti ID = langsung minta ulang
+    { const m0 = menuTersimpan(); if(m0) terapkanMenu(m0.d); }
+    if(chips) chips.addEventListener("click", e => { const b = e.target.closest && e.target.closest("button[data-kirim]"); if(b && chips.contains(b)) kirim(b.dataset.kirim); });
     $(o.item).addEventListener("click", open);
     const api = { panel, open, close, render, startTimer, stopTimer, unread: () => unread };
     bots.push(api);
