@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v519";
+const CACHE_VERSION = "v520";
+/* v520 -- (app v2.94.60) Tombol tarif web per ekspedisi (Baraka, Sentral, 313 Express, Calista), hasil satu daftar urut termurah. Hanya index.html. Alur normal. */
 /* v519 -- (app v2.94.59) Saklar "Pembaca grup resi" (Min Ha / Bot PH) di Master Data > Topik Grup Resi. Hanya index.html. Alur normal. */
 /* v518 -- (app v2.94.58) Baris "Update <tanggal>" di pilihan ekspedisi (butuh Logistik v1.13.1). Hanya index.html. Alur normal. */
 /* v517 -- (app v2.94.57) Tanda sumber tarif (Tarif tersimpan / Web) di bawah harga pilihan ekspedisi. Hanya index.html. Alur normal. */

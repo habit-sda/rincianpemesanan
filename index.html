@@ -679,6 +679,13 @@
   .ep-bk-go small{font-weight:500;font-size:11.5px;color:var(--ink-soft);}
   .ep-bk-go:hover:not(:disabled){background:#eaf6ee;}
   .ep-bk-go:disabled{opacity:.55;cursor:default;}
+  /* v2.94.60 -- tombol tarif web per ekspedisi (pilihan B): berjejer, hasil satu daftar urut termurah */
+  .ep-web-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;}
+  .ep-web-chip{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px dashed var(--primary-green);border-radius:10px;background:transparent;color:var(--primary-green);font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;}
+  .ep-web-chip.sudah{border-style:solid;background:#eaf6ee;}
+  .ep-web-chip.muat{opacity:.7;cursor:progress;}
+  .ep-web-chip:disabled{opacity:.5;cursor:default;}
+  html[data-theme="dark"] .ep-web-chip.sudah{background:rgba(0,132,95,.16);}
   .ep-bk-row{display:flex;gap:10px;align-items:center;justify-content:space-between;box-sizing:border-box;padding:12px;margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);}
   .ep-bk-row.err{border-color:#e0a800;background:#fff6e0;color:#5c3d00;}
   .ep-bk-wait{padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--ink-soft);}
@@ -5335,7 +5342,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.59</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.60</span></div>
 </div>
 <script>
 (function(){
@@ -7450,7 +7457,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.59</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.60</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -7754,7 +7761,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.59 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.60 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol tarif web per ekspedisi</b> &mdash; tombol &ldquo;Cek tarif web&rdquo; kembali dipisah per ekspedisi: <b>Baraka</b>, <b>Sentral</b>, <b>313 Express</b> dan <b>Calista</b> berjejer. Hanya ekspedisi yang diketuk yang dicek tarifnya, hasilnya tetap satu daftar urut termurah dengan satu label Termurah. Harga sudah dikurangi <b>diskon khusus</b> per ekspedisi bila diisi di Pengaturan Logistik (tertulis &ldquo;🏷️ diskon khusus&rdquo; + harga web aslinya). Butuh Worker Rincian v544, Logistik v1.20.0 dan Jembatan v1.10.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.59</div>
           <ul>
             <li><b>Saklar pembaca grup resi</b> &mdash; di Master Data &gt; Topik Grup Resi kini ada pilihan <b>Min Ha</b> atau <b>Bot PH (Logistik)</b> (dengan foto profil dari Bantuan/Chat). Bot yang tidak dipilih tetap di grup tapi diam. Bot PH membaca nominal &amp; nomor resi, menghitung selisih dengan ongkir rincian, dan di topik Tagihan mengubah status jadi Terbayar saat ada balasan foto bukti transfer. Butuh Worker Rincian v541 &amp; Logistik v1.14.1.</li>
           </ul>
@@ -13420,6 +13433,36 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
      (permintaan admin 30/11, pilihan B). Yang diambil hanya yang menyala di Pengaturan Logistik (flag baraka / sentral).
      Salah satu gagal -> yang lain tetap tampil + keterangan singkat. Hasil tetap diketuk untuk mengisi form
      (kelas .ep-bk-pilih / .ep-sc-pilih -> pilihBaraka / pilihSentral, tidak berubah). blokBaraka/blokSentral lama tidak dipakai lagi. */
+  /* v2.94.60 -- 313 Express & Calista (Worker Logistik v1.19.0 /int/tarifweb). Harga per kg per kota disimpan Jembatan 7 hari. */
+  const TW_NAMA = { "313": "313 Express", calista: "Calista" };
+  async function cekTW(it, eks){
+    const t = EP.tujuan;
+    if(!t || !EP.tarif || !EP.tarif[eks === "313" ? "t313" : "calista"]) return;
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    if(!(kg >= 1)) return;
+    const kode = t.kec || t.kab, key = kode + "|" + kg;
+    EP.tw = EP.tw || {};
+    EP.tw[eks] = { key, status: "loading" };
+    renderAll();
+    try{
+      const d = await lg("/logistik/tarifweb", { eks, kode, kg });
+      if(!EP.tw[eks] || EP.tw[eks].key !== key) return;
+      if(d.mati){ if(EP.tarif) EP.tarif[eks === "313" ? "t313" : "calista"] = false; EP.tw[eks] = null; renderAll(); return; }
+      EP.tw[eks] = { key, status: "ok", d };
+    }catch(e){
+      if(!EP.tw[eks] || EP.tw[eks].key !== key) return;
+      EP.tw[eks] = { key, status: "err", msg: e.message || String(e) };
+    }
+    renderAll();
+  }
+  function pilihTW(it, eks, i){
+    const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
+    const key = (EP.tujuan ? (EP.tujuan.kec || EP.tujuan.kab) : "") + "|" + kg;
+    const w = EP.tw && EP.tw[eks] && EP.tw[eks].key === key && EP.tw[eks].status === "ok" ? EP.tw[eks] : null;
+    const j = w && w.d && w.d.hasil, x = j && j.ok && Array.isArray(j.layanan) ? j.layanan[i] : null;
+    if(!x) return;
+    pilihHargaLuar(it, eks === "313" ? ["313 Express", "313"] : ["Calista", "Calista Express", "Cargo Lintas Nusantara"], TW_NAMA[eks], Number(x.harga), "tw:" + eks + ":" + key + ":" + i);
+  }
   function cekWeb(it){
     const pakaiBk = !!(EP.tarif && EP.tarif.baraka), pakaiSc = !!(EP.tarif && EP.tarif.sentral);
     if(pakaiBk) cekBaraka(it);
@@ -13440,6 +13483,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const h = [];
     if(EP.tarif && EP.tarif.baraka && EP.bk && EP.bk.key === key && EP.bk.status === "ok") ((EP.bk.d && EP.bk.d.hasil) || []).forEach(j=>{ if(j.ok && j.harga != null) h.push(Number(j.harga)); });
     if(EP.tarif && EP.tarif.sentral && EP.sc && EP.sc.key === key && EP.sc.status === "ok"){ const j = (EP.sc.d && EP.sc.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); }
+    ["313", "calista"].forEach(e=>{ const w = EP.tw && EP.tw[e]; if(w && w.key === key && w.status === "ok"){ const j = (w.d && w.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); } }); // v2.94.60
     return h.length ? Math.min(...h) : null;
   }
   /* v2.94.58 -- baris "🕒 Update <tanggal> · <oleh / dari web X>". Tarif tersimpan > 90 hari diberi warna oranye (perlu dicek ulang). */
@@ -13472,18 +13516,20 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   }
   function blokWeb(it){
     const adaBk = !!(EP.tarif && EP.tarif.baraka), adaSc = !!(EP.tarif && EP.tarif.sentral);
-    if(!(adaBk || adaSc) || !EP.tujuan) return "";
+    const ada3 = !!(EP.tarif && EP.tarif.t313), adaCl = !!(EP.tarif && EP.tarif.calista); // v2.94.60
+    if(!(adaBk || adaSc || ada3 || adaCl) || !EP.tujuan) return "";
     const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
     const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
     const bk = adaBk && EP.bk && EP.bk.key === key ? EP.bk : null;
     const sc = adaSc && EP.sc && EP.sc.key === key ? EP.sc : null;
-    const nama = [adaBk ? "Baraka" : "", adaSc ? "Sentral Cargo" : ""].filter(Boolean).join(" + ");
-    const sudah = bk || sc;
-    const tombol = kg >= 1
-      ? `<button type="button" class="ep-bk-go ep-web-go"><span>🔎 Cek tarif web</span><small>${sudah ? "Cek ulang" : nama} · ${kgf(kg)} kg</small></button>`
-      : `<button type="button" class="ep-bk-go ep-web-go" disabled><span>🔎 Cek tarif web</span><small>Isi produk dulu — berat pesanan diperlukan</small></button>`;
+    const tw = { "313": ada3 && EP.tw && EP.tw["313"] && EP.tw["313"].key === key ? EP.tw["313"] : null, calista: adaCl && EP.tw && EP.tw.calista && EP.tw.calista.key === key ? EP.tw.calista : null };
+    const sudah = bk || sc || tw["313"] || tw.calista;
+    // v2.94.60 -- tombol PER EKSPEDISI (pilihan B): hanya ekspedisi yang diketuk yang diambil tarifnya (hemat & tidak membebani web ekspedisi)
+    const chip = (eks, label, st, nyala)=> !nyala ? "" : `<button type="button" class="ep-web-chip ep-web-go${st && st.status === "ok" ? " sudah" : ""}${st && st.status === "loading" ? " muat" : ""}" data-eks="${eks}"${kg >= 1 ? "" : " disabled"}>${st && st.status === "loading" ? "⏳" : st && st.status === "ok" ? "✓" : "🔎"} ${esc(label)}</button>`;
+    const tombol = `<div class="ep-web-row">${chip("baraka", "Baraka", bk, adaBk)}${chip("sentral", "Sentral", sc, adaSc)}${chip("313", "313 Express", tw["313"], ada3)}${chip("calista", "Calista", tw.calista, adaCl)}</div>` +
+      `<div class="ep-berat">${kg >= 1 ? "Cek tarif web · " + kgf(kg) + " kg — ketuk ekspedisi yang ingin dicek" : "Isi produk dulu — berat pesanan diperlukan untuk cek tarif web"}</div>`;
     if(!sudah) return `<div class="ep-bk">${tombol}</div>`;
-    const tunggu = [bk && bk.status === "loading" ? "Baraka" : "", sc && sc.status === "loading" ? "Sentral Cargo" : ""].filter(Boolean);
+    const tunggu = [bk && bk.status === "loading" ? "Baraka" : "", sc && sc.status === "loading" ? "Sentral Cargo" : "", tw["313"] && tw["313"].status === "loading" ? "313 Express" : "", tw.calista && tw.calista.status === "loading" ? "Calista" : ""].filter(Boolean);
     const item = [], catat = [];
     if(bk && bk.status === "err") catat.push("Baraka: " + bk.msg);
     if(bk && bk.status === "ok"){
@@ -13492,7 +13538,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       H.forEach((j, idx)=>{
         if(j.ok && j.harga != null){
           const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
-          item.push({ diambil: j.diambil, sumber: "Baraka", umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
+          item.push({ asli: j.harga_asli, potong: j.diskon, diambil: j.diambil, sumber: "Baraka", umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
         } else if(!adaBkOk) catat.push(pesanBarakaGagal(j));
       });
     }
@@ -13503,21 +13549,34 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         (j.layanan || []).forEach((x, i)=>{
           const pendek = String(x.nama || "").replace(/\s*·\s*Non Elektronik$/i, "");
           const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
-          item.push({ diambil: j.diambil, sumber: "Sentral Cargo", umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+          item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: "Sentral Cargo", umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
         });
         if(j.perkiraan) catat.push("Sentral Cargo: kecamatan tujuan tidak ada, dipakai tarif kab/kota.");
       } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
     }
+    ["313", "calista"].forEach(e=>{ // v2.94.60
+      const w = tw[e];
+      if(!w) return;
+      if(w.status === "err"){ catat.push(TW_NAMA[e] + ": " + w.msg); return; }
+      if(w.status !== "ok") return;
+      const j = (w.d && w.d.hasil) || {};
+      if(!j.ok){ catat.push(TW_NAMA[e] + ": " + (j.pesanTampil || "tarif belum bisa diambil sekarang.")); return; }
+      (j.layanan || []).forEach((x, i)=>{
+        const info = [rpf(x.harga_kg) + "/kg", x.min_kg ? "min " + kgf(x.min_kg) + " kg" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
+        item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: TW_NAMA[e], umur: umurWeb(j), cls: "ep-tw-pilih", attr: `data-tw="${e}:${i}"`, kunci: "tw:" + e + ":" + key + ":" + i, nama: TW_NAMA[e] + " · " + x.nama, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+      });
+    });
     item.sort((a, b)=> a.harga - b.harga);
     const minDaftar = hargaDaftarMin(it); // v2.94.56
+    item.forEach(x=>{ if(x.potong > 0 && x.asli) x.info = (x.info ? x.info + " · " : "") + "🏷️ diskon khusus " + rpf(x.potong) + " (harga web " + rpf(x.asli) + ")"; }); // v2.94.60 -- diskon khusus per ekspedisi (Logistik v1.20.0)
     const baris = item.map((x, n)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
       return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
     }).join("");
-    const judul = item.length ? `<div class="ep-berat">Tarif web (Baraka / Sentral Cargo) — ketuk untuk memilih:</div>` : "";
+    const judul = item.length ? `<div class="ep-berat">Tarif web — ketuk untuk memilih (urut termurah):</div>` : "";
     const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
     const notes = catat.length ? `<div class="ep-berat">${catat.map(esc).join("<br>")}</div>` : "";
-    return `<div class="ep-bk">${judul}${baris}${wait}${notes}${tombol}</div>`;
+    return `<div class="ep-bk">${tombol}${judul}${baris}${wait}${notes}</div>`;
   }
   /* ---------- Rekomendasi Raja Ongkir (v2.93.26) ----------
      RETAIL (kurir paket JNE/J&T/SiCepat dst.), hanya untuk PENJUALAN PACK: sheet Custom (atau Penjualan) DAN semua produk berat > 0 bersatuan "Pack" (v2.93.27: tab Custom ikut, karena produk Pack ada di sana).
@@ -14239,7 +14298,8 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     });
     it.hasilEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
-      if(e.target.closest(".ep-web-go")){ cekWeb(it); return; } // v2.94.55 -- satu tombol Baraka + Sentral
+      { const wg = e.target.closest(".ep-web-go"); if(wg){ const k = wg.dataset.eks; if(k === "baraka") cekBaraka(it); else if(k === "sentral") cekSentral(it); else if(k === "313" || k === "calista") cekTW(it, k); else cekWeb(it); return; } } // v2.94.60 -- tombol per ekspedisi (dulu satu tombol Baraka + Sentral)
+      { const twPil = e.target.closest(".ep-tw-pilih"); if(twPil){ const [k, i] = String(twPil.dataset.tw || "").split(":"); pilihTW(it, k, Number(i)); return; } } // v2.94.60
       if(e.target.closest(".ep-sc-go")){ cekSentral(it); return; } // v2.94.54 -- juga sebelum .ep-bk-go
       { const scPil = e.target.closest(".ep-sc-pilih"); if(scPil){ pilihSentral(it, Number(scPil.dataset.sc)); return; } } // v2.94.54
       if(e.target.closest(".ep-bk-go")){ cekBaraka(it); return; } // v2.93.25
