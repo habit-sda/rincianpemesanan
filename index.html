@@ -6077,6 +6077,9 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-cp.ok{color:var(--primary-green);}
     .tk-cp.ok .cp{display:none;}
     .tk-cp.ok .ck{display:block;}
+    /* v2.94.71 -- nomor konfirmasi: kotak + tombol salin sama dengan no. resi */
+    .tk-kfm-w{margin-top:6px;}
+    .tk-kfm-l{font-size:12px; font-weight:600; color:var(--ink-soft); margin-right:8px; white-space:nowrap;}
     .tk-info{margin-top:8px; display:flex; flex-direction:column; gap:2px; font-size:13.5px; color:var(--ink-soft); word-break:break-word;}
     .tk-mut{font-size:13.5px; color:var(--ink-soft);}
     .tk-lok-n{font-size:15px; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word;}
@@ -8034,7 +8037,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.70 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.71 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: nomor konfirmasi ekspedisi bisa disalin</b> &mdash; di bawah no. resi kini ada kotak &ldquo;Konfirmasi 1234&rdquo; dengan tombol salin yang sama persis seperti no. resi (mis. 4 digit terakhir HP untuk verifikasi di situs lacak seperti Indah Logistik). Ketuk ikon salin; hanya tampil untuk pengiriman yang belum diterima dan bila ekspedisinya punya nomor konfirmasi. Nomornya diisi di profil ekspedisi (Worker Logistik &mdash; kolom &ldquo;Nomor konfirmasi&rdquo; di bawah &ldquo;Alamat lacak resi&rdquo;). Butuh Worker Logistik v1.22.8; Worker Rincian tidak berubah. Hanya index.html.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.70</div>
           <ul>
             <li><b>Tracking: istilah &ldquo;Tiba&rdquo; diganti &ldquo;Diterima&rdquo;, tombol pindah ke bawah lokasi</b> &mdash; filter, badge status, keterangan, dan pesan kosong kini memakai &ldquo;Diterima&rdquo; / &ldquo;Belum diterima&rdquo; (&ldquo;Estimasi tiba&rdquo; tetap). Di layar lebar, tombol <i>Cek resi</i> dan <i>Lacak</i> (sebelumnya &ldquo;Buka lacak&rdquo;) kini tampil tepat di bawah Lokasi terakhir; kolom Status hanya berisi badge. Di HP tetap lewat panel Aksi. Hanya index.html.</li>
           </ul>
@@ -25179,12 +25189,13 @@ if ("serviceWorker" in navigator) {
     if(!res.ok || !d || d.ok === false) throw new Error((d && (d.error || d.message)) || ("Gagal memuat (" + res.status + ")."));
     return d;
   }
-  function salin(t, hp){
+  function salin(t, hp, lb){
     t = String(t || ""); if(!t) return;
-    const ok = ()=> toast("Resi " + t + " tersalin" + (hp ? " · 4 digit HP: " + hp : ""), false, hp ? 7000 : 3000); // v2.94.66 -- cadangan manual: 4 digit HP ikut tampil bila ekstensi tidak mengisi form ekspedisi
+    const nm = lb || "Resi";   // v2.94.71 -- label toast (mis. "Nomor konfirmasi")
+    const ok = ()=> toast(nm + " " + t + " tersalin" + (hp && !lb ? " · 4 digit HP: " + hp : ""), false, hp && !lb ? 7000 : 3000); // v2.94.66 -- cadangan manual: 4 digit HP ikut tampil bila ekstensi tidak mengisi form ekspedisi
     const lama = ()=>{ try{ const x = document.createElement("textarea"); x.value = t; x.setAttribute("readonly",""); x.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(x); x.select(); const r = document.execCommand("copy"); x.remove(); return r; }catch(e){ return false; } };
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>{ lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true); });
-    else lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true);
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>{ lama() ? ok() : toast(nm + " tidak bisa disalin otomatis", true); });
+    else lama() ? ok() : toast(nm + " tidak bisa disalin otomatis", true);
   }
 
   /* ---------- autocomplete nama customer ---------- */
@@ -25329,11 +25340,12 @@ if ("serviceWorker" in navigator) {
     let aksi = "";
     if(r.bisa_lacak && r.no_resi) aksi += '<button type="button" class="tk-btn pri" data-a="cek">📍 Cek resi</button>';
     if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>`;
+    const kfm = (r.konfirmasi && r.no_resi && belum) ? `<div class="tk-kfm-w"><div class="tk-resibox"><span class="tk-kfm-l">Konfirmasi</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.konfirmasi)}" data-label="Nomor konfirmasi" title="Salin nomor konfirmasi" aria-label="Salin nomor konfirmasi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : "";   // v2.94.71 -- kotak & tombol salin SAMA dengan no. resi; hanya untuk yang belum diterima
     const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
     const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? "Belum diterima" : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? "Belum diterima" : "✓ Diterima"}</span>`;
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
       <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
-        <div class="tk-sub">${resi}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
+        <div class="tk-sub">${resi}${kfm}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
       <div class="tk-c-lok">${lok}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
       <div class="tk-c-byr"></div>
@@ -25414,7 +25426,7 @@ if ("serviceWorker" in navigator) {
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
     const sl = e.target.closest("[data-salin]");
-    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : ""); if(sl.classList.contains("tk-cp")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
+    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : "", sl.dataset.label || ""); if(sl.classList.contains("tk-cp") || sl.classList.contains("tk-kfm")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
     const row = e.target.closest(".tk-r");
     if(row && hpMq.matches && row.classList.contains("ada-aksi") && cur){
       const buka = row.classList.toggle("buka");
