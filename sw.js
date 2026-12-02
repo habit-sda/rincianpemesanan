@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v533";
+const CACHE_VERSION = "v534";
+/* v534 -- (app v2.94.73) Tracking: chip jam pembaruan lokasi punya panah rincian (jenis, diperbarui oleh, jam). Butuh Worker Logistik v1.22.9. Hanya index.html. Alur normal. */
 /* v533 -- (app v2.94.72) Tracking: chip jam pembaruan lokasi oleh Logistik (hari, jam, x jam lalu; hijau/kuning/merah). Butuh Worker Logistik v1.22.9. Hanya index.html. Alur normal. */
 /* v532 -- (app v2.94.71) Tracking: label chip \"Konfirmasi\" diganti \"Verifikasi No\". Hanya index.html. Alur normal. */
 /* v531 -- (app v2.94.71) Tracking: chip "🔑 Konfirmasi 1234" (nomor konfirmasi ekspedisi, ketuk = salin) di bawah no. resi. Butuh Worker Logistik v1.22.8. Hanya index.html. Alur normal. */

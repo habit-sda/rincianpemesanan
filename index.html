@@ -6107,6 +6107,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-upd.warn{background:var(--tk-warnbg); color:var(--tk-warn);}
     .tk-upd.err{background:var(--tk-errbg); color:var(--tk-err);}
     .tk-upd.kira{font-style:italic;}
+    .tk-upd{border:0; cursor:pointer; font-family:inherit; text-align:left;}
+    .tk-upd .ar{font-size:11px; transition:transform .15s;}
+    .tk-upd[aria-expanded="true"] .ar{transform:rotate(180deg);}
+    .tk-upd-det{margin-top:6px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--tk-soft); font-size:12.5px; max-width:330px;}
+    .tk-upd-det[hidden]{display:none;}
+    .tk-upd-det>div{display:flex; justify-content:space-between; gap:12px; padding:2px 0;}
+    .tk-upd-det>div>span:first-child{color:var(--ink-soft); white-space:nowrap;}
+    .tk-upd-det>div>span:last-child{text-align:right; word-break:break-word;}
     .tk-lok-aksi .tk-btn{min-height:34px; padding:4px 14px;}
     .tk-c-act .tk-btn{display:none;}
     .tk-empty{padding:34px 18px; text-align:center; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; line-height:1.5;}
@@ -8043,7 +8051,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.72 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.73 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: chip jam pembaruan punya panah rincian</b> &mdash; ketuk chip untuk melihat jenis pembaruan (Cek resi / Baca posisi / Edit manual), siapa yang memperbarui (id petugas), dan jam diperbarui. Ikon di chip juga menunjukkan jenisnya. Butuh Worker Logistik v1.22.9.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.72</div>
           <ul>
             <li><b>Tracking: jam pembaruan lokasi oleh Logistik</b> &mdash; di bawah tombol Cek resi / Lacak kini ada chip berisi hari, jam, dan &ldquo;x jam lalu&rdquo; (mis. &ldquo;Rabu 14.05 &middot; 2 jam lalu&rdquo;), diambil dari saat Logistik menekan Cek resi / Baca posisi atau menyimpan edit lokasi manual. Hijau bila kurang dari 12 jam, kuning sampai 2 hari, merah bila lebih lama. Data lama tampil miring sebagai perkiraan sampai Logistik memperbarui lagi. Butuh Worker Logistik v1.22.9.</li>
           </ul>
@@ -25344,7 +25359,8 @@ if ("serviceWorker" in navigator) {
     $("tracking-chips").innerHTML = chipsHtml(h, cur.filter);
   }
   const HARI_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-  /* v2.94.72 -- chip "Rabu 14.05 · 2 jam lalu": jam Logistik memperbarui lokasi (Cek resi / Baca posisi / edit manual), WIB */
+  const JENIS_UPD = { foto: ["\u{1F4F7}", "Baca posisi (foto)"], manual: ["\u270D\uFE0F", "Edit manual"], sistem: ["\u{1F4CD}", "Cek resi"] };
+  /* v2.94.73 -- chip "Rabu 14.05 · 2 jam lalu" + panah: jenis pembaruan, diperbarui oleh (id petugas), jam diperbarui. WIB */
   function updChip(r){
     const asli = Number(r.lokasi_upd) || 0, ms = asli || Number(r.lokasi_at || r.lacak_at) || 0;
     if(!ms) return "";
@@ -25353,7 +25369,10 @@ if ("serviceWorker" in navigator) {
     const rel = mnt < 1 ? "baru saja" : mnt < 60 ? mnt + " mnt lalu" : jam < 24 ? jam + " jam lalu" : hr + " hari lalu";
     const hariTxt = HARI_ID[w.getUTCDay()] + (jam >= 24 ? " " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] : "");
     const kls = jam < 12 ? "" : jam < 48 ? " warn" : " err";
-    return `<span class="tk-upd${kls}${asli ? "" : " kira"}" title="${asli ? "Diperbarui Logistik" : "Perkiraan (data lama, belum ada jam pembaruan Logistik)"}">&#128337; ${hariTxt} ${j} &middot; ${rel}</span>`;
+    const jn = asli ? (JENIS_UPD[r.lokasi_sumber] || ["\u{1F551}", "Tidak tercatat"]) : ["\u{1F551}", "Data lama"];
+    const buka = !!(cur && cur.updBuka && cur.updBuka.has(r.id));
+    const rows = [["Jenis", jn[1]], ["Diperbarui oleh", asli ? (r.lokasi_oleh || "-") : "-"], ["Jam diperbarui", HARI_ID[w.getUTCDay()] + ", " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] + " \u00b7 " + j + " WIB" + (asli ? "" : " (perkiraan)")]];
+    return `<button type="button" class="tk-upd${kls}${asli ? "" : " kira"}" aria-expanded="${buka}" title="Ketuk untuk rincian pembaruan">${jn[0]} ${hariTxt} ${j} &middot; ${rel} <span class="ar" aria-hidden="true">&#9662;</span></button><div class="tk-upd-det"${buka ? "" : " hidden"}>${rows.map(x => `<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div>`;
   }
   function rowHtml(r, hari){
     const belum = r.status !== "tiba";
@@ -25434,6 +25453,7 @@ if ("serviceWorker" in navigator) {
       if(d.lokasi) r.lokasi = d.lokasi;
       if(d.lokasi_at) r.lokasi_at = d.lokasi_at;
       r.lokasi_upd = Number(d.lokasi_upd) || Date.now();   // v2.94.72 -- jam Logistik menekan Cek resi
+      r.lokasi_sumber = d.lokasi_sumber || "sistem"; r.lokasi_oleh = d.lokasi_oleh || "Rincian";   // v2.94.73
       if(d.lacak_label) r.lacak_label = d.lacak_label;
       renderList(); updateHead();
       const nb = [...root.querySelectorAll(`.tk-r[data-id="${CSS.escape(id)}"] [data-a="cek"]`)].find(b => b.offsetParent !== null) || null;   // v2.94.70 -- tombol dobel (web di bawah lokasi / HP di panel Aksi): ambil yang terlihat
@@ -25451,6 +25471,8 @@ if ("serviceWorker" in navigator) {
     if(ul){ muat(ul.dataset.nama, false); return; }
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
+    const uc = e.target.closest(".tk-upd");
+    if(uc){ const urow = uc.closest(".tk-r"), dt = uc.nextElementSibling, o = uc.getAttribute("aria-expanded") === "true"; uc.setAttribute("aria-expanded", o ? "false" : "true"); if(dt) dt.hidden = o; if(cur && urow){ cur.updBuka = cur.updBuka || new Set(); o ? cur.updBuka.delete(urow.dataset.id) : cur.updBuka.add(urow.dataset.id); } return; }
     const sl = e.target.closest("[data-salin]");
     if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : "", sl.dataset.label || ""); if(sl.classList.contains("tk-cp") || sl.classList.contains("tk-kfm")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
     const row = e.target.closest(".tk-r");
