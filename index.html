@@ -6102,6 +6102,11 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-tibatag{display:none;}
     /* v2.94.70 -- web: tombol Cek resi / Lacak di bawah Lokasi terakhir (kolom Status hanya badge); HP: tetap di panel Aksi */
     .tk-lok-aksi{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    /* v2.94.72 -- chip jam pembaruan lokasi oleh Logistik (hijau <12 jam, kuning <2 hari, merah lebih lama) */
+    .tk-upd{display:inline-flex; align-items:center; gap:5px; margin-top:10px; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:600; line-height:1.35; background:var(--tk-okbg); color:var(--tk-ok);}
+    .tk-upd.warn{background:var(--tk-warnbg); color:var(--tk-warn);}
+    .tk-upd.err{background:var(--tk-errbg); color:var(--tk-err);}
+    .tk-upd.kira{font-style:italic;}
     .tk-lok-aksi .tk-btn{min-height:34px; padding:4px 14px;}
     .tk-c-act .tk-btn{display:none;}
     .tk-empty{padding:34px 18px; text-align:center; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; line-height:1.5;}
@@ -6184,6 +6189,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       .tk-c-act .tk-stat{display:none;}
       .tk-c-act .tk-btn{display:inline-flex; flex:1 1 0; min-height:42px; font-size:14px;}
       .tk-lok-aksi{display:none;}
+      .tk-upd{margin-top:6px;}
       .tk-tibatag{display:inline-flex;}
       .tk-note .tk-hp{display:inline;}
       .tk-note .tk-dk{display:none;}
@@ -8037,7 +8043,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.71 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.72 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: jam pembaruan lokasi oleh Logistik</b> &mdash; di bawah tombol Cek resi / Lacak kini ada chip berisi hari, jam, dan &ldquo;x jam lalu&rdquo; (mis. &ldquo;Rabu 14.05 &middot; 2 jam lalu&rdquo;), diambil dari saat Logistik menekan Cek resi / Baca posisi atau menyimpan edit lokasi manual. Hijau bila kurang dari 12 jam, kuning sampai 2 hari, merah bila lebih lama. Data lama tampil miring sebagai perkiraan sampai Logistik memperbarui lagi. Butuh Worker Logistik v1.22.9.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.71</div>
           <ul>
             <li><b>Tracking: nomor konfirmasi ekspedisi bisa disalin</b> &mdash; di bawah no. resi kini ada kotak &ldquo;Konfirmasi 1234&rdquo; dengan tombol salin yang sama persis seperti no. resi (mis. 4 digit terakhir HP untuk verifikasi di situs lacak seperti Indah Logistik). Ketuk ikon salin; hanya tampil untuk pengiriman yang belum diterima dan bila ekspedisinya punya nomor konfirmasi. Nomornya diisi di profil ekspedisi (Worker Logistik &mdash; kolom &ldquo;Nomor konfirmasi&rdquo; di bawah &ldquo;Alamat lacak resi&rdquo;). Butuh Worker Logistik v1.22.8; Worker Rincian tidak berubah. Hanya index.html.</li>
           </ul>
@@ -25330,6 +25343,18 @@ if ("serviceWorker" in navigator) {
     $("tracking-meta").innerHTML = metaText(h);
     $("tracking-chips").innerHTML = chipsHtml(h, cur.filter);
   }
+  const HARI_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  /* v2.94.72 -- chip "Rabu 14.05 · 2 jam lalu": jam Logistik memperbarui lokasi (Cek resi / Baca posisi / edit manual), WIB */
+  function updChip(r){
+    const asli = Number(r.lokasi_upd) || 0, ms = asli || Number(r.lokasi_at || r.lacak_at) || 0;
+    if(!ms) return "";
+    const sel = Math.max(0, Date.now() - ms), mnt = Math.floor(sel / 6e4), jam = Math.floor(sel / 36e5), hr = Math.floor(sel / 864e5);
+    const w = new Date(ms + 7 * 36e5), j = String(w.getUTCHours()).padStart(2,"0") + "." + String(w.getUTCMinutes()).padStart(2,"0");
+    const rel = mnt < 1 ? "baru saja" : mnt < 60 ? mnt + " mnt lalu" : jam < 24 ? jam + " jam lalu" : hr + " hari lalu";
+    const hariTxt = HARI_ID[w.getUTCDay()] + (jam >= 24 ? " " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] : "");
+    const kls = jam < 12 ? "" : jam < 48 ? " warn" : " err";
+    return `<span class="tk-upd${kls}${asli ? "" : " kira"}" title="${asli ? "Diperbarui Logistik" : "Perkiraan (data lama, belum ada jam pembaruan Logistik)"}">&#128337; ${hariTxt} ${j} &middot; ${rel}</span>`;
+  }
   function rowHtml(r, hari){
     const belum = r.status !== "tiba";
     const lewat = belum && r.jatuh && r.jatuh < hari, kini = belum && r.jatuh && r.jatuh === hari;
@@ -25346,7 +25371,7 @@ if ("serviceWorker" in navigator) {
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
       <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
         <div class="tk-sub">${resi}${kfm}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
-      <div class="tk-c-lok">${lok}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}</div>
+      <div class="tk-c-lok">${lok}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}${lokN ? `<div>${updChip(r)}</div>` : ""}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
       <div class="tk-c-byr"></div>
       <div class="tk-c-act">${stat}${aksi}</div></div>`;
@@ -25408,6 +25433,7 @@ if ("serviceWorker" in navigator) {
       r.tiba_oleh = d.tiba_oleh || r.tiba_oleh;
       if(d.lokasi) r.lokasi = d.lokasi;
       if(d.lokasi_at) r.lokasi_at = d.lokasi_at;
+      r.lokasi_upd = Number(d.lokasi_upd) || Date.now();   // v2.94.72 -- jam Logistik menekan Cek resi
       if(d.lacak_label) r.lacak_label = d.lacak_label;
       renderList(); updateHead();
       const nb = [...root.querySelectorAll(`.tk-r[data-id="${CSS.escape(id)}"] [data-a="cek"]`)].find(b => b.offsetParent !== null) || null;   // v2.94.70 -- tombol dobel (web di bawah lokasi / HP di panel Aksi): ambil yang terlihat
