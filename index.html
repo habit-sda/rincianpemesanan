@@ -6097,6 +6097,10 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-btn.pri:hover{filter:brightness(1.08); color:var(--tk-btn-pri-tx);}
     .tk-btn:disabled{opacity:.65; cursor:default; filter:none;}
     .tk-tibatag{display:none;}
+    /* v2.94.70 -- web: tombol Cek resi / Lacak di bawah Lokasi terakhir (kolom Status hanya badge); HP: tetap di panel Aksi */
+    .tk-lok-aksi{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .tk-lok-aksi .tk-btn{min-height:34px; padding:4px 14px;}
+    .tk-c-act .tk-btn{display:none;}
     .tk-empty{padding:34px 18px; text-align:center; color:var(--ink-soft); background:var(--card); border:1px dashed var(--line); border-radius:14px; line-height:1.5;}
     .tk-empty svg{width:44px; height:44px; color:var(--tk-line-strong); margin-bottom:8px;}
     .tk-empty b{display:block; color:var(--ink); font-size:17px; margin-bottom:4px;}
@@ -6175,7 +6179,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       .tk-c-act{grid-area:act; display:none; flex-direction:row; flex-wrap:wrap; gap:8px; margin-top:4px;}
       .tk-r.buka .tk-c-act{display:flex;}
       .tk-c-act .tk-stat{display:none;}
-      .tk-c-act .tk-btn{flex:1 1 0; min-height:42px; font-size:14px;}
+      .tk-c-act .tk-btn{display:inline-flex; flex:1 1 0; min-height:42px; font-size:14px;}
+      .tk-lok-aksi{display:none;}
       .tk-tibatag{display:inline-flex;}
       .tk-note .tk-hp{display:inline;}
       .tk-note .tk-dk{display:none;}
@@ -8029,7 +8034,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.69 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.70 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: istilah &ldquo;Tiba&rdquo; diganti &ldquo;Diterima&rdquo;, tombol pindah ke bawah lokasi</b> &mdash; filter, badge status, keterangan, dan pesan kosong kini memakai &ldquo;Diterima&rdquo; / &ldquo;Belum diterima&rdquo; (&ldquo;Estimasi tiba&rdquo; tetap). Di layar lebar, tombol <i>Cek resi</i> dan <i>Lacak</i> (sebelumnya &ldquo;Buka lacak&rdquo;) kini tampil tepat di bawah Lokasi terakhir; kolom Status hanya berisi badge. Di HP tetap lewat panel Aksi. Hanya index.html.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.69</div>
           <ul>
             <li><b>Tracking: nama dropship tampil &amp; bisa dicari</b> &mdash; pengiriman dropship kini memakai label &ldquo;📦 Dropship · a.n. &hellip;&rdquo; di bagian paling atas barisnya, jadi mudah dikenali. Kolom cari menerima nama customer <i>atau</i> nama dropship; memilih hasil dari nama dropship langsung menyaring ke pengiriman dropship itu, dan ada tombol saring &ldquo;📦 Dropship&rdquo;. Masa simpan data Tracking juga diperpanjang dari 45 menjadi 60 hari. Butuh Worker Logistik v1.21.28 dan Worker Rincian v549.</li>
           </ul>
@@ -25278,12 +25290,12 @@ if ("serviceWorker" in navigator) {
   }
   function metaText(h){
     let t = h.semua + " pengiriman";
-    if(h.belum) t += " · " + h.belum + " belum tiba";
-    if(h.semua && !h.belum) t += " · semua sudah tiba";
+    if(h.belum) t += " · " + h.belum + " belum diterima";
+    if(h.semua && !h.belum) t += " · semua sudah diterima";
     return esc(t) + (h.lewat ? ` · <span class="tk-late">${h.lewat} lewat estimasi</span>` : "");
   }
   function chipsHtml(h, f){
-    return [["semua","Semua",h.semua],["belum","Belum tiba",h.belum],["tiba","Tiba",h.tiba],...(h.ds ? [["ds","📦 Dropship",h.ds]] : [])]
+    return [["semua","Semua",h.semua],["belum","Belum diterima",h.belum],["tiba","Diterima",h.tiba],...(h.ds ? [["ds","📦 Dropship",h.ds]] : [])]
       .map(([k, t, n])=> `<button type="button" class="tk-chip" data-f="${k}" aria-pressed="${f === k}">${t} <b>${n}</b></button>`).join("");
   }
   function renderShell(){
@@ -25316,13 +25328,13 @@ if ("serviceWorker" in navigator) {
     const lok = lokN ? `<div class="tk-lok-n">📍 ${esc(lokN)}</div>${lokW ? `<div class="tk-lok-t">${lokW}</div>` : ""}` : `<div class="tk-lok-n kosong">${r.bisa_lacak && r.no_resi ? "Belum dicek. Ketuk Cek resi." : "Belum ada info lokasi."}</div>`;
     let aksi = "";
     if(r.bisa_lacak && r.no_resi) aksi += '<button type="button" class="tk-btn pri" data-a="cek">📍 Cek resi</button>';
-    if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Buka lacak</a>`;
+    if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>`;
     const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
-    const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? "Belum tiba" : esc("Tiba" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? "Belum tiba" : "✓ Tiba"}</span>`;
+    const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? "Belum diterima" : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? "Belum diterima" : "✓ Diterima"}</span>`;
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
-      <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Tiba</span>'}</div>
+      <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
         <div class="tk-sub">${resi}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
-      <div class="tk-c-lok">${lok}</div>
+      <div class="tk-c-lok">${lok}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
       <div class="tk-c-byr"></div>
       <div class="tk-c-act">${stat}${aksi}</div></div>`;
@@ -25332,7 +25344,7 @@ if ("serviceWorker" in navigator) {
     const rows = c.data.filter(r => c.filter === "semua" || (c.filter === "ds" ? !!r.dropship && (!c.dsFokus || String(r.dropship).toLowerCase().includes(c.dsFokus)) : c.filter === "tiba" ? r.status === "tiba" : r.status !== "tiba"));
     el.innerHTML = rows.length
       ? '<div class="tk-h" aria-hidden="true"><span>Ekspedisi &amp; resi</span><span>Lokasi terakhir</span><span>Estimasi tiba</span><span>Status</span></div>' + rows.map(r => rowHtml(r, c.hari)).join("")
-      : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman ${c.filter === "ds" ? "dropship" : "berstatus “" + (c.filter === "tiba" ? "Tiba" : "Belum tiba") + "”"} untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
+      : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman ${c.filter === "ds" ? "dropship" : "berstatus “" + (c.filter === "tiba" ? "Diterima" : "Belum diterima") + "”"} untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
   }
   function tickUpdated(){
     const el = $("tracking-updated");
@@ -25359,7 +25371,7 @@ if ("serviceWorker" in navigator) {
         <div class="tk-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pr}"><div style="width:${pr}%"></div></div>
         ${x.uraian ? `<p>${esc(x.uraian)}</p>` : ""}${x.tujuan ? `<p class="tk-mut">Tujuan: <b>${esc(x.tujuan)}</b></p>` : ""}
         ${(x.riwayat || []).length ? `<ol class="tk-tl">${x.riwayat.slice(0, 10).map(h => `<li><span class="tk-tl-t">${esc(h.tampil || ((h.tgl || "") + " " + (h.jam || "")).trim())}</span>${esc(h.ket || "")}</li>`).join("")}</ol>` : ""}
-        ${auto ? '<div class="tk-sheet-auto">✅ Status diterima. Otomatis ditandai <b>Tiba</b> oleh sistem.</div>' : ""}`;
+        ${auto ? '<div class="tk-sheet-auto">✅ Status diterima. Otomatis ditandai <b>Diterima</b> oleh sistem.</div>' : ""}`;
     }
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
     bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><h2 id="tracking-sheet-h">📍 Posisi paket</h2>
@@ -25386,7 +25398,7 @@ if ("serviceWorker" in navigator) {
       if(d.lokasi_at) r.lokasi_at = d.lokasi_at;
       if(d.lacak_label) r.lacak_label = d.lacak_label;
       renderList(); updateHead();
-      const nb = root.querySelector(`.tk-r[data-id="${CSS.escape(id)}"] [data-a="cek"]`);
+      const nb = [...root.querySelectorAll(`.tk-r[data-id="${CSS.escape(id)}"] [data-a="cek"]`)].find(b => b.offsetParent !== null) || null;   // v2.94.70 -- tombol dobel (web di bawah lokasi / HP di panel Aksi): ambil yang terlihat
       openSheet(d.lacak, d.status === "tiba" && /sistem/i.test(d.tiba_oleh || ""), r, nb);
     }catch(e){ toast(e.message, true); }
     finally{ if(btn.isConnected){ btn.disabled = false; btn.textContent = lama; } }

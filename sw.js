@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v529";
+const CACHE_VERSION = "v530";
+/* v530 -- (app v2.94.70) Tracking: "Tiba" jadi "Diterima"; tombol Cek resi / Lacak pindah ke bawah Lokasi terakhir (web). Hanya index.html. Alur normal. */
 /* v529 -- (app v2.94.69) Tracking: nama dropship tampil di tiap pengiriman (chip 📦) + kolom cari menerima nama dropship + tombol saring Dropship. Butuh Worker Logistik v1.21.28 + Rincian v549. Hanya index.html. Alur normal. */
 /* v528 -- (app v2.94.68) Tracking: kolom Ekspedisi & resi dirapikan; resi disalin hanya lewat tombol ikon. Hanya index.html. Alur normal. */
 /* v527 -- (app v2.94.67) Tracking: tombol salin kecil (ikon) di samping no. resi, web & HP. Hanya index.html. Alur normal. */
