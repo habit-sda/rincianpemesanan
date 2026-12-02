@@ -25117,9 +25117,9 @@ if ("serviceWorker" in navigator) {
     const j = Math.floor(m / 60); return j < 24 ? j + " jam yang lalu" : Math.floor(j / 24) + " hari yang lalu";
   }
   function inisial(nama){ const m = String(nama || "").trim().match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : "?"; }
-  function toast(msg, isErr){
+  function toast(msg, isErr, ms){
     toastEl.textContent = msg; toastEl.classList.toggle("is-error", !!isErr); toastEl.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=> toastEl.classList.remove("show"), 3000);
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=> toastEl.classList.remove("show"), ms || 3000);
   }
   async function api(path, opts){
     const o = opts || {};
@@ -25134,9 +25134,9 @@ if ("serviceWorker" in navigator) {
     if(!res.ok || !d || d.ok === false) throw new Error((d && (d.error || d.message)) || ("Gagal memuat (" + res.status + ")."));
     return d;
   }
-  function salin(t){
+  function salin(t, hp){
     t = String(t || ""); if(!t) return;
-    const ok = ()=> toast("Resi " + t + " tersalin");
+    const ok = ()=> toast("Resi " + t + " tersalin" + (hp ? " · 4 digit HP: " + hp : ""), false, hp ? 7000 : 3000); // v2.94.66 -- cadangan manual: 4 digit HP ikut tampil bila ekstensi tidak mengisi form ekspedisi
     const lama = ()=>{ try{ const x = document.createElement("textarea"); x.value = t; x.setAttribute("readonly",""); x.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(x); x.select(); const r = document.execCommand("copy"); x.remove(); return r; }catch(e){ return false; } };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>{ lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true); });
     else lama() ? ok() : toast("Resi tidak bisa disalin otomatis", true);
@@ -25368,7 +25368,7 @@ if ("serviceWorker" in navigator) {
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
     const sl = e.target.closest("[data-salin]");
-    if(sl){ if(sl.dataset.salin) salin(sl.dataset.salin); return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
+    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : ""); } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
     const row = e.target.closest(".tk-r");
     if(row && hpMq.matches && row.classList.contains("ada-aksi") && cur){
       const buka = row.classList.toggle("buka");

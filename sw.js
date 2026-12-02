@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v525";
+const CACHE_VERSION = "v526";
+/* v526 -- (app v2.94.66) Tracking: toast saat Buka lacak / salin resi juga menampilkan 4 digit HP pengirim (cadangan bila ekstensi Lacak Resi tidak mengisi form ekspedisi). Hanya index.html. Alur normal. */
 /* v525 -- (app v2.94.65) Tanpa dialog "Keluar dari situs?" di Tracking / Rekap / Follow Up (draft nota di belakangnya sudah tersimpan otomatis). Hanya index.html. Alur normal. */
 /* v524 -- (app v2.94.64) Tracking: kolom Bayar dihapus (web & HP). Hanya index.html. Alur normal. */
 /* v523 -- (app v2.94.63) Menu baru Tracking (hanya lihat): cari 1 nama customer (autocomplete) -> semua pengirimannya dari Tracking follow up Logistik; tampilan HP sama dgn Logistik. Butuh Worker Rincian v548 + Logistik v1.21.21. Hanya index.html. Alur normal. */
