@@ -5344,7 +5344,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
     <div class="lg-status" id="lg-status" aria-live="polite"></div>
   </div>
-  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.65</span></div>
+  <div class="lg-foot">Habit &middot; versi <span id="lg-ver">2.94.67</span></div>
 </div>
 <script>
 (function(){
@@ -6065,6 +6065,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-sub{margin-top:3px; font-size:14px; color:var(--ink-soft); word-break:break-word;}
     .tk-resi{color:var(--ink); font-weight:600; cursor:copy; border-bottom:1px dashed var(--tk-line-strong); word-break:break-all;}
     .tk-resi:hover{color:var(--primary-green); border-bottom-color:var(--primary-green);}
+    /* v2.94.67 -- tombol salin kecil di samping no. resi */
+    .tk-cp{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-left:4px; padding:0; border:0; border-radius:6px; background:transparent; color:var(--ink-soft); cursor:pointer; vertical-align:middle; opacity:.8; transition:background .12s,color .12s,opacity .12s;}
+    .tk-cp:hover,.tk-cp:focus-visible{background:rgba(127,127,127,.16); color:var(--ink); opacity:1;}
+    .tk-cp svg{width:14px; height:14px; display:block;}
+    .tk-cp .ck{display:none;}
+    .tk-cp.ok{color:var(--primary-green); opacity:1;}
+    .tk-cp.ok .cp{display:none;}
+    .tk-cp.ok .ck{display:block;}
     .tk-tujuan{margin-top:3px; font-size:13.5px; color:var(--ink-soft);}
     .tk-mut{font-size:13.5px; color:var(--ink-soft);}
     .tk-lok-n{font-size:15px; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word;}
@@ -7713,7 +7721,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <span class="ftc-badge" id="ftc-badge" hidden><span>Ada versi baru</span></span>
       </div>
       <div class="ftc-info">
-        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.65</span></div>
+        <div class="ftc-box"><span class="ftc-k">Versi</span><span class="ftc-v" id="app-current-version">2.94.67</span></div>
         <div class="ftc-box ftc-tg telegram-bot-ui">
           <button type="button" id="home-link-tgid" class="ftc-tg-main" aria-label="Atur ID Telegram saya"><span class="ftc-k">ID Telegram</span><span class="ftc-v" id="footer-tgid-sub"></span></button>
           <button type="button" class="ftc-copy" id="ftc-copy" aria-label="Salin ID Telegram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.8"/></svg><svg class="ftc-ck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ftc-tip" role="status" aria-live="polite"></span></button>
@@ -8017,7 +8025,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.65 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.67 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: tombol salin resi</b> &mdash; ikon salin kecil di samping nomor resi (web &amp; HP). Sekali ketuk, resi tersalin dan ikon berubah jadi centang sebentar. Hanya index.html.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.65</div>
           <ul>
             <li><b>Perbaikan: dialog &ldquo;Keluar dari situs?&rdquo; di Tracking, Rekap Pesanan, dan Follow Up</b> &mdash; peringatan bawaan browser tidak lagi muncul saat refresh atau menutup tab di halaman lihat-saja ini. Isian nota tetap tersimpan otomatis sebagai draft. Peringatan tetap ada di halaman nota. Hanya index.html.</li>
           </ul>
@@ -25287,7 +25302,7 @@ if ("serviceWorker" in navigator) {
     const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? "Belum tiba" : esc("Tiba" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? "Belum tiba" : "✓ Tiba"}</span>`;
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
       <div class="tk-c-nm"><div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Tiba</span>'}</div>
-        <div class="tk-sub">${resi}${r.tgl_kirim ? " · kirim " + tgl(r.tgl_kirim) : ""}</div>${r.tujuan ? `<div class="tk-tujuan">Tujuan: ${esc(r.tujuan)}</div>` : ""}</div>
+        <div class="tk-sub">${resi}${r.no_resi ? `<button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ""}${r.tgl_kirim ? " · kirim " + tgl(r.tgl_kirim) : ""}</div>${r.tujuan ? `<div class="tk-tujuan">Tujuan: ${esc(r.tujuan)}</div>` : ""}</div>
       <div class="tk-c-lok">${lok}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
       <div class="tk-c-byr"></div>
@@ -25368,7 +25383,7 @@ if ("serviceWorker" in navigator) {
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
     const sl = e.target.closest("[data-salin]");
-    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : ""); } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
+    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : ""); if(sl.classList.contains("tk-cp")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
     const row = e.target.closest(".tk-r");
     if(row && hpMq.matches && row.classList.contains("ada-aksi") && cur){
       const buka = row.classList.toggle("buka");

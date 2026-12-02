@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v526";
+const CACHE_VERSION = "v527";
+/* v527 -- (app v2.94.67) Tracking: tombol salin kecil (ikon) di samping no. resi, web & HP. Hanya index.html. Alur normal. */
 /* v526 -- (app v2.94.66) Tracking: toast saat Buka lacak / salin resi juga menampilkan 4 digit HP pengirim (cadangan bila ekstensi Lacak Resi tidak mengisi form ekspedisi). Hanya index.html. Alur normal. */
 /* v525 -- (app v2.94.65) Tanpa dialog "Keluar dari situs?" di Tracking / Rekap / Follow Up (draft nota di belakangnya sudah tersimpan otomatis). Hanya index.html. Alur normal. */
 /* v524 -- (app v2.94.64) Tracking: kolom Bayar dihapus (web & HP). Hanya index.html. Alur normal. */
