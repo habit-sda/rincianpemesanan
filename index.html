@@ -5974,6 +5974,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     #tracking-fullpage{
       --tk-ok:#188038; --tk-okbg:#e6f4ea;
       --tk-warn:#8a5300; --tk-warnbg:#fdf1dc;
+      --tk-kirim:#6b3fa0; --tk-kirimbg:#f1e9fb;
       --tk-err:#c5221f; --tk-errbg:#fdecea;
       --tk-info:#1a56a8; --tk-infobg:#e8f0fc;
       --tk-soft:#f4f7f5; --tk-line-strong:#b9c0c7;
@@ -5984,6 +5985,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     html[data-theme="dark"] #tracking-fullpage{
       --tk-ok:#5fe3a8; --tk-okbg:#16241c;
       --tk-warn:#f2b45a; --tk-warnbg:#2c2314;
+      --tk-kirim:#c9a8f5; --tk-kirimbg:#261b36;
       --tk-err:#ff8a84; --tk-errbg:#3a2020;
       --tk-info:#8ab4f8; --tk-infobg:#17222c;
       --tk-soft:#1a1f23; --tk-line-strong:#48515a;
@@ -6093,6 +6095,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-c-act{display:flex; flex-direction:column; gap:6px; align-items:stretch;}
     .tk-stat{display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 10px; border-radius:8px; font-size:13.5px; font-weight:700; text-align:center;}
     .tk-stat.belum{background:var(--tk-warnbg); color:var(--tk-warn);}
+    .tk-stat.kirim{background:var(--tk-kirimbg); color:var(--tk-kirim);}
     .tk-stat.tiba{background:var(--tk-okbg); color:var(--tk-ok);}
     .tk-btn{display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:4px 10px; border-radius:8px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:13.5px; font-weight:600; line-height:1.2; text-align:center; text-decoration:none; cursor:pointer;}
     .tk-btn:hover{border-color:var(--primary-green); color:var(--primary-green);}
@@ -25423,7 +25426,7 @@ if ("serviceWorker" in navigator) {
     const kfm = (r.konfirmasi && r.no_resi && belum) ? `<div class="tk-kfm-w"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.konfirmasi)}" data-label="Verifikasi No" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : "";   // v2.94.71 -- kotak & tombol salin SAMA dengan no. resi; hanya untuk yang belum diterima
     const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
     const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0), lblBelum = tungguResi ? "Belum dikirim" : "Dalam perjalanan", ikBelum = tungguResi ? "📦 " : "🚚 ";
-    const stat = `<span class="tk-stat ${belum ? "belum" : "tiba"}" title="${belum ? lblBelum : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? ikBelum + lblBelum : "✅ Diterima"}</span>`;
+    const stat = `<span class="tk-stat ${belum ? (tungguResi ? "kirim" : "belum") : "tiba"}" title="${belum ? lblBelum : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? ikBelum + lblBelum : "✅ Diterima"}</span>`;
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
       <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
         <div class="tk-sub">${resi}${kfm}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
