@@ -7486,6 +7486,20 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
           </label>
         </div>
       </div>
+      <div class="md-card" id="md-pesanan-diterima-card">
+        <h3>Notifikasi Pesanan Diterima</h3>
+        <div class="md-togglerow">
+          <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z" stroke="var(--primary-green)" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7v10l9 4 9-4V7" stroke="var(--primary-green)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 14.5l2.2 2.2 4.3-4.6" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="md-togglerow-text">
+            <div class="md-togglerow-label">Kabari CS saat pesanan customer diterima</div>
+            <div class="md-togglerow-sub">Aktif: begitu pengiriman ditandai Diterima di Tracking Logistik, Bot Min Ha mengirim DM ke CS pembuat rincian: &ldquo;Pesanan atas nama &hellip; telah diterima&rdquo; beserta tanggal, jam dan yang menandai (bila ada). Hanya CS pembuat rincian yang menerima. Nonaktif: tidak ada DM.</div>
+          </div>
+          <label class="md-switch">
+            <input type="checkbox" id="md-toggle-pesanan-diterima">
+            <span class="md-switch-track"><span class="md-switch-knob"></span></span>
+          </label>
+        </div>
+      </div>
       <div class="md-card">
         <h3>Cocok Otomatis Bukti Transfer (DM Bot)</h3>
         <div class="md-togglerow">
@@ -8051,7 +8065,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.73 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.74 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Notifikasi &ldquo;Pesanan diterima&rdquo; ke CS pembuat rincian</b> &mdash; begitu pengiriman customer ditandai <i>Diterima</i> di menu Tracking Logistik, Bot Min Ha mengirim DM ke CS yang membuat rincian pesanan itu: &ldquo;Pesanan atas nama &hellip; telah diterima&rdquo; lengkap dengan hari, tanggal, jam (WIB) dan yang menandai (bila ada). Hanya CS pembuat yang menerima. Bisa dinyalakan/dimatikan di Pengaturan &rarr; Notifikasi Pesanan Diterima. Butuh Worker Rincian v552 + Logistik v1.22.12.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.73</div>
           <ul>
             <li><b>Tracking: chip jam pembaruan punya panah rincian</b> &mdash; ketuk chip untuk melihat jenis pembaruan (Cek resi / Baca posisi / Edit manual), siapa yang memperbarui (id petugas), dan jam diperbarui. Ikon di chip juga menunjukkan jenisnya. Butuh Worker Logistik v1.22.9.</li>
           </ul>
@@ -10331,6 +10352,7 @@ function loadSettings(){
     if(typeof s.pengirimanPengingatJam === "number" && s.pengirimanPengingatJam >= 1 && s.pengirimanPengingatJam <= 24) SETTINGS.pengirimanPengingatJam = s.pengirimanPengingatJam;
     if(typeof s.pengirimanAutoResiEnabled === "boolean") SETTINGS.pengirimanAutoResiEnabled = s.pengirimanAutoResiEnabled;
     if(typeof s.invoicePengingatEnabled === "boolean") SETTINGS.invoicePengingatEnabled = s.invoicePengingatEnabled; // v2.92.0
+    if(typeof s.pesananDiterimaNotifEnabled === "boolean") SETTINGS.pesananDiterimaNotifEnabled = s.pesananDiterimaNotifEnabled; // v2.94.74
     if(typeof s.resiTagihanTopicId === "string") SETTINGS.resiTagihanTopicId = s.resiTagihanTopicId.trim();
     if(typeof s.resiAjaTopicId === "string") SETTINGS.resiAjaTopicId = s.resiAjaTopicId.trim();
     if(s.resiPembaca === "ph" || s.resiPembaca === "minha") SETTINGS.resiPembaca = s.resiPembaca; // v2.94.59 -- saklar pembaca grup resi
@@ -18185,6 +18207,20 @@ if ("serviceWorker" in navigator) {
       SETTINGS.invoicePengingatEnabled = toggleInvoicePengingat.checked;
       saveSettings();
       await confirmMasterDataSave(SETTINGS.invoicePengingatEnabled ? "Pengingat invoice belum dibuat diaktifkan." : "Pengingat invoice belum dibuat dimatikan.");
+    });
+  }
+
+  /* ---------- toggle: Notifikasi Pesanan Diterima (ke CS pembuat rincian) ----------
+     v2.94.74 -- SAMA pola dgn invoicePengingatEnabled di atas: murni disimpan ke settings
+     (bawaan NYALA), DIBACA & dicek oleh WORKER Rincian (handleLogistikDiterima) saat
+     Logistik mengabari pengiriman baru Diterima. */
+  const togglePesananDiterima = document.getElementById("md-toggle-pesanan-diterima");
+  if(togglePesananDiterima){
+    togglePesananDiterima.checked = SETTINGS.pesananDiterimaNotifEnabled !== false;
+    togglePesananDiterima.addEventListener("change", async ()=>{
+      SETTINGS.pesananDiterimaNotifEnabled = togglePesananDiterima.checked;
+      saveSettings();
+      await confirmMasterDataSave(SETTINGS.pesananDiterimaNotifEnabled ? "Notifikasi pesanan diterima ke CS pembuat diaktifkan." : "Notifikasi pesanan diterima ke CS pembuat dimatikan.");
     });
   }
 

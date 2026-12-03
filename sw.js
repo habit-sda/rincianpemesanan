@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v534";
+const CACHE_VERSION = "v535";
+/* v535 -- (app v2.94.74) Master Data: saklar baru "Notifikasi Pesanan Diterima" (DM Min Ha ke CS pembuat rincian saat pengiriman ditandai Diterima di Tracking Logistik). Butuh Worker Rincian v552 + Logistik v1.22.12. Hanya index.html. Alur normal. */
 /* v534 -- (app v2.94.73) Tracking: chip jam pembaruan lokasi punya panah rincian (jenis, diperbarui oleh, jam). Butuh Worker Logistik v1.22.9. Hanya index.html. Alur normal. */
 /* v533 -- (app v2.94.72) Tracking: chip jam pembaruan lokasi oleh Logistik (hari, jam, x jam lalu; hijau/kuning/merah). Butuh Worker Logistik v1.22.9. Hanya index.html. Alur normal. */
 /* v532 -- (app v2.94.71) Tracking: label chip \"Konfirmasi\" diganti \"Verifikasi No\". Hanya index.html. Alur normal. */
