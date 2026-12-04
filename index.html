@@ -23966,6 +23966,7 @@ if ("serviceWorker" in navigator) {
     terlewat: "⏰ Belum Dilapor CS (jadwal lewat ≤ 2 minggu)", // v454, v465
     hariIni: "🟠 Follow Up Hari Ini",
     minggu: "🟡 Follow Up Minggu Ini",
+    bulan: "📅 Follow Up Bulan Ini", // v2.94.80
     belumCukup: "⚪ Belum Cukup Data",
     baru: "🆕 Customer Baru (1x order)"
   };
@@ -23985,12 +23986,15 @@ if ("serviceWorker" in navigator) {
     const h = fuHariBelumLapor(r);
     return h !== null && h >= 1 && h <= 14;
   }
+  // v2.94.80 -- sisa hari sampai akhir bulan berjalan (tanggal WIB); dipakai kartu "Follow Up Bulan Ini"
+  function fuSisaBulan(){ const y = fuYMD(new Date()); return fuBulanBatas(fuBulanIdx(y)).end % 100 - y % 100; }
   function cocokQuickFilter(r){
     if(!quickFilter) return true;
     if(quickFilter === "jatuh") return r.sisa!==null && r.sisa<0;
     if(quickFilter === "terlewat") return fuTerlewat(r); // v454, v465 -- jadwal ASLI lewat 1-14 hari & belum terlayani (lihat fuTerlewat)
     if(quickFilter === "hariIni") return r.sisa!==null && r.sisa===0;
     if(quickFilter === "minggu") return r.sisa!==null && r.sisa>=0 && r.sisa<=7;
+    if(quickFilter === "bulan") return r.sisa!==null && r.sisa>=0 && r.sisa<=fuSisaBulan(); // v2.94.80 -- jadwal follow up jatuh di bulan berjalan (sisa 0 s/d akhir bulan)
     if(quickFilter === "belumCukup") return r.sisa===null;
     if(quickFilter === "baru") return !!r.customerBaru; // v438
     return true;
@@ -24332,10 +24336,9 @@ if ("serviceWorker" in navigator) {
     const minggu = rowsDasar.filter(r=> r.sisa!==null && r.sisa>=0 && r.sisa<=7).length;
     const terlewat = rowsDasar.filter(fuTerlewat).length; // v454, v465
     const belumCukup = rowsDasar.filter(r=> r.sisa===null).length;
-    // BARU -- kotak ke-6 "Est. Qty Stok Bulan Ini", pola SAMA dgn
-    // stats-grid di RepeatOrder_Calculator.html (total estBln semua
-    // customer yang tampil).
-    const totQty = rowsDasar.reduce((s,r)=> s + fuHitungPrediksi(r, TODAY).estBln, 0);
+    // v2.94.80 -- kotak "Est. Qty Stok Bulan Ini" DIHAPUS, diganti kartu "Follow Up Bulan Ini" (bisa diklik untuk memfilter tabel)
+    const sisaBulan = fuSisaBulan();
+    const bulanIni = rowsDasar.filter(r=> r.sisa!==null && r.sisa>=0 && r.sisa<=sisaBulan).length;
     // BARU -- kartu klik utk filter cepat tabel di bawahnya. key "total"
     // = reset (tampilkan semua lagi, sama seperti tidak ada filter aktif).
     const box = (key, num, lbl, color)=>{
@@ -24352,7 +24355,7 @@ if ("serviceWorker" in navigator) {
       box("minggu", minggu, "🟡 Follow Up Minggu Ini", "#7b6000") +
       box("belumCukup", belumCukup, "⚪ Belum Cukup Data", "#555") +
       box("baru", rowsDasar.filter(r=> r.customerBaru).length, "🆕 Customer Baru (1x order)", "#1976d2") + // v438
-      `<div class="followup-stat-box"><div class="num">${fmtNumID(totQty)}</div><div class="lbl">📦 Est. Qty Stok Bulan Ini</div></div>`;
+      box("bulan", bulanIni, "📅 Follow Up Bulan Ini", "#6a1b9a"); // v2.94.80
     renderForecast(rowsDasar); // v455
     renderPotensi(rowsDasar, TODAY); // v454
     updateQuickFilterChip();
