@@ -5000,6 +5000,19 @@ html[data-theme="dark"] .ftc-copy.ftc-gagal .ftc-tip{background:#f09595;color:#2
   .ep-badges .ep-badge{font-size:10.5px;padding:2px 8px}
 }
 </style>
+<style id="ep-ringkas-hp-v29464">
+  .ep-chev{display:none;text-align:right;font-size:12px;line-height:1;margin-top:4px;color:var(--ink-soft);transition:transform .15s}
+  @media (max-width:600px){
+    .ep-card:not(.ep-open) .ep-det,
+    .ep-card:not(.ep-open) .ep-main > .ep-meta:not(.ep-meta-min):not(.ep-stale),
+    .ep-card:not(.ep-open) .ep-badges,
+    .ep-card:not(.ep-open) .ep-total small,
+    .ep-card:not(.ep-open) .ep-copy{display:none}
+    .ep-card .ep-chev{display:block}
+    .ep-card.ep-open .ep-chev{transform:rotate(180deg)}
+    .ep-card .ep-meta-min .ep-badge.minkg{font-size:12px}
+  }
+</style>
 <style id="md-hp-list-v29422">
 /* v2.94.22 -- Master Produk & Master Nama Pelanggan versi HP: daftar ringkas, ketuk untuk buka */
 .md-p-sum,.md-p-lbl{display:none}
@@ -14828,6 +14841,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(card.classList.contains("ep-riw")){ const r = (it.listRiw || [])[Number(card.dataset.r)]; if(r) pilihRiwayat(it, r); return; }
       const c = it.list[Number(card.dataset.i)];
       if(!c) return;
+      if(!e.target.closest(".ep-copy")){ const kb = String(c.t.ekspedisi_id || c.t.eks); it.epBuka = it.epBuka || {}; it.epBuka[kb] = !it.epBuka[kb]; } // v2.94.64 -- ketuk kartu = pilih + buka/tutup detail (berlaku di HP)
       if(!c.rinci){ it.linkFor = c.t; it.note = ""; renderAll(); return; }
       pilih(it, c);
     });
@@ -15025,21 +15039,23 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           const t = c.t, aktif = PICK[it.sheet] && PICK[it.sheet].id === t.ekspedisi_id && sel && c.rinci && sel.value === c.rinci.name;
           const murah = cheap && c.total != null && (webMin == null || Number(c.total) <= webMin); if(c.total != null) cheap = false;
           const est = (t.est_min && t.est_max && t.est_min !== t.est_max) ? t.est_min + "–" + t.est_max + " hari" : (t.est_min || t.est_max) ? (t.est_min || t.est_max) + " hari" : "";
-          const metaHtml = [esc(t.hargaLabel || ""), (c.rinci && (c.fuzzy || normNama(c.rinci.name) !== normNama(t.eks))) ? esc("di Logistik: " + t.eks) : "", c.min ? '<span class="ep-badge minkg">min ' + esc(kgf(c.min)) + ' kg</span>' : "", esc(est)].filter(Boolean).join(" · "); // v2.94.63 -- hanya "min xx kg" yang diberi badge
+          const metaItems = [[esc(t.hargaLabel || ""), 1], [(c.rinci && (c.fuzzy || normNama(c.rinci.name) !== normNama(t.eks))) ? esc("di Logistik: " + t.eks) : "", 1], [c.min ? '<span class="ep-badge minkg">min ' + esc(kgf(c.min)) + ' kg</span>' : "", 0], [esc(est), 1]].filter(x=> x[0]);
+          const metaHtml = metaItems.map((x, i)=> (i ? '<span class="ep-det"> · </span>' : "") + (x[1] ? '<span class="ep-det">' + x[0] + '</span>' : x[0])).join(""); // v2.94.63 -- badge "min xx kg"; v2.94.64 -- di HP potongan .ep-det disembunyikan sampai kartu diketuk
+          const kunciBuka = String(t.ekspedisi_id || t.eks), buka = !!(it.epBuka && it.epBuka[kunciBuka]);
           const sering = seringDipakai(t, c.rinci);
           const pakai = t.pakai ? `Dipakai ${t.pakai.n}x ke tujuan ini` : "";
           const usang = aktif && PICK[it.sheet].total !== c.total && c.total != null;
-          return `<button type="button" class="ep-card${aktif ? " on" : ""}${c.rinci ? "" : " off"}" data-i="${i}">
+          return `<button type="button" class="ep-card${aktif ? " on" : ""}${c.rinci ? "" : " off"}${buka ? " ep-open" : ""}" data-i="${i}">
             ${epLogo(c.rinci ? c.rinci.name : t.eks, t.logo)}
             <span class="ep-main">
               <span class="ep-name">${esc(c.rinci ? c.rinci.name : t.eks)}</span>
-              <span class="ep-meta">${metaHtml}</span>
+              <span class="ep-meta${c.min ? " ep-meta-min" : ""}">${metaHtml}</span>
               ${pakai || t.catatan ? `<span class="ep-meta">${esc([pakai, t.catatan].filter(Boolean).join(" · "))}</span>` : ""}
               ${usang ? '<span class="ep-meta ep-stale">Berat berubah — ketuk untuk memperbarui ongkir</span>' : ""}
               ${barisUpdate(t.diubah, t.oleh ? "oleh " + t.oleh : "", false)}
               ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
-            <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}</span>
+            <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}<span class="ep-chev" aria-hidden="true">▾</span></span>
           </button>`;
         }).join("");
         const tanpa = (EP.tarif.tanpaTarif || []).slice(0, 4);
