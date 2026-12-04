@@ -6384,6 +6384,16 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tl-baris.kfm .no{font-size:15px;}
     .tl-info em{display:block; font-style:normal; font-size:12px; line-height:16px; color:var(--tl-mut);}
     .tl-lok .tl-wkt.warn{color:var(--tk-warn);} .tl-lok .tl-wkt.err{color:var(--tk-err);}
+    /* v2.95.2 -- tombol salin ikon + gelembung "Tersalin" */
+    #tracking-fullpage .tk-cp.tk-tip{position:relative;}
+    .tk-cp.tk-tip.ok::after{content:"Tersalin"; position:absolute; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); padding:4px 9px; border-radius:7px; background:#1f2a24; color:#fff; font:600 12px/16px 'Inter',system-ui,sans-serif; letter-spacing:normal; text-transform:none; white-space:nowrap; pointer-events:none; z-index:5;}
+    .tk-sheet.dtx .tk-dbr{display:flex; align-items:center; gap:4px; min-height:34px;}
+    .tk-sheet.dtx .tk-dbr{padding-right:76px;}
+    .tk-sheet.dtx .tk-dbr .tk-cp.tk-tip.ok::after{bottom:auto; top:50%; left:calc(100% + 4px); transform:translateY(-50%);}
+    #tracking-fullpage .tk-sheet.dtx .tk-dbr .tk-cp svg{width:17px; height:17px;}
+    .tk-sheet.dtx .tk-dbr > span{min-width:0; overflow-wrap:anywhere; user-select:text;}
+    #tracking-fullpage .tk-sheet.dtx .tk-dbr .tk-cp{width:34px; height:34px; color:var(--xmut);}
+    #tracking-fullpage .tk-sheet.dtx .tk-dbr .tk-cp.ok{color:var(--xacc);}
     .tl-body .tk-note{margin:14px 4px 0; font-size:12px; line-height:18px; color:var(--tl-mut);}
   </style>
 
@@ -8251,7 +8261,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.1 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.2 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: tombol salin di Rincian perjalanan</b> &mdash; ikon salin di samping no. resi dan Verifikasi No; setelah diketuk muncul &ldquo;Tersalin&rdquo;.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.1</div>
           <ul>
             <li><b>Tracking: posisi Verifikasi No</b> &mdash; nomor kini di kiri (sejajar no. resi), keterangannya di kanan.</li>
           </ul>
@@ -25737,10 +25754,10 @@ window.TKA=(function(){
     if(!res.ok || !d || d.ok === false) throw new Error((d && (d.error || d.message)) || ("Gagal memuat (" + res.status + ")."));
     return d;
   }
-  function salin(t, hp, lb){
+  function salin(t, hp, lb, btn){
     t = String(t || ""); if(!t) return;
     const nm = lb || "Resi";   // v2.94.71 -- label toast (mis. "Nomor konfirmasi")
-    const ok = ()=> toast(nm + " " + t + " tersalin" + (hp && !lb ? " · 4 digit HP: " + hp : ""), false, hp && !lb ? 7000 : 3000); // v2.94.66 -- cadangan manual: 4 digit HP ikut tampil bila ekstensi tidak mengisi form ekspedisi
+    const ok = ()=> btn ? (btn.classList.add("ok"), clearTimeout(btn._t), btn._t = setTimeout(()=> btn.classList.remove("ok"), 1500), $("tracking-toast").classList.remove("show")) : toast(nm + " " + t + " tersalin" + (hp && !lb ? " · 4 digit HP: " + hp : ""), false, hp && !lb ? 7000 : 3000); // v2.94.66 -- cadangan manual: 4 digit HP ikut tampil bila ekstensi tidak mengisi form ekspedisi
     const lama = ()=>{ try{ const x = document.createElement("textarea"); x.value = t; x.setAttribute("readonly",""); x.style.cssText = "position:fixed;opacity:0;top:0;left:0"; document.body.appendChild(x); x.select(); const r = document.execCommand("copy"); x.remove(); return r; }catch(e){ return false; } };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ()=>{ lama() ? ok() : toast(nm + " tidak bisa disalin otomatis", true); });
     else lama() ? ok() : toast(nm + " tidak bisa disalin otomatis", true);
@@ -25916,7 +25933,7 @@ window.TKA=(function(){
     const mini = TKA.mini(r), anim = mini.indexOf('<span class="tka-m ') === 0;
     const garis = anim ? mini : `<div class="tl-track" aria-hidden="true">${sel ? `<u style="width:${sel === 2 ? "calc(100% - 12px)" : "calc(50% - 6px)"}"></u>` : ""}${[0,1,2].map(i=> `<i class="${i === sel && belum ? "on" : i <= sel ? "dn" : ""}"></i>`).join("")}</div>`;
     const label = ["Dikirim","Dalam perjalanan","Diterima"].map((t, i)=> `<span${i === sel ? ' class="on"' : ""}>${t}</span>`).join("");
-    const tombol = (v, nm, lb) => `<button type="button" class="tk-cp" data-salin="${esc(v)}"${lb ? ` data-label="${lb}"` : ""} title="Salin ${nm}" aria-label="Salin ${nm}"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
+    const tombol = (v, nm, lb) => `<button type="button" class="tk-cp tk-tip" data-salin="${esc(v)}" data-tip="1"${lb ? ` data-label="${lb}"` : ""} title="Salin ${nm}" aria-label="Salin ${nm}"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
     const resiTx = `<span class="no${r.no_resi ? "" : " kosong"}">${esc(r.no_resi || "Resi belum ada")}</span>${r.no_resi ? tombol(r.no_resi, "no. resi", "") : ""}`;
     const kotak = (r.konfirmasi && r.no_resi && belum)
       ? `<div class="tl-resi ada-kfm"><div class="tl-baris">${resiTx}</div><div class="tl-baris kfm"><span class="no">${esc(r.konfirmasi)}</span><small>Verifikasi No</small>${tombol(r.konfirmasi, "Verifikasi No", "Verifikasi No")}</div></div>`
@@ -26108,8 +26125,7 @@ async function trkSalinGambar(d, btn){
     const bisaCek = !!(r.bisa_lacak && r.no_resi);
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
     bg.innerHTML = `<div class="tk-sheet dtx" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><div class="tk-dhead"><h2 id="tracking-sheet-h">Rincian perjalanan</h2><button type="button" class="tk-cp tk-dcopy" id="tracking-d-salin" title="Salin gambar" aria-label="Salin gambar" disabled><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
-      <p class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b><br>` : ""}${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
-      ${r.konfirmasi ? `<div class="tk-dkfm"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" id="tracking-d-kfm" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : ""}
+      <div class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b>` : ""}<div class="tk-dbr"><span>${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</span>${r.no_resi ? `<button type="button" class="tk-cp tk-tip" id="tracking-d-resi" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>` : ""}</div>${r.konfirmasi ? `<div class="tk-dbr"><span>Verifikasi No · <b>${esc(r.konfirmasi)}</b></span><button type="button" class="tk-cp tk-tip" id="tracking-d-kfm" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : ""}</div>
       <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="dtx-st"><div class="dtx-tr"></div><div class="dtx-fl" style="--w:${pw}"></div><div class="dtx-sr">${stp}</div></div>
       <div class="tk-dh">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw">${TKA.memuat("Memuat riwayat…")}</div>
       <div class="tk-dacts">${bisaCek ? '<button type="button" class="tk-btn pri" id="tracking-d-cek">Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">Lacak</a>` : ""}<button type="button" class="tk-btn ghost" id="tracking-sheet-x">Tutup</button></div></div>`;
@@ -26119,7 +26135,9 @@ async function trkSalinGambar(d, btn){
     bg.addEventListener("click", (e)=>{ if(e.target === bg) closeSheet(); });
     $("tracking-sheet-x").addEventListener("click", closeSheet);
     const kb = $("tracking-d-kfm");   // v2.94.86 -- salin Verifikasi No dari popup
-    if(kb) kb.addEventListener("click", ()=>{ salin(r.konfirmasi, "", "Verifikasi No"); kb.classList.add("ok"); clearTimeout(kb._t); kb._t = setTimeout(()=> kb.classList.remove("ok"), 1500); });
+    if(kb) kb.addEventListener("click", ()=> salin(r.konfirmasi, "", "Verifikasi No", kb));
+    const rb = $("tracking-d-resi");
+    if(rb) rb.addEventListener("click", ()=> salin(r.no_resi, "", "", rb));
     const dc = $("tracking-d-cek");
     if(dc) dc.addEventListener("click", ()=> cek(r.id, dc));   // v2.94.85 -- tombol Cek resi hanya di popup; hasilnya membuka lembar Posisi paket
     const bs = $("tracking-d-salin"); let dataGbr = null;
@@ -26176,7 +26194,7 @@ async function trkSalinGambar(d, btn){
     const dtb = e.target.closest('[data-a="detail"]');   // v2.94.82 -- tombol Detail tracking
     if(dtb && cur){ const dr = dtb.closest("[data-id]"), rr = dr && cur.data.find(x => String(x.id) === dr.dataset.id); if(rr) openDetail(rr, dtb); return; }
     const sl = e.target.closest("[data-salin]");
-    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : "", sl.dataset.label || ""); if(sl.classList.contains("tk-cp") || sl.classList.contains("tk-kfm")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
+    if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); const tip = sl.classList.contains("tk-tip"); salin(sl.dataset.salin, mh ? mh[1] : "", sl.dataset.label || "", tip ? sl : null); if(!tip && (sl.classList.contains("tk-cp") || sl.classList.contains("tk-kfm"))){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
   });
 
   /* ---------- navigasi (pola sama dgn Follow Up) ---------- */
