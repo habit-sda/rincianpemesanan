@@ -6103,6 +6103,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-r.lwt{border-left-color:var(--tk-err);}
     .tk-r.kini{border-left-color:#d98a00;}
     .tk-r.tb{border-left-color:var(--tk-ok);}
+    .tk-eks .tk-logo{width:32px; height:32px; border-radius:8px; font-size:11px;}
     .tk-eks{font-weight:700; font-size:16px; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
     /* v2.94.69 -- Tracking: chip Dropship + cari nama dropship */
     /* v2.94.68 -- kolom Ekspedisi & resi dirapikan: nama, kotak resi + tombol salin, lalu info kecil bersusun */
@@ -25561,6 +25562,12 @@ if ("serviceWorker" in navigator) {
     const rows = [["Jenis", jn[1]], ["Diperbarui oleh", asli ? (r.lokasi_oleh || "-") : "-"], ["Jam diperbarui", HARI_ID[w.getUTCDay()] + ", " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] + " \u00b7 " + j + " WIB" + (asli ? "" : " (perkiraan)")]];
     return `<button type="button" class="tk-upd${kls}${asli ? "" : " kira"}" aria-expanded="${buka}" title="Ketuk untuk rincian pembaruan">${jn[0]} ${hariTxt} ${j} &middot; ${rel} <span class="ar" aria-hidden="true">&#9662;</span></button><div class="tk-upd-det"${buka ? "" : " hidden"}>${rows.map(x => `<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div>`;
   }
+  /* v2.94.79 -- logo ekspedisi di menu Tracking (field logo dari Logistik); tanpa logo / gagal muat -> inisial */
+  function tkLogo(nama, url){
+    const w = String(nama || "").replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean), ini = esc(w.length ? (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase() : "?"), u = String(url || "").trim();
+    if(/^https:\/\/[^\s"'<>]+$/i.test(u)) return `<span class="ep-logo tk-logo"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'"></span>`;
+    return `<span class="ep-logo tk-logo ini" aria-hidden="true">${ini}</span>`;
+  }
   function rowHtml(r, hari){
     const belum = r.status !== "tiba";
     const lewat = belum && r.jatuh && r.jatuh < hari, kini = belum && r.jatuh && r.jatuh === hari;
@@ -25576,7 +25583,7 @@ if ("serviceWorker" in navigator) {
     const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0), lblBelum = tungguResi ? "Belum dikirim" : "Dalam perjalanan", ikBelum = tungguResi ? "📦 " : "🚚 ";
     const stat = `<span class="tk-stat ${belum ? (tungguResi ? "kirim" : "belum") : "tiba"}" title="${belum ? lblBelum : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? ikBelum + lblBelum : "✅ Diterima"}</span>`;
     return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
-      <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
+      <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${r.ekspedisi ? tkLogo(r.ekspedisi, r.logo) : ""}${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
         <div class="tk-sub">${resi}${kfm}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
       <div class="tk-c-lok">${lok}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}${lokN ? `<div>${updChip(r)}</div>` : ""}</div>
       <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
