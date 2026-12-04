@@ -4,7 +4,7 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v561"; // v561 -- index.html v2.94.97 (Tracking: animasi kapal untuk tujuan luar pulau)
+const CACHE_VERSION = "v562"; // v562 -- index.html v2.94.98: fix 362 hari palsu + transisi kendaraan mobil/truk <-> kapal di popup Tracking // v561 -- index.html v2.94.97 (Tracking: animasi kapal untuk tujuan luar pulau)
 /* v560 -- */ // v560 -- index.html v2.94.96 (Tracking: saklar animasi tampilan luar, dari Pengaturan Logistik)
 /* v559 -- */ // v559 -- index.html v2.94.95 (Tracking: animasi Luxio)
 /* v553 -- */ // v553 -- index.html v2.94.89 (perbaikan titik pertama riwayat di Rincian perjalanan)
