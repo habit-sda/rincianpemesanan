@@ -6193,30 +6193,31 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-tl li:first-child::before{background:var(--primary-green); box-shadow:0 0 0 4px rgba(0,132,95,.18);}
     .tk-tl-t{display:block; font-size:13px; color:var(--ink-soft);}
     .tk-sheet-note{margin-top:12px; font-size:13px; color:var(--ink-soft);}
-    /* v2.94.81 -- ketuk Lokasi terakhir -> Rincian perjalanan + Rincian pemesanan */
+    /* v2.94.82 -- Detail tracking: teks gelap & besar, tombol Salin gambar. (v2.94.81 -- ketuk Lokasi terakhir -> Rincian perjalanan) */
     .tk-c-lok{cursor:pointer;}
-    .tk-dtop{background:var(--tk-soft); border-radius:12px; padding:10px 12px; margin:10px 0 14px;}
-    .tk-dtop small{display:block; font-size:11px; letter-spacing:.05em; font-weight:600; color:var(--ink-soft);}
-    .tk-dtop b{font-size:13.5px; color:var(--ink);}
-    .tk-dstep{display:flex; margin:4px 0 12px;}
-    .tk-dts{flex:1; text-align:center; font-size:12px; color:var(--ink-soft); position:relative;}
-    .tk-dts i{display:block; width:16px; height:16px; box-sizing:border-box; border-radius:50%; border:3px solid var(--line); background:var(--card); margin:0 auto 6px; position:relative; z-index:1;}
-    .tk-dts:not(:last-child)::before{content:""; position:absolute; top:7px; left:50%; width:100%; height:3px; background:var(--line);}
-    .tk-dts.on{color:var(--ink); font-weight:600;} .tk-dts.on i{border-color:#d92d3a;}
+    .tk-dsub{margin:2px 0 10px; font-size:15px; line-height:1.4; color:var(--ink); word-break:break-word;}
+    .tk-dtop{background:var(--tk-soft); border-radius:12px; padding:12px 14px; margin:10px 0 16px;}
+    .tk-dtop small{display:block; font-size:13px; letter-spacing:.05em; font-weight:700; color:var(--ink);}
+    .tk-dtop b{font-size:18px; line-height:1.35; color:var(--ink);}
+    .tk-dstep{display:flex; margin:4px 0 14px;}
+    .tk-dts{flex:1; text-align:center; font-size:14px; color:var(--ink); position:relative;}
+    .tk-dts i{display:block; width:18px; height:18px; box-sizing:border-box; border-radius:50%; border:3px solid var(--tk-line-strong); background:var(--card); margin:0 auto 6px; position:relative; z-index:1;}
+    .tk-dts:not(:last-child)::before{content:""; position:absolute; top:7px; left:50%; width:100%; height:4px; background:var(--tk-line-strong);}
+    .tk-dts.on{color:var(--ink); font-weight:700;} .tk-dts.on i{border-color:#d92d3a;}
     .tk-dts.done i{border-color:#d92d3a; background:#d92d3a;} .tk-dts.done::before{background:#d92d3a;}
-    .tk-dh{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); margin:14px 0 10px; border-top:1px solid var(--line); padding-top:12px;}
+    .tk-dh{font-size:14px; font-weight:700; letter-spacing:.05em; color:var(--ink); margin:14px 0 12px; border-top:2px solid var(--tk-line-strong); padding-top:12px;}
     .tk-dtl{list-style:none; margin:0; padding:0;}
-    .tk-dtl li{display:grid; grid-template-columns:74px 12px 1fr; gap:10px; padding-bottom:14px; position:relative;}
-    .tk-dtl .w{text-align:right; font-size:12px; color:var(--ink-soft); line-height:1.35;}
-    .tk-dtl .d{width:12px; height:12px; border-radius:50%; background:var(--tk-line-strong); margin-top:3px; position:relative; z-index:1;}
-    .tk-dtl li:first-child .d{background:#d92d3a; box-shadow:0 0 0 4px rgba(217,45,58,.18);}
-    .tk-dtl li:not(:last-child)::after{content:""; position:absolute; left:89px; top:16px; bottom:-1px; width:2px; background:var(--line);}
-    .tk-dtl .k{font-weight:700; font-size:13px; text-transform:uppercase; line-height:1.3; color:var(--ink);}
-    .tk-dtl li:not(:first-child) .k{font-weight:600; color:var(--ink-soft);}
-    .tk-dtl .p{font-size:12px; color:var(--ink-soft); text-transform:uppercase;}
-    .tk-dit{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
-    .tk-dit b{white-space:nowrap;}
-    .tk-dmeta{font-size:12px; color:var(--ink-soft); margin-top:6px;}
+    .tk-dtl li{display:grid; grid-template-columns:92px 14px 1fr; gap:10px; padding-bottom:16px; position:relative;}
+    .tk-dtl .w{text-align:right; font-size:14px; color:var(--ink); line-height:1.35;}
+    .tk-dtl .d{width:14px; height:14px; border-radius:50%; background:var(--tk-line-strong); margin-top:3px; position:relative; z-index:1;}
+    .tk-dtl li:first-child .d{background:#d92d3a; box-shadow:0 0 0 4px rgba(217,45,58,.22);}
+    .tk-dtl li:not(:last-child)::after{content:""; position:absolute; left:109px; top:18px; bottom:-1px; width:2px; background:var(--tk-line-strong);}
+    .tk-dtl .k{font-weight:700; font-size:15px; text-transform:uppercase; line-height:1.3; color:var(--ink);}
+    .tk-dtl li:not(:first-child) .k{font-weight:600; color:var(--ink);}
+    .tk-dtl .p{font-size:13.5px; color:var(--ink); opacity:.85; text-transform:uppercase; margin-top:2px;}
+    .tk-dmeta{font-size:14px; line-height:1.45; color:var(--ink); margin-top:6px;}
+    .tk-dacts{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+    .tk-sheet .tk-dacts .tk-btn{margin-top:0; min-height:48px; font-size:15.5px; font-weight:700;}
     .tk-sheet-auto{margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--tk-okbg); color:var(--tk-ok); font-size:14px;}
     .tk-sheet .tk-btn{width:100%; min-height:46px; margin-top:16px; font-size:15px;}
     @media (min-width:641px){ .tk-sheetbg{align-items:center;} .tk-sheet{border-radius:16px; max-height:84vh;} }
@@ -8130,7 +8131,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.81 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.82 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: tombol &ldquo;Detail tracking&rdquo; &amp; &ldquo;Salin gambar&rdquo;</b> &mdash; setiap pengiriman punya tombol <b>📋 Detail tracking</b> (selain ketuk Lokasi terakhir) untuk membuka Rincian perjalanan. Di dalamnya ada tombol <b>🖼️ Salin gambar</b>: riwayat perjalanan dibuat jadi gambar PNG lalu disalin (di HP muncul menu bagikan; bila tidak didukung, gambar diunduh). Bagian Rincian pemesanan dihapus dari lembar ini, dan teks diperbesar &amp; dipertegas (tidak ada lagi abu samar). Butuh Worker Rincian v556 + Logistik v1.22.23.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.81</div>
           <ul>
             <li><b>Tracking: ketuk Lokasi terakhir &rarr; Rincian perjalanan &amp; pemesanan</b> &mdash; lembar baru menampilkan tujuan, tahap pengiriman, RIWAYAT PENGIRIMAN (garis waktu) dan RINCIAN PEMESANAN (barang &amp; qty, total tagihan, CS). Tanpa AI: riwayat diambil dari simpanan Logistik (diisi saat Cek resi / Baca posisi), pesanan dibaca dari data Rincian sendiri. Butuh Worker Rincian v555 + Logistik v1.22.21 (deploy Rincian lebih dulu). Hanya index.html.</li>
           </ul>
@@ -25612,6 +25620,7 @@ if ("serviceWorker" in navigator) {
     let aksi = "";
     if(r.bisa_lacak && r.no_resi) aksi += '<button type="button" class="tk-btn pri" data-a="cek">📍 Cek resi</button>';
     if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>`;
+    aksi += '<button type="button" class="tk-btn" data-a="detail">📋 Detail tracking</button>';   // v2.94.82
     const kfm = (r.konfirmasi && r.no_resi && belum) ? `<div class="tk-kfm-w"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.konfirmasi)}" data-label="Verifikasi No" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : "";   // v2.94.71 -- kotak & tombol salin SAMA dengan no. resi; hanya untuk yang belum diterima
     const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
     const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0), lblBelum = tungguResi ? "Belum dikirim" : "Dalam perjalanan", ikBelum = tungguResi ? "📦 " : "🚚 ";
@@ -25670,21 +25679,138 @@ if ("serviceWorker" in navigator) {
     $("tracking-sheet-x").addEventListener("click", closeSheet);
     $("tracking-sheet-x").focus({ preventScroll: true });
   }
-  /* ---------- v2.94.81 -- ketuk Lokasi terakhir: Rincian perjalanan + Rincian pemesanan ----------
-     0 AI: riwayat dari simpanan Logistik (diisi saat Cek resi / Baca posisi), pesanan dibaca Worker Rincian dari datanya sendiri. */
+/* ---------- Gambar Detail tracking (dipakai tombol "Salin gambar") ----------
+   Digambar di canvas langsung (tanpa pustaka luar). Warna teks sengaja gelap & huruf besar supaya jelas dibaca di WhatsApp / HP.
+   d = { nama, dropship, ekspedisi, resi, tujuan, sel (0-2), tiba (bool), riwayat: [{w,k,p}] } */
+function trkGambarPNG(d){
+  var W = 760, PAD = 36, S = 2, FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var BLN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var cv = document.createElement("canvas"), cx = cv.getContext("2d");
+  var font = function(px, b){ return (b ? "700 " : "400 ") + px + "px " + FONT; };
+  var bungkus = function(t, px, b, maxW){
+    cx.font = font(px, b);
+    var out = [];
+    String(t == null ? "" : t).split("\n").forEach(function(par){
+      var baris = "";
+      par.split(/\s+/).filter(Boolean).forEach(function(kata){
+        var coba = baris ? baris + " " + kata : kata;
+        if(baris && cx.measureText(coba).width > maxW){ out.push(baris); baris = kata; } else baris = coba;
+      });
+      out.push(baris);
+    });
+    return out;
+  };
+  var kotak = function(x, y, w, h, r){
+    cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
+  };
+  var lukis = function(dry){
+    var y = PAD, x0 = PAD, lebar = W - 2 * PAD;
+    var tulis = function(baris, px, b, warna, x, y0, lh, rata){
+      if(dry) return;
+      cx.font = font(px, b); cx.fillStyle = warna; cx.textBaseline = "top"; cx.textAlign = rata || "left";
+      baris.forEach(function(s, i){ cx.fillText(s, x, y0 + i * lh); });
+    };
+    var garis = function(yy, warna, tebal){ if(dry) return; cx.fillStyle = warna; cx.fillRect(x0, yy, lebar, tebal); };
+    var L;
+    // judul
+    tulis(["📍 Rincian perjalanan"], 32, true, "#0f172a", x0, y, 40); y += 46;
+    // customer / dropship / ekspedisi + resi
+    L = bungkus(d.nama || "-", 28, true, lebar); tulis(L, 28, true, "#0f172a", x0, y, 36); y += L.length * 36 + 2;
+    if(d.dropship){ L = bungkus("Dropship a.n. " + d.dropship, 22, true, lebar); tulis(L, 22, true, "#9a3412", x0, y, 30); y += L.length * 30; }
+    L = bungkus((d.ekspedisi || "-") + (d.resi ? " · " + d.resi : ""), 24, false, lebar); tulis(L, 24, false, "#1e293b", x0, y, 32); y += L.length * 32 + 18;
+    // tujuan
+    var lt = bungkus(d.tujuan || "-", 30, true, lebar - 40), bh = 18 + 22 + 6 + lt.length * 38 + 18;
+    if(!dry){ cx.fillStyle = "#E6F1FB"; kotak(x0, y, lebar, bh, 16); cx.fill(); }
+    tulis(["TUJUAN"], 17, true, "#334155", x0 + 20, y + 18, 22);
+    tulis(lt, 30, true, "#0C447C", x0 + 20, y + 18 + 22 + 6, 38);
+    y += bh + 28;
+    // tahap
+    var nama3 = ["Dikirim", "Dalam perjalanan", "Diterima"], sel = Number(d.sel) || 0;
+    var selesai = function(i){ return i < sel || !!d.tiba; };
+    var cxk = function(i){ return x0 + lebar * (i + 0.5) / 3; };
+    if(!dry){
+      for(var i = 0; i < 2; i++){ cx.fillStyle = selesai(i) ? "#d92d3a" : "#94a3b8"; cx.fillRect(cxk(i), y + 9, cxk(i + 1) - cxk(i), 5); }
+      for(var j = 0; j < 3; j++){
+        cx.beginPath(); cx.arc(cxk(j), y + 11, 12, 0, Math.PI * 2);
+        if(selesai(j)){ cx.fillStyle = "#d92d3a"; cx.fill(); }
+        else { cx.fillStyle = "#ffffff"; cx.fill(); cx.lineWidth = 4; cx.strokeStyle = j === sel ? "#d92d3a" : "#94a3b8"; cx.stroke(); }
+        if(j === sel && selesai(j)){ cx.lineWidth = 4; cx.strokeStyle = "#d92d3a"; cx.stroke(); }
+      }
+    }
+    for(var k = 0; k < 3; k++){ tulis([nama3[k]], 21, k === sel, k === sel ? "#0f172a" : "#334155", cxk(k), y + 34, 28, "center"); }
+    y += 34 + 28 + 22;
+    // riwayat
+    garis(y, "#94a3b8", 2); y += 20;
+    tulis(["RIWAYAT PENGIRIMAN"], 20, true, "#1e293b", x0, y, 26); y += 26 + 16;
+    var R = Array.isArray(d.riwayat) ? d.riwayat : [];
+    var kolW = 150, dotX = x0 + kolW + 22, tx = dotX + 24, tw = x0 + lebar - tx;
+    if(!R.length){
+      L = bungkus("Belum ada info lokasi.", 22, false, lebar); tulis(L, 22, false, "#1e293b", x0, y, 30); y += L.length * 30 + 6;
+    }
+    R.slice(0, 10).forEach(function(it, n, arr){
+      var wL = bungkus(it.w || "", 20, false, kolW), kL = bungkus(String(it.k || "").toUpperCase(), 22, true, tw), pL = it.p ? bungkus(String(it.p).toUpperCase(), 18, false, tw) : [];
+      var hKanan = kL.length * 29 + (pL.length ? 3 + pL.length * 24 : 0), hKiri = wL.length * 26, bl = Math.max(hKanan, hKiri, 26), gap = 22;
+      if(!dry){
+        if(n < arr.length - 1){ cx.fillStyle = "#cbd5e1"; cx.fillRect(dotX - 1.5, y + 22, 3, bl + gap - 8); }
+        cx.beginPath(); cx.arc(dotX, y + 12, n === 0 ? 11 : 9, 0, Math.PI * 2);
+        if(n === 0){ cx.fillStyle = "#fbe3e5"; cx.beginPath(); cx.arc(dotX, y + 12, 16, 0, Math.PI * 2); cx.fill(); cx.beginPath(); cx.arc(dotX, y + 12, 10, 0, Math.PI * 2); cx.fillStyle = "#d92d3a"; }
+        else cx.fillStyle = "#94a3b8";
+        cx.fill();
+      }
+      tulis(wL, 20, false, "#1e293b", x0 + kolW, y, 26, "right");
+      tulis(kL, 22, true, n === 0 ? "#0f172a" : "#1e293b", tx, y, 29);
+      tulis(pL, 18, false, "#334155", tx, y + kL.length * 29 + 3, 24);
+      y += bl + gap;
+    });
+    // kaki
+    y += 2; garis(y, "#cbd5e1", 2); y += 14;
+    var w = new Date(Date.now() + 7 * 36e5).toISOString();
+    tulis(["Dibuat " + Number(w.slice(8, 10)) + " " + BLN[Number(w.slice(5, 7)) - 1] + " " + w.slice(0, 4) + " · " + w.slice(11, 13) + "." + w.slice(14, 16) + " WIB · Tracking Logistik"], 17, false, "#475569", x0, y, 22);
+    y += 22 + PAD;
+    return y;
+  };
+  var H = Math.ceil(lukis(true));
+  cv.width = W * S; cv.height = H * S;
+  cx.scale(S, S); cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, W, H);
+  lukis(false);
+  cx.strokeStyle = "#cbd5e1"; cx.lineWidth = 2; cx.strokeRect(1, 1, W - 2, H - 2);
+  return new Promise(function(ok, gagal){ cv.toBlob(function(b){ b ? ok(b) : gagal(new Error("Gambar gagal dibuat")); }, "image/png"); });
+}
+/* Salin gambar ke clipboard; bila browser tidak mendukung: bagikan lewat menu HP, atau unduh. */
+async function trkSalinGambar(d, btn){
+  if(!d) return;
+  var lama = btn ? btn.textContent : "";
+  if(btn){ btn.disabled = true; btn.textContent = "Membuat gambar…"; }
+  var nama = "tracking-" + String(d.resi || d.nama || "detail").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 40) + ".png";
+  try{
+    var prom = trkGambarPNG(d);
+    if(navigator.clipboard && window.ClipboardItem){
+      try{ await navigator.clipboard.write([new ClipboardItem({ "image/png": prom })]); toast("Gambar tracking tersalin. Tempel (Ctrl+V) di chat."); return; }catch(e){ /* lanjut ke cara berikut */ }
+    }
+    var blob = await prom, file = new File([blob], nama, { type: "image/png" });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      try{ await navigator.share({ files: [file], title: "Rincian perjalanan" }); return; }catch(e){ if(e && e.name === "AbortError") return; }
+    }
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nama; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("Browser ini tidak bisa menyalin gambar. Gambar diunduh sebagai " + nama + ".");
+  }catch(e){ toast("Gagal membuat gambar: " + ((e && e.message) || "coba lagi"), true); }
+  finally{ if(btn){ btn.disabled = false; btn.textContent = lama; } }
+}
+  /* ---------- v2.94.82 -- Detail tracking: Rincian perjalanan (tombol "Detail tracking" atau ketuk Lokasi terakhir) ----------
+     0 AI: riwayat dari simpanan Logistik (diisi saat Cek resi / Baca posisi). Tombol "Salin gambar" menggambar riwayat jadi PNG di HP/PC. */
   async function openDetail(r, opener){
     closeSheet(); sheetOpener = opener || null;
     const tiba = r.status === "tiba", sel = tiba ? 2 : (Number(r.tunggu_resi) === 1 ? 0 : 1);
-    const rp = (n)=> "Rp " + Number(n || 0).toLocaleString("id-ID");
     const stp = ["Dikirim", "Dalam perjalanan", "Diterima"].map((t, i)=> `<div class="tk-dts${(i < sel || tiba) ? " done" : ""}${i === sel ? " on" : ""}"><i></i>${t}</div>`).join("");
     const bisaCek = !!(r.bisa_lacak && r.no_resi);
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
     bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><h2 id="tracking-sheet-h">📍 Rincian perjalanan</h2>
-      <p class="tk-sheet-sub">${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
+      <p class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b><br>` : ""}${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
       <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="tk-dstep">${stp}</div>
       <div class="tk-dh" style="margin-top:4px">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw"><div class="tk-dmeta">Memuat…</div></div>
-      <div class="tk-dh">RINCIAN PEMESANAN</div><div id="tk-d-psn"><div class="tk-dmeta">Memuat…</div></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px">${bisaCek ? '<button type="button" class="tk-btn" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn pri" id="tracking-sheet-x">Tutup</button></div></div>`;
+      <div class="tk-dacts"><button type="button" class="tk-btn pri" id="tracking-d-salin" disabled>🖼️ Salin gambar</button>${bisaCek ? '<button type="button" class="tk-btn" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn" id="tracking-sheet-x">Tutup</button></div></div>`;
     root.appendChild(bg); document.body.style.overflow = "hidden";
     sheetKey = (e)=>{ if(e.key === "Escape") closeSheet(); };
     document.addEventListener("keydown", sheetKey);
@@ -25692,30 +25818,23 @@ if ("serviceWorker" in navigator) {
     $("tracking-sheet-x").addEventListener("click", closeSheet);
     const dc = $("tracking-d-cek");
     if(dc) dc.addEventListener("click", ()=>{ closeSheet(); const b = [...root.querySelectorAll(`.tk-r[data-id="${CSS.escape(r.id)}"] [data-a="cek"]`)].find(x => x.offsetParent !== null); if(b) cek(r.id, b); });
+    const bs = $("tracking-d-salin"); let dataGbr = null;
+    bs.addEventListener("click", ()=> trkSalinGambar(dataGbr, bs));
+    const siap = (L)=>{ dataGbr = { nama: (cur && cur.nama) || "", dropship: r.dropship || "", ekspedisi: r.ekspedisi || "-", resi: r.no_resi || "", tujuan: r.tujuan || "-", sel: sel, tiba: tiba, riwayat: L }; if(bs.isConnected) bs.disabled = false; };
+    const cadangan = ()=>{ const n = r.lokasi || r.lacak_label || ""; return n ? [{ w: wkt(r.lokasi_at || r.lacak_at), k: n, p: "" }] : []; };
     $("tracking-sheet-x").focus({ preventScroll: true });
-    const riwEl = ()=> bg.isConnected ? bg.querySelector("#tk-d-riw") : null, psnEl = ()=> bg.isConnected ? bg.querySelector("#tk-d-psn") : null;
+    const riwEl = ()=> bg.isConnected ? bg.querySelector("#tk-d-riw") : null;
     try{
       const d = await api("/logistik/tracking/detail", { body: { id: r.id } });
-      const el = riwEl(), pe = psnEl();
-      if(el){
-        const L = Array.isArray(d.riwayat) ? d.riwayat : [];
-        if(L.length) el.innerHTML = `<ol class="tk-dtl">${L.map(x => `<li><div class="w">${esc(x.w || "")}</div><div class="d"></div><div><div class="k">${esc(x.k)}</div>${x.p ? `<div class="p">${esc(x.p)}</div>` : ""}</div></li>`).join("")}</ol>`;
-        else{
-          const n = r.lokasi || r.lacak_label || "", w = wkt(r.lokasi_at || r.lacak_at);
-          el.innerHTML = (n ? `<ol class="tk-dtl"><li><div class="w">${esc(w)}</div><div class="d"></div><div><div class="k">${esc(n)}</div></div></li></ol>` : '<div class="tk-dmeta">Belum ada info lokasi.</div>')
-            + `<div class="tk-dmeta">${bisaCek ? "Riwayat lengkap muncul setelah Cek resi ditekan." : "Riwayat lengkap belum tersedia untuk ekspedisi ini."}</div>`;
-        }
-      }
-      if(pe){
-        const p = d.pesanan;
-        if(!p || !p.ok || !p.ada) pe.innerHTML = `<div class="tk-dmeta">${esc((p && p.pesan) || "Rincian pemesanan tidak ditemukan.")}</div>`;
-        else pe.innerHTML = (p.items || []).map(x => `<div class="tk-dit"><span>${esc(x.n)}</span><b>${esc(x.q)} ${esc(x.s || "")}</b></div>`).join("")
-          + (p.ongkir ? `<div class="tk-dit"><span>Ongkir</span><b>${rp(p.ongkir)}</b></div>` : "") + (p.total ? `<div class="tk-dit"><span><b>Total tagihan</b></span><b>${rp(p.total)}</b></div>` : "")
-          + `<div class="tk-dmeta">${[p.tgl ? "Dibuat " + esc(p.tgl) : "", p.cs ? "CS " + esc(p.cs) : "", p.dropship ? "Dropship a.n. " + esc(p.dropship) : ""].filter(Boolean).join(" · ")}${p.cocok === "nama" ? "<br>Dicocokkan lewat nama customer (pesanan terbarunya)." : ""}</div>`;
-      }
+      const el = riwEl(), L = Array.isArray(d.riwayat) ? d.riwayat : [];
+      if(L.length){ if(el) el.innerHTML = `<ol class="tk-dtl">${L.map(x => `<li><div class="w">${esc(x.w || "")}</div><div class="d"></div><div><div class="k">${esc(x.k)}</div>${x.p ? `<div class="p">${esc(x.p)}</div>` : ""}</div></li>`).join("")}</ol>`; siap(L); return; }
+      const C = cadangan();
+      if(el) el.innerHTML = (C.length ? `<ol class="tk-dtl"><li><div class="w">${esc(C[0].w)}</div><div class="d"></div><div><div class="k">${esc(C[0].k)}</div></div></li></ol>` : '<div class="tk-dmeta">Belum ada info lokasi.</div>')
+        + `<div class="tk-dmeta">${bisaCek ? "Riwayat lengkap muncul setelah Cek resi ditekan." : "Riwayat lengkap belum tersedia untuk ekspedisi ini."}</div>`;
+      siap(C);
     }catch(e){
-      const msg = `<div class="tk-dmeta">${esc(e.message)}</div>`;
-      const a = riwEl(), b = psnEl(); if(a) a.innerHTML = msg; if(b) b.innerHTML = msg;
+      const el = riwEl(); if(el) el.innerHTML = `<div class="tk-dmeta">${esc(e.message)}</div>`;
+      siap(cadangan());
     }
   }
   async function cek(id, btn){
@@ -25748,6 +25867,8 @@ if ("serviceWorker" in navigator) {
     if(ul){ muat(ul.dataset.nama, false); return; }
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
+    const dtb = e.target.closest('[data-a="detail"]');   // v2.94.82 -- tombol Detail tracking
+    if(dtb && cur){ const dr = dtb.closest(".tk-r"), rr = dr && cur.data.find(x => x.id === dr.dataset.id); if(rr) openDetail(rr, dtb); return; }
     const uc = e.target.closest(".tk-upd");
     if(uc){ const urow = uc.closest(".tk-r"), dt = uc.nextElementSibling, o = uc.getAttribute("aria-expanded") === "true"; uc.setAttribute("aria-expanded", o ? "false" : "true"); if(dt) dt.hidden = o; if(cur && urow){ cur.updBuka = cur.updBuka || new Set(); o ? cur.updBuka.delete(urow.dataset.id) : cur.updBuka.add(urow.dataset.id); } return; }
     const sl = e.target.closest("[data-salin]");
