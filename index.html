@@ -6222,8 +6222,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-dtl li:not(:first-child) .k{font-weight:600; color:var(--ink);}
     .tk-dtl .p{font-size:13.5px; color:var(--ink); opacity:.85; text-transform:uppercase; margin-top:2px;}
     .tk-dmeta{font-size:14px; line-height:1.45; color:var(--ink); margin-top:6px;}
-    .tk-dacts{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
-    .tk-sheet .tk-dacts .tk-btn{margin-top:0; min-height:48px; font-size:15.5px; font-weight:700;}
+    .tk-dacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}   /* v2.94.87 -- Cek resi & Lacak sebaris, Tutup satu baris penuh */
+    .tk-sheet .tk-dacts .tk-btn{flex:1 1 calc(50% - 5px); width:auto; margin-top:0; min-height:48px; font-size:15.5px; font-weight:700;}
+    .tk-sheet .tk-dacts .tk-btn.ghost{flex:1 1 100%; border-color:transparent; background:transparent; color:var(--ink-soft); font-weight:600;}
+    .tk-sheet .tk-dacts .tk-btn.ghost:hover{background:rgba(127,127,127,.12); color:var(--ink);}
+    .tk-dhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px;}   /* v2.94.87 -- ikon Salin gambar di pojok kanan judul popup */
+    .tk-cp.tk-dcopy{width:38px; height:38px; margin:-6px -8px -6px 0; border-radius:9px;}
+    .tk-cp.tk-dcopy svg{width:19px; height:19px;}
+    .tk-cp:disabled{opacity:.4; cursor:default;}
+    .tk-cp.busy{opacity:.5; cursor:progress;}
     .tk-sheet-auto{margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--tk-okbg); color:var(--tk-ok); font-size:14px;}
     .tk-sheet .tk-btn{width:100%; min-height:46px; margin-top:16px; font-size:15px;}
     @media (min-width:641px){ .tk-sheetbg{align-items:center;} .tk-sheet{border-radius:16px; max-height:84vh;} }
@@ -8139,7 +8146,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.86 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.87 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Rincian perjalanan: tombol salin lebih ringkas</b> &mdash; &ldquo;Salin gambar&rdquo; kini berupa ikon salin di pojok kanan judul popup (tanpa tulisan; centang sebentar setelah berhasil). Tombol bawah dirapikan: Cek resi &amp; Lacak sebaris, Tutup satu baris. Hanya index.html; pasangan Worker Logistik v1.22.35.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.86</div>
           <ul>
             <li><b>Rincian perjalanan: Verifikasi No bisa disalin</b> &mdash; bila ekspedisi punya nomor konfirmasi (diisi di profil ekspedisi Worker Logistik), popup Rincian perjalanan kini menampilkan kotak &ldquo;Verifikasi No&rdquo; dengan tombol salin, di bawah nama &amp; no. resi. Tidak tampil bila kosong. Hanya index.html; pasangan Worker Logistik v1.22.29 (popup Baca posisi).</li>
           </ul>
@@ -25811,24 +25825,24 @@ function trkGambarPNG(d){
 /* Salin gambar ke clipboard; bila browser tidak mendukung: bagikan lewat menu HP, atau unduh. */
 async function trkSalinGambar(d, btn){
   if(!d) return;
-  var lama = btn ? btn.textContent : "";
-  if(btn){ btn.disabled = true; btn.textContent = "Membuat gambar…"; }
+  var oke = function(){ if(btn){ btn.classList.add('ok'); clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.classList.remove('ok'); }, 1500); } };   // v2.94.87 -- tombol ikon: centang 1,5 dtk setelah berhasil
+  if(btn){ btn.disabled = true; btn.classList.add('busy'); }
   var nama = "tracking-" + String(d.resi || d.nama || "detail").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 40) + ".png";
   try{
     var prom = trkGambarPNG(d);
     if(navigator.clipboard && window.ClipboardItem){
-      try{ await navigator.clipboard.write([new ClipboardItem({ "image/png": prom })]); toast("Gambar tracking tersalin. Tempel (Ctrl+V) di chat."); return; }catch(e){ /* lanjut ke cara berikut */ }
+      try{ await navigator.clipboard.write([new ClipboardItem({ "image/png": prom })]); oke(); toast("Gambar tracking tersalin. Tempel (Ctrl+V) di chat."); return; }catch(e){ /* lanjut ke cara berikut */ }
     }
     var blob = await prom, file = new File([blob], nama, { type: "image/png" });
     if(navigator.canShare && navigator.canShare({ files: [file] })){
-      try{ await navigator.share({ files: [file], title: "Rincian perjalanan" }); return; }catch(e){ if(e && e.name === "AbortError") return; }
+      try{ await navigator.share({ files: [file], title: "Rincian perjalanan" }); oke(); return; }catch(e){ if(e && e.name === "AbortError") return; }
     }
     var url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = nama; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    toast("Browser ini tidak bisa menyalin gambar. Gambar diunduh sebagai " + nama + ".");
+    oke(); toast("Browser ini tidak bisa menyalin gambar. Gambar diunduh sebagai " + nama + ".");
   }catch(e){ toast("Gagal membuat gambar: " + ((e && e.message) || "coba lagi"), true); }
-  finally{ if(btn){ btn.disabled = false; btn.textContent = lama; } }
+  finally{ if(btn){ btn.disabled = false; btn.classList.remove('busy'); } }
 }
   /* ---------- v2.94.82 -- Detail tracking: Rincian perjalanan (ketuk tombol Lokasi terakhir; v2.94.83 tombol "Detail tracking" besar dihapus) ----------
      0 AI: riwayat dari simpanan Logistik (diisi saat Cek resi / Baca posisi). Tombol "Salin gambar" menggambar riwayat jadi PNG di HP/PC. */
@@ -25838,12 +25852,12 @@ async function trkSalinGambar(d, btn){
     const stp = ["Dikirim", "Dalam perjalanan", "Diterima"].map((t, i)=> `<div class="tk-dts${(i < sel || tiba) ? " done" : ""}${i === sel ? " on" : ""}"><i></i>${t}</div>`).join("");
     const bisaCek = !!(r.bisa_lacak && r.no_resi);
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
-    bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><h2 id="tracking-sheet-h">📍 Rincian perjalanan</h2>
+    bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><div class="tk-dhead"><h2 id="tracking-sheet-h">📍 Rincian perjalanan</h2><button type="button" class="tk-cp tk-dcopy" id="tracking-d-salin" title="Salin gambar" aria-label="Salin gambar" disabled><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
       <p class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b><br>` : ""}${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
       ${r.konfirmasi ? `<div class="tk-dkfm"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" id="tracking-d-kfm" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : ""}
       <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="tk-dstep">${stp}</div>
       <div class="tk-dh" style="margin-top:4px">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw"><div class="tk-dmeta">Memuat…</div></div>
-      <div class="tk-dacts"><button type="button" class="tk-btn pri" id="tracking-d-salin" disabled>🖼️ Salin gambar</button>${bisaCek ? '<button type="button" class="tk-btn" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn" id="tracking-sheet-x">Tutup</button></div></div>`;
+      <div class="tk-dacts">${bisaCek ? '<button type="button" class="tk-btn pri" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn ghost" id="tracking-sheet-x">Tutup</button></div></div>`;
     root.appendChild(bg); document.body.style.overflow = "hidden";
     sheetKey = (e)=>{ if(e.key === "Escape") closeSheet(); };
     document.addEventListener("keydown", sheetKey);
