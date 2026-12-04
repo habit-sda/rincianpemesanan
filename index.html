@@ -171,6 +171,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16x16.png">
 <title>Rp — Rincian Pemesanan (Halawa Bintang Utama)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -6298,13 +6299,101 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       .tk-note .tk-hp{display:inline;}
       .tk-note .tk-dk{display:none;}
     }
+    /* v2.94.99 -- daftar pengiriman sesuai desain. Semua dibatasi ke daftar; popup Rincian perjalanan tidak disentuh. */
+    #tracking-fullpage{--tl-bg:#f5f7f6; --tl-card:#fff; --tl-ink:#151d19; --tl-mut:#5d6b64; --tl-line:#e3e8e5; --tl-field:#d3dad6; --tl-seg:#e6ebe8; --tl-box:#f5f7f6; --tl-acc:#0b7a53; --tl-onacc:#fff; --tl-pill:#e3f3ec; --tl-track:#dce3df; --tl-dot:#c9d2cd; max-width:480px;}
+    html[data-theme="dark"] #tracking-fullpage{--tl-bg:#0e1113; --tl-card:#171b1e; --tl-ink:#eef2f0; --tl-mut:#9eaba4; --tl-line:#2a3135; --tl-field:#394247; --tl-seg:#22282b; --tl-box:#1f2528; --tl-acc:#3ddc9a; --tl-onacc:#0e1113; --tl-pill:#16301f; --tl-track:#333b40; --tl-dot:#48515a;}
+    body.showing-tracking .wrap{max-width:none; margin:0; padding:0; border:0; background:transparent; box-shadow:none;}
+    body.showing-tracking{padding:0 0 40px; background:var(--tg-tl-bg,#f5f7f6);}
+    html[data-theme="dark"] body.showing-tracking{--tg-tl-bg:#0e1113;}
+    .tl-bar, .tl-body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tl-ink); letter-spacing:normal;}
+    .tl-bar{position:sticky; top:0; z-index:50; height:57px; display:flex; align-items:center; margin:0; gap:0; padding:0 9px 0 8px; background:var(--tl-card); border-bottom:1px solid var(--tl-line);}
+    #tracking-fullpage .tl-ib{flex:none; width:44px; height:44px; margin:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--tl-ink); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:none;}
+    .tl-ib svg{width:23px; height:23px; display:block;}
+    .tl-ib:disabled{cursor:default;}
+    .tl-ib.putar svg{animation:tlPutar .8s linear infinite;}
+    @keyframes tlPutar{to{transform:rotate(360deg);}}
+    .tl-bar h1{flex:1; margin:0 0 0 4px !important; padding:0; font:700 18px/24px 'Inter',system-ui,sans-serif; color:var(--tl-ink); letter-spacing:normal; text-transform:none;}
+    .tl-body{padding:16px 16px 0;}
+    .tl-body .tk-search{background:transparent; border:0; border-radius:0; padding:0; box-shadow:none;}
+    .tl-body .tk-label{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);}
+    .tl-body .tk-field > svg.tk-ico{left:14px; width:20px; height:20px; color:var(--tl-mut);}
+    .tl-body #tracking-search{height:48px; margin:0; border:1px solid var(--tl-field); border-radius:12px; padding:0 42px 0 44px; background:var(--tl-card); color:var(--tl-ink); font:400 15px 'Inter',system-ui,sans-serif;}
+    .tl-body #tracking-search:focus{border-color:var(--tl-acc);}
+    .tl-body .tk-field:not(:focus-within) .tk-clear{display:none;}
+    .tl-body #tracking-result{margin-top:14px;}
+    .tl-cust{display:flex; align-items:center; gap:12px;}
+    .tl-av{flex:none; width:44px; height:44px; border-radius:50%; background:var(--tl-acc); color:var(--tl-onacc); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:700;}
+    .tl-ci{min-width:0;}
+    .tl-body .tl-name{margin:0; padding:0; border:0; font:700 16px/20px 'Inter',system-ui,sans-serif; color:var(--tl-ink); letter-spacing:normal; text-transform:none; overflow-wrap:anywhere;}
+    .tl-meta{margin-top:1px; font-size:13px; line-height:18px; color:var(--tl-mut);}
+    .tl-seg{display:flex; margin-top:14px; padding:3px; gap:0; border-radius:12px; background:var(--tl-seg); min-height:48px;}
+    #tracking-fullpage .tl-seg button{flex:1 1 0; min-width:0; height:42px; margin:0; padding:0 4px; border:0; border-radius:9px; background:transparent; color:var(--tl-mut); font:600 14px 'Inter',system-ui,sans-serif; cursor:pointer; box-shadow:none; white-space:nowrap;}
+    #tracking-fullpage .tl-seg button[aria-pressed="true"]{background:var(--tl-card); color:var(--tl-ink); box-shadow:0 1px 3px rgba(16,24,20,.14);}
+    .tl-list{margin-top:14px; display:flex; flex-direction:column; gap:12px;}
+    .tl-card{background:var(--tl-card); border:1px solid var(--tl-line); border-radius:16px; padding:16px; box-shadow:0 1px 2px rgba(16,24,20,.04);}
+    .tl-top{display:flex; align-items:center; gap:12px;}
+    .tl-top .ep-logo.tk-logo{flex:none; width:42px; height:42px; margin:0; border:1px solid var(--tl-line); border-radius:10px; background:var(--tl-card); color:var(--tl-acc); font:700 16px 'Inter',system-ui,sans-serif; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+    .tl-top .ep-logo.tk-logo img{width:100%; height:100%; object-fit:contain;}
+    .tl-eks{flex:1; min-width:0;}
+    .tl-eks b{display:block; font-size:15px; line-height:20px; font-weight:700; overflow-wrap:anywhere;}
+    .tl-eks span{display:block; font-size:13px; line-height:17px; color:var(--tl-mut);}
+    .tl-pill{flex:none; padding:0 10px; height:26px; line-height:26px; border-radius:999px; font-size:12px; font-weight:600; background:var(--tl-pill); color:var(--tl-acc); white-space:nowrap;}
+    .tl-pill.kirim{background:var(--tk-kirimbg); color:var(--tk-kirim);}
+    .tl-ds{margin:12px 0 0; font-size:13px; line-height:18px; color:var(--tk-warn); overflow-wrap:anywhere;}
+    .tl-resi{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:52px; margin-top:14px; padding:4px 5px 4px 14px; border-radius:12px; background:var(--tl-box);}
+    .tl-resi .no{font-size:15px; font-weight:700; letter-spacing:.4px; overflow-wrap:anywhere; user-select:text;}
+    .tl-resi .no.kosong{font-weight:500; letter-spacing:normal; color:var(--tl-mut);}
+    #tracking-fullpage .tl-resi .tk-cp{width:42px; height:42px; border-radius:9px; color:var(--tl-ink);}
+    #tracking-fullpage .tl-resi .tk-cp.ok{color:var(--tl-acc);}
+    #tracking-fullpage .tl-resi .tk-cp svg{width:20px; height:20px;}
+    .tl-step{margin-top:16px;}
+    .tl-track{position:relative; height:16px; margin:0 4px;}
+    .tl-track::before, .tl-track u{content:""; position:absolute; left:6px; right:6px; top:6px; height:4px; background:var(--tl-track);}
+    .tl-track u{right:auto; background:var(--tl-acc); text-decoration:none;}
+    .tl-track i{position:absolute; top:2px; width:12px; height:12px; border-radius:50%; background:var(--tl-dot); transform:translateX(-50%);}
+    .tl-track i:nth-of-type(1){left:6px;} .tl-track i:nth-of-type(2){left:50%;} .tl-track i:nth-of-type(3){left:calc(100% - 6px);}
+    .tl-track i.dn{background:var(--tl-acc);}
+    .tl-track i.on{top:0; width:16px; height:16px; background:var(--tl-card); border:3px solid var(--tl-acc);}
+    .tl-lbl{display:grid; grid-template-columns:1fr auto 1fr; margin-top:8px; font-size:12px; line-height:16px; color:var(--tl-mut);}
+    .tl-lbl span:last-child{text-align:right;}
+    .tl-lbl .on{color:var(--tl-ink); font-weight:700;}
+    /* Animasi di tampilan luar NYALA: jalur kendaraan menggantikan garis titik (tidak dobel) */
+    .tl-step .tka-m{margin:0; min-width:0;}
+    .tl-step .tka-m.tiba{height:10px;}
+    .tl-step .tka-m i{background:var(--tl-acc);}
+    .tl-step .tka-m.macet i{background:#d97706;}
+    .tl-card .tka-lb.kecil{margin:8px 0 0;}
+    .tl-info{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:11px;}
+    .tl-info > div{min-width:0;}
+    .tl-info span{display:block; font-size:12px; line-height:16px; color:var(--tl-mut);}
+    .tl-info b{display:block; margin-top:2px; font-size:14px; line-height:19px; font-weight:600; overflow-wrap:anywhere;}
+    .tl-info b.err{color:var(--tk-err);}
+    .tl-lok{display:flex; gap:10px; margin-top:12px; padding-top:13px; border-top:1px solid var(--tl-line);}
+    .tl-lok svg{flex:none; width:20px; height:20px; color:var(--tl-acc); margin-top:1px;}
+    .tl-lok div{min-width:0;}
+    .tl-lok b{display:block; font-size:14px; line-height:18px; font-weight:600; overflow-wrap:anywhere;}
+    .tl-lok span{display:block; margin-top:1px; font-size:12px; line-height:16px; color:var(--tl-mut);}
+    #tracking-fullpage .tl-go{display:block; width:100%; height:48px; margin:13px 0 0; padding:0 12px; border:0; border-radius:12px; background:var(--tl-acc); color:var(--tl-onacc); font:700 15px 'Inter',system-ui,sans-serif; cursor:pointer; box-shadow:none;}
+    /* v2.95.0 -- Verifikasi No, info pembaruan lokasi, maks hari, lewat estimasi, waktu muat */
+    .tl-meta .tk-late{color:var(--tk-err); font-weight:600;}
+    .tl-muat{margin:10px 4px -4px; font-size:12px; line-height:16px; color:var(--tl-mut); text-align:right;}
+    .tl-resi.ada-kfm{display:block; padding-bottom:0;}
+    .tl-baris{display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px;}
+    .tl-baris.kfm{border-top:1px solid var(--tl-line);}
+    .tl-baris small{font-size:12px; color:var(--tl-mut); margin-left:auto;}
+    .tl-baris.kfm .no{font-size:15px;}
+    .tl-info em{display:block; font-style:normal; font-size:12px; line-height:16px; color:var(--tl-mut);}
+    .tl-lok .tl-wkt.warn{color:var(--tk-warn);} .tl-lok .tl-wkt.err{color:var(--tk-err);}
+    .tl-body .tk-note{margin:14px 4px 0; font-size:12px; line-height:18px; color:var(--tl-mut);}
   </style>
 
   <div id="tracking-fullpage" hidden>
-    <div class="tk-top">
-      <button type="button" id="tracking-back-btn" class="tab-btn">← Kembali</button>
-      <div class="tk-top-sub">Lihat posisi paket customer. Datanya diambil dari sistem Logistik.</div>
+    <div class="tl-bar">
+      <button type="button" id="tracking-back-btn" class="tl-ib" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Lacak pengiriman</h1>
+      <button type="button" id="tracking-refresh" class="tl-ib" aria-label="Muat ulang" title="Muat ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.7"/><path d="M20 3.7v5h-5"/></svg></button>
     </div>
+    <div class="tl-body">
 
     <div class="tk-search">
       <label class="tk-label" for="tracking-search">Cari customer / dropship</label>
@@ -6320,6 +6409,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
 
     <div id="tracking-result" aria-live="polite"></div>
+    </div>
     <div id="tracking-toast" role="status" aria-live="polite"></div>
   </div>
 
@@ -8161,7 +8251,28 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.98 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.1 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: posisi Verifikasi No</b> &mdash; nomor kini di kiri (sejajar no. resi), keterangannya di kanan.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.0</div>
+          <ul>
+            <li><b>Tracking: info tambahan di kartu</b> &mdash; Verifikasi No + tombol salin, jenis &amp; petugas pembaruan lokasi, maks hari estimasi, jumlah lewat estimasi, dan waktu data dimuat.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.99</div>
+          <ul>
+            <li><b>Tracking: tampilan daftar pengiriman baru</b> &mdash; judul &ldquo;Lacak pengiriman&rdquo;, saringan Semua / Berjalan / Diterima, kartu per pengiriman. Saat &ldquo;Animasi di tampilan luar&rdquo; nyala, jalur kendaraan menggantikan garis tahap. Popup Rincian perjalanan tidak berubah.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.98</div>
           <ul>
             <li><b>Tracking: perbaikan &ldquo;Belum bergerak 362 hari&rdquo; palsu</b> &mdash; tanggal riwayat tanpa tahun (mis. &ldquo;7 Des&rdquo;) yang sedikit di depan hari ini kini dibaca sebagai tahun yang paling dekat, bukan otomatis tahun lalu.</li>
             <li><b>Tracking: transisi kendaraan</b> &mdash; saat mobil/truk berganti kapal (atau sebaliknya) di popup Rincian perjalanan, kendaraan lama keluar halus dan yang baru masuk halus. Perlu Worker Logistik v1.22.48.</li>
@@ -25706,6 +25817,7 @@ window.TKA=(function(){
     loadSeq++; cur = null; resEl.innerHTML = ""; inputEl.focus();
   });
   $("tracking-back-btn").addEventListener("click", ()=> history.back());
+  $("tracking-refresh").addEventListener("click", ()=>{ if(cur) muat(cur.nama, true); });
 
   /* ---------- muat data 1 customer ---------- */
   function ikonKosong(){ return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 15V7.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13 10.5h3l3 2.5V15h-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="1.8" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="16.5" r="1.8" stroke="currentColor" stroke-width="1.5"/></svg>'; }
@@ -25716,7 +25828,7 @@ window.TKA=(function(){
   async function muat(nama, segar, dsFokus){
     const my = ++loadSeq, prev = cur;
     if(!segar){ cur = null; resEl.innerHTML = skeleton(); }
-    else { const b = $("tracking-refresh"); if(b){ b.disabled = true; b.textContent = "Memuat…"; } }
+    else { const b = $("tracking-refresh"); if(b){ b.disabled = true; b.classList.add("putar"); } }
     try{
       const d = await api("/logistik/tracking?nama=" + encodeURIComponent(nama) + (segar ? "&segar=1" : ""));
       if(my !== loadSeq) return;
@@ -25727,8 +25839,10 @@ window.TKA=(function(){
       if(segar){ window.scrollTo(0, y); toast("Data diperbarui"); }
     }catch(e){
       if(my !== loadSeq) return;
-      if(segar && prev){ cur = prev; const b = $("tracking-refresh"); if(b){ b.disabled = false; b.textContent = "🔄 Muat ulang"; } toast(e.message, true); }
+      if(segar && prev){ cur = prev; toast(e.message, true); }
       else errorBox(e.message, nama);
+    }finally{
+      const b = $("tracking-refresh"); if(b && my === loadSeq){ b.disabled = false; b.classList.remove("putar"); }
     }
   }
 
@@ -25744,8 +25858,8 @@ window.TKA=(function(){
     return esc(t) + (h.lewat ? ` · <span class="tk-late">${h.lewat} lewat estimasi</span>` : "");
   }
   function chipsHtml(h, f){
-    return [["semua","Semua",h.semua],["belum","Belum diterima",h.belum],["tiba","Diterima",h.tiba],...(h.ds ? [["ds","📦 Dropship",h.ds]] : [])]
-      .map(([k, t, n])=> `<button type="button" class="tk-chip" data-f="${k}" aria-pressed="${f === k}">${t} <b>${n}</b></button>`).join("");
+    return [["semua","Semua",h.semua],["belum","Berjalan",h.belum],["tiba","Diterima",h.tiba],...(h.ds ? [["ds","Dropship",h.ds]] : [])]
+      .map(([k, t, n])=> `<button type="button" data-f="${k}" aria-pressed="${f === k}">${t} ${n}</button>`).join("");
   }
   function renderShell(){
     const c = cur, h = hitung(c);
@@ -25753,14 +25867,12 @@ window.TKA=(function(){
       resEl.innerHTML = `<div class="tk-empty">${ikonKosong()}<b>Belum ada pengiriman</b>Customer “${esc(c.nama)}” belum punya data pengiriman di Tracking Logistik (data disimpan 60 hari).</div>`;
       return;
     }
-    resEl.innerHTML = `<section class="tk-cust" aria-label="Customer ${esc(c.nama)}">
-      <div class="tk-cust-top"><div class="tk-cust-av" aria-hidden="true">${esc(inisial(c.nama))}</div>
-        <div class="tk-cust-info"><h2 class="tk-cust-name">${esc(c.nama)}</h2><div class="tk-cust-meta" id="tracking-meta">${metaText(h)}</div></div>
-        <button type="button" class="md-btn tk-refresh" id="tracking-refresh">🔄 Muat ulang</button></div>
-      <div class="tk-chips" id="tracking-chips" role="group" aria-label="Saring pengiriman">${chipsHtml(h, c.filter)}</div>
-      <div class="tk-updated" id="tracking-updated"></div></section>
-      <div class="tk-list" id="tracking-list"></div>
-      <p class="tk-note">Estimasi tiba = estimasi terlama tarif ekspedisi ke kota tujuan. Halaman ini hanya untuk melihat; lokasi dan status pengiriman diperbarui oleh tim Logistik. Data disimpan 60 hari.</p>`;
+    resEl.innerHTML = `<section class="tl-cust" aria-label="Customer ${esc(c.nama)}"><div class="tl-av" aria-hidden="true">${esc(inisial(c.nama))}</div>
+        <div class="tl-ci"><h2 class="tl-name">${esc(c.nama)}</h2><div class="tl-meta" id="tracking-meta">${metaText(h)}</div></div></section>
+      <div class="tl-seg" id="tracking-chips" role="group" aria-label="Saring pengiriman">${chipsHtml(h, c.filter)}</div>
+      <div class="tl-muat" id="tracking-updated"></div>
+      <div class="tl-list" id="tracking-list"></div>
+      <p class="tk-note">Halaman ini hanya untuk melihat. Lokasi dan status diperbarui oleh tim Logistik. Data disimpan 60 hari.</p>`;
     renderList(); tickUpdated();
   }
   function updateHead(){
@@ -25768,58 +25880,71 @@ window.TKA=(function(){
     $("tracking-meta").innerHTML = metaText(h);
     $("tracking-chips").innerHTML = chipsHtml(h, cur.filter);
   }
-  const HARI_ID = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-  const JENIS_UPD = { foto: ["\u{1F4F7}", "Baca posisi (foto)"], manual: ["\u270D\uFE0F", "Edit manual"], sistem: ["\u{1F4CD}", "Cek resi"] };
-  /* v2.94.73 -- chip "Rabu 14.05 · 2 jam lalu" + panah: jenis pembaruan, diperbarui oleh (id petugas), jam diperbarui. WIB */
-  function updChip(r){
-    const asli = Number(r.lokasi_upd) || 0, ms = asli || Number(r.lokasi_at || r.lacak_at) || 0;
-    if(!ms) return "";
-    const sel = Math.max(0, Date.now() - ms), mnt = Math.floor(sel / 6e4), jam = Math.floor(sel / 36e5), hr = Math.floor(sel / 864e5);
-    const w = new Date(ms + 7 * 36e5), j = String(w.getUTCHours()).padStart(2,"0") + "." + String(w.getUTCMinutes()).padStart(2,"0");
-    const rel = mnt < 1 ? "baru saja" : mnt < 60 ? mnt + " mnt lalu" : jam < 24 ? jam + " jam lalu" : hr + " hari lalu";
-    const hariTxt = HARI_ID[w.getUTCDay()] + (jam >= 24 ? " " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] : "");
-    const kls = jam < 12 ? "" : jam < 48 ? " warn" : " err";
-    const jn = asli ? (JENIS_UPD[r.lokasi_sumber] || ["\u{1F551}", "Tidak tercatat"]) : ["\u{1F551}", "Data lama"];
-    const buka = !!(cur && cur.updBuka && cur.updBuka.has(r.id));
-    const rows = [["Jenis", jn[1]], ["Diperbarui oleh", asli ? (r.lokasi_oleh || "-") : "-"], ["Jam diperbarui", HARI_ID[w.getUTCDay()] + ", " + w.getUTCDate() + " " + BULAN[w.getUTCMonth()] + " \u00b7 " + j + " WIB" + (asli ? "" : " (perkiraan)")]];
-    return `<button type="button" class="tk-upd${kls}${asli ? "" : " kira"}" aria-expanded="${buka}" title="Ketuk untuk rincian pembaruan">${jn[0]} ${hariTxt} ${j} &middot; ${rel} <span class="ar" aria-hidden="true">&#9662;</span></button><div class="tk-upd-det"${buka ? "" : " hidden"}>${rows.map(x => `<div><span>${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div>`;
-  }
   /* v2.94.79 -- logo ekspedisi di menu Tracking (field logo dari Logistik); tanpa logo / gagal muat -> inisial */
   function tkLogo(nama, url){
-    const w = String(nama || "").replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean), ini = esc(w.length ? (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase() : "?"), u = String(url || "").trim();
+    const w = String(nama || "").replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean), ini = esc(w.length ? w[0][0].toUpperCase() : "?"), u = String(url || "").trim();
     if(/^https:\/\/[^\s"'<>]+$/i.test(u)) return `<span class="ep-logo tk-logo"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'"></span>`;
     return `<span class="ep-logo tk-logo ini" aria-hidden="true">${ini}</span>`;
   }
+  /* v2.94.99 -- "4 Des, 14.39 · 2 jam lalu" (WIB) */
+  function wktLok(ms){
+    const n = Number(ms); if(!n) return "";
+    const w = new Date(n + 7 * 36e5), s = Math.max(0, Date.now() - n), m = Math.floor(s / 6e4), j = Math.floor(s / 36e5);
+    const rel = m < 1 ? "baru saja" : m < 60 ? m + " menit lalu" : j < 24 ? j + " jam lalu" : Math.floor(j / 24) + " hari lalu";
+    return w.getUTCDate() + " " + BULAN[w.getUTCMonth()] + ", " + String(w.getUTCHours()).padStart(2,"0") + "." + String(w.getUTCMinutes()).padStart(2,"0") + " · " + rel;
+  }
+  /* umur pembaruan: normal < 12 jam, kuning < 2 hari, merah lebih lama */
+  function umurKls(ms){ const j = (Date.now() - Number(ms)) / 36e5; return j < 12 ? "" : j < 48 ? " warn" : " err"; }
+  const JENIS_UPD = { foto: "Baca posisi (foto)", manual: "Edit manual", sistem: "Cek resi" };
+  function olehLok(r){
+    if(!Number(r.lokasi_upd)) return "Data lama · waktu perkiraan";
+    return (JENIS_UPD[r.lokasi_sumber] || "Jenis tidak tercatat") + " · oleh " + (r.lokasi_oleh || "-");
+  }
   function rowHtml(r, hari){
     const belum = r.status !== "tiba";
-    const lewat = belum && r.jatuh && r.jatuh < hari, kini = belum && r.jatuh && r.jatuh === hari;
-    const tlt = lewat ? Math.max(1, selisih(hari, r.jatuh)) : 0, sisa = belum && r.jatuh && r.jatuh > hari ? selisih(r.jatuh, hari) : 0;
-    const flag = lewat ? `<span class="tk-flag err">lewat ${tlt} hr</span>` : kini ? '<span class="tk-flag warn">hari ini</span>' : sisa ? `<span class="tk-flag">${sisa} hr lagi</span>` : "";
-    const lokN = r.lokasi || r.lacak_label || "", lokW = wkt(r.lokasi_at || r.lacak_at);
-    const lok = lokN ? `<button type="button" class="tk-lok-btn" data-a="detail" aria-label="Detail tracking: ${esc(lokN)}"><span class="tk-lok-n">📍 ${esc(lokN)}</span>${lokW ? `<span class="tk-lok-t">${lokW}</span>` : ""}</button>` : `<button type="button" class="tk-lok-btn" data-a="detail" aria-label="Detail tracking"><span class="tk-lok-n kosong">${r.bisa_lacak && r.no_resi ? "Belum dicek" : "Belum ada info lokasi"}</span></button>`;
-    const aksi = "";   // v2.94.85 -- Cek resi & Lacak pindah ke dalam popup Detail tracking (tidak ada tombol aksi di baris)
-    const kfm = (r.konfirmasi && r.no_resi && belum) ? `<div class="tk-kfm-w"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.konfirmasi)}" data-label="Verifikasi No" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : "";   // v2.94.71 -- kotak & tombol salin SAMA dengan no. resi; hanya untuk yang belum diterima
-    const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
-    const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0), lblBelum = tungguResi ? "Belum dikirim" : "Dalam perjalanan", ikBelum = tungguResi ? "📦 " : "🚚 ";
-    const stat = `<span class="tk-stat ${belum ? (tungguResi ? "kirim" : "belum") : "tiba"}" title="${belum ? lblBelum : esc("Diterima" + (r.tiba_oleh ? " · " + r.tiba_oleh : ""))}">${belum ? ikBelum + lblBelum : "✅ Diterima"}</span>`;
-    return `<div class="tk-r${lewat ? " lwt" : kini ? " kini" : ""}${belum ? "" : " tb"}${aksi ? " ada-aksi" : ""}${cur.buka.has(r.id) ? " buka" : ""}" data-id="${esc(r.id)}">
-      <div class="tk-c-nm">${r.dropship ? `<div class="tk-ds" title="Pengiriman dropship">📦 Dropship · a.n. <b>${esc(r.dropship)}</b></div>` : ""}<div class="tk-eks">${r.ekspedisi ? tkLogo(r.ekspedisi, r.logo) : ""}${esc(r.ekspedisi || "-")}${belum ? "" : '<span class="tk-pill ok tk-tibatag">✓ Diterima</span>'}</div>
-        <div class="tk-sub">${resi}${kfm}</div><div class="tk-info">${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}${r.tujuan ? `<span>Tujuan: ${esc(r.tujuan)}</span>` : ""}</div></div>
-      <div class="tk-c-lok">${lok}${TKA.mini(r)}${aksi ? `<div class="tk-lok-aksi">${aksi}</div>` : ""}${lokN ? `<div>${updChip(r)}</div>` : ""}</div>
-      <div class="tk-c-est tk-est"><b>${tgl(r.jatuh)}</b>${flag}<div class="tk-mut" title="${esc(r.est_sumber || "")}">${r.est_hari ? "maks " + r.est_hari + " hr" : ""}</div></div>
-      <div class="tk-c-byr"></div>
-      <div class="tk-c-act">${stat}${aksi}</div></div>`;
+    const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0);
+    const sel = !belum ? 2 : tungguResi ? 0 : 1, status = !belum ? "Diterima" : tungguResi ? "Belum dikirim" : "Dalam perjalanan";
+    let est = r.jatuh ? tgl(r.jatuh) : "-", lewat = false;
+    if(belum && r.jatuh){
+      if(r.jatuh > hari) est += " · " + selisih(r.jatuh, hari) + " hari lagi";
+      else if(r.jatuh === hari) est += " · hari ini";
+      else { est += " · lewat " + Math.max(1, selisih(hari, r.jatuh)) + " hari"; lewat = true; }
+    }
+    const lokN = r.lokasi || r.lacak_label || (r.bisa_lacak && r.no_resi ? "Belum dicek" : "Belum ada info lokasi");
+    const lokMs = (r.lokasi || r.lacak_label) ? Number(r.lokasi_upd || r.lokasi_at || r.lacak_at) || 0 : 0, lokW = wktLok(lokMs);
+    // Saklar "Animasi di tampilan luar": TKA.mini mengembalikan jalur kendaraan bila nyala; bila mati hanya peringatan macet (atau kosong).
+    const mini = TKA.mini(r), anim = mini.indexOf('<span class="tka-m ') === 0;
+    const garis = anim ? mini : `<div class="tl-track" aria-hidden="true">${sel ? `<u style="width:${sel === 2 ? "calc(100% - 12px)" : "calc(50% - 6px)"}"></u>` : ""}${[0,1,2].map(i=> `<i class="${i === sel && belum ? "on" : i <= sel ? "dn" : ""}"></i>`).join("")}</div>`;
+    const label = ["Dikirim","Dalam perjalanan","Diterima"].map((t, i)=> `<span${i === sel ? ' class="on"' : ""}>${t}</span>`).join("");
+    const tombol = (v, nm, lb) => `<button type="button" class="tk-cp" data-salin="${esc(v)}"${lb ? ` data-label="${lb}"` : ""} title="Salin ${nm}" aria-label="Salin ${nm}"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>`;
+    const resiTx = `<span class="no${r.no_resi ? "" : " kosong"}">${esc(r.no_resi || "Resi belum ada")}</span>${r.no_resi ? tombol(r.no_resi, "no. resi", "") : ""}`;
+    const kotak = (r.konfirmasi && r.no_resi && belum)
+      ? `<div class="tl-resi ada-kfm"><div class="tl-baris">${resiTx}</div><div class="tl-baris kfm"><span class="no">${esc(r.konfirmasi)}</span><small>Verifikasi No</small>${tombol(r.konfirmasi, "Verifikasi No", "Verifikasi No")}</div></div>`
+      : `<div class="tl-resi">${resiTx}</div>`;
+    return `<article class="tl-card" data-id="${esc(r.id)}">
+      <div class="tl-top">${tkLogo(r.ekspedisi, r.logo)}<div class="tl-eks"><b>${esc(r.ekspedisi || "-")}</b>${r.tgl_kirim ? `<span>Dikirim ${tgl(r.tgl_kirim)}</span>` : ""}</div><span class="tl-pill${tungguResi ? " kirim" : ""}">${status}</span></div>
+      ${r.dropship ? `<div class="tl-ds">Dropship a.n. <b>${esc(r.dropship)}</b></div>` : ""}
+      ${kotak}
+      <div class="tl-step">${garis}<div class="tl-lbl">${label}</div></div>${anim ? "" : mini}
+      <div class="tl-info"><div><span>Tujuan</span><b>${esc(r.tujuan || "-")}</b></div><div><span>Estimasi tiba</span><b${lewat ? ' class="err"' : ""}>${est}</b>${r.est_hari ? `<em title="${esc(r.est_sumber || "")}">maks ${esc(r.est_hari)} hr</em>` : ""}</div></div>
+      <div class="tl-lok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><div><b>${esc(lokN)}</b>${lokW ? `<span class="tl-wkt${umurKls(lokMs)}">${lokW}</span><span>${esc(olehLok(r))}</span>` : ""}</div></div>
+      <button type="button" class="tl-go" data-a="detail">Lihat rincian perjalanan</button></article>`;
   }
   function renderList(){
     const c = cur, el = $("tracking-list"); if(!el) return;
     const rows = c.data.filter(r => c.filter === "semua" || (c.filter === "ds" ? !!r.dropship && (!c.dsFokus || String(r.dropship).toLowerCase().includes(c.dsFokus)) : c.filter === "tiba" ? r.status === "tiba" : r.status !== "tiba"));
     el.innerHTML = rows.length
-      ? '<div class="tk-h" aria-hidden="true"><span>Ekspedisi &amp; resi</span><span>Lokasi terakhir</span><span>Estimasi tiba</span><span>Status</span></div>' + rows.map(r => rowHtml(r, c.hari)).join("")
-      : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman ${c.filter === "ds" ? "dropship" : "berstatus “" + (c.filter === "tiba" ? "Diterima" : "Belum diterima") + "”"} untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
+      ? rows.map(r => rowHtml(r, c.hari)).join("")
+      : `<div class="tk-empty"><b>Tidak ada pengiriman</b>Tidak ada pengiriman ${c.filter === "ds" ? "dropship" : "berstatus “" + (c.filter === "tiba" ? "Diterima" : "Berjalan") + "”"} untuk customer ini.<br><button type="button" class="tk-btn" data-f="semua">Tampilkan semua</button></div>`;
   }
+  /* v2.94.99 -- tiap menit segarkan "x menit lalu" tanpa menggambar ulang kartu (animasi tidak mengulang) */
   function tickUpdated(){
-    const el = $("tracking-updated");
-    if(el && cur) el.textContent = "Diperbarui " + lalu(cur.at) + ".";
+    if(!cur) return;
+    const u = $("tracking-updated"); if(u) u.textContent = "Diperbarui " + lalu(cur.at);
+    root.querySelectorAll(".tl-card").forEach(el=>{
+      const r = cur.data.find(x => String(x.id) === el.dataset.id), t = el.querySelector(".tl-wkt"), ms = r && (r.lokasi_upd || r.lokasi_at || r.lacak_at);
+      if(t && ms){ t.textContent = wktLok(ms); t.className = "tl-wkt" + umurKls(ms); }
+    });
   }
   function startTick(){ stopTick(); tickTimer = setInterval(()=>{ if(!document.hidden && document.body.classList.contains("showing-tracking")) tickUpdated(); }, 20000); }
   function stopTick(){ if(tickTimer){ clearInterval(tickTimer); tickTimer = null; } }
@@ -26044,27 +26169,14 @@ async function trkSalinGambar(d, btn){
   resEl.addEventListener("click", (e)=>{
     const f = e.target.closest("[data-f]");
     if(f && cur){ cur.filter = f.dataset.f; $("tracking-chips").innerHTML = chipsHtml(hitung(cur), cur.filter); renderList(); return; }
-    if(e.target.closest("#tracking-refresh")){ if(cur) muat(cur.nama, true); return; }
     const ul = e.target.closest('[data-a="ulang"]');
     if(ul){ muat(ul.dataset.nama, false); return; }
     const ck = e.target.closest('[data-a="cek"]');
     if(ck){ const row = ck.closest(".tk-r"); if(row) cek(row.dataset.id, ck); return; }
     const dtb = e.target.closest('[data-a="detail"]');   // v2.94.82 -- tombol Detail tracking
-    if(dtb && cur){ const dr = dtb.closest(".tk-r"), rr = dr && cur.data.find(x => x.id === dr.dataset.id); if(rr) openDetail(rr, dtb); return; }
-    const uc = e.target.closest(".tk-upd");
-    if(uc){ const urow = uc.closest(".tk-r"), dt = uc.nextElementSibling, o = uc.getAttribute("aria-expanded") === "true"; uc.setAttribute("aria-expanded", o ? "false" : "true"); if(dt) dt.hidden = o; if(cur && urow){ cur.updBuka = cur.updBuka || new Set(); o ? cur.updBuka.delete(urow.dataset.id) : cur.updBuka.add(urow.dataset.id); } return; }
+    if(dtb && cur){ const dr = dtb.closest("[data-id]"), rr = dr && cur.data.find(x => String(x.id) === dr.dataset.id); if(rr) openDetail(rr, dtb); return; }
     const sl = e.target.closest("[data-salin]");
     if(sl){ if(sl.dataset.salin){ const mh = /[#&]hp=([0-9]{4})/.exec(sl.getAttribute("href") || ""); salin(sl.dataset.salin, mh ? mh[1] : "", sl.dataset.label || ""); if(sl.classList.contains("tk-cp") || sl.classList.contains("tk-kfm")){ sl.classList.add("ok"); clearTimeout(sl._t); sl._t = setTimeout(()=> sl.classList.remove("ok"), 1500); } } return; }   // tautan "Buka lacak" tetap terbuka, resi ikut tersalin
-    const lk = e.target.closest(".tk-c-lok");   // v2.94.81 -- ketuk Lokasi terakhir -> Rincian perjalanan & pemesanan
-    if(lk && cur && !e.target.closest("button,a,.tk-upd-det")){
-      const lr = lk.closest(".tk-r"), rr = lr && cur.data.find(x => x.id === lr.dataset.id);
-      if(rr){ openDetail(rr, lk); return; }
-    }
-    const row = e.target.closest(".tk-r");
-    if(row && hpMq.matches && row.classList.contains("ada-aksi") && cur){
-      const buka = row.classList.toggle("buka");
-      buka ? cur.buka.add(row.dataset.id) : cur.buka.delete(row.dataset.id);
-    }
   });
 
   /* ---------- navigasi (pola sama dgn Follow Up) ---------- */
