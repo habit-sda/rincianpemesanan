@@ -8161,7 +8161,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.95 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.96 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: saklar animasi tampilan luar</b> &mdash; mobil kecil dan garis kemajuan di daftar Tracking bisa dimatikan/dinyalakan dari Pengaturan Logistik (satu saklar untuk web Logistik dan app ini). Animasi di popup Rincian perjalanan tidak berubah. Perlu Worker Logistik v1.22.46.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.95</div>
           <ul>
             <li><b>Tracking: animasi Luxio</b> &mdash; posisi mobil mengikuti riwayat, perayaan saat diterima, mobil kecil di daftar, tanda belum bergerak 3 hari, dan animasi saat cek resi. Kiriman di atas 500 kg memakai truk di rute. Saat diterima, tampil animasi orang menerima paket di titik akhir (gambar perempuan bila nama customer perempuan). Pasangan Worker Logistik v1.22.43.</li>
           </ul>
@@ -25477,7 +25484,7 @@ if ("serviceWorker" in navigator) {
 <script>
 /* TKA -- animasi Luxio di Tracking. Posisi & "macet" dibaca dari teks/jam kejadian; ragu = tengah / tanpa tanda. */
 window.TKA=(function(){
-  var BATAS=3, BLN={jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,agt:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
+  var luar=true, BATAS=3, BLN={jan:0,feb:1,mar:2,apr:3,mei:4,may:4,jun:5,jul:6,agu:7,agt:7,aug:7,sep:8,okt:9,oct:9,nov:10,des:11,dec:11};
   function tunggu(r){return Number(r.tunggu_resi)===1||String(r.lokasi||'').indexOf('Menunggu resi diupload')>=0}
   function persen(r){
     if(r.status==='tiba')return 1; if(tunggu(r))return 0;
@@ -25530,7 +25537,7 @@ window.TKA=(function(){
     if(n){if(!lb){lb=document.createElement('div');lb.className='tka-lb';st.insertAdjacentElement('afterend',lb)}lb.textContent='⚠ Belum bergerak '+n+' hari'}
     else if(lb)lb.remove();
   }
-  function mini(r){
+  function mini(r){var h=mini0(r);if(luar)return h;return h.slice(h.indexOf('</span>')+7)}function mini0(r){
     var p=persen(r), n=macet(r), k=r.status==='tiba'?'tiba':n?'macet':'';
     return '<span class="tka-m '+k+'" style="--p:'+p+'" aria-hidden="true"><i></i><b></b></span>'+(n?'<span class="tka-lb kecil">⚠ Belum bergerak '+n+' hari</span>':'');
   }
@@ -25541,7 +25548,7 @@ window.TKA=(function(){
     el.onclick=function(){el.remove()}; document.body.appendChild(el);
     return function(){el.remove()};
   }
-  return {perempuan:perempuan,popup:popup,mini:mini,memuat:memuat,layar:layar,persen:persen,waktu:waktu,macet:macet};
+  return {aktif:function(v){luar=v!==false},perempuan:perempuan,popup:popup,mini:mini,memuat:memuat,layar:layar,persen:persen,waktu:waktu,macet:macet};
 })();
 </script>
 <script>
@@ -25699,6 +25706,7 @@ window.TKA=(function(){
       const d = await api("/logistik/tracking?nama=" + encodeURIComponent(nama) + (segar ? "&segar=1" : ""));
       if(my !== loadSeq) return;
       const y = window.scrollY;
+      TKA.aktif(d.animasi); /* v2.94.96 -- saklar animasi di tampilan luar (diatur dari Pengaturan Logistik) */
       cur = { nama: d.nama || nama, hari: d.hari || hariIniWib(), data: Array.isArray(d.data) ? d.data : [], filter: segar && prev ? prev.filter : (dsFokus ? "ds" : "semua"), dsFokus: segar && prev ? prev.dsFokus : (dsFokus || ""), at: Date.now(), buka: segar && prev ? prev.buka : new Set() };
       renderShell();
       if(segar){ window.scrollTo(0, y); toast("Data diperbarui"); }
