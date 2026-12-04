@@ -6231,6 +6231,21 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     .tk-cp.tk-dcopy svg{width:19px; height:19px;}
     .tk-cp:disabled{opacity:.4; cursor:default;}
     .tk-cp.busy{opacity:.5; cursor:progress;}
+    /* v2.94.88 -- popup Rincian perjalanan disamakan persis dengan referensi desain B (hijau; mode gelap = referensi C) */
+    .tk-sheet.dtx{--xbg:#fbfaf6;--xink:#1b2a22;--xmut:#5b6b61;--xbox:#e7f1ea;--xboxk:#14532d;--xacc:#15803d;--xline:#e3e1d8;--xpri:#15803d;--xprit:#fff;--xgh:#5b6b61;--xdot:#c9d3cc;--xp0:#15803d66;--xp1:#15803d00;max-width:420px; background:var(--xbg); color:var(--xink); border:1px solid var(--xline);}
+    html[data-theme="dark"] .tk-sheet.dtx{--xbg:#111827;--xink:#f3f4f6;--xmut:#9ca3af;--xbox:#1f2937;--xboxk:#fbbf24;--xacc:#f59e0b;--xline:#374151;--xpri:#f59e0b;--xprit:#111827;--xgh:#9ca3af;--xdot:#4b5563;--xp0:#f59e0b66;--xp1:#f59e0b00;}
+    @media (min-width:641px){ .tk-sheet.dtx{border-radius:22px;} }
+    .tk-sheet.dtx h2{font-size:18px; font-weight:700;} .tk-sheet.dtx .tk-cp.tk-dcopy{color:var(--xmut);} .tk-sheet.dtx .tk-cp.tk-dcopy:hover{color:var(--xink);} .tk-sheet.dtx .tk-cp.ok{color:var(--xacc);}
+    .tk-sheet.dtx .tk-dsub{margin:6px 0 12px; font-size:14px; line-height:1.4; color:var(--xmut);} .tk-sheet.dtx .tk-dsub b{color:var(--xink);}
+    .tk-sheet.dtx .tk-dtop{background:var(--xbox); border-radius:14px; padding:12px 14px; margin:0;} .tk-sheet.dtx .tk-dtop small{font-size:11px; letter-spacing:.06em; color:var(--xmut);} .tk-sheet.dtx .tk-dtop b{font-size:19px; line-height:normal; color:var(--xboxk);}
+    .tk-sheet.dtx .tk-dh{margin:14px 0 0; border-top:1px solid var(--xline); padding-top:12px; font-size:11.5px; letter-spacing:.06em; color:var(--xmut);} .tk-sheet.dtx .tk-dmeta{color:var(--xmut);}
+    .tk-sheet.dtx .dtx-st{position:relative;margin:20px 6px 6px}.tk-sheet.dtx .dtx-tr{height:4px;background:var(--xline);border-radius:2px;position:absolute;left:8px;right:8px;top:6px}.tk-sheet.dtx .dtx-fl{height:4px;background:var(--xacc);border-radius:2px;position:absolute;left:8px;top:6px;width:var(--w);animation:dtxfill .8s ease-out both}.tk-sheet.dtx .dtx-sr{display:flex;justify-content:space-between;position:relative;font-size:12.5px;color:var(--xmut)}.tk-sheet.dtx .dtx-sr i{display:block;width:16px;height:16px;border-radius:50%;box-sizing:border-box;background:var(--xbg);border:3px solid var(--xdot)}.tk-sheet.dtx .dtx-sr .dn i{background:var(--xacc);border-color:var(--xacc)}.tk-sheet.dtx .dtx-sr .on i{border-color:var(--xacc);animation:dtxpulse 1.6s ease-out infinite}.tk-sheet.dtx .dtx-sr .on,.tk-sheet.dtx .dtx-sr .fin{color:var(--xink);font-weight:700}.tk-sheet.dtx .dtx-sr span:nth-child(2){text-align:center}.tk-sheet.dtx .dtx-sr span:nth-child(2) i{margin:0 auto}.tk-sheet.dtx .dtx-sr span:nth-child(3){text-align:right}.tk-sheet.dtx .dtx-sr span:nth-child(3) i{margin-left:auto}@keyframes dtxfill{from{width:0}}@keyframes dtxup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes dtxpulse{0%{box-shadow:0 0 0 0 var(--xp0)}100%{box-shadow:0 0 0 9px var(--xp1)}}@media (prefers-reduced-motion:reduce){.tk-sheet.dtx *{animation:none!important}}
+    .tk-sheet.dtx .tk-dtl{margin:4px 0 0}.tk-sheet.dtx .tk-dtl li{grid-template-columns:78px 14px 1fr;gap:10px;padding:7px 0;animation:dtxup .4s ease-out both;animation-delay:.85s}.tk-sheet.dtx .tk-dtl li:nth-child(1){animation-delay:0.25s}.tk-sheet.dtx .tk-dtl li:nth-child(2){animation-delay:0.37s}.tk-sheet.dtx .tk-dtl li:nth-child(3){animation-delay:0.49s}.tk-sheet.dtx .tk-dtl li:nth-child(4){animation-delay:0.61s}.tk-sheet.dtx .tk-dtl li:nth-child(5){animation-delay:0.73s}.tk-sheet.dtx .tk-dtl li:nth-child(6){animation-delay:0.85s}.tk-sheet.dtx .tk-dtl li:not(:last-child)::after{display:none}.tk-sheet.dtx .tk-dtl .w{font-size:12.5px;line-height:normal;color:var(--xmut);padding-top:2px}.tk-sheet.dtx .tk-dtl .d{width:12px;height:12px;margin-top:4px;background:var(--xdot);box-shadow:none}.tk-sheet.dtx .tk-dtl li:first-child .tk-dtl .d{background:var(--xacc);box-shadow:none;animation:dtxpulse 1.6s ease-out infinite}.tk-sheet.dtx .tk-dtl .k,.tk-sheet.dtx .tk-dtl li:not(:first-child) .tk-dtl .k{font-size:14px;font-weight:700;line-height:normal;color:var(--xink)}.tk-sheet.dtx .tk-dtl .p{font-size:12px;opacity:1;color:var(--xmut);margin-top:0}
+    .tk-sheet.dtx .tk-dacts{gap:10px; margin-top:14px;}
+    .tk-sheet.dtx .tk-dacts .tk-btn{min-height:46px; border-radius:12px; font-size:15px; font-weight:600; border:1.5px solid var(--xline); background:transparent; color:var(--xink); text-decoration:none;}
+    .tk-sheet.dtx .tk-dacts .tk-btn:hover{border-color:var(--xmut); color:var(--xink);}
+    .tk-sheet.dtx .tk-dacts .tk-btn.pri{background:var(--xpri); color:var(--xprit); border:0; font-weight:700;} .tk-sheet.dtx .tk-dacts .tk-btn.pri:hover{filter:brightness(1.08); color:var(--xprit);}
+    .tk-sheet.dtx .tk-dacts .tk-btn.ghost{margin-top:-2px; min-height:44px; border:0; color:var(--xgh);} .tk-sheet.dtx .tk-dacts .tk-btn.ghost:hover{background:var(--xline); color:var(--xink);}
     .tk-sheet-auto{margin:12px 0 0; padding:10px 12px; border-radius:10px; background:var(--tk-okbg); color:var(--tk-ok); font-size:14px;}
     .tk-sheet .tk-btn{width:100%; min-height:46px; margin-top:16px; font-size:15px;}
     @media (min-width:641px){ .tk-sheetbg{align-items:center;} .tk-sheet{border-radius:16px; max-height:84vh;} }
@@ -8146,7 +8161,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.87 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.88 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Rincian perjalanan: tampilan baru</b> &mdash; popup disamakan persis dengan referensi desain (hijau lembut; mode gelap mengikuti referensi gelap). Garis stepper terisi dengan animasi, titik posisi berdenyut, riwayat muncul berurutan, tanpa garis penghubung &amp; emoji. Animasi mati bila HP memakai &ldquo;kurangi gerakan&rdquo;. Hanya index.html; pasangan Worker Logistik v1.22.36.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.87</div>
           <ul>
             <li><b>Rincian perjalanan: tombol salin lebih ringkas</b> &mdash; &ldquo;Salin gambar&rdquo; kini berupa ikon salin di pojok kanan judul popup (tanpa tulisan; centang sebentar setelah berhasil). Tombol bawah dirapikan: Cek resi &amp; Lacak sebaris, Tutup satu baris. Hanya index.html; pasangan Worker Logistik v1.22.35.</li>
           </ul>
@@ -25849,15 +25871,15 @@ async function trkSalinGambar(d, btn){
   async function openDetail(r, opener){
     closeSheet(); sheetOpener = opener || null;
     const tiba = r.status === "tiba", sel = tiba ? 2 : (Number(r.tunggu_resi) === 1 ? 0 : 1);
-    const stp = ["Dikirim", "Dalam perjalanan", "Diterima"].map((t, i)=> `<div class="tk-dts${(i < sel || tiba) ? " done" : ""}${i === sel ? " on" : ""}"><i></i>${t}</div>`).join("");
+    const stp = ["Dikirim", "Dalam perjalanan", "Diterima"].map((t, i)=> `<span class="${(i < sel || tiba) ? "dn" : ""}${i === sel ? (tiba ? " fin" : " on") : ""}"><i></i>${t}</span>`).join(""), pw = tiba ? "calc(100% - 16px)" : (sel === 0 ? "0px" : "50%");
     const bisaCek = !!(r.bisa_lacak && r.no_resi);
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
-    bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><div class="tk-dhead"><h2 id="tracking-sheet-h">📍 Rincian perjalanan</h2><button type="button" class="tk-cp tk-dcopy" id="tracking-d-salin" title="Salin gambar" aria-label="Salin gambar" disabled><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    bg.innerHTML = `<div class="tk-sheet dtx" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><div class="tk-dhead"><h2 id="tracking-sheet-h">Rincian perjalanan</h2><button type="button" class="tk-cp tk-dcopy" id="tracking-d-salin" title="Salin gambar" aria-label="Salin gambar" disabled><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
       <p class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b><br>` : ""}${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
       ${r.konfirmasi ? `<div class="tk-dkfm"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" id="tracking-d-kfm" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : ""}
-      <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="tk-dstep">${stp}</div>
-      <div class="tk-dh" style="margin-top:4px">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw"><div class="tk-dmeta">Memuat…</div></div>
-      <div class="tk-dacts">${bisaCek ? '<button type="button" class="tk-btn pri" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn ghost" id="tracking-sheet-x">Tutup</button></div></div>`;
+      <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="dtx-st"><div class="dtx-tr"></div><div class="dtx-fl" style="--w:${pw}"></div><div class="dtx-sr">${stp}</div></div>
+      <div class="tk-dh">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw"><div class="tk-dmeta">Memuat…</div></div>
+      <div class="tk-dacts">${bisaCek ? '<button type="button" class="tk-btn pri" id="tracking-d-cek">Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">Lacak</a>` : ""}<button type="button" class="tk-btn ghost" id="tracking-sheet-x">Tutup</button></div></div>`;
     root.appendChild(bg); document.body.style.overflow = "hidden";
     sheetKey = (e)=>{ if(e.key === "Escape") closeSheet(); };
     document.addEventListener("keydown", sheetKey);
