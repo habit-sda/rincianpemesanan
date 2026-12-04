@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v540";
+const CACHE_VERSION = "v547"; // v547 -- index.html v2.94.83 (Tracking: Lokasi terakhir jadi tombol -> popup Detail tracking; tombol Detail tracking besar dihapus)
+/* v546 -- index.html v2.94.82 (Detail tracking: tombol Salin gambar, tanpa Rincian pemesanan, teks jelas) */
+/* v545 -- index.html v2.94.81 (Rincian perjalanan & pemesanan di Tracking) */
 /* v540 -- (app v2.94.78) Tombol salin detail (Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp) di setiap kartu ekspedisi form pesanan. Pasangan Worker Logistik v1.22.18. Hanya index.html. Alur normal. */
 /* v539 -- (app v2.94.77) Master ekspedisi sama persis dengan Logistik: no. akun (EKS-xxx) menggantikan kode E.. di Master Data > Ekspedisi; Hapus Data tidak lagi menghapus ekspedisi; pencocokan lewat no. akun. Butuh Worker Logistik v1.22.17 + Worker Rincian v554. Hanya index.html. Alur normal. */
 /* v538 -- (app v2.94.76) Logo ekspedisi juga tampil di mode Manual (kolom pilih ekspedisi + daftar dropdown, desktop & wizard HP). Butuh Worker Rincian v553 + Logistik v1.22.15. Hanya index.html. Alur normal. */
