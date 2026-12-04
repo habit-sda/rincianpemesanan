@@ -621,6 +621,16 @@
   .ep-sug-item:last-child{border-bottom:none;}
   .ep-sug-item:hover{background:rgba(0,132,95,.08);}
   .ep-sug-item span{font-size:12px;color:var(--ink-soft);white-space:nowrap;}
+  /* v2.95.4 -- tanda Dropship di saran nama + chip nama dropship di menu Input Nama */
+  .ds-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#EEEDFE;color:#3C3489;white-space:nowrap;flex:none}
+  html[data-theme="dark"] .ds-badge{background:rgba(127,119,221,.22);color:#CECBF6}
+  .ep-ds{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#EEEDFE;color:#3C3489;font-size:13px}
+  .ep-ds[hidden]{display:none}
+  .ep-ds small{opacity:.8}
+  .ep-ds .ep-ds-x{margin-left:auto;border:0;background:transparent;color:inherit;font-size:15px;line-height:1;cursor:pointer;padding:3px 7px;border-radius:6px}
+  .ep-ds .ep-ds-x:hover{background:rgba(60,52,137,.14)}
+  html[data-theme="dark"] .ep-ds{background:rgba(127,119,221,.18);color:#CECBF6}
+  .ep.ep-cari-kota .ep-ds{display:none!important}
   .ep-tujuan{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;padding:8px 10px;border-radius:10px;border:1px dashed var(--line);font-size:13px;color:var(--ink);}
   .ep-tujuan.ok{background:#eaf6ee;border:1px solid var(--primary-green);}
   .ep-tujuan.bad{border:1px solid var(--danger-red);}
@@ -8275,7 +8285,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.3 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.4 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Input Nama: customer Dropship ikut terdeteksi</b> &mdash; ketik nama penerima dropship, hasilnya muncul dengan tanda ungu &ldquo;📦 Dropship&rdquo; dan keterangan &ldquo;via {nama customer}&rdquo;. Kalau satu nama dropship dipakai beberapa customer, tiap pasangan tampil sebagai baris sendiri. Setelah dipilih, nama customer tetap terisi dan di bawahnya muncul chip &ldquo;Dropship a.n. {nama}&rdquo; (tombol ✕ untuk melepas).</li>
+            <li><b>Salin &amp; Kirim terisi otomatis</b> &mdash; popup langsung berisi Nama Customer, centang Dropship, dan Nama Penerima Dropship. Pilihan dropship dari saran nama di popup juga sama. Rekomendasi ekspedisi mencoba riwayat kirim nama dropship dulu; kalau belum ada, memakai riwayat customer seperti biasa. Kecamatan milik penerima dropship tidak disimpan ke customer. Butuh Worker Rincian v559 (rute baru <code>/dropship-index</code>); dengan Worker lama fitur dropship ini diam saja dan sisanya normal.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.3</div>
           <ul>
             <li><b>Tracking: desktop kembali ke tampilan lama, HP tetap tampilan baru</b> &mdash; layar lebar (di atas 700px) memakai tabel pengiriman versi lama dan lebar normal; tampilan kartu &ldquo;Lacak pengiriman&rdquo; hanya di HP. Popup Rincian perjalanan memakai versi terbaru di keduanya.</li>
           </ul>
@@ -12795,6 +12813,8 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   // Nama Pelanggan) -- dipakai khusus utk deteksi alias di atas, TIDAK
   // menambah panggilan API baru sama sekali.
   let customerRecords = [];
+  // v2.95.4 -- indeks nama dropship -> customer (reseller), dari GET /dropship-index (Worker Rincian v559)
+  let dropshipIndex = [];
   // BARU -- true kalau nama yang sedang di field ini didapat dari KLIK
   // kotak rekomendasi (bukan diketik manual) -- dipakai deteksi
   // "customer baru" (kata kunci "NEW" DI AKHIR nama ATAU tidak diklik
@@ -12803,12 +12823,14 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   let pickedFromSuggestion = false;
   async function loadNameHistory(){
     if(!MASTER_DATA_WORKER_URL) return;
+    const dsReq = fetch(MASTER_DATA_WORKER_URL + "/dropship-index", { headers: workerHeaders() }).then(r=> r.ok ? r.json() : null).catch(()=> null); // v2.95.4 -- Worker lama (404) -> diabaikan
     try{
       const res = await fetch(MASTER_DATA_WORKER_URL + "/customer-names", { headers: workerHeaders() });
       const body = await res.json().catch(()=> ({}));
       if(Array.isArray(body.names)) nameHistory = body.names;
       if(Array.isArray(body.customers)) customerRecords = body.customers;
     }catch(e){ console.log("Gagal ambil riwayat nama customer:", e); }
+    try{ const ds = await dsReq; if(ds && Array.isArray(ds.items)) dropshipIndex = ds.items; }catch(e){}
   }
   function stripNewTag(name){
     return name.replace(/\s*NEW\s*$/i, "").trim();
@@ -13014,9 +13036,31 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       matches.push({ name: clean, aliases, matchedAlias: matchedAlias ? stripNewTag(matchedAlias) : null });
       if(matches.length >= 6) break;
     }
+    // v2.95.4 -- nama DROPSHIP ikut dideteksi (maks 4 tambahan, mulai 2 huruf). name = customer/reseller (kunci sistem), dropship = nama penerima.
+    if(dropshipIndex.length && q.length >= 2){
+      const kanon = new Map();
+      for(const rec of customerRecords){
+        const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
+        kanon.set(aktif.toLowerCase(), aktif);
+        for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !kanon.has(k)) kanon.set(k, aktif); }
+      }
+      const lihat = new Set(); let n = 0;
+      for(const it of dropshipIndex){
+        const ds = String(it && it.dropship || "").trim().toUpperCase();
+        if(!ds || !ds.includes(q)) continue;
+        const cust = kanon.get(String(it.customer || "").trim().toLowerCase());
+        if(!cust) continue; // reseller sudah tidak terdaftar di Master Nama
+        const k = ds + "|" + cust.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
+        matches.push({ name: cust, aliases: [], matchedAlias: null, dropship: ds });
+        if(++n >= 4) break;
+      }
+    }
     return matches;
   }
   function htmlSaranNama(m){
+      if(m.dropship){ // v2.95.4 -- baris hasil Dropship: nama dropship + "via {reseller}" + tanda ungu
+        return `<div class="kt-suggest-item" style="padding:10px 12px;cursor:pointer;font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;"><div><div>${escHtml(m.dropship)}</div><div style="font-size:11.5px;color:var(--ink-soft);margin-top:2px;">via ${escHtml(m.name)}</div></div><span class="ds-badge">📦 Dropship</span></div>`;
+      }
       // BARU -- kalau yang cocok itu ALIAS (bukan nama aktif), tampilkan
       // penanda MENCOLOK (warna beda, bukan abu-abu polos spt "↳ dulu:")
       // supaya CS langsung sadar: "yang saya ketik itu nama LAMA, nama
@@ -13040,6 +13084,10 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         e.preventDefault(); // supaya input tidak keburu blur sebelum klik diproses
         nameInput.value = matches[i].name;
         pickedFromSuggestion = true; // BARU -- dipilih dari rekomendasi -> BUKAN customer baru
+        if(matches[i].dropship){ // v2.95.4 -- hasil Dropship: centang Dropship + isi Nama Penerima; chip di Input Nama ikut
+          isiDropshipPopup(matches[i].dropship);
+          try{ document.dispatchEvent(new CustomEvent("kt-dropship-pilih", { detail: { nama: matches[i].name, dropship: matches[i].dropship } })); }catch(_){}
+        }
         hideSuggestions();
         updateSendBtnState();
         checkDuplicateNameWarning(nameInput.value); // PERBAIKAN -- checkDuplicateNameWarning sekarang otomatis skip/sembunyikan warning kalau pickedFromSuggestion true (lihat catatan di definisinya), jadi baris ini aman dipanggil apa adanya -- dulu di sini warning-nya malah SENGAJA dimunculkan lagi, sekarang sudah tidak lagi.
@@ -13050,8 +13098,18 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   }
 
   // v2.93.0 -- dipakai kolom Input Nama di menu Ekspedisi (autocomplete & penanda "dipilih dari rekomendasi" identik dgn popup ini)
+  // v2.95.4 -- isi blok Dropship di popup (centang + Nama Penerima Dropship); dipakai pilihan saran & menu Input Nama
+  function isiDropshipPopup(nama){
+    const ck = document.getElementById("kt-dropship-check"), fld = document.getElementById("kt-dropship-field"), rec = document.getElementById("kt-dropship-recipient");
+    if(!ck || !fld || !rec) return;
+    ck.checked = true; fld.hidden = false;
+    rec.value = String(nama || "").toUpperCase();
+    rec.dispatchEvent(new Event("input", { bubbles: true })); // tombol Kirim ikut aktif
+    const box = document.getElementById("kt-dropship-recipient-suggest"); if(box) box.hidden = true;
+  }
   window.__ktNama = {
     cari: cariSaranNama,
+    isiDropship: isiDropshipPopup,
     html: htmlSaranNama,
     setDipilih(v){ pickedFromSuggestion = !!v; },
     dipilih(){ return pickedFromSuggestion; },
@@ -14060,8 +14118,9 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
 (function(){
   "use strict";
   const kt = document.getElementById("kt-customer-name");
-  const EP = { nama:"", dipilihNama:"", tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", bk:null, ro:null, kecBuka:false };
+  const EP = { nama:"", dipilihNama:"", dropship:"", dropshipFor:"", tujuanDariDropship:false, tujuan:null, tarif:null, kandidat:[], pakaiCustomer:[], pelanggan:null, err:"", loading:"", kotaManual:false, seq:0, cache:new Map(), kecTolak:"", bk:null, ro:null, kecBuka:false };
   const MODE = { penjualan:"manual", custom:"manual" };
+  const DS_TUJUAN_DULU = true; // v2.95.4 -- customer Dropship: cari tujuan dari riwayat nama dropship dulu; kalau tidak ada, pakai riwayat reseller (perilaku lama)
   const PICK = { penjualan:null, custom:null };
   let inst = [];
   let tmCari = null, tmKota = null, seqKota = 0, terakhirMuat = 0;
@@ -14483,7 +14542,12 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     }
     EP.loading = "Mencari tujuan di Logistik…"; renderAll();
     try{
-      const d = await lg("/logistik/tujuan", { nama: EP.nama.trim() });
+      let d = null;
+      EP.tujuanDariDropship = false;
+      if(EP.dropship && DS_TUJUAN_DULU){ // v2.95.4 -- tujuan penerima dropship biasanya beda kota dari reseller
+        try{ const dd = await lg("/logistik/tujuan", { nama: EP.dropship }); if(my !== EP.seq) return; if(dd && dd.tujuan){ d = dd; EP.tujuanDariDropship = true; } }catch(e){ if(my !== EP.seq) return; }
+      }
+      if(!d) d = await lg("/logistik/tujuan", { nama: EP.nama.trim() });
       if(my !== EP.seq) return;
       EP.kandidat = d.kandidat || [];
       EP.pakaiCustomer = d.pakaiCustomer || [];
@@ -14559,7 +14623,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const d = EP.tarif;
     return (d && d.wilayah && d.wilayah.tingkat === 2 && Array.isArray(d.kecamatan)) ? d.kecamatan.filter(k=> k && k.kode) : [];
   }
-  function bisaSimpanKec(){ return !!(EP.tujuan && !EP.kotaManual && EP.tujuan.sumber !== "manual" && EP.nama.trim().length >= 3); }
+  function bisaSimpanKec(){ return !!(EP.tujuan && !EP.kotaManual && EP.tujuan.sumber !== "manual" && !EP.tujuanDariDropship && EP.nama.trim().length >= 3); } // v2.95.4 -- kecamatan milik penerima dropship tidak disimpan ke reseller
   function kecChips(){
     return '<div class="ep-kec-chips">' + kecAda().map(k=> '<button type="button" class="ep-ganti ep-kec-chip" data-kode="' + esc(k.kode) + '" data-nama="' + esc(k.nama) + '">Kec. ' + esc(k.nama) + ' · ' + esc(k.n) + ' ekspedisi</button>').join("") + '</div>';
   }
@@ -14705,6 +14769,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     v = String(v || "").toUpperCase();
     if(v === EP.nama) return;
     EP.nama = v; EP.kotaManual = false;
+    if(EP.dropship && normNama(v) !== EP.dropshipFor){ EP.dropship = ""; EP.dropshipFor = ""; EP.tujuanDariDropship = false; } // v2.95.4 -- nama customer diganti -> tanda Dropship ikut lepas
     if(EP.dipilihNama !== v) EP.dipilihNama = "";
     inst.forEach(i=>{ if(i.nameInput !== src && i.nameInput.value !== v) i.nameInput.value = v; });
     ktSetSilent(v);
@@ -14733,6 +14798,9 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         // (popup mereset penanda itu saat dibuka; tanpa ini customer lama bisa terdaftar ulang sebagai customer baru).
         const dipilih = !!EP.dipilihNama && EP.dipilihNama === EP.nama;
         const r = asli.apply(this, arguments);
+        try{ // v2.95.4 -- hasil Dropship dari Input Nama: popup otomatis mencentang Dropship + mengisi Nama Penerima Dropship
+          if(EP.dropship && EP.dropshipFor === normNama(ktDesc.get.call(kt)) && window.__ktNama && window.__ktNama.isiDropship) window.__ktNama.isiDropship(EP.dropship);
+        }catch(e){}
         // v2.94.26 -- tujuan dipilih lewat "Cari kota": nama kota/kecamatan otomatis ditambahkan ke Nama Customer, mis. "TOKO BERKAH (GARUT KOTA)".
         // Bila nama sudah punya (KOTA) di belakangnya, dibiarkan apa adanya.
         try{
@@ -14995,6 +15063,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         <div class="ep-suggest ep-nama-suggest" hidden></div>
       </div>
       <div class="ep-warn"></div>
+      <div class="ep-ds" hidden></div>
       <div class="ep-tujuan"></div>
       <div class="ep-kota" hidden>
         <div class="ep-field">
@@ -15031,6 +15100,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       nameInput: root.querySelector(".ep-nama"),
       sugEl: root.querySelector(".ep-nama-suggest"),
       warnEl: root.querySelector(".ep-warn"),
+      dsEl: root.querySelector(".ep-ds"),
       tujuanEl: root.querySelector(".ep-tujuan"),
       kotaWrap: root.querySelector(".ep-kota"),
       kotaInput: root.querySelector(".ep-kota-input"),
@@ -15087,6 +15157,13 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       } else if(e.key === "Escape"){ it.sugOpen = false; renderSug(it); }
     });
     it.nameInput.addEventListener("focus", ()=>{ it.sugOpen = true; muatSaran(); render(it); });
+    if(it.dsEl) it.dsEl.addEventListener("click", (e)=>{ // v2.95.4 -- tombol ✕ pada chip Dropship
+      if(!e.target.closest(".ep-ds-x")) return;
+      const tadi = EP.tujuanDariDropship;
+      EP.dropship = ""; EP.dropshipFor = ""; EP.tujuanDariDropship = false;
+      renderAll();
+      if(tadi && EP.nama.trim().length >= 3) cariTujuan(); // tujuan tadi dari riwayat dropship -> cari ulang dari nama reseller
+    });
     it.nameInput.addEventListener("blur", ()=>{ setTimeout(()=>{ it.sugOpen = false; renderSug(it); }, 120); });
     it.warnEl.addEventListener("click", (e)=>{ // tombol "Pakai nama ini" / "Pakai nama baru" -> sama dgn di popup
       const btn = e.target.closest(".kt-warn-use-btn");
@@ -15154,6 +15231,9 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   function pilihSaran(it, pilihan){
     if(!pilihan) return;
     it.sugOpen = false; it.sugIdx = -1;
+    // v2.95.4 -- hasil bertanda Dropship: nama customer (reseller) tetap kunci sistem, nama dropship ikut dicatat untuk Salin & Kirim
+    if(pilihan.dropship){ EP.dropship = String(pilihan.dropship).toUpperCase(); EP.dropshipFor = normNama(pilihan.name); }
+    else { EP.dropship = ""; EP.dropshipFor = ""; EP.tujuanDariDropship = false; }
     setNama(pilihan.name, null);
     EP.dipilihNama = EP.nama;
     if(window.__ktNama) window.__ktNama.setDipilih(true); // dipilih dari rekomendasi -> BUKAN customer baru
@@ -15179,6 +15259,20 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const isi = (api && api.peringatan && MODE[it.sheet] === "nama" && q && !sugTerbuka) ? api.peringatan(q) : [];
     it.warnEl.innerHTML = isi.map(h=> `<p class="kt-hint" style="${api.gayaPeringatan}">${h}</p>`).join("");
   }
+  // v2.95.4 -- chip "Dropship a.n. ..." di bawah kolom nama (muncul kalau hasil bertanda Dropship dipilih)
+  function renderDs(it){
+    const el = it.dsEl; if(!el) return;
+    const ds = (MODE[it.sheet] === "nama" && EP.dropship && EP.dropshipFor === normNama(EP.nama)) ? EP.dropship : "";
+    if(!ds){ el.hidden = true; el.innerHTML = ""; return; }
+    const info = (!EP.loading && EP.tujuanDariDropship) ? " <small>· tujuan dari riwayat kirimnya</small>" : "";
+    el.innerHTML = `<span aria-hidden="true">📦</span><span>Dropship a.n. <b>${esc(ds)}</b>${info}</span><button type="button" class="ep-ds-x" aria-label="Lepas dropship" title="Lepas dropship">✕</button>`;
+    el.hidden = false;
+  }
+  document.addEventListener("kt-dropship-pilih", (e)=>{ // dropship dipilih dari saran di popup Salin & Kirim -> chip di Input Nama ikut
+    const d = e && e.detail; if(!d || !d.dropship) return;
+    EP.dropship = String(d.dropship).toUpperCase(); EP.dropshipFor = normNama(d.nama);
+    if(EP.nama.trim().length >= 3) cariTujuan(); else renderAll();
+  });
   function muatSaran(){
     const api = window.__ktNama;
     if(!api) return;
@@ -15233,6 +15327,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     renderKota(it);
     renderSug(it);
     renderWarn(it);
+    renderDs(it);
     renderHasil(it);
   }
   /* ---------- cadangan bila kota tidak ketemu: ekspedisi biasa customer + harga rata-rata dari RIWAYATNYA ---------- */
