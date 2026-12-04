@@ -650,8 +650,17 @@
   .ep-badge.cheap{background:#fff3c4;color:#6b4e00;border:1px solid #e0b400;}
   .ep-badge.fav{background:#ffe3e8;color:#a3122f;border:1px solid #f0a0b0;}
   .ep-badge.warn{background:#fdecea;color:var(--danger-red);}
+  .ep-badge.minkg{margin:0;padding:1px 7px;background:#e8f1ff;color:#17458f;border:1px solid #9ec0f2;font-size:11px;font-weight:800;} /* v2.94.63 -- badge "min xx kg" */
+  html[data-theme="dark"] .ep-badge.minkg{background:rgba(90,150,240,.18);color:#9cc4ff;border-color:rgba(120,170,245,.45);}
   .ep-total{text-align:right;font-weight:800;font-size:17px;white-space:nowrap;}
   .ep-total small{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);}
+  /* v2.94.78 -- tombol salin detail ekspedisi (ikon dua kotak ala Claude; jadi centang sebentar) */
+  .ep-copy{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:8px 0 0 auto;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .12s,color .12s,border-color .12s;}
+  .ep-copy:hover{background:rgba(0,0,0,.05);color:var(--ink,#1f2937);}
+  .ep-copy:active{transform:scale(.94);}
+  .ep-copy.ok{color:#16a34a;border-color:#16a34a;}
+  .ep-copy svg{width:16px;height:16px;display:block;pointer-events:none;}
+  html[data-theme="dark"] .ep-copy:hover{background:rgba(255,255,255,.08);}
   .ep-meta.ep-upd{font-size:11.5px} .ep-meta.ep-upd.lama{color:#a35a00} html[data-theme="dark"] .ep-meta.ep-upd.lama{color:#f0b45a} /* v2.94.58 -- terakhir update */
   /* v2.94.59 -- saklar Pembaca grup resi (pilihan B: dua kartu + foto profil dari Bantuan/Chat) */
   .md-rp-list{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
@@ -8083,7 +8092,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.77 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.78 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol salin detail ekspedisi</b> &mdash; di setiap kartu ekspedisi pada menu Ekspedisi (Input Nama / Cari kota) ada tombol salin kecil di bawah total ongkir. Sekali ketuk menyalin: Tujuan, Nama ekspedisi, Min, Berat, Estimasi, dan Rp. Ikonnya berubah jadi centang sebentar sebagai tanda berhasil, dan mengetuknya tidak ikut memilih ekspedisi. Pasangan Worker Logistik v1.22.18 (tombol yang sama di halaman Cek kota Logistik).</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.77</div>
           <ul>
             <li><b>Master ekspedisi sama persis dengan Logistik</b> &mdash; setiap ekspedisi punya no. akun tetap (mis. EKS-014) yang dibuat otomatis oleh Logistik. Di Master Data &rsaquo; Ekspedisi, no. akun ini menggantikan kode lama (E29, dst.) sehingga nomornya sama dengan yang tampil di master Logistik. Master Rincian dan Logistik dicocokkan lewat no. akun, jadi ganti nama ekspedisi di Logistik tidak lagi membuat pengaturan kategori / rumusnya hilang. Daftar ikut persis Logistik (tambah, hapus, nonaktif); menu Hapus Data tidak lagi bisa menghapus ekspedisi. Butuh Worker Logistik v1.22.17 + Worker Rincian v554.</li>
           </ul>
@@ -13951,6 +13967,27 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(/^https:\/\/[^\s"'<>]+$/i.test(u)) return `<span class="ep-logo"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'"></span>`;
     return `<span class="ep-logo ini" aria-hidden="true">${ini}</span>`;
   }
+  /* v2.94.78 -- tombol salin detail ekspedisi: Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp */
+  const EP_ICON_SALIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
+  const EP_ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function epEstTeks(a, b){ a = Number(a) || 0; b = Number(b) || 0; if(a && b && a !== b) return a + "–" + b + " hari"; return (a || b) ? (a || b) + " hari" : ""; }
+  function epSalinBtn(o){
+    const v = x=> (x === null || x === undefined || x === "") ? "-" : String(x);
+    const teks = ["Tujuan : " + v(o.tujuan), "Nama ekspedisi : " + v(o.nama), "Min : " + v(o.min), "Berat : " + v(o.berat), "Estimasi : " + v(o.est), "Rp : " + v(o.rp)].join("\n");
+    return `<span class="ep-copy" role="button" data-sl="${esc(encodeURIComponent(teks))}" title="Salin detail" aria-label="Salin detail ekspedisi">${EP_ICON_SALIN}</span>`;
+  }
+  document.addEventListener("click", async (e)=>{
+    const b = e.target.closest && e.target.closest(".ep-copy"); if(!b) return;
+    e.preventDefault(); e.stopPropagation(); // jangan ikut memilih kartu ekspedisi
+    let t = ""; try{ t = decodeURIComponent(b.dataset.sl || ""); }catch(x){}
+    if(!t) return;
+    let ok = false;
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); ok = true; } }catch(x){}
+    if(!ok){ try{ const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); }catch(x){} }
+    if(!ok){ try{ showToast("Tidak bisa menyalin otomatis", true); }catch(x){} return; }
+    try{ showToast("Detail ekspedisi tersalin"); }catch(x){}
+    if(!b._t){ b._t = 1; b.innerHTML = EP_ICON_OK; b.classList.add("ok"); setTimeout(()=>{ b.innerHTML = EP_ICON_SALIN; b.classList.remove("ok"); b._t = 0; }, 1500); }
+  }, true);
   /* v2.94.76 -- logo untuk mode Manual: daftar nama + alias + logo dari Logistik (GET /logistik/ekspedisi), disimpan 10 menit.
      Cadangan: logo yang sudah ikut di data tarif / riwayat customer. Nama Master Rincian dicocokkan lewat nama+alias, lalu kata inti (hanya bila tidak ambigu). */
   const EKSLOGO = { list:null, t:0, loading:false };
@@ -14940,7 +14977,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           <span class="ep-riw-info">${pakai}</span>
           ${(r.murah || r.sering || !r.rinci) ? `<span class="ep-badges">${r.murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${r.sering ? '<span class="ep-badge fav">❤️ Paling sering</span>' : ""}${r.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
         </span>
-        <span class="ep-total">${r.total != null ? rpf(r.total) : "—"}<small>${r.total != null ? (r.ditagihMin ? "ditagih min " + kgf(r.min) + " kg" : "estimasi " + kgf(r.kg) + " kg") : (p.pk ? "belum ada berat" : "")}</small></span>
+        <span class="ep-total">${r.total != null ? rpf(r.total) : "—"}<small>${r.total != null ? (r.ditagihMin ? "ditagih min " + kgf(r.min) + " kg" : "estimasi " + kgf(r.kg) + " kg") : (p.pk ? "belum ada berat" : "")}</small>${epSalinBtn({ tujuan: labelTujuan(), nama: r.rinci ? r.rinci.name : (p.eks || p.ekspedisi), min: r.min ? kgf(r.min) + " kg" : "", berat: r.kg ? kgf(r.kg) + " kg" : "", est: "", rp: r.total != null ? Number(r.total).toLocaleString("id-ID") : "" })}</span>
       </button>`;
     }).join("");
     return h;
@@ -14988,7 +15025,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           const t = c.t, aktif = PICK[it.sheet] && PICK[it.sheet].id === t.ekspedisi_id && sel && c.rinci && sel.value === c.rinci.name;
           const murah = cheap && c.total != null && (webMin == null || Number(c.total) <= webMin); if(c.total != null) cheap = false;
           const est = (t.est_min && t.est_max && t.est_min !== t.est_max) ? t.est_min + "–" + t.est_max + " hari" : (t.est_min || t.est_max) ? (t.est_min || t.est_max) + " hari" : "";
-          const meta = [t.hargaLabel, (c.rinci && (c.fuzzy || normNama(c.rinci.name) !== normNama(t.eks))) ? "di Logistik: " + t.eks : "", c.min ? "min " + kgf(c.min) + " kg" : "", est].filter(Boolean).join(" · ");
+          const metaHtml = [esc(t.hargaLabel || ""), (c.rinci && (c.fuzzy || normNama(c.rinci.name) !== normNama(t.eks))) ? esc("di Logistik: " + t.eks) : "", c.min ? '<span class="ep-badge minkg">min ' + esc(kgf(c.min)) + ' kg</span>' : "", esc(est)].filter(Boolean).join(" · "); // v2.94.63 -- hanya "min xx kg" yang diberi badge
           const sering = seringDipakai(t, c.rinci);
           const pakai = t.pakai ? `Dipakai ${t.pakai.n}x ke tujuan ini` : "";
           const usang = aktif && PICK[it.sheet].total !== c.total && c.total != null;
@@ -14996,13 +15033,13 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
             ${epLogo(c.rinci ? c.rinci.name : t.eks, t.logo)}
             <span class="ep-main">
               <span class="ep-name">${esc(c.rinci ? c.rinci.name : t.eks)}</span>
-              <span class="ep-meta">${esc(meta)}</span>
+              <span class="ep-meta">${metaHtml}</span>
               ${pakai || t.catatan ? `<span class="ep-meta">${esc([pakai, t.catatan].filter(Boolean).join(" · "))}</span>` : ""}
               ${usang ? '<span class="ep-meta ep-stale">Berat berubah — ketuk untuk memperbarui ongkir</span>' : ""}
               ${barisUpdate(t.diubah, t.oleh ? "oleh " + t.oleh : "", false)}
               ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
-            <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small></span>
+            <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}</span>
           </button>`;
         }).join("");
         const tanpa = (EP.tarif.tanpaTarif || []).slice(0, 4);
