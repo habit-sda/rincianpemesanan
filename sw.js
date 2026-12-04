@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v552"; // v552 -- index.html v2.94.88 (Rincian perjalanan: tampilan baru sesuai referensi desain + animasi)
+const CACHE_VERSION = "v559"; // v559 -- index.html v2.94.95 (Tracking: animasi Luxio)
+/* v553 -- */ // v553 -- index.html v2.94.89 (perbaikan titik pertama riwayat di Rincian perjalanan)
+/* v552 -- */ // v552 -- index.html v2.94.88 (Rincian perjalanan: tampilan baru sesuai referensi desain + animasi)
 /* v551 -- */ // v551 -- index.html v2.94.87 (Rincian perjalanan: Salin gambar jadi ikon di judul popup, tombol bawah dirapikan)
 /* v550 -- */ // v550 -- index.html v2.94.86 (Rincian perjalanan: Verifikasi No + tombol salin)
 /* v549 -- */ // v549 -- index.html v2.94.85 (Tracking: Cek resi & Lacak hanya di popup Detail tracking)
