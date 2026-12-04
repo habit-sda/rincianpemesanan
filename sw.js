@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v566"; // v566 -- index.html v2.95.2 (Tracking: tombol salin di Rincian perjalanan)
+const CACHE_VERSION = "v567"; // v567 -- index.html v2.95.3 (Tracking: tampilan desktop tidak mengecil lagi)
+/* v566 -- */ // v566 -- index.html v2.95.2 (Tracking: tombol salin di Rincian perjalanan)
 /* v565 -- */ // v565 -- index.html v2.95.1 (Tracking: posisi Verifikasi No)
 /* v564 -- */ // v564 -- index.html v2.95.0 (Tracking: info tambahan di kartu)
 /* v563 -- */ // v563 -- index.html v2.94.99 (Tracking: tampilan daftar pengiriman baru)

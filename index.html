@@ -6300,10 +6300,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       .tk-note .tk-dk{display:none;}
     }
     /* v2.94.99 -- daftar pengiriman sesuai desain. Semua dibatasi ke daftar; popup Rincian perjalanan tidak disentuh. */
-    #tracking-fullpage{--tl-bg:#f5f7f6; --tl-card:#fff; --tl-ink:#151d19; --tl-mut:#5d6b64; --tl-line:#e3e8e5; --tl-field:#d3dad6; --tl-seg:#e6ebe8; --tl-box:#f5f7f6; --tl-acc:#0b7a53; --tl-onacc:#fff; --tl-pill:#e3f3ec; --tl-track:#dce3df; --tl-dot:#c9d2cd; max-width:480px;}
+    #tracking-fullpage{--tl-bg:#f5f7f6; --tl-card:#fff; --tl-ink:#151d19; --tl-mut:#5d6b64; --tl-line:#e3e8e5; --tl-field:#d3dad6; --tl-seg:#e6ebe8; --tl-box:#f5f7f6; --tl-acc:#0b7a53; --tl-onacc:#fff; --tl-pill:#e3f3ec; --tl-track:#dce3df; --tl-dot:#c9d2cd; }
     html[data-theme="dark"] #tracking-fullpage{--tl-bg:#0e1113; --tl-card:#171b1e; --tl-ink:#eef2f0; --tl-mut:#9eaba4; --tl-line:#2a3135; --tl-field:#394247; --tl-seg:#22282b; --tl-box:#1f2528; --tl-acc:#3ddc9a; --tl-onacc:#0e1113; --tl-pill:#16301f; --tl-track:#333b40; --tl-dot:#48515a;}
-    body.showing-tracking .wrap{max-width:none; margin:0; padding:0; border:0; background:transparent; box-shadow:none;}
-    body.showing-tracking{padding:0 0 40px; background:var(--tg-tl-bg,#f5f7f6);}
+    /* v2.95.3 -- lebar 480px & .wrap tanpa margin/padding HANYA di HP; di desktop kembali ke lebar 980px (tengah) + margin sidebar bawaan */
+    body.showing-tracking{background:var(--tg-tl-bg,#f5f7f6);}
+    @media (max-width:700px){
+      #tracking-fullpage{max-width:480px;}
+      body.showing-tracking .wrap{max-width:none; margin:0; padding:0; border:0; background:transparent; box-shadow:none;}
+      body.showing-tracking{padding:0 0 40px;}
+    }
     html[data-theme="dark"] body.showing-tracking{--tg-tl-bg:#0e1113;}
     .tl-bar, .tl-body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--tl-ink); letter-spacing:normal;}
     .tl-bar{position:sticky; top:0; z-index:50; height:57px; display:flex; align-items:center; margin:0; gap:0; padding:0 9px 0 8px; background:var(--tl-card); border-bottom:1px solid var(--tl-line);}
@@ -8261,7 +8266,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.2 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.3 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: tampilan di desktop kembali normal</b> &mdash; batas lebar 480px dan penghapusan margin halaman sekarang hanya berlaku di HP, sehingga di layar lebar halaman tidak lagi mengecil.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.2</div>
           <ul>
             <li><b>Tracking: tombol salin di Rincian perjalanan</b> &mdash; ikon salin di samping no. resi dan Verifikasi No; setelah diketuk muncul &ldquo;Tersalin&rdquo;.</li>
           </ul>
