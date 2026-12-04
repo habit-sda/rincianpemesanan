@@ -6120,6 +6120,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     /* v2.94.71 -- nomor konfirmasi: kotak + tombol salin sama dengan no. resi */
     .tk-kfm-w{margin-top:6px;}
     .tk-kfm-l{font-size:12px; font-weight:600; color:var(--ink-soft); margin-right:8px; white-space:nowrap;}
+    .tk-dkfm{margin:-2px 0 12px;}   /* v2.94.86 -- Verifikasi No di popup Rincian perjalanan */
     .tk-info{margin-top:8px; display:flex; flex-direction:column; gap:2px; font-size:13.5px; color:var(--ink-soft); word-break:break-word;}
     .tk-mut{font-size:13.5px; color:var(--ink-soft);}
     .tk-lok-n{font-size:15px; color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word;}
@@ -8138,7 +8139,14 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.85 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.86 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Rincian perjalanan: Verifikasi No bisa disalin</b> &mdash; bila ekspedisi punya nomor konfirmasi (diisi di profil ekspedisi Worker Logistik), popup Rincian perjalanan kini menampilkan kotak &ldquo;Verifikasi No&rdquo; dengan tombol salin, di bawah nama &amp; no. resi. Tidak tampil bila kosong. Hanya index.html; pasangan Worker Logistik v1.22.29 (popup Baca posisi).</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.85</div>
           <ul>
             <li><b>Tracking: Cek resi &amp; Lacak pindah ke popup</b> &mdash; tombol Cek resi dan Lacak di baris pengiriman dihapus. Keduanya kini hanya ada di dalam popup Detail tracking (ketuk Lokasi terakhir). Hanya index.html; Worker Logistik tidak berubah (v1.22.26).</li>
           </ul>
@@ -25832,6 +25840,7 @@ async function trkSalinGambar(d, btn){
     const bg = document.createElement("div"); bg.className = "tk-sheetbg"; bg.id = "tracking-sheet";
     bg.innerHTML = `<div class="tk-sheet" role="dialog" aria-modal="true" aria-labelledby="tracking-sheet-h"><h2 id="tracking-sheet-h">📍 Rincian perjalanan</h2>
       <p class="tk-dsub">${cur && cur.nama ? `<b>${esc(cur.nama)}</b><br>` : ""}${esc(r.ekspedisi || "")}${r.no_resi ? " · " + esc(r.no_resi) : ""}</p>
+      ${r.konfirmasi ? `<div class="tk-dkfm"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" id="tracking-d-kfm" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : ""}
       <div class="tk-dtop"><small>TUJUAN</small><b>${esc(r.tujuan || "-")}</b></div><div class="tk-dstep">${stp}</div>
       <div class="tk-dh" style="margin-top:4px">RIWAYAT PENGIRIMAN</div><div id="tk-d-riw"><div class="tk-dmeta">Memuat…</div></div>
       <div class="tk-dacts"><button type="button" class="tk-btn pri" id="tracking-d-salin" disabled>🖼️ Salin gambar</button>${bisaCek ? '<button type="button" class="tk-btn" id="tracking-d-cek">📍 Cek resi</button>' : ""}${r.url_lacak ? `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>` : ""}<button type="button" class="tk-btn" id="tracking-sheet-x">Tutup</button></div></div>`;
@@ -25840,6 +25849,8 @@ async function trkSalinGambar(d, btn){
     document.addEventListener("keydown", sheetKey);
     bg.addEventListener("click", (e)=>{ if(e.target === bg) closeSheet(); });
     $("tracking-sheet-x").addEventListener("click", closeSheet);
+    const kb = $("tracking-d-kfm");   // v2.94.86 -- salin Verifikasi No dari popup
+    if(kb) kb.addEventListener("click", ()=>{ salin(r.konfirmasi, "", "Verifikasi No"); kb.classList.add("ok"); clearTimeout(kb._t); kb._t = setTimeout(()=> kb.classList.remove("ok"), 1500); });
     const dc = $("tracking-d-cek");
     if(dc) dc.addEventListener("click", ()=> cek(r.id, dc));   // v2.94.85 -- tombol Cek resi hanya di popup; hasilnya membuka lembar Posisi paket
     const bs = $("tracking-d-salin"); let dataGbr = null;

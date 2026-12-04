@@ -4,7 +4,8 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v549"; // v549 -- index.html v2.94.85 (Tracking: Cek resi & Lacak hanya di popup Detail tracking)
+const CACHE_VERSION = "v550"; // v550 -- index.html v2.94.86 (Rincian perjalanan: Verifikasi No + tombol salin)
+/* v549 -- */ // v549 -- index.html v2.94.85 (Tracking: Cek resi & Lacak hanya di popup Detail tracking)
 /* v548 -- */ // v548 -- index.html v2.94.84 (Salin gambar: judul "Rincian perjalanan" dihapus dari gambar)
 /* v547 -- */ // v547 -- index.html v2.94.83 (Tracking: Lokasi terakhir jadi tombol -> popup Detail tracking; tombol Detail tracking besar dihapus)
 /* v546 -- index.html v2.94.82 (Detail tracking: tombol Salin gambar, tanpa Rincian pemesanan, teks jelas) */
