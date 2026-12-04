@@ -666,6 +666,21 @@
   .md-rp-opsi.aktif .md-rp-tx b{color:var(--primary-green,#00845f)}
   .md-rp-opsi:focus-within{outline:2px solid var(--primary-green,#00845f);outline-offset:2px}
   .ep-total small.ep-src{font-weight:600;margin-top:1px} .ep-total small.ep-src.web{color:#185FA5} html[data-theme="dark"] .ep-total small.ep-src.web{color:#85B7EB} /* v2.94.57 -- sumber tarif */
+  /* v2.94.75 -- logo ekspedisi (dari kolom Logo di Master Data Logistik); kosong / gagal dimuat -> inisial nama */
+  /* v2.94.76 -- logo ekspedisi di kolom pilih ekspedisi (mode Manual + wizard HP) dan di daftar dropdown-nya */
+  .combo-logo{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;z-index:1;}
+  .combo-logo[hidden]{display:none;}
+  .combo-logo .ep-logo{width:28px;height:28px;border-radius:8px;font-size:11px;}
+  .combo-wrap.has-logo .combo-input{padding-left:44px;}
+  .ongkir-simple-eksp .combo-logo{left:2px;}
+  .ongkir-simple-eksp .combo-wrap.has-logo .combo-input{padding-left:38px;}
+  .combo-item.has-logo{display:flex;align-items:center;gap:10px;}
+  .combo-item.has-logo .ep-logo{width:34px;height:34px;border-radius:9px;font-size:12px;}
+  .ep-logo{flex:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:800;font-size:14px;color:var(--primary-green);}
+  .ep-logo img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box;display:block;}
+  .ep-logo.ini{background:rgba(0,132,95,.12);border-color:transparent;}
+  html[data-theme="dark"] .ep-logo.ini{background:rgba(0,132,95,.22);}
+  @media (max-width:480px){ .ep-logo{width:38px;height:38px;border-radius:10px;font-size:13px;} }
   .ep-stats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;}
   .ep-stat{display:flex;flex-direction:column;gap:1px;padding:5px 10px;border-radius:9px;background:rgba(0,0,0,.045);border:1px solid var(--line);min-width:0;}
   .ep-stat span{font-size:10.5px;font-weight:600;color:var(--ink-soft);line-height:1.2;}
@@ -6773,7 +6788,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
           <button type="button" id="md-ekspedisi-sync" class="md-btn md-lock-exempt" title="Ambil daftar & nama ekspedisi terbaru dari Logistik sekarang" style="flex:0 0 auto;white-space:nowrap;">🔄 Sinkron</button>
         </div><!-- v2.94.63 -->
         <div class="md-note" id="md-ekspedisi-sync-status" role="status" aria-live="polite" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);"></div>
-        <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar &amp; nama ekspedisi diambil otomatis dari Logistik.</b> Tambah, ganti nama, atau nonaktifkan ekspedisi lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
+        <div class="md-note" id="md-ekspedisi-logistik-note" hidden style="margin-bottom:10px;padding:8px 10px;border-radius:8px;background:var(--soft-green,#e8f5ee);">🔗 <b>Daftar, nama, dan no. akun ekspedisi sama persis dengan Logistik.</b> Ekspedisi yang ditambah di Logistik ikut muncul, yang dihapus atau dinonaktifkan ikut hilang (tekan 🔄 Sinkron untuk langsung memperbarui). Tambah, hapus, atau ganti nama hanya lewat web/bot Logistik. Di sini cukup atur kategori dan rumus 🧮.</div><!-- v2.94.53 -->
         <div id="md-ekspedisi-list"></div>
         <button class="md-addrow md-lockable" id="md-ekspedisi-add">+ Tambah ekspedisi</button>
       </div>
@@ -8068,7 +8083,28 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.74 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.77 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Master ekspedisi sama persis dengan Logistik</b> &mdash; setiap ekspedisi punya no. akun tetap (mis. EKS-014) yang dibuat otomatis oleh Logistik. Di Master Data &rsaquo; Ekspedisi, no. akun ini menggantikan kode lama (E29, dst.) sehingga nomornya sama dengan yang tampil di master Logistik. Master Rincian dan Logistik dicocokkan lewat no. akun, jadi ganti nama ekspedisi di Logistik tidak lagi membuat pengaturan kategori / rumusnya hilang. Daftar ikut persis Logistik (tambah, hapus, nonaktif); menu Hapus Data tidak lagi bisa menghapus ekspedisi. Butuh Worker Logistik v1.22.17 + Worker Rincian v554.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.76</div>
+          <ul>
+            <li><b>Logo ekspedisi juga di mode Manual</b> &mdash; saat ekspedisi dipilih manual (kolom Ekspedisi di form maupun wizard HP), logo ekspedisi tampil di kolom terpilih dan di setiap pilihan pada daftar dropdown. Logo diambil dari Master Data Logistik; yang belum diisi tampil dengan inisial nama. Butuh Worker Rincian v553 + Logistik v1.22.15.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.75</div>
+          <ul>
+            <li><b>Logo ekspedisi di pilihan ekspedisi</b> &mdash; kartu ekspedisi di form Rincian Pemesanan (menu Ekspedisi, Input Nama) kini menampilkan logo di sebelah kiri nama, diambil dari kolom <i>Link gambar logo</i> di Master Data Logistik. Ekspedisi yang logonya belum diisi (atau gambarnya gagal dimuat) tampil dengan inisial nama. Berlaku juga untuk daftar ekspedisi yang biasa dipakai customer (butuh Logistik v1.22.14 agar logonya ikut terkirim).</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.74</div>
           <ul>
             <li><b>Notifikasi &ldquo;Pesanan diterima&rdquo; ke CS pembuat rincian</b> &mdash; begitu pengiriman customer ditandai <i>Diterima</i> di menu Tracking Logistik, Bot Min Ha mengirim DM ke CS yang membuat rincian pesanan itu: &ldquo;Pesanan atas nama &hellip; telah diterima&rdquo; lengkap dengan hari, tanggal, jam (WIB) dan yang menandai (bila ada). Hanya CS pembuat yang menerima. Bisa dinyalakan/dimatikan di Pengaturan &rarr; Notifikasi Pesanan Diterima. Butuh Worker Rincian v552 + Logistik v1.22.12.</li>
           </ul>
@@ -10879,6 +10915,12 @@ function comboboxify(select, placeholder){
   list.className = "combo-list";
   wrap.appendChild(list);
 
+  // v2.94.76 -- opt-in (select.dataset.logo === "1", dipasang untuk select ekspedisi): logo ekspedisi di kolom terpilih & tiap item daftar
+  const pakaiLogo = select.dataset.logo === "1";
+  const logoHtml = (nama)=> (pakaiLogo && typeof window.__epLogoHtml === "function") ? window.__epLogoHtml(nama) : "";
+  let badge = null;
+  if(pakaiLogo){ badge = document.createElement("span"); badge.className = "combo-logo"; badge.hidden = true; wrap.appendChild(badge); }
+
   function esc(s){
     return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   }
@@ -10886,7 +10928,10 @@ function comboboxify(select, placeholder){
     const opt = [...select.options].find(o=>o.value===val);
     return opt ? opt.textContent : "";
   }
-  function syncFromSelect(){ input.value = labelFor(select.value); }
+  function syncFromSelect(){
+    input.value = labelFor(select.value);
+    if(badge){ const v = select.value; badge.innerHTML = v ? logoHtml(labelFor(v)) : ""; badge.hidden = !v; wrap.classList.toggle("has-logo", !!v); }
+  }
   select._comboSync = syncFromSelect;
   select._comboInput = input;
   syncFromSelect();
@@ -10904,6 +10949,7 @@ function comboboxify(select, placeholder){
       const text = o.textContent;
       const idx = q ? text.toLowerCase().indexOf(q) : -1;
       const hl = idx>-1 ? esc(text.slice(0,idx))+"<b>"+esc(text.slice(idx,idx+q.length))+"</b>"+esc(text.slice(idx+q.length)) : esc(text);
+      if(pakaiLogo) return `<div class="combo-item has-logo" data-val="${esc(o.value)}">${logoHtml(text)}<span>${hl}</span></div>`;
       return `<div class="combo-item" data-val="${esc(o.value)}">${hl}</div>`;
     }).join("") : `<div class="combo-empty">Tidak ditemukan</div>`;
     list.classList.add("show");
@@ -11264,6 +11310,7 @@ function buildEkspedisi(sheet){
     sel.addEventListener("change", ()=>calc(sheet));
     sel.dataset.boundChange = "1";
   }
+  sel.dataset.logo = "1"; // v2.94.76
   comboboxify(sel, "Pilih ekspedisi...");
 }
 
@@ -13893,6 +13940,43 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       return tgl + " " + jam;
     }catch(e){ return ""; }
   }
+  /* v2.94.75 -- kotak logo ekspedisi; hanya URL https yang dipakai, gambar gagal dimuat -> inisial nama */
+  function epInisial(n){
+    const w = String(n || "").replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean);
+    if(!w.length) return "?";
+    return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
+  }
+  function epLogo(nama, url){
+    const ini = esc(epInisial(nama)), u = String(url || "").trim();
+    if(/^https:\/\/[^\s"'<>]+$/i.test(u)) return `<span class="ep-logo"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.parentNode.textContent='${ini}'"></span>`;
+    return `<span class="ep-logo ini" aria-hidden="true">${ini}</span>`;
+  }
+  /* v2.94.76 -- logo untuk mode Manual: daftar nama + alias + logo dari Logistik (GET /logistik/ekspedisi), disimpan 10 menit.
+     Cadangan: logo yang sudah ikut di data tarif / riwayat customer. Nama Master Rincian dicocokkan lewat nama+alias, lalu kata inti (hanya bila tidak ambigu). */
+  const EKSLOGO = { list:null, t:0, loading:false };
+  function logoUrlUntuk(nama){
+    const k = normNama(nama); if(!k) return "";
+    const d = EP.tarif, sumber = (EKSLOGO.list || []).slice();
+    if(d) for(const t of [...(d.tarifKab || []), ...(d.tarifKec || [])]) if(t && t.logo) sumber.push({ nama:t.eks, alias:t.eks_alias || "", logo:t.logo });
+    for(const p of (EP.pakaiCustomer || [])) if(p && p.logo) sumber.push({ nama:p.eks || p.ekspedisi, alias:"", logo:p.logo });
+    if(!sumber.length) return "";
+    const nm = (e)=> [e.nama, ...String(e.alias || "").split(",")].map(x=> String(x).trim()).filter(Boolean);
+    let e = sumber.find(x=> nm(x).some(n=> normNama(n) === k));
+    if(!e){
+      const tok = intiToken(nama), cs = sumber.filter(x=> nm(x).some(n=> sebagianSama(tok, intiToken(n))));
+      if(cs.length && new Set(cs.map(x=> x.logo)).size === 1) e = cs[0];
+    }
+    return e ? e.logo : "";
+  }
+  async function muatLogoEks(){
+    if(EKSLOGO.loading || (EKSLOGO.list && Date.now() - EKSLOGO.t < 10 * 60e3)) return;
+    EKSLOGO.loading = true;
+    try{ const d = await lg("/logistik/ekspedisi", {}); EKSLOGO.list = Array.isArray(d.data) ? d.data : []; EKSLOGO.t = Date.now(); }
+    catch(e){ EKSLOGO.list = EKSLOGO.list || []; EKSLOGO.t = Date.now() - 9 * 60e3; } // gagal / Logistik belum tersambung: coba lagi ±1 menit kemudian, tanpa mengganggu form
+    EKSLOGO.loading = false;
+    document.querySelectorAll('select[data-logo="1"]').forEach(s=>{ if(s._comboSync) s._comboSync(); });
+  }
+  window.__epLogoHtml = function(nama){ muatLogoEks(); return epLogo(nama, logoUrlUntuk(nama)); };
   function barisUpdate(iso, ekor, web){
     const t = Date.parse(iso || "");
     if(!t) return web ? "" : `<span class="ep-meta ep-upd">🕒 Update belum tercatat</span>`;
@@ -14849,6 +14933,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       const stats = (p.pk ? '<span class="ep-stat"><span>Ongkir per Kg</span><b>' + esc(rpf(p.pk)) + '</b></span>' : "") + (r.min ? '<span class="ep-stat min"><span>Minimal</span><b>' + esc(kgf(r.min)) + ' kg</b></span>' : "");
       const pakai = "Dipakai " + p.n + "x" + (tglTxt ? " · terakhir " + esc(tglTxt) : "");
       return `<button type="button" class="ep-card ep-riw${aktif ? " on" : ""}${r.rinci ? "" : " off"}" data-r="${i}">
+        ${epLogo(r.rinci ? r.rinci.name : (p.eks || p.ekspedisi), p.logo)}
         <span class="ep-main">
           <span class="ep-name">${esc(r.rinci ? r.rinci.name : (p.eks || p.ekspedisi))}</span>
           ${stats ? '<span class="ep-stats">' + stats + '</span>' : '<span class="ep-meta">belum ada data harga</span>'}
@@ -14908,6 +14993,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           const pakai = t.pakai ? `Dipakai ${t.pakai.n}x ke tujuan ini` : "";
           const usang = aktif && PICK[it.sheet].total !== c.total && c.total != null;
           return `<button type="button" class="ep-card${aktif ? " on" : ""}${c.rinci ? "" : " off"}" data-i="${i}">
+            ${epLogo(c.rinci ? c.rinci.name : t.eks, t.logo)}
             <span class="ep-main">
               <span class="ep-name">${esc(c.rinci ? c.rinci.name : t.eks)}</span>
               <span class="ep-meta">${esc(meta)}</span>
@@ -17519,7 +17605,7 @@ if ("serviceWorker" in navigator) {
     formatRibuan(wRate); formatRibuan(wManualVal); formatRibuan(wKelebihanVal);
     wEksp.value = ekspSel.value; wRate.value = rateInp.value;
     wManualVal.value = manualInp.value; wKelebihanVal.value = kelebihanInp.value==="0" ? "" : kelebihanInp.value;
-    if(SETTINGS.autocompleteEkspedisi) comboboxify(wEksp, "Pilih ekspedisi...");
+    if(SETTINGS.autocompleteEkspedisi){ wEksp.dataset.logo = "1"; comboboxify(wEksp, "Pilih ekspedisi..."); } // v2.94.76 -- + logo
 
     function toggleDisclose(sh,key){
       const t = document.getElementById(`ws-${key}-toggle-${sh}`), b = document.getElementById(`ws-${key}-body-${sh}`);
@@ -21487,7 +21573,7 @@ if ("serviceWorker" in navigator) {
       list.innerHTML = entries.map(({e,i})=>`
         <div class="md-eksrow" data-idx="${i}">
           <div class="md-e-namewrap">
-            <span class="md-kode-badge" data-copy-kode="${e.kode}" title="Klik untuk salin kode">${e.kode}</span>
+            <span class="md-kode-badge" data-copy-kode="${mdEsc(e.noAkun || e.kode)}" title="${e.noAkun ? "No. akun ekspedisi — sama dengan di Logistik, dibuat otomatis, tidak bisa diubah. Klik untuk salin." : "Klik untuk salin kode"}">${mdEsc(e.noAkun || e.kode)}</span>
             <input type="text" class="md-e-name" data-idx="${i}" value="${e.name}"${dariLogistik ? ' readonly title="Nama mengikuti Logistik — ubah di web/bot Logistik" style="background:transparent;"' : ""}>
             <select class="md-e-kategori" data-idx="${i}" title="Kategori ekspedisi: Mitra (pihak luar) atau Internal (armada sendiri)" aria-label="Kategori ekspedisi" style="flex:0 0 108px;width:108px;min-width:108px;max-width:108px;height:38px;border:1px solid var(--line);border-radius:7px;padding:0 6px;font-size:13px;font-family:inherit;background:var(--card);">
               <option value="mitra"${e.kategori === "internal" ? "" : " selected"}>Mitra</option>
@@ -21652,7 +21738,7 @@ if ("serviceWorker" in navigator) {
   function allKodeEntries(){
     return [
       ...PRODUCTS.map((p,i)=> ({ kode:p.kode, nama:p.name, tipe:"Produk", idx:i })),
-      ...EKSPEDISI.map((e,i)=> ({ kode:e.kode, nama:e.name, tipe:"Ekspedisi", idx:i })),
+      ...(window.__eksDariLogistik ? [] : EKSPEDISI.map((e,i)=> ({ kode:e.kode, nama:e.name, tipe:"Ekspedisi", idx:i }))), // v2.94.77 -- ekspedisi mengikuti Logistik: tambah/hapus hanya di Logistik
     ];
   }
   function findByKode(kode){
@@ -21676,6 +21762,15 @@ if ("serviceWorker" in navigator) {
     const kodeInp = document.getElementById("md-hapus-kode");
     errEl.textContent = "";
     const found = findByKode(kodeInp.value);
+    if(!found && window.__eksDariLogistik){ // v2.94.77
+      const kk = kodeInp.value.trim().toUpperCase();
+      if(kk && EKSPEDISI.some(e=> String(e.kode||"").toUpperCase() === kk || String(e.noAkun||"").toUpperCase() === kk)){
+        __hapusFound = null;
+        preview.hidden = true;
+        errEl.textContent = "Ekspedisi diatur dari Logistik. Hapus atau nonaktifkan lewat web/bot Logistik, lalu tekan 🔄 Sinkron di Master Data > Ekspedisi.";
+        return;
+      }
+    }
     if(!found){
       __hapusFound = null;
       preview.hidden = true;

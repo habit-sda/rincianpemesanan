@@ -4,7 +4,10 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v536";
+const CACHE_VERSION = "v539";
+/* v539 -- (app v2.94.77) Master ekspedisi sama persis dengan Logistik: no. akun (EKS-xxx) menggantikan kode E.. di Master Data > Ekspedisi; Hapus Data tidak lagi menghapus ekspedisi; pencocokan lewat no. akun. Butuh Worker Logistik v1.22.17 + Worker Rincian v554. Hanya index.html. Alur normal. */
+/* v538 -- (app v2.94.76) Logo ekspedisi juga tampil di mode Manual (kolom pilih ekspedisi + daftar dropdown, desktop & wizard HP). Butuh Worker Rincian v553 + Logistik v1.22.15. Hanya index.html. Alur normal. */
+/* v537 -- (app v2.94.75) Pilihan ekspedisi di form Rincian Pemesanan menampilkan logo ekspedisi dari Master Data Logistik (inisial bila kosong). Riwayat customer butuh Worker Logistik v1.22.14. Hanya index.html. Alur normal. */
 /* v536 -- (app v2.94.74) Tracking: pengiriman yang masih "Menunggu resi diupload" kini berlabel "Belum dikirim"; yang sudah ada resi tapi belum diterima berlabel "Dalam perjalanan" (bukan "Belum diterima" / "Belum"); badge status memakai ikon 📦 / 🚚 / ✅; "Belum dikirim" berwarna ungu agar beda dari "Dalam perjalanan" (oranye). Web Logistik ikut berubah (Worker Logistik v1.22.12). Hanya index.html. Alur normal. */
 /* v535 -- (app v2.94.74) Master Data: saklar baru "Notifikasi Pesanan Diterima" (DM Min Ha ke CS pembuat rincian saat pengiriman ditandai Diterima di Tracking Logistik). Butuh Worker Rincian v552 + Logistik v1.22.12. Hanya index.html. Alur normal. */
 /* v534 -- (app v2.94.73) Tracking: chip jam pembaruan lokasi punya panah rincian (jenis, diperbarui oleh, jam). Butuh Worker Logistik v1.22.9. Hanya index.html. Alur normal. */
