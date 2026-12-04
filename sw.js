@@ -4,7 +4,9 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v547"; // v547 -- index.html v2.94.83 (Tracking: Lokasi terakhir jadi tombol -> popup Detail tracking; tombol Detail tracking besar dihapus)
+const CACHE_VERSION = "v549"; // v549 -- index.html v2.94.85 (Tracking: Cek resi & Lacak hanya di popup Detail tracking)
+/* v548 -- */ // v548 -- index.html v2.94.84 (Salin gambar: judul "Rincian perjalanan" dihapus dari gambar)
+/* v547 -- */ // v547 -- index.html v2.94.83 (Tracking: Lokasi terakhir jadi tombol -> popup Detail tracking; tombol Detail tracking besar dihapus)
 /* v546 -- index.html v2.94.82 (Detail tracking: tombol Salin gambar, tanpa Rincian pemesanan, teks jelas) */
 /* v545 -- index.html v2.94.81 (Rincian perjalanan & pemesanan di Tracking) */
 /* v540 -- (app v2.94.78) Tombol salin detail (Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp) di setiap kartu ekspedisi form pesanan. Pasangan Worker Logistik v1.22.18. Hanya index.html. Alur normal. */

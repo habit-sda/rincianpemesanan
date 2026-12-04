@@ -8138,7 +8138,21 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.94.83 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.94.85 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: Cek resi &amp; Lacak pindah ke popup</b> &mdash; tombol Cek resi dan Lacak di baris pengiriman dihapus. Keduanya kini hanya ada di dalam popup Detail tracking (ketuk Lokasi terakhir). Hanya index.html; Worker Logistik tidak berubah (v1.22.26).</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.84</div>
+          <ul>
+            <li><b>Salin gambar: judul dihapus</b> &mdash; tulisan &ldquo;📍 Rincian perjalanan&rdquo; tidak lagi ada di gambar hasil salin; gambar langsung dimulai dari nama customer. Hanya index.html; pasangan Worker Logistik v1.22.26.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.94.83</div>
           <ul>
             <li><b>Tracking: Lokasi terakhir jadi tombol</b> &mdash; tombol &ldquo;Detail tracking&rdquo; yang besar dihapus. Teks <b>Lokasi terakhir</b> kini tampil sebagai tombol (ada tanda panah); ketuk untuk membuka popup Detail tracking. Tombol Cek resi, Lacak, dan Salin gambar tidak berubah. Hanya index.html; Worker Rincian tetap v556, pasangan Worker Logistik v1.22.24.</li>
           </ul>
@@ -25594,7 +25608,7 @@ if ("serviceWorker" in navigator) {
       <div class="tk-chips" id="tracking-chips" role="group" aria-label="Saring pengiriman">${chipsHtml(h, c.filter)}</div>
       <div class="tk-updated" id="tracking-updated"></div></section>
       <div class="tk-list" id="tracking-list"></div>
-      <p class="tk-note"><span class="tk-hp">Ketuk baris untuk membuka aksi. </span>Estimasi tiba = estimasi terlama tarif ekspedisi ke kota tujuan. Halaman ini hanya untuk melihat; lokasi dan status pengiriman diperbarui oleh tim Logistik. Data disimpan 60 hari.</p>`;
+      <p class="tk-note">Estimasi tiba = estimasi terlama tarif ekspedisi ke kota tujuan. Halaman ini hanya untuk melihat; lokasi dan status pengiriman diperbarui oleh tim Logistik. Data disimpan 60 hari.</p>`;
     renderList(); tickUpdated();
   }
   function updateHead(){
@@ -25630,10 +25644,8 @@ if ("serviceWorker" in navigator) {
     const tlt = lewat ? Math.max(1, selisih(hari, r.jatuh)) : 0, sisa = belum && r.jatuh && r.jatuh > hari ? selisih(r.jatuh, hari) : 0;
     const flag = lewat ? `<span class="tk-flag err">lewat ${tlt} hr</span>` : kini ? '<span class="tk-flag warn">hari ini</span>' : sisa ? `<span class="tk-flag">${sisa} hr lagi</span>` : "";
     const lokN = r.lokasi || r.lacak_label || "", lokW = wkt(r.lokasi_at || r.lacak_at);
-    const lok = lokN ? `<button type="button" class="tk-lok-btn" data-a="detail" aria-label="Detail tracking: ${esc(lokN)}"><span class="tk-lok-n">📍 ${esc(lokN)}</span>${lokW ? `<span class="tk-lok-t">${lokW}</span>` : ""}</button>` : `<div class="tk-lok-n kosong">${r.bisa_lacak && r.no_resi ? "Belum dicek. Ketuk Cek resi." : "Belum ada info lokasi."}</div>`;
-    let aksi = "";
-    if(r.bisa_lacak && r.no_resi) aksi += '<button type="button" class="tk-btn pri" data-a="cek">📍 Cek resi</button>';
-    if(r.url_lacak) aksi += `<a class="tk-btn" href="${esc(r.url_lacak)}" target="_blank" rel="noopener" data-salin="${esc(r.no_resi || "")}">🔗 Lacak</a>`;
+    const lok = lokN ? `<button type="button" class="tk-lok-btn" data-a="detail" aria-label="Detail tracking: ${esc(lokN)}"><span class="tk-lok-n">📍 ${esc(lokN)}</span>${lokW ? `<span class="tk-lok-t">${lokW}</span>` : ""}</button>` : `<button type="button" class="tk-lok-btn" data-a="detail" aria-label="Detail tracking"><span class="tk-lok-n kosong">${r.bisa_lacak && r.no_resi ? "Belum dicek" : "Belum ada info lokasi"}</span></button>`;
+    const aksi = "";   // v2.94.85 -- Cek resi & Lacak pindah ke dalam popup Detail tracking (tidak ada tombol aksi di baris)
     const kfm = (r.konfirmasi && r.no_resi && belum) ? `<div class="tk-kfm-w"><div class="tk-resibox"><span class="tk-kfm-l">Verifikasi No</span><span class="tk-resi">${esc(r.konfirmasi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.konfirmasi)}" data-label="Verifikasi No" title="Salin Verifikasi No" aria-label="Salin Verifikasi No"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>` : "";   // v2.94.71 -- kotak & tombol salin SAMA dengan no. resi; hanya untuk yang belum diterima
     const resi = r.no_resi ? `<div class="tk-resibox"><span class="tk-resi">${esc(r.no_resi)}</span><button type="button" class="tk-cp" data-salin="${esc(r.no_resi)}" title="Salin no. resi" aria-label="Salin no. resi"><svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>` : '<div class="tk-mut">Resi belum ada</div>';
     const tungguResi = belum && (Number(r.tunggu_resi) === 1 || String(r.lokasi || "").indexOf("Menunggu resi diupload") >= 0), lblBelum = tungguResi ? "Belum dikirim" : "Dalam perjalanan", ikBelum = tungguResi ? "📦 " : "🚚 ";
@@ -25725,8 +25737,7 @@ function trkGambarPNG(d){
     };
     var garis = function(yy, warna, tebal){ if(dry) return; cx.fillStyle = warna; cx.fillRect(x0, yy, lebar, tebal); };
     var L;
-    // judul
-    tulis(["📍 Rincian perjalanan"], 32, true, "#0f172a", x0, y, 40); y += 46;
+    // v2.94.84 -- judul "Rincian perjalanan" dihapus dari gambar salinan (langsung nama customer)
     // customer / dropship / ekspedisi + resi
     L = bungkus(d.nama || "-", 28, true, lebar); tulis(L, 28, true, "#0f172a", x0, y, 36); y += L.length * 36 + 2;
     if(d.dropship){ L = bungkus("Dropship a.n. " + d.dropship, 22, true, lebar); tulis(L, 22, true, "#9a3412", x0, y, 30); y += L.length * 30; }
@@ -25830,7 +25841,7 @@ async function trkSalinGambar(d, btn){
     bg.addEventListener("click", (e)=>{ if(e.target === bg) closeSheet(); });
     $("tracking-sheet-x").addEventListener("click", closeSheet);
     const dc = $("tracking-d-cek");
-    if(dc) dc.addEventListener("click", ()=>{ closeSheet(); const b = [...root.querySelectorAll(`.tk-r[data-id="${CSS.escape(r.id)}"] [data-a="cek"]`)].find(x => x.offsetParent !== null); if(b) cek(r.id, b); });
+    if(dc) dc.addEventListener("click", ()=> cek(r.id, dc));   // v2.94.85 -- tombol Cek resi hanya di popup; hasilnya membuka lembar Posisi paket
     const bs = $("tracking-d-salin"); let dataGbr = null;
     bs.addEventListener("click", ()=> trkSalinGambar(dataGbr, bs));
     const siap = (L)=>{ dataGbr = { nama: (cur && cur.nama) || "", dropship: r.dropship || "", ekspedisi: r.ekspedisi || "-", resi: r.no_resi || "", tujuan: r.tujuan || "-", sel: sel, tiba: tiba, riwayat: L }; if(bs.isConnected) bs.disabled = false; };
