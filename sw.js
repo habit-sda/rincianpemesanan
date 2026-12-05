@@ -4,7 +4,7 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v573"; // v573 -- index.html v2.95.9 (tombol salin angka tarif ekspedisi; perbaikan simpan CS di Master Nama). // v572 -- index.html v2.95.8 (Tracking: keterangan di bawah bilah rute dihilangkan)
+const CACHE_VERSION = "v574"; // v574 -- index.html v2.95.10 (nama dropship per customer di Master Nama, tersambung ke Input Nama & Salin & Kirim). /* v573 */ // v573 -- index.html v2.95.9 (tombol salin angka tarif ekspedisi; perbaikan simpan CS di Master Nama). // v572 -- index.html v2.95.8 (Tracking: keterangan di bawah bilah rute dihilangkan)
 /* v571 -- */ // v571 -- index.html v2.95.7 (Tracking: animasi jalur laut darat -> laut -> darat disamakan dengan web Logistik v1.22.61)
 /* v570 -- */ // v570 -- index.html v2.95.6 (Tracking: kendaraan berbalik arah & hilang perlahan setelah paket diterima)
 /* v568 -- */ // v568 -- index.html v2.95.4 (Input Nama: customer Dropship ikut terdeteksi, Salin & Kirim terisi otomatis)

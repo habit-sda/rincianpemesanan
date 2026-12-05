@@ -2713,6 +2713,25 @@
   .md-alias-edit-hint{font-size:10px;color:var(--ink-soft);margin-left:6px;white-space:nowrap;}
   .md-alias-add-btn{display:inline-flex;align-items:center;background:none;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;font-size:11.5px;color:var(--primary-green);cursor:pointer;}
   .md-alias-add-btn:hover{border-color:var(--primary-green);background:var(--paper);}
+  /* v2.95.10 -- daftar nama dropship per customer di Master Nama (chip ungu, sama dengan penanda 📦 Dropship di Input Nama) */
+  .md-ds-chip{display:inline-flex;align-items:center;gap:5px;background:#EEEDFE;color:#3C3489;border-radius:999px;padding:3px 6px 3px 10px;font-size:12px;font-weight:600;}
+  .md-ds-chip button{border:none;background:none;color:inherit;opacity:.65;cursor:pointer;font-size:12px;padding:0 3px;line-height:1;}
+  .md-ds-chip button:hover{opacity:1;}
+  .md-ds-add-btn{display:inline-flex;align-items:center;background:none;border:1px dashed #AFA9EC;border-radius:999px;padding:3px 10px;font-size:11.5px;color:#534AB7;cursor:pointer;}
+  .md-ds-add-btn:hover{background:#EEEDFE;}
+  .md-ds-kosong{font-size:11.5px;color:var(--ink-soft);}
+  html[data-theme="dark"] .md-ds-chip{background:rgba(127,119,221,.18);color:#CECBF6;}
+  html[data-theme="dark"] .md-ds-add-btn{color:#CECBF6;border-color:rgba(206,203,246,.45);}
+  html[data-theme="dark"] .md-ds-add-btn:hover{background:rgba(127,119,221,.18);}
+  /* v2.95.10 -- pilihan cepat nama dropship (popup Salin & Kirim + Input Nama) */
+  .kt-ds-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;}
+  .kt-ds-chips[hidden]{display:none}
+  .kt-ds-chip{border:1px solid #AFA9EC;background:#EEEDFE;color:#3C3489;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.2;}
+  .kt-ds-chip.on{background:#534AB7;border-color:#534AB7;color:#fff;}
+  html[data-theme="dark"] .kt-ds-chip{background:rgba(127,119,221,.18);color:#CECBF6;border-color:rgba(206,203,246,.45);}
+  html[data-theme="dark"] .kt-ds-chip.on{background:#7F77DD;border-color:#7F77DD;color:#fff;}
+  .ep-ds-pilih{flex-wrap:wrap}
+  .ep-ds-pilih .kt-ds-chips{margin:0}
   /* BARU -- dropdown saran nama customer (kustom, BUKAN <datalist> bawaan
      browser) dipakai di field "Nama Customer" saat edit baris Master Nama.
      Muncul begitu field diklik/diketik, menampilkan nama-nama customer lain
@@ -7837,6 +7856,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
           <button type="button" id="md-nama-check-suggest-btn" style="flex:1;min-width:160px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">🔍 Cek Saran Penggabungan</button>
           <button type="button" id="md-nama-autofill-cs-btn" class="md-lockable" style="flex:1;min-width:160px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">✨ Isi Otomatis CS</button>
+          <button type="button" id="md-nama-import-ds-btn" class="md-lockable" title="Masukkan nama penerima dropship dari riwayat kirim lama ke daftar dropship tiap customer" style="flex:1;min-width:160px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;">📦 Ambil Nama Dropship Lama</button>
         </div>
         <div class="followup-stats-grid" id="md-nama-suggest-stats" style="display:none;"></div>
         <div class="followup-quickfilter-chip" id="md-nama-suggest-quickfilter-chip">
@@ -7846,7 +7866,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         <div id="md-nama-suggestions"></div>
         <div id="md-nama-cs-suggestions"></div>
         <div style="display:flex;gap:8px;margin-bottom:12px;">
-          <input type="text" id="md-nama-search" class="md-lock-exempt" placeholder="Cari nama customer/CS..." style="flex:1;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;">
+          <input type="text" id="md-nama-search" class="md-lock-exempt" placeholder="Cari nama customer/CS/dropship..." style="flex:1;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;">
           <button type="button" id="md-nama-toggle-hidden" class="md-lock-exempt" style="flex-shrink:0;height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 14px;font-size:12.5px;cursor:pointer;white-space:nowrap;">🙈 Tersembunyi (<span id="md-nama-hidden-count">0</span>)</button>
         </div>
         <div id="md-nama-list"></div>
@@ -8139,7 +8159,8 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
         </div>
         <div id="kt-dropship-field" hidden style="margin-top:8px;position:relative;">
           <label for="kt-dropship-recipient" style="font-size:12px;font-weight:700;color:var(--ink-soft);">Nama Penerima Dropship</label>
-          <input type="text" id="kt-dropship-recipient" class="kt-input" placeholder="Isi nama penerima dropship" autocomplete="off" style="text-transform:uppercase;">
+          <div id="kt-dropship-chips" class="kt-ds-chips" hidden></div>
+          <input type="text" id="kt-dropship-recipient" class="kt-input" placeholder="Isi nama penerima dropship" autocomplete="off" style="text-transform:uppercase;margin-top:6px;">
           <!-- BARU -- dropdown riwayat nama penerima dropship customer ini
                (lihat GET /dropship-recipients), murni suggestion, TIDAK
                ada halaman/kartu Master Data terpisah utk data ini. -->
@@ -8293,7 +8314,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
                 <div class="changelog-item">
-          <div class="changelog-ver">v2.95.9 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.10 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Nama dropship per customer di Master Nama</b> &mdash; tiap customer punya daftar nama dropship berbentuk chip ungu: ketuk <i>+ Tambah</i> (boleh beberapa nama, pisah koma), ✕ untuk menghapus. Tombol <i>📦 Ambil Nama Dropship Lama</i> memasukkan nama dari riwayat kirim sekaligus; pesanan dropship berikutnya otomatis menambah namanya. Pencarian Master Nama ikut mencari nama dropship.</li>
+            <li><b>Tersambung ke Input Nama &amp; Salin &amp; Kirim</b> &mdash; mengetik nama dropship memunculkan customer-nya; setelah customer dipilih, nama-nama dropship-nya tampil sebagai chip yang tinggal diketuk. Di popup Salin &amp; Kirim, centang Dropship menampilkan chip yang sama (hanya satu nama = terisi otomatis). Butuh Worker Rincian v561.</li>
+            <li><b>CS tidak lagi menerima DM &ldquo;siap diproses&rdquo;</b> &mdash; pesan itu hanya untuk petugas Logistik (Worker Rincian v561).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.9</div>
           <ul>
             <li><b>Salin tarif per ekspedisi</b> &mdash; ikon salin kecil di samping harga tiap pilihan ekspedisi; yang tersalin hanya angkanya (mis. 319600, tanpa Rp/titik/koma).</li>
             <li><b>Master Nama: CS bisa disimpan</b> &mdash; nama customer yang hanya beda huruf besar/kecil atau spasi tidak lagi dianggap &ldquo;ganti nama&rdquo;, sehingga CS tersimpan normal (kasus NASUHA). Sama dengan Worker v560.</li>
@@ -12617,11 +12646,25 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   // terpisah utk data ini, murni suplai dropdown ini.
   const dropshipSuggestBox = document.getElementById("kt-dropship-recipient-suggest");
   let dropshipSuggestReqSeq = 0;
+  // v2.95.10 -- nama dropship customer ini tampil sebagai chip yang tinggal diketuk (Master Nama + riwayat kirim); kolom ketik tetap ada
+  const dropshipChipsBox = document.getElementById("kt-dropship-chips");
+  function renderDropshipChips(list){
+    if(!dropshipChipsBox) return;
+    const sekarang = String(dropshipRecipientInput && dropshipRecipientInput.value || "").trim().toUpperCase();
+    if(!list.length){ dropshipChipsBox.hidden = true; dropshipChipsBox.innerHTML = ""; return; }
+    dropshipChipsBox.innerHTML = list.map(r=> `<button type="button" class="kt-ds-chip${String(r).toUpperCase() === sekarang ? " on" : ""}" data-ds="${escHtml(r)}">${escHtml(r)}</button>`).join("");
+    dropshipChipsBox.hidden = false;
+  }
+  let dropshipChipList = [];
+  let dsAutoIsiUntuk = ""; // isi otomatis (1 nama saja) cukup sekali per customer, supaya tidak mengisi lagi setelah kolom sengaja dikosongkan
   async function loadDropshipRecipientSuggestions(){
-    if(!dropshipSuggestBox) return;
+    if(dropshipSuggestBox) dropshipSuggestBox.hidden = true; // dropdown lama diganti chip
     const customer = (nameInput.value || "").trim();
-    if(!dropshipCheck.checked || !customer){ dropshipSuggestBox.hidden = true; return; }
+    if(!dropshipCheck.checked || !customer){ dropshipChipList = []; renderDropshipChips([]); if(!dropshipCheck.checked) dsAutoIsiUntuk = ""; return; }
     const seq = ++dropshipSuggestReqSeq; // cegah race kalau nama diketik cepat -- respons lama diabaikan
+    let daftar = [];
+    try{ if(window.__ktNama && window.__ktNama.dropshipDari) daftar = window.__ktNama.dropshipDari(customer); }catch(_){}
+    dropshipChipList = daftar.slice(); renderDropshipChips(dropshipChipList); // langsung tampil dari Master Nama, tanpa menunggu server
     try{
       const res = await fetch(`${MASTER_DATA_WORKER_URL}/dropship-recipients?customer=${encodeURIComponent(customer)}`, {
         headers: workerHeaders(),
@@ -12629,13 +12672,27 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       if(seq !== dropshipSuggestReqSeq) return;
       const data = await res.json();
       const recipients = Array.isArray(data?.recipients) ? data.recipients : [];
-      if(!recipients.length){ dropshipSuggestBox.hidden = true; return; }
-      dropshipSuggestBox.innerHTML = recipients.map(r=>
-        `<div class="kt-suggest-item" style="padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line);">${escHtml(r)}</div>`
-      ).join("");
-      dropshipSuggestBox.hidden = false;
-      try{ dropshipSuggestBox.scrollIntoView({ block: "nearest" }); }catch(_){} // v2.84.0 -- popup sekarang bisa di-scroll
-    }catch(e){ dropshipSuggestBox.hidden = true; } // gagal ambil -- diam saja, field tetap bisa diisi manual seperti biasa
+      const sudah = new Set(daftar.map(x=> String(x).toUpperCase()));
+      recipients.forEach(r=>{ const u = String(r || "").trim().toUpperCase(); if(u && !sudah.has(u)){ sudah.add(u); daftar.push(u); } });
+      dropshipChipList = daftar.slice(0, 12); renderDropshipChips(dropshipChipList);
+    }catch(e){ /* gagal ambil -- chip dari Master Nama tetap tampil, field tetap bisa diisi manual */ }
+    // hanya 1 nama dropship & kolom masih kosong -> terisi otomatis (tetap bisa diganti)
+    if(seq === dropshipSuggestReqSeq && dropshipChipList.length === 1 && dropshipRecipientInput && !dropshipRecipientInput.value.trim() && dsAutoIsiUntuk !== customer.toUpperCase()){
+      dsAutoIsiUntuk = customer.toUpperCase();
+      dropshipRecipientInput.value = dropshipChipList[0];
+      dropshipRecipientInput.dispatchEvent(new Event("input", { bubbles: true }));
+      renderDropshipChips(dropshipChipList);
+    }
+  }
+  if(dropshipChipsBox){
+    dropshipChipsBox.addEventListener("click", (e)=>{
+      const b = e.target.closest(".kt-ds-chip");
+      if(!b || !dropshipRecipientInput) return;
+      dropshipRecipientInput.value = b.dataset.ds || "";
+      dropshipRecipientInput.dispatchEvent(new Event("input", { bubbles: true })); // tombol Kirim & saran ekspedisi ikut diperbarui
+      renderDropshipChips(dropshipChipList);
+    });
+    if(dropshipRecipientInput) dropshipRecipientInput.addEventListener("input", ()=> renderDropshipChips(dropshipChipList));
   }
   if(dropshipSuggestBox){
     dropshipSuggestBox.addEventListener("click", (e)=>{
@@ -13081,22 +13138,36 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       if(matches.length >= 6) break;
     }
     // v2.95.4 -- nama DROPSHIP ikut dideteksi (maks 4 tambahan, mulai 2 huruf). name = customer/reseller (kunci sistem), dropship = nama penerima.
-    if(dropshipIndex.length && q.length >= 2){
-      const kanon = new Map();
+    // v2.95.10 -- sumber utama: daftar dropship di Master Nama (rec.dropships); riwayat kirim (dropshipIndex) sebagai cadangan.
+    if(q.length >= 2){
+      const lihat = new Set(); let n = 0;
       for(const rec of customerRecords){
         const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
-        kanon.set(aktif.toLowerCase(), aktif);
-        for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !kanon.has(k)) kanon.set(k, aktif); }
+        for(const d of (Array.isArray(rec.dropships) ? rec.dropships : [])){
+          const ds = String(d || "").trim().toUpperCase();
+          if(!ds || !ds.includes(q)) continue;
+          const k = ds + "|" + aktif.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
+          matches.push({ name: aktif, aliases: [], matchedAlias: null, dropship: ds });
+          if(++n >= 4) break;
+        }
+        if(n >= 4) break;
       }
-      const lihat = new Set(); let n = 0;
-      for(const it of dropshipIndex){
-        const ds = String(it && it.dropship || "").trim().toUpperCase();
-        if(!ds || !ds.includes(q)) continue;
-        const cust = kanon.get(String(it.customer || "").trim().toLowerCase());
-        if(!cust) continue; // reseller sudah tidak terdaftar di Master Nama
-        const k = ds + "|" + cust.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
-        matches.push({ name: cust, aliases: [], matchedAlias: null, dropship: ds });
-        if(++n >= 4) break;
+      if(n < 4 && dropshipIndex.length){
+        const kanon = new Map();
+        for(const rec of customerRecords){
+          const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
+          kanon.set(aktif.toLowerCase(), aktif);
+          for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !kanon.has(k)) kanon.set(k, aktif); }
+        }
+        for(const it of dropshipIndex){
+          const ds = String(it && it.dropship || "").trim().toUpperCase();
+          if(!ds || !ds.includes(q)) continue;
+          const cust = kanon.get(String(it.customer || "").trim().toLowerCase());
+          if(!cust) continue; // reseller sudah tidak terdaftar di Master Nama
+          const k = ds + "|" + cust.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
+          matches.push({ name: cust, aliases: [], matchedAlias: null, dropship: ds });
+          if(++n >= 4) break;
+        }
       }
     }
     return matches;
@@ -13159,6 +13230,16 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     dipilih(){ return pickedFromSuggestion; },
     muat(){ return loadNameHistory(); },
     jumlah(){ return customerRecords.length; },
+    // v2.95.10 -- daftar nama dropship milik customer (dicocokkan ke nama aktif ATAU nama lama) dari Master Nama
+    dropshipDari(nama){
+      const k = stripNewTag(String(nama || "")).toUpperCase().trim(); if(!k) return [];
+      for(const rec of customerRecords){
+        const aktif = stripNewTag(rec && rec.name || "").toUpperCase();
+        const lama = (Array.isArray(rec && rec.aliases) ? rec.aliases : []).map(a=> stripNewTag(a).toUpperCase());
+        if(aktif === k || lama.includes(k)) return Array.isArray(rec.dropships) ? rec.dropships.map(d=> String(d || "").toUpperCase()).filter(Boolean) : [];
+      }
+      return [];
+    },
     segarkan(){ hideSuggestions(); refreshNameWarnings(nameInput.value); },
     // v2.93.10 -- kotak peringatan identik dgn popup (urutan: mirip -> nama lama), dipakai menu Input Nama
     peringatan(q){ return [dupWarningInner(q), aliasWarningInner(q)].filter(Boolean); },
@@ -15219,6 +15300,12 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     });
     it.nameInput.addEventListener("focus", ()=>{ it.sugOpen = true; muatSaran(); render(it); });
     if(it.dsEl) it.dsEl.addEventListener("click", (e)=>{ // v2.95.4 -- tombol ✕ pada chip Dropship
+      const pick = e.target.closest(".ep-ds-pick"); // v2.95.10 -- ketuk nama dropship milik customer (dari Master Nama)
+      if(pick){
+        EP.dropship = String(pick.dataset.ds || "").toUpperCase(); EP.dropshipFor = normNama(EP.nama);
+        if(EP.nama.trim().length >= 3) cariTujuan(); else renderAll();
+        return;
+      }
       if(!e.target.closest(".ep-ds-x")) return;
       const tadi = EP.tujuanDariDropship;
       EP.dropship = ""; EP.dropshipFor = ""; EP.tujuanDariDropship = false;
@@ -15324,7 +15411,17 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   function renderDs(it){
     const el = it.dsEl; if(!el) return;
     const ds = (MODE[it.sheet] === "nama" && EP.dropship && EP.dropshipFor === normNama(EP.nama)) ? EP.dropship : "";
-    if(!ds){ el.hidden = true; el.innerHTML = ""; return; }
+    if(!ds){
+      // v2.95.10 -- customer punya daftar nama dropship di Master Nama -> tampil sebagai chip, ketuk untuk memilih
+      let daftar = [];
+      try{ if(MODE[it.sheet] === "nama" && window.__ktNama && window.__ktNama.dropshipDari && EP.nama.trim().length >= 3) daftar = window.__ktNama.dropshipDari(EP.nama); }catch(e){}
+      if(!daftar.length){ el.classList.remove("ep-ds-pilih"); el.hidden = true; el.innerHTML = ""; return; }
+      el.classList.add("ep-ds-pilih");
+      el.innerHTML = `<span aria-hidden="true">📦</span><span>Dropship?</span><div class="kt-ds-chips">${daftar.slice(0, 12).map(d=> `<button type="button" class="kt-ds-chip ep-ds-pick" data-ds="${esc(d)}">${esc(d)}</button>`).join("")}</div>`;
+      el.hidden = false;
+      return;
+    }
+    el.classList.remove("ep-ds-pilih");
     const info = (!EP.loading && EP.tujuanDariDropship) ? " <small>· tujuan dari riwayat kirimnya</small>" : "";
     el.innerHTML = `<span aria-hidden="true">📦</span><span>Dropship a.n. <b>${esc(ds)}</b>${info}</span><button type="button" class="ep-ds-x" aria-label="Lepas dropship" title="Lepas dropship">✕</button>`;
     el.hidden = false;
@@ -19481,7 +19578,7 @@ if ("serviceWorker" in navigator) {
     /* v2.94.22 -- Master Nama Pelanggan versi HP: baris ringkas, ketuk untuk melihat nama lama & tombol */
     const namaBuka = new Set();
     listEl.addEventListener("click", (e)=>{
-      if(e.target.closest("button, input, a, .md-alias-chip, .md-nama-cust-suggest, .md-nama-cs-suggest")) return;
+      if(e.target.closest("button, input, a, .md-alias-chip, .md-ds-chip, .md-nama-cust-suggest, .md-nama-cs-suggest")) return;
       const row = e.target.closest(".md-nama-row.v2"); if(!row || row.classList.contains("md-nama-editing")) return;
       const buka = !row.classList.contains("md-buka"); row.classList.toggle("md-buka", buka);
       const n = row.dataset.name || ""; if(buka) namaBuka.add(n); else namaBuka.delete(n);
@@ -19495,7 +19592,8 @@ if ("serviceWorker" in navigator) {
       return source.filter(c=>
         (c.name || "").toLowerCase().includes(q) ||
         (c.cs || "").toLowerCase().includes(q) ||
-        (Array.isArray(c.aliases) && c.aliases.some(a=> (a||"").toLowerCase().includes(q)))
+        (Array.isArray(c.aliases) && c.aliases.some(a=> (a||"").toLowerCase().includes(q))) ||
+        (Array.isArray(c.dropships) && c.dropships.some(a=> (a||"").toLowerCase().includes(q))) // v2.95.10
       );
     }
 
@@ -19537,6 +19635,18 @@ if ("serviceWorker" in navigator) {
         </div>`;
     }
 
+    // v2.95.10 -- daftar nama dropship per customer: chip ungu + "+ Tambah" (boleh banyak nama dipisah koma), ✕ untuk hapus
+    function dsChipsHtml(c){
+      const list = Array.isArray(c.dropships) ? c.dropships : [];
+      return `
+        <div class="md-nama-alias-wrap md-ds-wrap">
+          <span class="md-nama-alias-label">📦 Nama dropship:</span>
+          ${list.map(d=> `<span class="md-ds-chip"><span>${escapeHtmlNama(d)}</span><button type="button" class="md-ds-del md-lockable" data-ds="${escapeHtmlNama(d)}" title="Hapus nama dropship ini" aria-label="Hapus ${escapeHtmlNama(d)}">✕</button></span>`).join("")}
+          ${list.length ? "" : `<span class="md-ds-kosong">belum ada</span>`}
+          <button type="button" class="md-ds-add-btn md-lockable" title="Tambah nama dropship customer ini">+ Tambah</button>
+        </div>`;
+    }
+
     function render(){
       const filtered = getFiltered();
       toggleHiddenBtn.textContent = showHidden ? "👁️ Tampilkan Aktif" : "🙈 Tersembunyi (" + hiddenCustomers.length + ")";
@@ -19574,6 +19684,7 @@ if ("serviceWorker" in navigator) {
                 </div>
               </div>
               ${aliasChipsHtml(c, true)}
+              ${dsChipsHtml(c)}
               <div class="md-nama-row-actions">
                 <button type="button" class="edit md-nama-save">💾 Simpan</button>
                 <button type="button" class="del md-nama-cancel">Batal</button>
@@ -19599,6 +19710,7 @@ if ("serviceWorker" in navigator) {
               <div class="fld"><div class="fld-label">Nama CS</div><div class="fld-val cs ${c.cs ? "" : "empty"}">${c.cs ? escapeHtmlNama(c.cs) : "(kosong)"}</div></div>
             </div>
             ${aliasChipsHtml(c)}
+            ${dsChipsHtml(c)}
             <div class="md-nama-row-actions">
               <button type="button" class="edit md-nama-edit-btn md-lockable">✏️ Edit</button>
               <button type="button" class="del md-nama-del-btn md-lockable">🙈 Sembunyikan</button>
@@ -19973,6 +20085,25 @@ if ("serviceWorker" in navigator) {
       }
     }
 
+    // v2.95.10 -- sekali tekan: nama penerima dropship dari riwayat kirim lama masuk ke daftar dropship tiap customer
+    const importDsBtn = document.getElementById("md-nama-import-ds-btn");
+    if(importDsBtn) importDsBtn.addEventListener("click", async ()=>{
+      if(nsLocked()) return;
+      importDsBtn.disabled = true;
+      const teksAsal = importDsBtn.textContent;
+      importDsBtn.textContent = "⏳ Mengambil…";
+      try{
+        const res = await fetch(MASTER_DATA_WORKER_URL + "/customer-names/import-dropship-history", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: "{}" });
+        const data = await res.json();
+        if(!res.ok || data.error) throw new Error(data.error || "Gagal mengambil riwayat dropship.");
+        allCustomers = data.customers || allCustomers;
+        render();
+        showMsg(data.ditambah ? (data.ditambah + " nama dropship dari " + data.customerTerisi + " customer sudah masuk daftar.") : "Tidak ada nama dropship baru di riwayat.", false);
+      }catch(err){ showMsg("Gagal mengambil nama dropship: " + String(err.message || err), true); }
+      importDsBtn.textContent = teksAsal;
+      importDsBtn.disabled = false;
+      applyNamaLock();
+    });
     searchEl.addEventListener("input", ()=>{ currentPage = 1; render(); });
     if(toggleHiddenBtn) toggleHiddenBtn.addEventListener("click", ()=>{
       showHidden = !showHidden;
@@ -20141,6 +20272,64 @@ if ("serviceWorker" in navigator) {
       // Escape = batal. Kalau teks yang diketik ternyata sudah jadi nama
       // AKTIF customer lain, endpoint ini otomatis menggabungkan 2 record
       // itu jadi 1 (perilaku bawaan add-alias, sama seperti Sinkronkan).
+      // v2.95.10 -- nama dropship: "+ Tambah" -> kolom kecil (Enter = simpan, koma = beberapa nama); ✕ = hapus langsung
+      if(e.target.classList.contains("md-ds-add-btn")){
+        if(nsLocked()) return;
+        const btn = e.target;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "md-alias-edit-input";
+        input.placeholder = "Nama dropship";
+        input.autocomplete = "off";
+        input.style.width = "170px";
+        const hint = document.createElement("span");
+        hint.className = "md-alias-edit-hint";
+        hint.textContent = "Enter = simpan · beberapa nama: pisah koma";
+        btn.replaceWith(input);
+        input.insertAdjacentElement("afterend", hint);
+        input.focus();
+        let settled = false;
+        const simpanDs = async ()=>{
+          if(settled) return;
+          settled = true;
+          const teks = input.value.trim();
+          if(!teks){ render(); return; }
+          try{
+            const res = await fetch(MASTER_DATA_WORKER_URL + "/customer-names/add-dropship", {
+              method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify({ name, dropship: teks }),
+            });
+            const data = await res.json();
+            if(!res.ok || data.error) throw new Error(data.error || "Gagal menambah nama dropship.");
+            allCustomers = data.customers || allCustomers;
+            render();
+          }catch(err){ showMsg("Gagal menambah nama dropship: " + String(err.message || err), true); render(); }
+        };
+        input.addEventListener("keydown", (ev)=>{
+          if(ev.key === "Enter"){ ev.preventDefault(); simpanDs(); }
+          if(ev.key === "Escape"){ settled = true; render(); }
+        });
+        input.addEventListener("blur", ()=> simpanDs());
+        return;
+      }
+      if(e.target.classList.contains("md-ds-del")){
+        if(nsLocked()) return;
+        const dropship = e.target.dataset.ds;
+        if(!dropship) return;
+        e.target.disabled = true;
+        try{
+          const res = await fetch(MASTER_DATA_WORKER_URL + "/customer-names/delete-dropship", {
+            method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify({ name, dropship }),
+          });
+          const data = await res.json();
+          if(!res.ok || data.error) throw new Error(data.error || "Gagal menghapus nama dropship.");
+          allCustomers = data.customers || allCustomers;
+          render();
+        }catch(err){ showMsg("Gagal menghapus nama dropship: " + String(err.message || err), true); render(); }
+        return;
+      }
+
       if(e.target.classList.contains("md-alias-add-btn")){
         if(nsLocked()) return;
         const btn = e.target;
