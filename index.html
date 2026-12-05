@@ -669,6 +669,14 @@
   .ep-copy{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:8px 0 0 auto;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink-soft);cursor:pointer;transition:background .12s,color .12s,border-color .12s;}
   .ep-copy:hover{background:rgba(0,0,0,.05);color:var(--ink,#1f2937);}
   .ep-copy:active{transform:scale(.94);}
+  /* v2.95.9 -- ikon salin angka tarif di samping harga (selalu tampil, juga di HP saat kartu tertutup) */
+  .ep-rpw{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px}
+  .ep-cprp{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;color:var(--ink-soft);cursor:pointer;flex:none}
+  .ep-cprp:hover{background:rgba(0,0,0,.06);color:var(--ink,#1f2937)}
+  .ep-cprp:active{transform:scale(.92)}
+  .ep-cprp.ok{color:#16a34a}
+  .ep-cprp svg{width:15px;height:15px;display:block;pointer-events:none}
+  html[data-theme="dark"] .ep-cprp:hover{background:rgba(255,255,255,.1)}
   .ep-copy.ok{color:#16a34a;border-color:#16a34a;}
   .ep-copy svg{width:16px;height:16px;display:block;pointer-events:none;}
   html[data-theme="dark"] .ep-copy:hover{background:rgba(255,255,255,.08);}
@@ -8285,7 +8293,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
                 <div class="changelog-item">
-          <div class="changelog-ver">v2.95.8 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.9 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Salin tarif per ekspedisi</b> &mdash; ikon salin kecil di samping harga tiap pilihan ekspedisi; yang tersalin hanya angkanya (mis. 319600, tanpa Rp/titik/koma).</li>
+            <li><b>Master Nama: CS bisa disimpan</b> &mdash; nama customer yang hanya beda huruf besar/kecil atau spasi tidak lagi dianggap &ldquo;ganti nama&rdquo;, sehingga CS tersimpan normal (kasus NASUHA). Sama dengan Worker v560.</li>
+          </ul>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.8</div>
           <ul>
             <li><b>Tracking: keterangan di bawah bilah rute dihilangkan</b> &mdash; teks tahap (mis. &ldquo;Dijemput, menuju pelabuhan&rdquo;) dan baris jenis kendaraan + berat (&ldquo;Luxio 286 kg &rarr; Kapal &rarr; Luxio&rdquo;) tidak tampil lagi di popup Rincian perjalanan. Animasi tidak berubah. Sama dengan web Logistik v1.22.62.</li>
           </ul>
@@ -14222,7 +14238,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
         const info = est ? "Estimasi " + est : "";
         const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "bk:" + key + ":" + idx; // v2.94.51 -- bisa diketuk untuk mengisi form
-        return `<button type="button" class="ep-card ep-bk-pilih${on ? " on" : ""}" data-bk="${idx}"><span class="ep-main">${judul}${titik}${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan, karena web Baraka sedang tidak bisa dihubungi.</span>` : ""}</span><span class="ep-total">${rpf(j.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
+        return `<button type="button" class="ep-card ep-bk-pilih${on ? " on" : ""}" data-bk="${idx}"><span class="ep-main">${judul}${titik}${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan, karena web Baraka sedang tidak bisa dihubungi.</span>` : ""}</span><span class="ep-total">${epRp(j.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
       }
       // v2.94.49 -- bahasa sehari-hari (tanpa kode HTTP / teks teknis)
       const jamLagi = j.sampai ? (()=>{ try{ return new Date(j.sampai).toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta" }).replace(":", "."); }catch(e){ return ""; } })() : "";
@@ -14280,7 +14296,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const baris = (j.layanan || []).map((x, i)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "sc:" + key + ":" + i;
       const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
-      return `<button type="button" class="ep-card ep-sc-pilih${on ? " on" : ""}" data-sc="${i}"><span class="ep-main"><span class="ep-name">Sentral Cargo · ${esc(x.nama)}</span>${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kg || kg)} kg</small></span></button>`;
+      return `<button type="button" class="ep-card ep-sc-pilih${on ? " on" : ""}" data-sc="${i}"><span class="ep-main"><span class="ep-name">Sentral Cargo · ${esc(x.nama)}</span>${info ? `<span class="ep-meta">${esc(info)}</span>` : ""}${j.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}</span><span class="ep-total">${epRp(x.harga)}<small>untuk ${kgf(x.kg || kg)} kg</small></span></button>`;
     }).join("");
     const lok = j.perkiraan ? `<div class="ep-berat">Kecamatan tujuan tidak ada di Sentral Cargo — dipakai tarif kab/kota.</div>` : "";
     return `<div class="ep-bk"><div class="ep-berat">Tarif Sentral Cargo — ketuk untuk memilih:</div>${baris}${lok}${tombol}</div>`;
@@ -14368,6 +14384,23 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   const EP_ICON_SALIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   const EP_ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   function epEstTeks(a, b){ a = Number(a) || 0; b = Number(b) || 0; if(a && b && a !== b) return a + "–" + b + " hari"; return (a || b) ? (a || b) + " hari" : ""; }
+  /* v2.95.9 -- ikon salin kecil di samping harga: menyalin ANGKA tarif saja (tanpa Rp, titik, koma) */
+  function epRp(n){
+    if(n === null || n === undefined || n === "" || isNaN(Number(n))) return "—";
+    const ang = String(Math.round(Number(n)));
+    return `<span class="ep-rpw"><span class="ep-cprp" role="button" data-rp="${ang}" title="Salin tarif" aria-label="Salin tarif">${EP_ICON_SALIN}</span><span class="ep-rpv">${rpf(n)}</span></span>`;
+  }
+  document.addEventListener("click", async (e)=>{
+    const b = e.target.closest && e.target.closest(".ep-cprp"); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const t = b.dataset.rp || ""; if(!t) return;
+    let ok = false;
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); ok = true; } }catch(x){}
+    if(!ok){ try{ const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); }catch(x){} }
+    if(!ok){ try{ showToast("Tidak bisa menyalin otomatis", true); }catch(x){} return; }
+    try{ showToast("Tarif tersalin: " + t); }catch(x){}
+    if(!b._t){ b._t = 1; b.innerHTML = EP_ICON_OK; b.classList.add("ok"); setTimeout(()=>{ b.innerHTML = EP_ICON_SALIN; b.classList.remove("ok"); b._t = 0; }, 1500); }
+  }, true);
   function epSalinBtn(o){
     const v = x=> (x === null || x === undefined || x === "") ? "-" : String(x);
     const teks = ["Tujuan : " + v(o.tujuan), "Nama ekspedisi : " + v(o.nama), "Min : " + v(o.min), "Berat : " + v(o.berat), "Estimasi : " + v(o.est), "Rp : " + v(o.rp)].join("\n");
@@ -14485,7 +14518,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     item.forEach(x=>{ if(x.potong > 0 && x.asli) x.info = (x.info ? x.info + " · " : "") + "🏷️ diskon khusus " + rpf(x.potong) + " (harga web " + rpf(x.asli) + ")"; }); // v2.94.60 -- diskon khusus per ekspedisi (Logistik v1.20.0)
     const baris = item.map((x, n)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
-      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${rpf(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
+      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${epRp(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
     }).join("");
     const judul = item.length ? `<div class="ep-berat">Tarif web — ketuk untuk memilih (urut termurah):</div>` : "";
     const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
@@ -14555,7 +14588,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const baris = lay.slice(0, 5).map((x, i)=> {
       const meta = [x.estimasi ? "Estimasi " + etd(x.estimasi) : "", x.deskripsi || ""].filter(Boolean).join(" · ");
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === "ro:" + key + ":" + i; // v2.94.51 -- bisa diketuk untuk mengisi form
-      return `<button type="button" class="ep-card ep-ro-pilih${on ? " on" : ""}" data-ro="${i}"><span class="ep-main"><span class="ep-name">${esc(x.nama || String(x.kurir || "").toUpperCase())}${x.layanan ? " " + esc(x.layanan) : ""}${i === 0 ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${meta ? `<span class="ep-meta">${esc(meta)}</span>` : ""}</span><span class="ep-total">${rpf(x.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
+      return `<button type="button" class="ep-card ep-ro-pilih${on ? " on" : ""}" data-ro="${i}"><span class="ep-main"><span class="ep-name">${esc(x.nama || String(x.kurir || "").toUpperCase())}${x.layanan ? " " + esc(x.layanan) : ""}${i === 0 ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${meta ? `<span class="ep-meta">${esc(meta)}</span>` : ""}</span><span class="ep-total">${epRp(x.harga)}<small>total ${kgf(d.kg || kg)} kg</small></span></button>`;
     }).join("");
     const lok = (j.tujuan && j.tujuan.label) ? `<div class="ep-meta" style="margin:0 0 8px;">📍 Titik tujuan di Raja Ongkir: ${esc(j.tujuan.label)} · dari ${esc(d.asal || "")}</div>` : "";
     const basi = j.basi ? `<div class="ep-meta ep-stale" style="margin:0 0 8px;">Ini harga terakhir yang tersimpan, karena Raja Ongkir sedang tidak bisa dihubungi.</div>` : "";
@@ -15411,7 +15444,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
           <span class="ep-riw-info">${pakai}</span>
           ${(r.murah || r.sering || !r.rinci) ? `<span class="ep-badges">${r.murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${r.sering ? '<span class="ep-badge fav">❤️ Paling sering</span>' : ""}${r.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
         </span>
-        <span class="ep-total">${r.total != null ? rpf(r.total) : "—"}<small>${r.total != null ? (r.ditagihMin ? "ditagih min " + kgf(r.min) + " kg" : "estimasi " + kgf(r.kg) + " kg") : (p.pk ? "belum ada berat" : "")}</small>${epSalinBtn({ tujuan: labelTujuan(), nama: r.rinci ? r.rinci.name : (p.eks || p.ekspedisi), min: r.min ? kgf(r.min) + " kg" : "", berat: r.kg ? kgf(r.kg) + " kg" : "", est: "", rp: r.total != null ? Number(r.total).toLocaleString("id-ID") : "" })}</span>
+        <span class="ep-total">${epRp(r.total)}<small>${r.total != null ? (r.ditagihMin ? "ditagih min " + kgf(r.min) + " kg" : "estimasi " + kgf(r.kg) + " kg") : (p.pk ? "belum ada berat" : "")}</small>${epSalinBtn({ tujuan: labelTujuan(), nama: r.rinci ? r.rinci.name : (p.eks || p.ekspedisi), min: r.min ? kgf(r.min) + " kg" : "", berat: r.kg ? kgf(r.kg) + " kg" : "", est: "", rp: r.total != null ? Number(r.total).toLocaleString("id-ID") : "" })}</span>
       </button>`;
     }).join("");
     return h;
@@ -15475,7 +15508,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
               ${barisUpdate(t.diubah, t.oleh ? "oleh " + t.oleh : "", false)}
               ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
-            <span class="ep-total">${c.total != null ? rpf(c.total) : "—"}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}<span class="ep-chev" aria-hidden="true">▾</span></span>
+            <span class="ep-total">${epRp(c.total)}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}<span class="ep-chev" aria-hidden="true">▾</span></span>
           </button>`;
         }).join("");
         const tanpa = (EP.tarif.tanpaTarif || []).slice(0, 4);
@@ -20251,7 +20284,8 @@ if ("serviceWorker" in navigator) {
         if(!newName){ showMsg("Nama customer tidak boleh kosong.", true); return; }
         try{
           // Ubah nama customer (jadi alias otomatis) HANYA kalau memang berubah.
-          if(newName !== name){
+          const _kn = (s)=> String(s || "").replace(/\s+/g, " ").trim().toUpperCase(); // v2.95.9 -- beda huruf besar/kecil atau spasi saja BUKAN ganti nama (dulu bikin "Nama baru sama dengan nama lama" dan CS gagal tersimpan)
+          if(_kn(newName) !== _kn(name)){
             const res = await fetch(MASTER_DATA_WORKER_URL + "/customer-names/rename", {
               method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }),
               body: JSON.stringify({ oldName: name, newName }),
