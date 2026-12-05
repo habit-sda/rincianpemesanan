@@ -8314,7 +8314,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.13 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.14 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Cek tarif LSJ Cargo</b> &mdash; tombol <i>LSJ Cargo</i> di cek tarif web form pesanan; ketuk hasilnya untuk mengisi ongkir (Worker Logistik v1.23.6 + Jembatan v1.12).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.13</div>
           <ul>
             <li><b>Tracking: tanggal di depan hari ini = rencana</b> &mdash; baris riwayat bertanggal setelah hari ini (mis. <i>Tiba di gudang sortir</i> 7 Des saat masih 5 Des) tidak dihitung sebagai kejadian. Kabar <i>kapal sandar</i> bertanggal hari ini juga belum dianggap pasti; baru pasti bila harinya sudah lewat. Selama itu kapal tetap tampil berlayar.</li>
           </ul>
@@ -14405,7 +14411,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
      Salah satu gagal -> yang lain tetap tampil + keterangan singkat. Hasil tetap diketuk untuk mengisi form
      (kelas .ep-bk-pilih / .ep-sc-pilih -> pilihBaraka / pilihSentral, tidak berubah). blokBaraka/blokSentral lama tidak dipakai lagi. */
   /* v2.94.60 -- 313 Express & Calista (Worker Logistik v1.19.0 /int/tarifweb). Harga per kg per kota disimpan Jembatan 7 hari. */
-  const TW_NAMA = { "313": "313 Express", calista: "Calista", laris: "Laris Cargo" }; // v2.95.11 + Laris Cargo
+  const TW_NAMA = { "313": "313 Express", calista: "Calista", laris: "Laris Cargo", lsj: "LSJ Cargo" }; // v2.95.11 + Laris Cargo; v2.95.14 + LSJ Cargo
   async function cekTW(it, eks){
     const t = EP.tujuan;
     if(!t || !EP.tarif || !EP.tarif[eks === "313" ? "t313" : eks]) return;
@@ -14432,7 +14438,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const w = EP.tw && EP.tw[eks] && EP.tw[eks].key === key && EP.tw[eks].status === "ok" ? EP.tw[eks] : null;
     const j = w && w.d && w.d.hasil, x = j && j.ok && Array.isArray(j.layanan) ? j.layanan[i] : null;
     if(!x) return;
-    pilihHargaLuar(it, eks === "313" ? ["313 Express", "313"] : eks === "laris" ? ["Laris Cargo", "Laris"] : ["Calista", "Calista Express", "Cargo Lintas Nusantara"], TW_NAMA[eks], Number(x.harga), "tw:" + eks + ":" + key + ":" + i);
+    pilihHargaLuar(it, eks === "313" ? ["313 Express", "313"] : eks === "laris" ? ["Laris Cargo", "Laris"] : eks === "lsj" ? ["LSJ Cargo", "LSJ", "LSJ Express"] : ["Calista", "Calista Express", "Cargo Lintas Nusantara"], TW_NAMA[eks], Number(x.harga), "tw:" + eks + ":" + key + ":" + i);
   }
   function cekWeb(it){
     const pakaiBk = !!(EP.tarif && EP.tarif.baraka), pakaiSc = !!(EP.tarif && EP.tarif.sentral);
@@ -14454,7 +14460,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     const h = [];
     if(EP.tarif && EP.tarif.baraka && EP.bk && EP.bk.key === key && EP.bk.status === "ok") ((EP.bk.d && EP.bk.d.hasil) || []).forEach(j=>{ if(j.ok && j.harga != null) h.push(Number(j.harga)); });
     if(EP.tarif && EP.tarif.sentral && EP.sc && EP.sc.key === key && EP.sc.status === "ok"){ const j = (EP.sc.d && EP.sc.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); }
-    ["313", "calista", "laris"].forEach(e=>{ const w = EP.tw && EP.tw[e]; if(w && w.key === key && w.status === "ok"){ const j = (w.d && w.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); } }); // v2.94.60
+    ["313", "calista", "laris", "lsj"].forEach(e=>{ const w = EP.tw && EP.tw[e]; if(w && w.key === key && w.status === "ok"){ const j = (w.d && w.d.hasil) || {}; if(j.ok) (j.layanan || []).forEach(x=> h.push(Number(x.harga))); } }); // v2.94.60
     return h.length ? Math.min(...h) : null;
   }
   /* v2.94.58 -- baris "🕒 Update <tanggal> · <oleh / dari web X>". Tarif tersimpan > 90 hari diberi warna oranye (perlu dicek ulang). */
@@ -14562,20 +14568,20 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
   }
   function blokWeb(it){
     const adaBk = !!(EP.tarif && EP.tarif.baraka), adaSc = !!(EP.tarif && EP.tarif.sentral);
-    const ada3 = !!(EP.tarif && EP.tarif.t313), adaCl = !!(EP.tarif && EP.tarif.calista), adaLr = !!(EP.tarif && EP.tarif.laris); // v2.94.60, v2.95.11
-    if(!(adaBk || adaSc || ada3 || adaCl || adaLr) || !EP.tujuan) return "";
+    const ada3 = !!(EP.tarif && EP.tarif.t313), adaCl = !!(EP.tarif && EP.tarif.calista), adaLr = !!(EP.tarif && EP.tarif.laris), adaLj = !!(EP.tarif && EP.tarif.lsj); // v2.94.60, v2.95.11, v2.95.14
+    if(!(adaBk || adaSc || ada3 || adaCl || adaLr || adaLj) || !EP.tujuan) return "";
     const kg = Math.ceil((window.__ekspBerat || {})[it.sheet] || 0);
     const key = (EP.tujuan.kec || EP.tujuan.kab) + "|" + kg;
     const bk = adaBk && EP.bk && EP.bk.key === key ? EP.bk : null;
     const sc = adaSc && EP.sc && EP.sc.key === key ? EP.sc : null;
-    const tw = { "313": ada3 && EP.tw && EP.tw["313"] && EP.tw["313"].key === key ? EP.tw["313"] : null, calista: adaCl && EP.tw && EP.tw.calista && EP.tw.calista.key === key ? EP.tw.calista : null, laris: adaLr && EP.tw && EP.tw.laris && EP.tw.laris.key === key ? EP.tw.laris : null };
-    const sudah = bk || sc || tw["313"] || tw.calista || tw.laris;
+    const tw = { "313": ada3 && EP.tw && EP.tw["313"] && EP.tw["313"].key === key ? EP.tw["313"] : null, calista: adaCl && EP.tw && EP.tw.calista && EP.tw.calista.key === key ? EP.tw.calista : null, laris: adaLr && EP.tw && EP.tw.laris && EP.tw.laris.key === key ? EP.tw.laris : null, lsj: adaLj && EP.tw && EP.tw.lsj && EP.tw.lsj.key === key ? EP.tw.lsj : null };
+    const sudah = bk || sc || tw["313"] || tw.calista || tw.laris || tw.lsj;
     // v2.94.60 -- tombol PER EKSPEDISI (pilihan B): hanya ekspedisi yang diketuk yang diambil tarifnya (hemat & tidak membebani web ekspedisi)
     const chip = (eks, label, st, nyala)=> !nyala ? "" : `<button type="button" class="ep-web-chip ep-web-go${st && st.status === "ok" ? " sudah" : ""}${st && st.status === "loading" ? " muat" : ""}" data-eks="${eks}"${kg >= 1 ? "" : " disabled"}>${st && st.status === "loading" ? "⏳" : st && st.status === "ok" ? "✓" : "🔎"} ${esc(label)}</button>`;
-    const tombol = `<div class="ep-web-row">${chip("baraka", "Baraka", bk, adaBk)}${chip("sentral", "Sentral", sc, adaSc)}${chip("313", "313 Express", tw["313"], ada3)}${chip("calista", "Calista", tw.calista, adaCl)}${chip("laris", "Laris Cargo", tw.laris, adaLr)}</div>` +
+    const tombol = `<div class="ep-web-row">${chip("baraka", "Baraka", bk, adaBk)}${chip("sentral", "Sentral", sc, adaSc)}${chip("313", "313 Express", tw["313"], ada3)}${chip("calista", "Calista", tw.calista, adaCl)}${chip("laris", "Laris Cargo", tw.laris, adaLr)}${chip("lsj", "LSJ Cargo", tw.lsj, adaLj)}</div>` +
       `<div class="ep-berat">${kg >= 1 ? "Cek tarif web · " + kgf(kg) + " kg — ketuk ekspedisi yang ingin dicek" : "Isi produk dulu — berat pesanan diperlukan untuk cek tarif web"}</div>`;
     if(!sudah) return `<div class="ep-bk">${tombol}</div>`;
-    const tunggu = [bk && bk.status === "loading" ? "Baraka" : "", sc && sc.status === "loading" ? "Sentral Cargo" : "", tw["313"] && tw["313"].status === "loading" ? "313 Express" : "", tw.calista && tw.calista.status === "loading" ? "Calista" : "", tw.laris && tw.laris.status === "loading" ? "Laris Cargo" : ""].filter(Boolean);
+    const tunggu = [bk && bk.status === "loading" ? "Baraka" : "", sc && sc.status === "loading" ? "Sentral Cargo" : "", tw["313"] && tw["313"].status === "loading" ? "313 Express" : "", tw.calista && tw.calista.status === "loading" ? "Calista" : "", tw.laris && tw.laris.status === "loading" ? "Laris Cargo" : "", tw.lsj && tw.lsj.status === "loading" ? "LSJ Cargo" : ""].filter(Boolean);
     const item = [], catat = [];
     if(bk && bk.status === "err") catat.push("Baraka: " + bk.msg);
     if(bk && bk.status === "ok"){
@@ -14600,7 +14606,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
         if(j.perkiraan) catat.push("Sentral Cargo: kecamatan tujuan tidak ada, dipakai tarif kab/kota.");
       } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
     }
-    ["313", "calista", "laris"].forEach(e=>{ // v2.94.60
+    ["313", "calista", "laris", "lsj"].forEach(e=>{ // v2.94.60
       const w = tw[e];
       if(!w) return;
       if(w.status === "err"){ catat.push(TW_NAMA[e] + ": " + w.msg); return; }
@@ -15368,7 +15374,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     });
     it.hasilEl.addEventListener("click", (e)=>{
       if(e.target.closest(".ep-ro-go")){ cekRO(it); return; } // v2.93.26 -- harus sebelum .ep-bk-go (kelas gaya dipakai bersama)
-      { const wg = e.target.closest(".ep-web-go"); if(wg){ const k = wg.dataset.eks; if(k === "baraka") cekBaraka(it); else if(k === "sentral") cekSentral(it); else if(k === "313" || k === "calista" || k === "laris") cekTW(it, k); else cekWeb(it); return; } } // v2.94.60 -- tombol per ekspedisi (dulu satu tombol Baraka + Sentral)
+      { const wg = e.target.closest(".ep-web-go"); if(wg){ const k = wg.dataset.eks; if(k === "baraka") cekBaraka(it); else if(k === "sentral") cekSentral(it); else if(k === "313" || k === "calista" || k === "laris" || k === "lsj") cekTW(it, k); else cekWeb(it); return; } } // v2.94.60 -- tombol per ekspedisi (dulu satu tombol Baraka + Sentral)
       { const twPil = e.target.closest(".ep-tw-pilih"); if(twPil){ const [k, i] = String(twPil.dataset.tw || "").split(":"); pilihTW(it, k, Number(i)); return; } } // v2.94.60
       if(e.target.closest(".ep-sc-go")){ cekSentral(it); return; } // v2.94.54 -- juga sebelum .ep-bk-go
       { const scPil = e.target.closest(".ep-sc-pilih"); if(scPil){ pilihSentral(it, Number(scPil.dataset.sc)); return; } } // v2.94.54
