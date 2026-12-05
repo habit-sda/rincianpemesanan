@@ -8314,7 +8314,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.12 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.13 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tracking: tanggal di depan hari ini = rencana</b> &mdash; baris riwayat bertanggal setelah hari ini (mis. <i>Tiba di gudang sortir</i> 7 Des saat masih 5 Des) tidak dihitung sebagai kejadian. Kabar <i>kapal sandar</i> bertanggal hari ini juga belum dianggap pasti; baru pasti bila harinya sudah lewat. Selama itu kapal tetap tampil berlayar.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.12</div>
           <ul>
             <li><b>Tracking: kapal sudah sandar tidak lagi tampil &ldquo;berlayar&rdquo;</b> &mdash; baris <i>Estimasi Waktu Kapal Sandar</i> hanyalah rencana, tidak lagi mengalahkan kabar nyata <i>Status Terakhir Kapal Sandar</i>. Bila setelah sandar muncul <i>Tiba di gudang sortir</i>, bilah rute pindah ke tahap diantar ke customer.</li>
           </ul>
@@ -26070,7 +26076,7 @@ function kelas(t,dest){var est=cocokKata(t,EST),kap=cocokKata(t,KAPAL);
 /* v1.22.61 -- tahap perjalanan jalur laut. Hasil {lt:bool, f:tahap, p:posisi 0..1}. lt=false -> pakai persen() lama (jalur darat biasa).
    Kejadian TERBARU yang punya bukti menang (baris darat biasa tidak membatalkan bukti kapal; kapal kedua bisa kembali ke berlayar). Tanpa bukti: tahap 'asal' (kendaraan darat), atau 'kira' (kapal pudar) bila baru berangkat dari hub Surabaya ke luar pulau. */
 function fase(r,rw){var tiba=r.status==='tiba',dest=cocokKata(r.tujuan,SEBERANG),rows=(rw&&rw.length)?rw:[{k:r.lokasi||r.lacak_label||'',p:''}],f='',ev=false,i,c,t0;
-  var fe='',fk=-1,fi=-1,te,tx;/* v2.95.12 / v1.22.74 -- baris Estimasi hanyalah rencana: dipakai HANYA bila tidak ada kejadian nyata (non-estimasi) yang bermakna; Tiba di gudang sortir/hub SETELAH kapal sandar = sudah di darat tujuan */for(i=0;i<rows.length;i++){tx=[rows[i].k,rows[i].p].join(' ');c=kelas(tx,dest);te=cocokKata(tx,EST);if(c){if(c==='muat'||c==='laut'||c==='sandar')ev=true;if(te){if(!fe)fe=c}else if(!f){f=c;fk=i}}if(!te&&fi<0&&/tiba di (gudang|hub|cabang|agen|sortir)/.test(tx.toLowerCase()))fi=i}if(!f)f=fe;if(f==='sandar'&&fi>=0&&fi<fk)f='tujuan';
+  var fe='',fk=-1,fi=-1,te,tx;/* v2.95.12 / v1.22.74 -- baris Estimasi hanyalah rencana: dipakai HANYA bila tidak ada kejadian nyata (non-estimasi) yang bermakna; Tiba di gudang sortir/hub SETELAH kapal sandar = sudah di darat tujuan */var dy,hr;for(i=0;i<rows.length;i++){tx=[rows[i].k,rows[i].p].join(' ');c=kelas(tx,dest);te=cocokKata(tx,EST);dy=waktu(rows[i].w);hr=dy?Math.floor((dy+252e5)/864e5)-Math.floor((Date.now()+252e5)/864e5):0;if(hr>0)te=true;if(c==='sandar'&&dy&&hr>=0){te=true;c='laut'}/* v2.95.13 / v1.22.75 -- tanggal di depan hari ini = rencana; sandar bertanggal hari ini belum dianggap pasti (baru pasti bila harinya sudah lewat) */if(c){if(c==='muat'||c==='laut'||c==='sandar')ev=true;if(te){if(!fe)fe=c}else if(!f){f=c;fk=i}}if(!te&&fi<0&&/tiba di (gudang|hub|cabang|agen|sortir)/.test(tx.toLowerCase()))fi=i}if(!f)f=fe;if(f==='sandar'&&fi>=0&&fi<fk)f='tujuan';
   if(!dest&&!ev)return {lt:false,f:'',p:persen(r)};
   if(tiba)return {lt:true,f:'tiba',p:1};
   if(tunggu(r))return {lt:true,f:'asal',p:0};
