@@ -28103,6 +28103,12 @@ button.bc-row:focus-visible{outline:2px solid var(--primary-green);outline-offse
 #md-panel[data-md-kat="bantuan"] #md-tampilan-editbar{display:none!important}
 @media (max-width:640px){ .bc-row{padding:12px 14px} .bc-panel{padding:4px 14px 14px} }
 </style>
+<style id="md-nav-gulir">
+/* v2.95.17 -- Pengaturan (komputer): daftar kategori menempel di bawah header & punya gulir sendiri, jadi semua kategori (sampai "Hapus data") selalu terjangkau di layar pendek */
+@media (min-width:901px){
+  html body #md-nav-in{top:92px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px}
+}
+</style>
 <!-- v2.95.16 -- tombol "Ke atas" bercincin posisi + scrollbar tipis -->
 <style id="naik-css">
 :root{--naik-z:900}
