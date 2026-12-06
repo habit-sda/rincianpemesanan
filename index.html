@@ -5500,7 +5500,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
   window.__habitReloadNow=function(){ try{ if(window.__notaHalawaDraft&&window.__notaHalawaDraft.allowNextUnload) window.__notaHalawaDraft.allowNextUnload(); }catch(e){} muatUlang(); };
   /* Pengaman loop: keluar+muat ulang otomatis maksimal 1x per 30 detik. Kalau terulang, cukup tampilkan layar masuk (tanpa reload) supaya tidak berkedip terus. */
   function keluar(reload){
-    ls(K_TOK,null); ls(K_EXP,null); ls(K_ADM,null);
+    ls(K_TOK,null); ls(K_EXP,null); ls(K_ADM,null); try{ localStorage.removeItem("habit_rk_cache_v1"); }catch(e){}
     if(!reload) return;
     var t=0; try{ t=Number(sessionStorage.getItem("habit_lg_ts"))||0; }catch(e){}
     if(Date.now()-t<30000){ tampil("Sesi ditolak server. Silakan masuk lagi."); return; }
@@ -23710,7 +23710,8 @@ if ("serviceWorker" in navigator) {
     window.scrollTo(0,0);
     rekapOpenedAt = Date.now(); // BARU -- catat kapan halaman ini dibuka, dasar hitungan batas 2 jam
     hideSessionTimeoutPopup(); // BARU -- jaga2 kalau popup sempat kebuka sebelumnya
-    fetchAndRenderRekap();
+    const adaData = allRows.length > 0 || rkHydrateCache();   // v2.95.17 -- ada data (memori / tersimpan) -> tampil dulu, perbarui diam-diam
+    fetchAndRenderRekap(adaData ? { silent: true } : undefined);
     startAutoRefresh(); // BARU
   }
   function openRekapPesanan(){
@@ -23889,6 +23890,39 @@ if ("serviceWorker" in navigator) {
     }
   }
 
+  /* v2.95.17 -- Rekap Pesanan: tampil instan dari data tersimpan, lalu diperbarui diam-diam.
+     Cache terikat token sesi (ganti akun/keluar = tidak terpakai) & hangus setelah 12 jam. */
+  const RK_CACHE_KEY = "habit_rk_cache_v1", RK_CACHE_TTL = 12 * 3600 * 1000;
+  function rkSignature(rows){
+    return rows.length + "|" + rows.map(r=>
+      r.anchorId + ":" + r.lastActivityAtMs + ":" + (r.manualInvoiced?1:0) + ":" + (r.resi?1:0) + ":" + (r.pengiriman ? r.pengiriman.kind : "") + ":" + (r.fieldsChanged||[]).join(",")
+    ).join(";");
+  }
+  function rkTok(){ try{ return (localStorage.getItem("habit_session_token") || "").slice(-16); }catch(e){ return ""; } }
+  function rkSaveCache(body){
+    try{
+      const tok = rkTok(); if(!tok) return;
+      const txt = JSON.stringify({ tok: tok, at: Date.now(), rows: body.rows || [], ret: body.completedOrderRetentionDays || 25, hari: body.hari || 7 });
+      if(txt.length > 1500000) return;   // terlalu besar -> jangan simpan
+      localStorage.setItem(RK_CACHE_KEY, txt);
+    }catch(e){}
+  }
+  function rkHydrateCache(){
+    try{
+      const raw = localStorage.getItem(RK_CACHE_KEY); if(!raw) return false;
+      const c = JSON.parse(raw);
+      if(!c || c.tok !== rkTok() || !rkTok() || !Array.isArray(c.rows) || !c.rows.length || (Date.now() - c.at) > RK_CACHE_TTL) return false;
+      completedOrderRetentionDays = c.ret || 25;
+      currentHariSetting = c.hari || 7;
+      allRows = c.rows;
+      lastRowsSignature = rkSignature(c.rows);
+      isiUlangDropdownFilter();
+      renderRekapTable();
+      statusEl.textContent = "Data tersimpan · memperbarui…";
+      statusEl.style.color = "var(--primary-green)";
+      return true;
+    }catch(e){ return false; }
+  }
   async function fetchAndRenderRekap(opts){
     const silent = !!(opts && opts.silent);
     if(isLoading) return;
@@ -23923,9 +23957,7 @@ if ("serviceWorker" in navigator) {
       // berubah -- hasil BANDING-nya identik dgn stringify penuh, cuma jauh
       // lebih murah dihitung (tidak perlu serialize seluruh object per
       // baris, cuma beberapa field pendek + join string).
-      const signatureBaru = rowsBaru.length + "|" + rowsBaru.map(r=>
-        r.anchorId + ":" + r.lastActivityAtMs + ":" + (r.manualInvoiced?1:0) + ":" + (r.resi?1:0) + ":" + (r.pengiriman ? r.pengiriman.kind : "") + ":" + (r.fieldsChanged||[]).join(",")
-      ).join(";");
+      const signatureBaru = rkSignature(rowsBaru);
       lastFetchedAt = new Date();
       if(silent && signatureBaru === lastRowsSignature){
         // BARU -- data SAMA PERSIS dgn yg sudah tampil -> tabel TIDAK
@@ -23939,6 +23971,7 @@ if ("serviceWorker" in navigator) {
       const savedScrollY = window.scrollY;
       allRows = rowsBaru;
       lastRowsSignature = signatureBaru;
+      rkSaveCache(body);
       rkLoadAliasLookup(); // BARU -- dijalankan lepas (tidak di-await), gagal/lambat tidak menghambat tabel utama tampil
       isiUlangDropdownFilter();
       renderRekapTable();
