@@ -26662,6 +26662,8 @@ async function trkSalinGambar(d, btn){
     if(kb) kb.addEventListener("click", ()=> salin(r.konfirmasi, "", "Verifikasi No", kb));
     const rb = $("tracking-d-resi");
     if(rb) rb.addEventListener("click", ()=> salin(r.no_resi, "", "", rb));
+    const lc = bg.querySelector("a[data-salin]");   // v2.95.17 -- tombol Lacak di popup: klik -> resi otomatis tersalin (tautan tetap terbuka)
+    if(lc) lc.addEventListener("click", ()=>{ const t = lc.dataset.salin; if(!t) return; const mh = /[#&]hp=([0-9]{4})/.exec(lc.getAttribute("href") || ""); salin(t, mh ? mh[1] : "", "", null, ()=> tandaLacak(lc)); });
     const dc = $("tracking-d-cek");
     if(dc) dc.addEventListener("click", ()=> cek(r.id, dc));   // v2.94.85 -- tombol Cek resi hanya di popup; hasilnya membuka lembar Posisi paket
     const bs = $("tracking-d-salin"); let dataGbr = null;
