@@ -28123,8 +28123,7 @@ button.bc-row:focus-visible{outline:2px solid var(--primary-green);outline-offse
 }
 @media(prefers-reduced-motion:reduce){.naik,.naik.on{transition:none}}
 @media print{.naik{display:none!important}}
-@media(max-width:900px){.naik{--naik-kanan:14px}}
-@media(min-width:901px){.naik{--naik-kanan:25px}}
+@media(min-width:900px){.naik{--naik-kanan:28px}}
 html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#3a4147;background-clip:content-box}
 html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;background-clip:content-box}
 </style>
@@ -28147,7 +28146,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
       const k=e.getBoundingClientRect();
       if(k.width&&k.height&&k.right>x1-6&&k.left<x2+6&&k.top>H*0.3)kotak.push(k);
     });
-    let bawah=(window.innerWidth<=900?18:24);
+    let bawah=(window.innerWidth<900?18:28);
     kotak.sort((p,q)=>q.bottom-p.bottom).forEach(k=>{
       if(H-bawah>k.top-4&&H-bawah-46<k.bottom+4)bawah=H-k.top+12;
     });
@@ -28156,7 +28155,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
   function perbarui(){
     tunggu=0;
     const d=document.documentElement,y=window.scrollY,maks=d.scrollHeight-window.innerHeight;
-    const tampil=y>160&&maks>0&&!(document.body.classList.contains('has-open-overlay')||document.body.classList.contains('md-page-open')||d.classList.contains('login-pending')||(window.matchMedia('(pointer:coarse)').matches&&document.activeElement&&document.activeElement.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=button])')));
+    const tampil=y>160&&maks>0&&!(document.body.classList.contains('has-open-overlay')||document.body.classList.contains('md-page-open')||d.classList.contains('login-pending')||!!document.querySelector('#fab-bantuan .fab-menu:not([hidden]),#fab-bantuan .fab-chat:not([hidden]),#fab-bantuan .fab-wa:not([hidden])')||(window.matchMedia('(pointer:coarse)').matches&&document.activeElement&&document.activeElement.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=button])')));
     b.classList.toggle('on',tampil);
     if(!tampil)return;
     cincin.style.strokeDashoffset=(135.1*(1-Math.min(1,y/maks))).toFixed(1);
