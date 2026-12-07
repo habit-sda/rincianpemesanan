@@ -8323,7 +8323,20 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.20 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.22 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kartu tarif web seragam dengan kartu Master Ekspedisi</b> &mdash; hasil cek tarif web (Baraka, Sentral, 313, Calista, Laris, LSJ, Putra Maluku) di menu Ekspedisi &gt; Input Nama kini memakai logo ekspedisi, harga/kg &middot; estimasi, tanda <i>min xx kg</i>, keterangan &ldquo;ditagih min&rdquo;, penanda 🌐 Tarif web, dan <b>dua tombol salin</b>: salin angka tarif (di samping harga) dan salin detail (Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp) &mdash; di HP maupun PC.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.21</div>
+          <ul>
+            <li><b>Mengetik nama lebih ringan</b> &mdash; di menu Ekspedisi &gt; Input Nama dan popup Salin &amp; Kirim (terutama di HP), tiap huruf kini hanya memperbarui saran nama; daftar ekspedisi digambar ulang sekali setelah berhenti mengetik. Pengecekan nama mirip &amp; nama dropship tidak lagi menghitung ulang ribuan nama di tiap ketikan.</li>
+            <li><b>Pilih ekspedisi lebih cepat</b> &mdash; sinkron ringkasan &amp; keranjang yang dulu berjalan sekali per ketikan/klik kini digabung jadi satu.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.20</div>
           <ul>
             <li><b>Cek tarif Putra Maluku Express</b> &mdash; tombol <i>Putra Maluku</i> di cek tarif web form pesanan (LCL &amp; PELNI, per kg, minimal 50 kg, asal Sidoarjo); ketuk hasilnya untuk mengisi ongkir (Worker Logistik v1.26.42 + Jembatan v1.13).</li>
           </ul>
@@ -12795,7 +12808,8 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     // -- muat ulang saran tiap kali nama customer berubah, TAPI cuma
     // kalau checkbox-nya memang sedang dicentang (dropshipField.hidden
     // dicek di dalam loadDropshipRecipientSuggestions itu sendiri).
-    nameInput.addEventListener("input", ()=>{ if(dropshipCheck && dropshipCheck.checked) loadDropshipRecipientSuggestions(); });
+    let tmDsSaran = null; // v2.95.21 -- saran nama penerima dropship (ke server) dimuat setelah berhenti mengetik, bukan tiap huruf
+    nameInput.addEventListener("input", ()=>{ if(dropshipCheck && dropshipCheck.checked){ clearTimeout(tmDsSaran); tmDsSaran = setTimeout(loadDropshipRecipientSuggestions, 350); } });
   }
   // BARU -- Keterangan Tambahan (khusus Logistik) -- pola SAMA PERSIS dgn
   // Dropship di atas: checkbox cuma menampilkan/menyembunyikan field,
@@ -13085,14 +13099,22 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     const qFull = query.trim().toUpperCase().replace(/\s+/g, " ");
     const q = stripCityForDupCheck(qFull);
     if(q.length < DUP_MATCH_LEN) return null;
-    for(const raw of nameHistory){
-      const cleanFull = stripNewTag(raw).toUpperCase().replace(/\s+/g, " ");
-      if(!cleanFull) continue;
-      const clean = stripCityForDupCheck(cleanFull);
-      if(hasIdenticalRun(q, clean, DUP_MATCH_LEN)) return stripNewTag(raw);
+    // v2.95.21 -- nama terdaftar dirapikan SEKALI (disimpan sampai daftar nama berubah), bukan diulang untuk ribuan nama di tiap ketikan
+    if(dupBersih.src !== nameHistory || dupBersih.n !== nameHistory.length){
+      dupBersih = { src: nameHistory, n: nameHistory.length, list: [] };
+      for(const raw of nameHistory){
+        const asli = stripNewTag(raw), cleanFull = asli.toUpperCase().replace(/\s+/g, " ");
+        if(!cleanFull) continue;
+        const clean = stripCityForDupCheck(cleanFull);
+        if(clean.length >= DUP_MATCH_LEN) dupBersih.list.push([clean, asli]);
+      }
+    }
+    for(const [clean, asli] of dupBersih.list){
+      if(hasIdenticalRun(q, clean, DUP_MATCH_LEN)) return asli;
     }
     return null;
   }
+  let dupBersih = { src: null, n: -1, list: [] };
   function hideDuplicateWarning(){
     if(!dupWarningEl) return;
     dupWarningEl.hidden = true;
@@ -13183,6 +13205,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   }
   /* v2.93.0 -- pencarian & tampilan saran nama dipisah jadi fungsi sendiri supaya kolom Input Nama (menu Ekspedisi)
      memakai persis yang sama dgn kolom Nama Customer di popup ini. Perilaku popup TIDAK berubah. */
+  let kanonSaran = { src: null, n: -1, map: null }; // v2.95.21
   function cariSaranNama(query){
     const q = query.trim().toUpperCase();
     if(q.length < 1) return [];
@@ -13229,12 +13252,17 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         if(n >= 4) break;
       }
       if(n < 4 && dropshipIndex.length){
-        const kanon = new Map();
-        for(const rec of customerRecords){
-          const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
-          kanon.set(aktif.toLowerCase(), aktif);
-          for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !kanon.has(k)) kanon.set(k, aktif); }
+        // v2.95.21 -- peta nama -> nama aktif dibuat SEKALI per daftar customer (dulu dibangun ulang dari ribuan nama + alias di tiap ketikan)
+        if(kanonSaran.src !== customerRecords || kanonSaran.n !== customerRecords.length){
+          const m = new Map();
+          for(const rec of customerRecords){
+            const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
+            m.set(aktif.toLowerCase(), aktif);
+            for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !m.has(k)) m.set(k, aktif); }
+          }
+          kanonSaran = { src: customerRecords, n: customerRecords.length, map: m };
         }
+        const kanon = kanonSaran.map;
         for(const it of dropshipIndex){
           const ds = String(it && it.dropship || "").trim().toUpperCase();
           if(!ds || !ds.includes(q)) continue;
@@ -14642,7 +14670,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       H.forEach((j, idx)=>{
         if(j.ok && j.harga != null){
           const est = (j.est_min && j.est_max && j.est_min !== j.est_max) ? j.est_min + "–" + j.est_max + " hari" : (j.est_min || j.est_max) ? (j.est_min || j.est_max) + " hari" : "";
-          item.push({ asli: j.harga_asli, potong: j.diskon, diambil: j.diambil, sumber: "Baraka", umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: est ? "Estimasi " + est : "", basi: j.basi, kgTag: kg });
+          item.push({ asli: j.harga_asli, potong: j.diskon, diambil: j.diambil, sumber: "Baraka", umur: umurWeb(j), cls: "ep-bk-pilih", attr: `data-bk="${idx}"`, kunci: "bk:" + key + ":" + idx, nama: "Baraka Express" + (H.length > 1 ? " · " + ((j.titik || [])[0] || j.zona || "") : ""), harga: Number(j.harga), info: [Number(j.harga_kg || j.per_kg) > 0 ? rpf(Number(j.harga_kg || j.per_kg)) + "/kg" : "", est ? "estimasi " + est : ""].filter(Boolean).join(" · "), basi: j.basi, kgTag: kg, eks: "baraka", est, min: Number(j.min_kg) || 0 }); // v2.95.22 -- + eks/est/min untuk logo & salin detail
         } else if(!adaBkOk) catat.push(pesanBarakaGagal(j));
       });
     }
@@ -14652,8 +14680,10 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(j.ok){
         (j.layanan || []).forEach((x, i)=>{
           const pendek = String(x.nama || "").replace(/\s*·\s*Non Elektronik$/i, "");
-          const info = [x.estimasi ? "Estimasi " + x.estimasi + " hari" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
-          item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: "Sentral Cargo", umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+          const estS = x.estimasi ? (/hari/i.test(String(x.estimasi)) ? String(x.estimasi) : x.estimasi + " hari") : "";
+          const pk = Number(x.kg) > 0 && Number(x.harga) > 0 ? Math.round(Number(x.harga) / Number(x.kg)) : 0;
+          const info = [pk ? "±" + rpf(pk) + "/kg" : "", estS ? "estimasi " + estS : ""].filter(Boolean).join(" · ");
+          item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: "Sentral Cargo", umur: umurWeb(j), cls: "ep-sc-pilih", attr: `data-sc="${i}"`, kunci: "sc:" + key + ":" + i, nama: "Sentral Cargo · " + pendek, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg, eks: "sentral", est: estS, min: 0 }); // v2.95.22
         });
         if(j.perkiraan) catat.push("Sentral Cargo: kecamatan tujuan tidak ada, dipakai tarif kab/kota.");
       } else catat.push("Sentral Cargo: " + (j.pesanTampil || "tarif belum bisa diambil sekarang."));
@@ -14666,16 +14696,23 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       const j = (w.d && w.d.hasil) || {};
       if(!j.ok){ catat.push(TW_NAMA[e] + ": " + (j.pesanTampil || "tarif belum bisa diambil sekarang.")); return; }
       (j.layanan || []).forEach((x, i)=>{
-        const info = [rpf(x.harga_kg) + "/kg", x.min_kg ? "min " + kgf(x.min_kg) + " kg" : "", x.kg && x.kg !== kg ? "ditagih " + kgf(x.kg) + " kg" : ""].filter(Boolean).join(" · ");
-        item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: TW_NAMA[e], umur: umurWeb(j), cls: "ep-tw-pilih", attr: `data-tw="${e}:${i}"`, kunci: "tw:" + e + ":" + key + ":" + i, nama: TW_NAMA[e] + " · " + x.nama, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg });
+        const estT = x.estimasi ? String(x.estimasi) : "";
+        const info = [rpf(x.harga_kg) + "/kg", estT ? "estimasi " + estT : ""].filter(Boolean).join(" · ");
+        item.push({ asli: x.harga_asli, potong: x.diskon, diambil: j.diambil, sumber: TW_NAMA[e], umur: umurWeb(j), cls: "ep-tw-pilih", attr: `data-tw="${e}:${i}"`, kunci: "tw:" + e + ":" + key + ":" + i, nama: TW_NAMA[e] + " · " + x.nama, harga: Number(x.harga), info, basi: j.basi, kgTag: x.kg || kg, eks: e, est: estT, min: Number(x.min_kg) || 0 }); // v2.95.22
       });
     });
     item.sort((a, b)=> a.harga - b.harga);
     const minDaftar = hargaDaftarMin(it); // v2.94.56
     item.forEach(x=>{ if(x.potong > 0 && x.asli) x.info = (x.info ? x.info + " · " : "") + "🏷️ diskon khusus " + rpf(x.potong) + " (harga web " + rpf(x.asli) + ")"; }); // v2.94.60 -- diskon khusus per ekspedisi (Logistik v1.20.0)
+    /* v2.95.22 -- kartu tarif web SERAGAM dengan kartu Master Ekspedisi (pilihan 1): logo, harga/kg · estimasi, badge Minimal, 🌐 Tarif web,
+       DUA tombol salin: ikon di samping harga = salin ANGKA tarif; ikon di bawah = salin DETAIL (Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp). */
+    const logoWeb = (EP.tarif && EP.tarif.logoWeb) || {};
     const baris = item.map((x, n)=>{
       const on = EP.pilihLuar && EP.pilihLuar.sheet === it.sheet && EP.pilihLuar.key === x.kunci;
-      return `<button type="button" class="ep-card ${x.cls}${on ? " on" : ""}" ${x.attr}><span class="ep-main"><span class="ep-name">${esc(x.nama)}${n === 0 && (minDaftar == null || x.harga < minDaftar) ? ' <span class="ep-badge cheap">⭐ Termurah</span>' : ""}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${epRp(x.harga)}<small>untuk ${kgf(x.kgTag)} kg</small><small class="ep-src web">🌐 Web · ${esc(x.umur || "baru saja")}</small></span></button>`; // v2.94.57
+      const ditagihMin = x.min > 0 && kg > 0 && kg < x.min;
+      const salin = epSalinBtn({ tujuan: labelTujuan(), nama: x.nama, min: x.min ? kgf(x.min) + " kg" : "", berat: kgf(x.kgTag) + " kg", est: x.est || "", rp: Number(x.harga).toLocaleString("id-ID") });
+      const badge = [n === 0 && (minDaftar == null || x.harga < minDaftar) ? '<span class="ep-badge cheap">⭐ Termurah</span>' : "", x.min ? '<span class="ep-badge minkg">min ' + esc(kgf(x.min)) + ' kg</span>' : ""].filter(Boolean).join("");
+      return `<button type="button" class="ep-card ep-web-card ${x.cls}${on ? " on" : ""}" ${x.attr}>${epLogo(x.sumber, logoWeb[x.eks] || "")}<span class="ep-main"><span class="ep-name">${esc(x.nama)}</span>${x.info ? `<span class="ep-meta">${esc(x.info)}</span>` : ""}${badge ? `<span class="ep-badges">${badge}</span>` : ""}${x.basi ? `<span class="ep-meta ep-stale">Ini harga terakhir yang tersimpan</span>` : ""}${barisUpdate(x.diambil, "dari web " + x.sumber, true)}</span><span class="ep-total">${epRp(x.harga)}<small>${ditagihMin ? "ditagih min " + kgf(x.min) + " kg" : "untuk " + kgf(x.kgTag) + " kg"}</small><small class="ep-src web">🌐 Tarif web · ${esc(x.umur || "baru saja")}</small>${salin}</span></button>`; // v2.94.57; v2.95.22 -- + logo, min, salin detail
     }).join("");
     const judul = item.length ? `<div class="ep-berat">Tarif web — ketuk untuk memilih (urut termurah):</div>` : "";
     const wait = tunggu.length ? `<div class="ep-bk-wait">Mengambil tarif ${esc(tunggu.join(" & "))}…</div>` : "";
@@ -14998,7 +15035,22 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     }
     clearTimeout(tmCari);
     tmCari = setTimeout(cariTujuan, 400);
-    renderAll();
+    renderNamaRingan(); // v2.95.21 -- saat mengetik: hanya saran nama/peringatan yang digambar tiap ketikan; daftar ekspedisi digambar ulang setelah berhenti mengetik
+  }
+  /* v2.95.21 -- MENGETIK NAMA LEBIH RINGAN (Input Nama & popup Salin & Kirim, terutama di HP).
+     Dulu SETIAP huruf menggambar ulang seluruh menu Ekspedisi (tujuan, semua kartu ekspedisi + logo, tarif web) dua kali.
+     Kini tiap huruf cukup memperbarui saran nama, peringatan & chip dropship; gambar penuh dijalankan sekali 250 ms setelah berhenti mengetik
+     (pencarian tujuan tetap 400 ms seperti sebelumnya, lalu menggambar penuh seperti biasa). */
+  let tmRenderNama = null;
+  function renderNamaRingan(){
+    inst = inst.filter(i=> i.root.isConnected);
+    inst.forEach(it=>{
+      if(MODE[it.sheet] !== "nama") return;
+      if(it.nameInput.value !== EP.nama && document.activeElement !== it.nameInput) it.nameInput.value = EP.nama;
+      try{ renderSug(it); renderWarn(it); renderDs(it); }catch(e){}
+    });
+    clearTimeout(tmRenderNama);
+    tmRenderNama = setTimeout(renderAll, 250);
   }
   if(kt){
     // nilai #kt-customer-name sering di-set lewat kode (pilih saran, pulihkan draft, kosongkan setelah kirim)
@@ -15360,7 +15412,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       if(window.__ktNama) window.__ktNama.setDipilih(false); // diketik manual lagi
       EP.dipilihNama = "";
       setNama(v, it.nameInput);
-      render(it); // tampilkan saran SEGERA di tiap ketikan (jangan menunggu pencarian tujuan)
+      renderNamaRingan(); // tampilkan saran SEGERA di tiap ketikan (jangan menunggu pencarian tujuan); v2.95.21 -- versi ringan, gambar penuh setelah berhenti mengetik
     });
     it.nameInput.addEventListener("keydown", (e)=>{
       const n = (it.sugList || []).length;
@@ -23105,8 +23157,11 @@ if ("serviceWorker" in navigator) {
       }
     });
   }
-  document.addEventListener("input", ()=> setTimeout(refreshActivePos, 30));
-  document.addEventListener("change", ()=> setTimeout(refreshActivePos, 30));
+  // v2.95.21 -- digabung: banyak ketikan/klik beruntun cukup memicu SATU sinkron (dulu satu sinkron per ketikan)
+  let tmRefreshPos = null;
+  const jadwalRefreshPos = ()=>{ clearTimeout(tmRefreshPos); tmRefreshPos = setTimeout(refreshActivePos, 60); };
+  document.addEventListener("input", jadwalRefreshPos);
+  document.addEventListener("change", jadwalRefreshPos);
 
   /* ---------- samakan lebar kolom Keranjang dgn kolom Preview Nota ----------
      .wiz-pos-host (tempat Keranjang) & .wiz-desktop-grid (tempat
@@ -23375,8 +23430,11 @@ if ("serviceWorker" in navigator) {
   // Dipanggil ulang tiap ada interaksi apa pun (klik/ketik) di halaman —
   // murah (cuma baca beberapa textContent), memastikan kartu Ringkasan
   // selalu sinkron tanpa perlu mengaitkan ke tiap fungsi calc() satu-satu.
-  document.addEventListener("click", ()=> setTimeout(syncAllDesktopSummaries, 30));
-  document.addEventListener("input", ()=> setTimeout(syncAllDesktopSummaries, 30));
+  // v2.95.21 -- digabung: banyak ketikan/klik beruntun cukup memicu SATU sinkron; di HP (ringkasan desktop tidak tampil) tetap jalan tapi jarang
+  let tmSyncRingkas = null;
+  const jadwalSyncRingkas = ()=>{ clearTimeout(tmSyncRingkas); tmSyncRingkas = setTimeout(syncAllDesktopSummaries, 60); };
+  document.addEventListener("click", jadwalSyncRingkas);
+  document.addEventListener("input", jadwalSyncRingkas);
   syncAllDesktopSummaries();
 
   /* ============================================================
