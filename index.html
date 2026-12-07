@@ -324,6 +324,12 @@
     padding:90px 16px 16px;z-index:1000;
   }
   .calc-overlay[hidden]{display:none;}
+  /* v2.95.26 -- HP/tablet: efek blur di belakang popup dimatikan. Di HP, blur halaman yang panjang dihitung ulang di SETIAP perubahan
+     isi popup (tiap huruf, saran nama muncul) -> sangat berat. Diganti latar sedikit lebih gelap; tampilan PC tidak berubah. */
+  @media (max-width:900px), (pointer:coarse){
+    .calc-overlay, #reset-confirm-overlay, .md-overlay{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .calc-overlay{ background:rgba(17,27,22,.5) !important; }
+  }
   .calc-popup{
     width:300px;max-width:100%;background:var(--card);border:1px solid var(--line);
     border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.22);
@@ -5591,6 +5597,264 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
   }
 })();
 </script>
+<script>
+/* ============================================================
+   v2.95.27 -- DIAGNOSA KECEPATAN (per perangkat)
+   Tujuan: mengukur langsung di HP CS berapa lama aplikasi merespons
+   (ketik nama, buka/tutup popup, klik menu, render gambar Rincian),
+   lalu hasilnya bisa disalin & dikirim apa adanya untuk dianalisa --
+   tidak perlu lagi menebak dari keluhan "terasa lambat".
+   - Nyala/mati: Master Data > Tampilan > "Diagnosa Kecepatan" (berlaku
+     di HP/browser ini saja), ATAU buka alamat app dengan ?diagnosa=1
+     (?diagnosa=0 untuk mematikan) -- cocok untuk HP CS yang tidak
+     punya akses Master Data.
+   - Saat MATI: tidak ada pendengar/observer yang dipasang sama sekali,
+     jadi nol beban. Saat NYALA: hanya mencatat angka di memori (tidak
+     menulis ke server, tidak memakai D1/KV).
+   - Tombol "📊 Diagnosa" melayang di kiri bawah membuka ringkasan +
+     tombol "Salin hasil".
+   ============================================================ */
+window.DIAG = (function(){
+  const KEY = "habit_diag_v1", KEY_RINGAN = "habit_diag_render_ringan";
+  let on = false, lokal = false, pusatSampai = 0;
+  try{
+    const q = location.search || "";
+    if(/[?&]diagnosa=1\b/.test(q)) localStorage.setItem(KEY, "1");
+    if(/[?&]diagnosa=0\b/.test(q)) localStorage.removeItem(KEY);
+    lokal = localStorage.getItem(KEY) === "1";
+    // nyala dari pusat (Master Data, untuk semua HP) diingat di HP ini supaya sudah mengukur sejak app dibuka,
+    // sebelum pengaturan dari server sempat termuat
+    pusatSampai = +localStorage.getItem(KEY + "_pusat") || 0;
+  }catch(e){}
+  const pusatAktif = ()=> pusatSampai > Date.now();
+  on = lokal || pusatAktif();
+  const mulaiSesi = Date.now();
+  const kat = new Map();      // kategori -> array durasi (ms)
+  const lambat = [];          // kejadian paling lambat (detail)
+  const renders = [];         // rincian langkah tiap render gambar
+  let longtaskN = 0, longtaskMs = 0, longtaskMax = 0;
+  let sumber = "";            // asal render (kirim / autosave / unduh ...)
+  const MAKS = 300;
+
+  function catat(k, ms, detail){
+    if(!on || !(ms >= 0) || ms > 120000) return;
+    let a = kat.get(k); if(!a){ a = []; kat.set(k, a); }
+    a.push(ms); if(a.length > MAKS) a.shift();
+    if(ms >= 100){
+      lambat.push({ t: Date.now(), k, ms: Math.round(ms), d: detail || "" });
+      lambat.sort((x, y)=> y.ms - x.ms); if(lambat.length > 15) lambat.length = 15;
+    }
+    jadwalSegarPanel();
+  }
+  function stat(a){
+    const s = a.slice().sort((x, y)=> x - y), n = s.length;
+    const p = f => s[Math.min(n - 1, Math.floor(f * (n - 1) + 0.5))];
+    return { n, med: p(.5), p90: p(.9), max: s[n - 1] };
+  }
+  function namaEl(el){
+    if(!el || !el.closest) return "?";
+    const b = el.closest("button,a,[role=button],.tab-btn,label,summary,input,select,textarea") || el;
+    if(b.id) return "#" + b.id;
+    const teks = (b.getAttribute("aria-label") || b.title || b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+    if(teks) return "'" + teks + "'";
+    return b.tagName.toLowerCase() + (b.className && typeof b.className === "string" ? "." + b.className.trim().split(/\s+/)[0] : "");
+  }
+  function katKetik(el){
+    if(!el) return "Ketik: lainnya";
+    if(el.id === "kt-customer-name") return "Ketik nama (popup Salin & Kirim)";
+    if(el.classList && el.classList.contains("ep-nama")) return "Ketik nama (Ekspedisi > Input Nama)";
+    return "Ketik: " + (el.id ? "#" + el.id : (el.name || el.tagName.toLowerCase()));
+  }
+  // jeda sampai layar benar-benar sempat digambar ulang (frame berikutnya)
+  function setelahGambar(fn){ requestAnimationFrame(()=> setTimeout(fn, 0)); }
+  function waktuMulai(e){
+    const now = performance.now();
+    const ts = e && e.timeStamp;
+    return (ts && ts > 0 && ts <= now && now - ts < 10000) ? ts : now; // termasuk antrean sebelum event sempat diproses
+  }
+
+  function pasang(){
+    // 1) Ketik (termasuk hapus huruf): dari tombol ditekan sampai layar tergambar ulang
+    document.addEventListener("input", e=>{
+      const t0 = waktuMulai(e), el = e.target, k = katKetik(el);
+      const hapus = e.inputType && /delete/i.test(e.inputType);
+      setelahGambar(()=> catat(k, performance.now() - t0, (hapus ? "hapus" : "ketik") + " · panjang " + ((el && el.value || "").length)));
+    }, true);
+    // 2) Klik/tap: buka-tutup popup, pindah menu, tombol apa pun
+    document.addEventListener("click", e=>{
+      const t0 = waktuMulai(e), nm = namaEl(e.target);
+      if(nm === "#diag-chip" || (e.target.closest && e.target.closest("#diag-panel"))) return;
+      setelahGambar(()=> catat("Klik/tap", performance.now() - t0, nm));
+    }, true);
+    // 3) Tugas panjang = momen layar "beku" (tidak bisa merespons sama sekali)
+    try{
+      new PerformanceObserver(list=>{
+        for(const en of list.getEntries()){ longtaskN++; longtaskMs += en.duration; if(en.duration > longtaskMax) longtaskMax = en.duration; }
+        jadwalSegarPanel();
+      }).observe({ type: "longtask", buffered: true });
+    }catch(e){}
+    // 4) Event Timing (Chrome/Android): rincian jeda-antre / proses / gambar untuk interaksi lambat
+    try{
+      new PerformanceObserver(list=>{
+        for(const en of list.getEntries()){
+          if(!en.interactionId || en.duration < 100) continue;
+          const antre = Math.round(en.processingStart - en.startTime), proses = Math.round(en.processingEnd - en.processingStart);
+          const gambar = Math.round(en.duration - antre - proses);
+          lambat.push({ t: Date.now(), k: "Interaksi (" + en.name + ")", ms: Math.round(en.duration), d: namaEl(en.target) + " · antre " + antre + " · proses " + proses + " · gambar " + gambar });
+          lambat.sort((x, y)=> y.ms - x.ms); if(lambat.length > 15) lambat.length = 15;
+        }
+        jadwalSegarPanel();
+      }).observe({ type: "event", durationThreshold: 40, buffered: false });
+    }catch(e){}
+  }
+
+  /* Pengukur bertahap untuk render gambar Rincian.
+     const r = DIAG.mulaiRender(); r.tandai("foto produk"); ... r.selesai(); */
+  function mulaiRender(){
+    if(!on) return { tandai(){}, selesai(){}, info(){} };
+    const t0 = performance.now(); let tl = t0; const langkah = []; const inf = {}; const src = sumber || "kirim/unduh";
+    return {
+      tandai(nama){ const n = performance.now(); langkah.push([nama, Math.round(n - tl)]); tl = n; },
+      info(k, v){ inf[k] = v; },
+      selesai(ok){
+        const total = performance.now() - t0;
+        renders.unshift({ t: Date.now(), total: Math.round(total), langkah, inf, src, ok: ok !== false });
+        if(renders.length > 8) renders.length = 8;
+        catat("Render gambar Rincian", total, src + " · " + langkah.map(x=> x[0] + " " + x[1]).join(", "));
+      }
+    };
+  }
+  function ukur(k, fn){
+    if(!on) return fn();
+    const t0 = performance.now();
+    try{ return fn(); } finally { catat(k, performance.now() - t0); }
+  }
+
+  function infoPerangkat(){
+    const n = navigator, c = n.connection || {};
+    const ver = (document.querySelector(".changelog-ver") || {}).textContent || "";
+    return [
+      "App: " + ver.replace(/\s*Sekarang\s*/, "").trim() + (navigator.serviceWorker && navigator.serviceWorker.controller ? " · SW aktif" : " · tanpa SW"),
+      "Mode: " + ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) ? "terpasang di layar utama" : "browser") + (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? " · Telegram" : ""),
+      "Perangkat: RAM " + (n.deviceMemory || "?") + " GB · CPU " + (n.hardwareConcurrency || "?") + " inti · layar " + screen.width + "x" + screen.height + " @" + (window.devicePixelRatio || 1),
+      "Jaringan: " + (c.effectiveType || "?") + (c.downlink ? " " + c.downlink + " Mbps" : "") + (c.saveData ? " · hemat data" : ""),
+      "Diagnosa: " + (pusatAktif() ? "untuk semua HP (sampai " + new Date(pusatSampai).toLocaleString("id-ID") + ")" : "hanya HP ini"),
+      "Halaman: " + document.getElementsByTagName("*").length + " elemen · " + document.images.length + " gambar · render ringan " + (renderRingan() ? "NYALA" : "mati"),
+      "UA: " + n.userAgent
+    ];
+  }
+  function teksHasil(){
+    const L = ["DIAGNOSA HABIT — " + new Date().toLocaleString("id-ID") + " (sesi " + Math.round((Date.now() - mulaiSesi) / 60000) + " mnt)"];
+    L.push(...infoPerangkat());
+    L.push("", "== Waktu respons (ms): n / median / p90 / maks ==");
+    const urut = [...kat.entries()].sort((a, b)=> stat(b[1]).p90 - stat(a[1]).p90);
+    for(const [k, a] of urut){ const s = stat(a); L.push(k + ": " + s.n + " / " + Math.round(s.med) + " / " + Math.round(s.p90) + " / " + Math.round(s.max)); }
+    if(!urut.length) L.push("(belum ada data — coba ketik nama / render gambar dulu)");
+    L.push("Layar beku (tugas >50ms): " + longtaskN + "x · total " + Math.round(longtaskMs) + " · terlama " + Math.round(longtaskMax));
+    if(renders.length){
+      L.push("", "== Render gambar Rincian (terbaru dulu) ==");
+      for(const r of renders) L.push(r.total + " ms [" + r.src + (r.ok ? "" : ", GAGAL") + "]: " + r.langkah.map(x=> x[0] + " " + x[1]).join(" · ") + (Object.keys(r.inf).length ? " | " + Object.entries(r.inf).map(([k, v])=> k + "=" + v).join(" ") : ""));
+    }
+    if(lambat.length){
+      L.push("", "== 15 kejadian terlambat ==");
+      for(const x of lambat) L.push(x.ms + " ms · " + x.k + (x.d ? " · " + x.d : "") + " · " + new Date(x.t).toLocaleTimeString("id-ID"));
+    }
+    return L.join("\n");
+  }
+
+  // ---------- Panel ----------
+  let tmPanel = 0;
+  function jadwalSegarPanel(){
+    const p = document.getElementById("diag-panel");
+    if(!p || p.hidden || tmPanel) return;
+    tmPanel = setTimeout(()=>{ tmPanel = 0; segarPanel(); }, 400);
+  }
+  function segarPanel(){
+    const isi = document.getElementById("diag-isi"); if(!isi) return;
+    isi.textContent = teksHasil();
+    const b = document.getElementById("diag-ringan");
+    if(b) b.textContent = "Render ringan: " + (renderRingan() ? "NYALA" : "mati");
+  }
+  function bangunUi(){
+    if(document.getElementById("diag-chip")) return;
+    const st = document.createElement("style");
+    st.textContent =
+      "#diag-chip{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99990;border:1px solid #9fd3b2;background:#fff;color:#17603a;border-radius:999px;padding:7px 12px;font:600 12px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.15)}" +
+      "#diag-panel{position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom)) 8px;max-height:72vh;z-index:99991;background:#fff;color:#1f2a24;border:1px solid #d6e2da;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.22);display:flex;flex-direction:column;font:13px/1.4 system-ui,sans-serif}" +
+      "#diag-panel[hidden]{display:none}" +
+      "#diag-panel .dh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e6eee9;font-weight:700}" +
+      "#diag-panel .dh span{flex:1}#diag-panel .dh button{border:none;background:none;font-size:20px;line-height:1;color:#667}" +
+      "#diag-isi{margin:0;padding:10px 12px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;flex:1}" +
+      "#diag-panel .df{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid #e6eee9}" +
+      "#diag-panel .df button{flex:1 1 auto;border:1px solid #cfdcd4;background:#f6faf7;color:#1f2a24;border-radius:9px;padding:9px 10px;font:600 12.5px system-ui,sans-serif}" +
+      "#diag-panel .df button.utama{background:#17603a;border-color:#17603a;color:#fff}" +
+      "html[data-theme=dark] #diag-panel,html[data-theme=dark] #diag-chip{background:#1b2320;color:#e4ece7;border-color:#33433a}" +
+      "html[data-theme=dark] #diag-panel .df button{background:#243029;color:#e4ece7;border-color:#3a4a41}";
+    document.head.appendChild(st);
+    const chip = document.createElement("button");
+    chip.type = "button"; chip.id = "diag-chip"; chip.textContent = "📊 Diagnosa";
+    const p = document.createElement("div");
+    p.id = "diag-panel"; p.hidden = true;
+    p.innerHTML = '<div class="dh"><span>📊 Diagnosa Kecepatan</span><button type="button" id="diag-tutup" aria-label="Tutup">×</button></div>' +
+      '<pre id="diag-isi"></pre>' +
+      '<div class="df"><button type="button" class="utama" id="diag-salin">Salin hasil</button><button type="button" id="diag-reset">Ulang dari nol</button><button type="button" id="diag-ringan"></button><button type="button" id="diag-mati">Matikan diagnosa</button></div>';
+    document.body.appendChild(chip); document.body.appendChild(p);
+    chip.addEventListener("click", ()=>{ p.hidden = !p.hidden; if(!p.hidden) segarPanel(); });
+    p.querySelector("#diag-tutup").addEventListener("click", ()=>{ p.hidden = true; });
+    p.querySelector("#diag-salin").addEventListener("click", async ()=>{
+      const teks = teksHasil(), btn = p.querySelector("#diag-salin");
+      let ok = false;
+      try{ await navigator.clipboard.writeText(teks); ok = true; }catch(e){
+        try{ const ta = document.createElement("textarea"); ta.value = teks; ta.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); }catch(x){}
+      }
+      btn.textContent = ok ? "✓ Tersalin — tempel ke chat" : "Gagal salin — tekan lama teks di atas";
+      setTimeout(()=>{ btn.textContent = "Salin hasil"; }, 2500);
+    });
+    p.querySelector("#diag-reset").addEventListener("click", ()=>{ kat.clear(); lambat.length = 0; renders.length = 0; longtaskN = 0; longtaskMs = 0; longtaskMax = 0; segarPanel(); });
+    p.querySelector("#diag-ringan").addEventListener("click", ()=>{ setRenderRingan(!renderRingan()); segarPanel(); });
+    p.querySelector("#diag-mati").addEventListener("click", ()=>{ setAktif(false); });
+  }
+  function hapusUi(){ ["diag-chip", "diag-panel"].forEach(id=>{ const el = document.getElementById(id); if(el) el.remove(); }); }
+
+  function renderRingan(){ try{ return localStorage.getItem(KEY_RINGAN) === "1"; }catch(e){ return false; } }
+  function setRenderRingan(v){ try{ v ? localStorage.setItem(KEY_RINGAN, "1") : localStorage.removeItem(KEY_RINGAN); }catch(e){} }
+  let terpasang = false;
+  function perbarui(){
+    on = lokal || pusatAktif();
+    const nyalakan = ()=>{ if(!terpasang){ terpasang = true; pasang(); } bangunUi(); const m = document.getElementById("diag-mati"); if(m) m.hidden = !lokal; };
+    if(on){ if(document.body) nyalakan(); else document.addEventListener("DOMContentLoaded", nyalakan); }
+    else hapusUi(); // pendengar yang sudah terpasang berhenti mencatat (cek `on`), hilang total setelah muat ulang
+    const sw = document.getElementById("md-toggle-diagnosa"); if(sw) sw.checked = lokal;
+  }
+  function setAktif(v){
+    lokal = !!v;
+    try{ lokal ? localStorage.setItem(KEY, "1") : localStorage.removeItem(KEY); }catch(e){}
+    perbarui();
+  }
+  // dipanggil applySettingsToDom() setiap pengaturan (lokal/server) diterapkan
+  function terapkanPusat(sampai){
+    sampai = +sampai || 0;
+    if(sampai === pusatSampai) return;
+    pusatSampai = sampai;
+    try{ sampai > Date.now() ? localStorage.setItem(KEY + "_pusat", String(sampai)) : localStorage.removeItem(KEY + "_pusat"); }catch(e){}
+    perbarui();
+  }
+  if(on){
+    terpasang = true; pasang();
+    if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ()=> perbarui()); else perbarui();
+  }
+  document.addEventListener("DOMContentLoaded", ()=>{
+    // Saklar di Master Data > Tampilan -- sengaja TIDAK ikut kunci Mode Edit & TIDAK disimpan ke server: berlaku per perangkat.
+    const sw = document.getElementById("md-toggle-diagnosa");
+    if(sw){ sw.checked = lokal; sw.addEventListener("change", ()=> setAktif(sw.checked)); }
+  });
+  return {
+    get aktif(){ return on; },
+    catat, ukur, mulaiRender, renderRingan, setAktif, terapkanPusat, teksHasil,
+    set sumber(v){ sumber = v || ""; }, get sumber(){ return sumber; }
+  };
+})();
+</script>
 <!-- ================= Popup Tema Tampilan (Terang/Gelap/Sesuai perangkat) =================
      Dipicu dari link "Tema Tampilan" di footer (mobile) & sidebar (desktop)
      — BUKAN tombol melayang lagi, biar tidak menumpuk di atas konten.
@@ -7156,6 +7420,31 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
     </div>
 
     <div class="md-section" id="md-sec-tampilan">
+      <!-- v2.95.27 -- Diagnosa Kecepatan: per perangkat (localStorage), di luar kunci Mode Edit, tidak disimpan ke server -->
+      <div class="md-card">
+        <h3>Diagnosa Kecepatan</h3>
+        <div class="md-togglerow">
+          <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><path d="M7 16v-4M12 16V7M17 16v-7" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <div class="md-togglerow-text">
+            <div class="md-togglerow-label">Ukur kecepatan di HP/browser ini</div>
+            <div class="md-togglerow-sub">Mencatat lama respons ketik nama, buka/tutup popup, klik menu &amp; render gambar Rincian. Tombol <b>📊 Diagnosa</b> muncul di kiri bawah &rarr; <b>Salin hasil</b> lalu kirim. Hanya di perangkat ini.</div>
+          </div>
+          <label class="md-switch">
+            <input type="checkbox" id="md-toggle-diagnosa">
+            <span class="md-switch-track"><span class="md-switch-knob"></span></span>
+          </label>
+        </div>
+        <div class="md-togglerow" style="border-top:1px solid var(--line); margin-top:12px; padding-top:12px;">
+          <div class="md-togglerow-text">
+            <div class="md-togglerow-label">Nyalakan di semua HP (CS) selama 24 jam</div>
+            <div class="md-togglerow-sub" id="md-diagnosa-semua-ket">Tombol 📊 Diagnosa otomatis muncul di semua HP tanpa mengubah alamat. Mati sendiri setelah 24 jam supaya tidak terlupa.</div>
+          </div>
+          <label class="md-switch">
+            <input type="checkbox" id="md-toggle-diagnosa-semua">
+            <span class="md-switch-track"><span class="md-switch-knob"></span></span>
+          </label>
+        </div>
+      </div>
       <div class="md-produk-editbar locked" id="md-tampilan-editbar">
         <div class="md-produk-editbar-status" id="md-tampilan-editbar-status">
           <svg id="md-tampilan-editbar-icon" viewBox="0 0 24 24" fill="none" width="15" height="15"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -8323,7 +8612,20 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.25 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.27 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Diagnosa Kecepatan</b> &mdash; saklar baru di Master Data &gt; Tampilan: untuk HP ini saja, atau <b>untuk semua HP (CS) selama 24 jam</b> &mdash; tombol muncul otomatis tanpa mengubah alamat, mati sendiri setelah 24 jam. Mengukur langsung di HP: lama respons ketik/hapus nama (popup Salin &amp; Kirim dan Input Nama), klik/buka/tutup menu, layar beku, serta render gambar Rincian per langkah (antre, foto+font, susun nota, html2canvas, ubah ke JPEG). Hasil bisa disalin dari tombol <b>📊 Diagnosa</b>. Saat mati tidak ada beban apa pun; tidak menulis ke server.</li>
+            <li><b>Uji &ldquo;Render ringan&rdquo;</b> (dari panel Diagnosa) &mdash; render gambar hanya menyalin nota, bukan seluruh halaman. Untuk dibandingkan angkanya sebelum dijadikan bawaan.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.26</div>
+          <ul>
+            <li><b>Popup di HP jauh lebih ringan (ketik &amp; tutup)</b> &mdash; (1) keyboard HP yang muncul/hilang (atau baris saran keyboard yang berubah) dulu dianggap &ldquo;ukuran layar berubah&rdquo; sehingga app menyusun ulang tata letak dan menggambar ulang kedua keranjang &amp; daftar Beranda &mdash; kini hanya bila lebar layar benar-benar berubah; (2) efek blur di belakang popup dimatikan di HP (diganti latar sedikit lebih gelap), karena blur halaman yang panjang dihitung ulang di setiap huruf. Tampilan PC tidak berubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.25</div>
           <ul>
             <li><b>Saran Nama Customer lebih cepat</b> &mdash; daftar customer, nama lama (alias) dan nama dropship kini disiapkan sekali menjadi indeks pencarian (dulu dirapikan ulang dari awal di setiap huruf), dan saran digambar paling banyak sekali per bingkai layar saat mengetik/menghapus cepat. Hasil &amp; urutan saran tetap sama. Berlaku di popup Salin &amp; Kirim dan menu Input Nama.</li>
           </ul>
@@ -10850,7 +11152,7 @@ let TELEGRAM_SENDER_AUTO_DETECTED = false;
 })();
 
 const SETTINGS_KEY = "notaHalawa_settings";
-const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanWaTema:"hijau", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", resiPembaca:"minha", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true};
+const SETTINGS = {autocompleteProduk:true, autocompleteEkspedisi:true, bantuanLink:"https://t.me/+RtDvshvsHr1jijhm", bantuanMengambangEnabled:true, bantuanHpEnabled:false, bantuanHpPosisi:"kanan", bantuanHpNaik:84, chatPhTema:"biru", bantuanIkonUrl:"", bantuanWaJudul:"", bantuanWaKet:"", bantuanChatJudul:"", bantuanChatKet:"", bantuanUrutan:"wa,minha,ph", chatMinhaTema:"minha", bantuanWaTema:"hijau", bantuanMinhaJudul:"", bantuanMinhaKet:"", bantuanWaIkonUrl:"", bantuanMinhaIkonUrl:"", bantuanPhIkonUrl:"", tierBatas1:14, tierBatas2:50, telegramBotEnabled:true, pasteOrderEnabled:true, dmAutoMatchEnabled:true, stickerButtonsEnabled:true, stickerReactionsEnabled:{konfirmasi:true,hoax:true,deposit:true,void:true}, stickerCollapsedLabelStyle:"text", stickyFormButtonsEnabled:true, unpaidTickerEnabled:true, unpaidTickerSpeed:50, customBlueThemeEnabled:true, darkModeFeatureEnabled:true, footerInfoEnabled:true, financeList:[], logistikList:[], resiCrossCheckThresholdPercent:15, resiCrossCheckReactionEnabled:true, autoRepostNoCaptionEnabled:true, showTransferNominalCaptionEnabled:false, resiNoNameReminderEnabled:true, dailyRecapAutoEnabled:true, resiKemarinInfoEnabled:true, resiKemarinInfoTime:"08:45", logistikPengingatEnabled:true, logistikPengingatTime:"08:45", noBuktiTransferReminderEnabled:true, noBuktiTransferReminderTime:"08:45", accFinanceLogistikNotifEnabled:true, pengirimanPengingatEnabled:true, pengirimanPengingatJam:3, pengirimanAutoResiEnabled:true, invoicePengingatEnabled:true, rekapPesananEnabled:false, rekapPesananHari:7, followUpEnabled:false, followUpNotifEnabled:false, followUpNotifTime:"08:00", followUpBatasHarian:7, csList:[], resiTagihanTopicId:"", resiAjaTopicId:"", resiPembaca:"minha", renderNotaViaBrowserless:false, webchatNotifMinhaEnabled:true, diagnosaSemuaSampai:0}; // v2.95.27 -- diagnosaSemuaSampai: Diagnosa Kecepatan nyala di SEMUA HP sampai waktu ini (ms), 0 = mati
 /* v2.93.19 -- urutan pilihan di tombol Bantuan mengambang: "wa" (Bantuan WhatsApp), "minha" (Chat Bot Min Ha), "ph" (Chat Bot PH).
    Selalu mengembalikan ketiganya, tanpa ganda; yang tidak dikenal dibuang, yang hilang ditaruh di belakang. */
 function fabUrutanBersih(v){
@@ -10939,12 +11241,14 @@ function loadSettings(){
     // sebelumnya: render html2canvas di HP CS) sampai kamu sendiri yang
     // nyalakan setelah dites cocok.
     if(typeof s.renderNotaViaBrowserless === "boolean") SETTINGS.renderNotaViaBrowserless = s.renderNotaViaBrowserless;
+    if(typeof s.diagnosaSemuaSampai === "number" && s.diagnosaSemuaSampai >= 0) SETTINGS.diagnosaSemuaSampai = s.diagnosaSemuaSampai; // v2.95.27
   }catch(e){ console.log("Pengaturan gagal dimuat:", e); }
 }
 function saveSettings(){
   try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); }catch(e){ console.log("Pengaturan gagal disimpan:", e); }
 }
 function applySettingsToDom(){
+  if(window.DIAG) DIAG.terapkanPusat(SETTINGS.diagnosaSemuaSampai); // v2.95.27 -- Diagnosa Kecepatan untuk semua HP (dari Master Data)
   const helpBtn = document.getElementById("home-help-btn");
   if(helpBtn) helpBtn.href = SETTINGS.bantuanLink;
   if(window.__syncFabBantuan) window.__syncFabBantuan(); // v2.93.16 -- tombol Bantuan mengambang (web)
@@ -12343,6 +12647,10 @@ function ensureHtml2Canvas(){
    lebih hemat lagi bila nota memuat foto produk) -> kirim ke grup lebih cepat, terutama di jaringan HP.
    Unduh/Salin/Bagikan gambar tetap PNG. Bila browser tidak mendukung JPEG (sangat jarang), otomatis PNG. */
 function notaKeDataUrl(canvas){
+  if(window.DIAG && DIAG.aktif) return DIAG.ukur("Ubah gambar ke JPEG", ()=> notaKeDataUrlAsli(canvas)); // v2.95.27
+  return notaKeDataUrlAsli(canvas);
+}
+function notaKeDataUrlAsli(canvas){
   try{
     const jpg = canvas.toDataURL("image/jpeg", 0.92);
     if(typeof jpg === "string" && jpg.startsWith("data:image/jpeg")) return jpg;
@@ -12350,7 +12658,9 @@ function notaKeDataUrl(canvas){
   return canvas.toDataURL("image/png");
 }
 function renderCanvas(){
+  const diagR = window.DIAG ? DIAG.mulaiRender() : null; // v2.95.27 -- diagnosa: total termasuk antre di belakang render lain
   const run = async () => {
+    if(diagR) diagR.tandai("antre");
     const html2canvasReady = ensureHtml2Canvas(); // biasanya SUDAH selesai/lagi jalan dari preload idle di atas -- baris ini cuma jaga-jaga kalau preload itu belum sempat/gagal
     const tab = document.querySelector(".tab-btn.active").dataset.tab;
     const holder = document.getElementById("print-holder");
@@ -12373,15 +12683,37 @@ function renderCanvas(){
     // Kirim), jadi baris ini praktis tidak menambah waktu tunggu nyata.
     const imgCachePromise = useV2 ? ensureProductImagesCached(getTabProductImageUrls(tab)) : Promise.resolve();
     await Promise.all([imgCachePromise, document.fonts.ready.catch(()=>{})]);
+    if(diagR) diagR.tandai("foto+font");
     holder.innerHTML = useV2 ? buildPrintNotaV2(tab) : buildPrintNota(tab);
+    if(diagR) diagR.tandai("susun nota");
     // Foto sekarang sudah base64 (data URI) tertanam langsung di HTML kalau
     // sempat ke-cache di atas — tidak perlu nunggu load gambar lagi, jadi
     // jeda layout ini cukup dipersingkat (dari 50ms) tanpa bikin nota
     // kepotong/salah ukur.
     await new Promise(r=>setTimeout(r, 16));
+    if(diagR) diagR.tandai("jeda 16ms");
     await html2canvasReady; // baru ditunggu tepat sebelum dipakai di bawah
+    if(diagR){ diagR.tandai("muat html2canvas"); diagR.info("desain", useV2 ? "baru" : "lama"); diagR.info("elemen", document.getElementsByTagName("*").length); diagR.info("gambar", document.images.length); }
     const target = holder.querySelector(useV2 ? ".pnota2-v3" : ".pnota");
-    const canvas = await html2canvas(target, {backgroundColor:"#ffffff", scale:1, useCORS:true, logging:false});
+    const opsi = {backgroundColor:"#ffffff", scale:1, useCORS:true, logging:false};
+    /* v2.95.27 -- "Render ringan" (uji coba, dinyalakan dari panel Diagnosa): html2canvas aslinya menyalin SELURUH halaman
+       (semua menu, katalog, gambar) ke bingkai tersembunyi dan menunggu semua gambarnya siap, padahal yang digambar
+       hanya nota di #print-holder. Mode ini hanya menyalin nota + gaya (CSS); bagian halaman lain dilewati.
+       Elemen dari dokumen salinan (bukan halaman asli) selalu dipertahankan supaya aman. */
+    if(window.DIAG && DIAG.renderRingan()){
+      opsi.ignoreElements = el => {
+        if(!el || el.ownerDocument !== document) return false;
+        if(el === holder || el.contains(holder) || holder.contains(el)) return false;
+        const t = el.tagName;
+        if(t === "HEAD" || t === "STYLE" || t === "LINK" || t === "META" || t === "TITLE" || t === "BASE") return false;
+        if(el.parentNode === document.head) return false;
+        return true;
+      };
+    }
+    let canvas;
+    try{ canvas = await html2canvas(target, opsi); }
+    catch(e){ if(diagR){ diagR.tandai("html2canvas GAGAL"); diagR.selesai(false); } throw e; }
+    if(diagR){ diagR.tandai("html2canvas"); diagR.info("ukuran", canvas.width + "x" + canvas.height); diagR.selesai(); }
     holder.innerHTML = "";
     return canvas;
   };
@@ -13575,7 +13907,10 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     if(!senderId || !MASTER_DATA_WORKER_URL || isSavingDraft) return;
     isSavingDraft = true;
     try{
-      const { tabLabel, grandTotalNum, ratePerKgNum, ongkirManualNum, ongkirTotalNum, ekspedisiName, deliveryDate, imageDataUrl, notaData } = await collectNotaPayload();
+      if(window.DIAG) DIAG.sumber = "autosave draft"; // v2.95.27 -- diagnosa: render yang dipicu simpan draft otomatis (saat mengetik)
+      let payloadDraft;
+      try{ payloadDraft = await collectNotaPayload(); } finally { if(window.DIAG) DIAG.sumber = ""; }
+      const { tabLabel, grandTotalNum, ratePerKgNum, ongkirManualNum, ongkirTotalNum, ekspedisiName, deliveryDate, imageDataUrl, notaData } = payloadDraft;
       await fetch(MASTER_DATA_WORKER_URL + "/save-draft", {
         method: "POST",
         headers: workerHeaders({ "Content-Type": "application/json" }),
@@ -14306,7 +14641,8 @@ initHomeGreeting();
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && isHome()) load(false); });
   setInterval(()=>{ if(!document.hidden && isHome()) load(false); }, 60 * 1000);
   let rsz = null;
-  window.addEventListener("resize", ()=>{ clearTimeout(rsz); rsz = setTimeout(()=> render(unpaidRows), 200); });
+  let rszW = window.innerWidth; // v2.95.26 -- keyboard HP muncul/hilang hanya mengubah TINGGI layar: abaikan (dulu menggambar ulang daftar Beranda)
+  window.addEventListener("resize", ()=>{ if(window.innerWidth === rszW) return; rszW = window.innerWidth; clearTimeout(rsz); rsz = setTimeout(()=> render(unpaidRows), 200); });
   setTimeout(()=>{ if(isHome()) load(false); }, 800);
 })();
 
@@ -18615,8 +18951,10 @@ if ("serviceWorker" in navigator) {
       }
     });
   }
-  let __relayoutTimer = null;
+  let __relayoutTimer = null, __relayoutW = window.innerWidth;
   window.addEventListener("resize", ()=>{
+    if(window.innerWidth === __relayoutW) return; // v2.95.26 -- hanya bila LEBAR berubah (keyboard HP tidak dihitung)
+    __relayoutW = window.innerWidth;
     clearTimeout(__relayoutTimer);
     __relayoutTimer = setTimeout(relayoutWizardForViewport, 120);
   });
@@ -18954,6 +19292,27 @@ if ("serviceWorker" in navigator) {
   // efek DOM langsung yang perlu applySettingsToDom() (dibaca langsung
   // dari SETTINGS.renderNotaViaBrowserless tiap kali collectNotaPayload()
   // dipanggil, bukan class CSS yang di-toggle di awal).
+  /* v2.95.27 -- Diagnosa Kecepatan untuk SEMUA HP: disimpan ke server sebagai batas waktu (sekarang + 24 jam), 1x tulis saat
+     saklar diubah saja. Tiap HP membaca dari pengaturan yang sudah dimuat seperti biasa (tidak ada permintaan tambahan). */
+  const toggleDiagSemua = document.getElementById("md-toggle-diagnosa-semua");
+  const ketDiagSemua = document.getElementById("md-diagnosa-semua-ket");
+  const segarDiagSemua = ()=>{
+    const aktif = SETTINGS.diagnosaSemuaSampai > Date.now();
+    if(toggleDiagSemua) toggleDiagSemua.checked = aktif;
+    if(ketDiagSemua) ketDiagSemua.textContent = aktif
+      ? "Aktif di semua HP sampai " + new Date(SETTINGS.diagnosaSemuaSampai).toLocaleString("id-ID", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) + ". HP CS perlu membuka/memuat ulang app sekali."
+      : "Tombol 📊 Diagnosa otomatis muncul di semua HP tanpa mengubah alamat. Mati sendiri setelah 24 jam supaya tidak terlupa.";
+  };
+  if(toggleDiagSemua){
+    segarDiagSemua();
+    toggleDiagSemua.addEventListener("change", async ()=>{
+      SETTINGS.diagnosaSemuaSampai = toggleDiagSemua.checked ? Date.now() + 24*60*60*1000 : 0;
+      saveSettings();
+      applySettingsToDom();
+      segarDiagSemua();
+      await confirmMasterDataSave(toggleDiagSemua.checked ? "Diagnosa Kecepatan dinyalakan di semua HP selama 24 jam." : "Diagnosa Kecepatan untuk semua HP dimatikan.");
+    });
+  }
   const toggleRenderNotaServer = document.getElementById("md-toggle-rendernotaserver");
   if(toggleRenderNotaServer){
     toggleRenderNotaServer.checked = SETTINGS.renderNotaViaBrowserless;
@@ -23246,8 +23605,12 @@ if ("serviceWorker" in navigator) {
   // di-resize / rotate tablet), .entry-col-head & .pos-view dipindah
   // ulang ke tempat yang benar (tablet <-> desktop), sama seperti
   // relayoutWizardForViewport() untuk langkah Review.
-  let __posRelayoutTimer = null;
+  let __posRelayoutTimer = null, __posRelayoutW = window.innerWidth;
   window.addEventListener("resize", ()=>{
+    // v2.95.26 -- keyboard HP (muncul/hilang, baris saran keyboard berubah) hanya mengubah TINGGI layar, tetapi dulu tetap memicu
+    // relayout + menggambar ulang KEDUA keranjang (innerHTML) -> tiap huruf di popup & saat popup ditutup terasa > 1 detik. Kini hanya bila LEBAR berubah.
+    if(window.innerWidth === __posRelayoutW) return;
+    __posRelayoutW = window.innerWidth;
     clearTimeout(__posRelayoutTimer);
     __posRelayoutTimer = setTimeout(()=>{
       // PENTING: di HP, munculnya keyboard virtual (mis. saat user tap
