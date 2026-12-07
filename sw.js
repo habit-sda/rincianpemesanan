@@ -4,7 +4,7 @@
    Naikkan CACHE_VERSION setiap kali file HTML/CSS/JS utama diubah,
    supaya pengguna otomatis dapat versi terbaru.
    ============================================================ */
-const CACHE_VERSION = "v581"; // v581 -- index.html v2.95.17 (Tracking: tombol Lacak menyalin resi; Rekap Pesanan tampil instan dari data tersimpan lalu diperbarui diam-diam; tombol "Ke atas" disamakan dengan Logistik). /* v580 */ // v580 -- index.html v2.95.16 (tombol "Ke atas" bercincin hijau + scrollbar tipis). /* v579 */ // v579 -- index.html v2.95.15 (Tracking: tombol Lacak menampilkan tanda "Resi tersalin"). /* v578 */ // v578 -- index.html v2.95.14 (cek tarif LSJ Cargo di form pesanan). /* v577 */ // v577 -- index.html v2.95.13 (Tracking: tanggal di depan hari ini = rencana; sandar bertanggal hari ini belum pasti). /* v576 */ // v576 -- index.html v2.95.12 (Tracking: kapal sudah sandar tidak lagi tampil berlayar; baris Estimasi tidak mengalahkan kabar nyata). /* v575 */ // v575 -- index.html v2.95.11 (cek tarif Laris Cargo di form pesanan). /* v574 */ // v574 -- index.html v2.95.10 (nama dropship per customer di Master Nama, tersambung ke Input Nama & Salin & Kirim). /* v573 */ // v573 -- index.html v2.95.9 (tombol salin angka tarif ekspedisi; perbaikan simpan CS di Master Nama). // v572 -- index.html v2.95.8 (Tracking: keterangan di bawah bilah rute dihilangkan)
+const CACHE_VERSION = "v582"; // v582 -- index.html v2.95.18 (halaman dibuka dari simpanan perangkat lalu diperbarui di belakang layar; kirim rincian lebih cepat). /* v581 */ // v581 -- index.html v2.95.17 (Tracking: tombol Lacak menyalin resi; Rekap Pesanan tampil instan dari data tersimpan lalu diperbarui diam-diam; tombol "Ke atas" disamakan dengan Logistik). /* v580 */ // v580 -- index.html v2.95.16 (tombol "Ke atas" bercincin hijau + scrollbar tipis). /* v579 */ // v579 -- index.html v2.95.15 (Tracking: tombol Lacak menampilkan tanda "Resi tersalin"). /* v578 */ // v578 -- index.html v2.95.14 (cek tarif LSJ Cargo di form pesanan). /* v577 */ // v577 -- index.html v2.95.13 (Tracking: tanggal di depan hari ini = rencana; sandar bertanggal hari ini belum pasti). /* v576 */ // v576 -- index.html v2.95.12 (Tracking: kapal sudah sandar tidak lagi tampil berlayar; baris Estimasi tidak mengalahkan kabar nyata). /* v575 */ // v575 -- index.html v2.95.11 (cek tarif Laris Cargo di form pesanan). /* v574 */ // v574 -- index.html v2.95.10 (nama dropship per customer di Master Nama, tersambung ke Input Nama & Salin & Kirim). /* v573 */ // v573 -- index.html v2.95.9 (tombol salin angka tarif ekspedisi; perbaikan simpan CS di Master Nama). // v572 -- index.html v2.95.8 (Tracking: keterangan di bawah bilah rute dihilangkan)
 /* v571 -- */ // v571 -- index.html v2.95.7 (Tracking: animasi jalur laut darat -> laut -> darat disamakan dengan web Logistik v1.22.61)
 /* v570 -- */ // v570 -- index.html v2.95.6 (Tracking: kendaraan berbalik arah & hilang perlahan setelah paket diterima)
 /* v568 -- */ // v568 -- index.html v2.95.4 (Input Nama: customer Dropship ikut terdeteksi, Salin & Kirim terisi otomatis)
@@ -1099,6 +1099,14 @@ self.addEventListener("message", (event) => {
   if (!d) return;
   if (d.type === "SKIP_WAITING") {
     self.skipWaiting();
+  } else if (d.type === "SEGARKAN_HALAMAN") {
+    // v582 -- dipanggil app sebelum memuat ulang untuk pembaruan: ambil halaman terbaru dari server ke simpanan, lalu balas.
+    const port = event.ports && event.ports[0];
+    event.waitUntil(
+      segarkanDokumen(typeof d.path === "string" ? d.path : null)
+        .catch(() => {})
+        .then(() => { try { if (port) port.postMessage({ ok: true }); } catch (e) {} })
+    );
   } else if (d.type === "GET_VERSION" && event.source && event.source.postMessage) {
     event.source.postMessage({ type: "VERSION", version: CACHE_VERSION });
   }
@@ -1158,6 +1166,50 @@ async function dokumenJaringanDulu(event) {
   }
 }
 
+/* v582 -- HALAMAN (HTML): SIMPANAN-DULU + PERBARUI DI BELAKANG LAYAR (stale-while-revalidate).
+   Dulu halaman ±1,9 MB selalu diunduh ulang dari server setiap kali app dibuka (jaringan-dulu) -> pembukaan lambat,
+   terutama di HP. Sekarang halaman yang tersimpan di perangkat langsung ditampilkan, lalu versi terbaru diambil di
+   belakang layar dan disimpan untuk pembukaan berikutnya. Pembaruan besar tetap lewat sw.js baru (CACHE_VERSION naik)
+   -> popup "Versi Baru Tersedia" seperti biasa; tombol "Perbarui Sekarang" meminta SEGARKAN_HALAMAN dulu sebelum
+   memuat ulang. Belum ada simpanan (kunjungan pertama / cache dibersihkan) -> cara lama (jaringan-dulu). */
+function kunciDokumen(path) {
+  return new Request(self.location.origin + (path || "/"));
+}
+async function ambilDokumenSegar(req) {
+  let res;
+  try {
+    res = await fetch(new Request(req, { cache: "no-cache" }));
+  } catch (e) {
+    res = await fetch(req);
+  }
+  return res;
+}
+async function segarkanDokumen(path) {
+  const cache = await caches.open(CACHE_NAME);
+  const target = path ? kunciDokumen(path) : new Request("./index.html");
+  const res = await fetch(new Request(target.url, { cache: "no-cache", credentials: "same-origin" }));
+  if (res && res.status === 200 && res.type === "basic" && !res.redirected) await cache.put(target, res.clone());
+  return res;
+}
+async function dokumenSimpananDulu(event) {
+  const req = event.request;
+  const url = new URL(req.url);
+  const cache = await caches.open(CACHE_NAME);
+  const kunci = kunciDokumen(url.pathname);   // tanpa ?query supaya tidak menumpuk satu entri per parameter
+  const simpanan =
+    (await cache.match(kunci)) ||
+    (await cache.match(req, { ignoreSearch: true })) ||
+    (url.pathname.endsWith("/") || /\/index\.html$/i.test(url.pathname) ? (await cache.match("./index.html")) || (await cache.match("./")) : null);
+  // belum ada simpanan, atau simpanan hasil pengalihan (redirect; tidak boleh dipakai untuk navigasi) -> cara lama
+  if (!simpanan || simpanan.redirected) return dokumenJaringanDulu(event);
+  event.waitUntil(
+    ambilDokumenSegar(req)
+      .then((res) => (res && res.status === 200 && res.type === "basic" && !res.redirected) ? cache.put(kunci, res) : null)
+      .catch(() => {})
+  );
+  return simpanan;
+}
+
 async function berkasCacheDulu(event) {
   const req = event.request;
   const cache = await caches.open(CACHE_NAME);   // HANYA cache versi ini (tidak bercampur dengan versi lain)
@@ -1182,5 +1234,5 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;            // lintas domain: biarkan browser
   if (url.searchParams.has("_swbypass")) return;              // pengecekan versi dari index.html: selalu langsung ke jaringan
   if (req.headers.has("range")) return;                       // audio/video berbagian: jangan disentuh
-  event.respondWith(adalahDokumen(req, url) ? dokumenJaringanDulu(event) : berkasCacheDulu(event));
+  event.respondWith(adalahDokumen(req, url) ? dokumenSimpananDulu(event) : berkasCacheDulu(event)); // v582 -- halaman: simpanan-dulu
 });

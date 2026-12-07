@@ -8316,7 +8316,15 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.16 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.18 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kirim rincian ke grup lebih cepat</b> &mdash; gambar nota dikirim dalam ukuran lebih kecil, dan app tidak lagi menunggu pencatatan tambahan selesai setelah foto tampil di grup.</li>
+            <li><b>Halaman terbuka lebih cepat</b> &mdash; app dibuka dari simpanan perangkat; versi baru diunduh di belakang layar dan pemberitahuan pembaruan tetap muncul seperti biasa.</li>
+            <li><b>Simpan pengaturan lebih cepat</b> &mdash; simpan Master Data yang berulang tidak lagi membaca ulang data lama dari server bila belum berubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.16</div>
           <ul>
             <li><b>Tombol &ldquo;Ke atas&rdquo; &amp; scrollbar baru</b> &mdash; setelah menggulir, muncul tombol bulat di kanan bawah; cincin hijaunya menunjukkan posisi Anda. Di komputer, scrollbar kini lebih tipis dan rapi.</li>
           </ul>
@@ -12280,6 +12288,17 @@ function ensureHtml2Canvas(){
   if("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 4000 });
   else setTimeout(start, 1500);
 })();
+/* v2.95.18 -- gambar nota untuk dikirim ke grup / draft: JPEG kualitas 0,92 (latar sudah putih), bukan PNG.
+   Telegram mengubah foto ke JPEG juga, jadi tampilan di grup sama; yang berubah hanya ukuran unggahan (±separuh,
+   lebih hemat lagi bila nota memuat foto produk) -> kirim ke grup lebih cepat, terutama di jaringan HP.
+   Unduh/Salin/Bagikan gambar tetap PNG. Bila browser tidak mendukung JPEG (sangat jarang), otomatis PNG. */
+function notaKeDataUrl(canvas){
+  try{
+    const jpg = canvas.toDataURL("image/jpeg", 0.92);
+    if(typeof jpg === "string" && jpg.startsWith("data:image/jpeg")) return jpg;
+  }catch(e){}
+  return canvas.toDataURL("image/png");
+}
 function renderCanvas(){
   const run = async () => {
     const html2canvasReady = ensureHtml2Canvas(); // biasanya SUDAH selesai/lagi jalan dari preload idle di atas -- baris ini cuma jaga-jaga kalau preload itu belum sempat/gagal
@@ -13465,7 +13484,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       imageDataUrl = _notaImageCache.imageDataUrl;
     }else{
       const canvas = await renderCanvas();
-      imageDataUrl = canvas.toDataURL("image/png");
+      imageDataUrl = notaKeDataUrl(canvas); // v2.95.18 -- JPEG: ukuran unggahan ±separuh PNG (terutama nota berfoto produk)
       _notaImageCache = { tab, signature, imageDataUrl };
     }
     return { tabLabel, grandTotalNum, ratePerKgNum, ongkirManualNum, ongkirTotalNum, ekspedisiName, deliveryDate, kelebihanNum, totalQtyLabel, totalBeratLabel, items, imageDataUrl, notaData };
@@ -13850,7 +13869,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         let fallbackImage;
         try{
           const canvas = await renderCanvas();
-          fallbackImage = canvas.toDataURL("image/png");
+          fallbackImage = notaKeDataUrl(canvas); // v2.95.18
         }catch(fallbackErr){
           statusEl.textContent = "Render di server MAUPUN di HP sama-sama gagal: " + (fallbackErr && fallbackErr.message ? fallbackErr.message : String(fallbackErr));
           statusEl.style.color = "var(--danger-red)";
@@ -16710,7 +16729,21 @@ if ("serviceWorker" in navigator) {
     sedangMenerapkan = true;
     setTimeout(() => { sedangMenerapkan = false; }, 8000);
     const reg = window.__swRegistration;
-    const muatUlang = () => { if(refreshing) return; refreshing = true; (window.__habitReloadNow || function(){ location.reload(); })(); };
+    // v2.95.18 -- sw.js v582 membuka halaman dari simpanan perangkat. Sebelum memuat ulang untuk pembaruan, minta service
+    // worker mengambil halaman terbaru dari server dulu (maks 6 dtk), supaya setelah muat ulang yang tampil versi baru.
+    const muatUlang = () => {
+      if(refreshing) return; refreshing = true;
+      const lanjut = () => (window.__habitReloadNow || function(){ location.reload(); })();
+      try{
+        const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
+        if(!ctl || typeof MessageChannel === "undefined") return lanjut();
+        const ch = new MessageChannel(); let selesai = false;
+        const sekali = () => { if(selesai) return; selesai = true; lanjut(); };
+        ch.port1.onmessage = sekali;
+        setTimeout(sekali, 6000);
+        ctl.postMessage({ type: "SEGARKAN_HALAMAN", path: location.pathname }, [ch.port2]);
+      }catch(e){ lanjut(); }
+    };
     try{
       let w = (pendingWorker && pendingWorker.state !== "redundant") ? pendingWorker : null;
       if(!w && reg){   // worker yang tadi menunggu sudah tergantikan/hilang -> minta browser cek ulang
