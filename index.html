@@ -8323,7 +8323,25 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.22 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.25 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Saran Nama Customer lebih cepat</b> &mdash; daftar customer, nama lama (alias) dan nama dropship kini disiapkan sekali menjadi indeks pencarian (dulu dirapikan ulang dari awal di setiap huruf), dan saran digambar paling banyak sekali per bingkai layar saat mengetik/menghapus cepat. Hasil &amp; urutan saran tetap sama. Berlaku di popup Salin &amp; Kirim dan menu Input Nama.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.24</div>
+          <ul>
+            <li><b>Aplikasi lebih ringan di HP</b> &mdash; (1) tombol &ldquo;Ke atas&rdquo; tidak lagi memantau setiap perubahan di seluruh halaman (dulu membuat HP terus menghitung ulang tata letak saat mengetik &amp; saat animasi Tracking berjalan); (2) daftar kartu ekspedisi di Input Nama tidak lagi digambar ulang di setiap ketikan qty / ongkir &mdash; perubahan beruntun digabung jadi satu.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.23</div>
+          <ul>
+            <li><b>Ketik &amp; hapus Nama Customer di popup Salin &amp; Kirim jauh lebih ringan di HP</b> &mdash; (1) nilai kolom tidak lagi ditulis ulang selagi keyboard HP masih merangkai kata (penyebab lambat &amp; huruf dobel); huruf besar diterapkan saat rangkaian selesai, tampilan tetap huruf besar; (2) menu Input Nama di balik popup tidak lagi ikut diperbarui di tiap huruf, cukup sekali setelah berhenti mengetik/menghapus; (3) pengecekan saran ekspedisi ke server tidak lagi dikirim di tiap huruf; (4) pengecekan nama lama (alias) memakai daftar yang disiapkan sekali.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.22</div>
           <ul>
             <li><b>Kartu tarif web seragam dengan kartu Master Ekspedisi</b> &mdash; hasil cek tarif web (Baraka, Sentral, 313, Calista, Laris, LSJ, Putra Maluku) di menu Ekspedisi &gt; Input Nama kini memakai logo ekspedisi, harga/kg &middot; estimasi, tanda <i>min xx kg</i>, keterangan &ldquo;ditagih min&rdquo;, penanda 🌐 Tarif web, dan <b>dua tombol salin</b>: salin angka tarif (di samping harga) dan salin detail (Tujuan, Nama ekspedisi, Min, Berat, Estimasi, Rp) &mdash; di HP maupun PC.</li>
           </ul>
@@ -13162,15 +13180,20 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     aliasWarningEl.hidden = true;
     aliasWarningEl.innerHTML = "";
   }
+  let aliasPeta = { src: null, n: -1, map: null }; // v2.95.23
   function findAliasMatch(query){
     const q = query.trim().toUpperCase().replace(/\s+/g, " ");
     if(!q) return null;
-    for(const rec of customerRecords){
-      if(!rec || !Array.isArray(rec.aliases)) continue;
-      const hit = rec.aliases.some(a=> String(a || "").trim().toUpperCase().replace(/\s+/g, " ") === q);
-      if(hit) return rec;
+    // v2.95.23 -- peta alias -> customer dibuat SEKALI per daftar customer (dulu seluruh alias dirapikan ulang di tiap huruf)
+    if(aliasPeta.src !== customerRecords || aliasPeta.n !== customerRecords.length){
+      const m = new Map();
+      for(const rec of customerRecords){
+        if(!rec || !Array.isArray(rec.aliases)) continue;
+        for(const a of rec.aliases){ const k = String(a || "").trim().toUpperCase().replace(/\s+/g, " "); if(k && !m.has(k)) m.set(k, rec); }
+      }
+      aliasPeta = { src: customerRecords, n: customerRecords.length, map: m };
     }
-    return null;
+    return aliasPeta.map.get(q) || null;
   }
   // v2.93.10 -- sama: isi kotak peringatan "nama lama (alias)" jadi fungsi bersama (dipakai juga menu Input Nama).
   function aliasWarningInner(query){
@@ -13201,80 +13224,76 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     // BARU -- dipanggil PALING TERAKHIR, setelah .hidden dup/alias di atas
     // final -- checkEkspedisiSuggestion() sendiri yang mengecek keduanya
     // sebelum tampil (lihat catatan di definisinya).
-    checkEkspedisiSuggestion();
+    // v2.95.23 -- ditunda 500 ms (dulu langsung -> 1 permintaan ke server di SETIAP huruf yang diketik/dihapus saat saran nama tertutup)
+    clearTimeout(ekspedisiSuggestTimer);
+    ekspedisiSuggestTimer = setTimeout(checkEkspedisiSuggestion, 500);
   }
   /* v2.93.0 -- pencarian & tampilan saran nama dipisah jadi fungsi sendiri supaya kolom Input Nama (menu Ekspedisi)
      memakai persis yang sama dgn kolom Nama Customer di popup ini. Perilaku popup TIDAK berubah. */
-  let kanonSaran = { src: null, n: -1, map: null }; // v2.95.21
-  function cariSaranNama(query){
-    const q = query.trim().toUpperCase();
-    if(q.length < 1) return [];
-    const seen = new Set();
-    const matches = [];
-    // PERBAIKAN (permintaan "munculkan nama alias di field ini, tapi CS
-    // harus tahu itu nama alias") -- SEBELUMNYA pencarian cuma mencocokkan
-    // `rec.name` (nama AKTIF) -- kalau CS ketik nama LAMA/alias (mis.
-    // "NURUL", yang sekarang jadi alias "BISMA BRAWIJAYA (MALANG)"),
-    // dropdown ini diam total, padahal recordnya ADA, cuma nyantol di
-    // alias-nya. Sekarang `rec.aliases` ikut dicari juga -- kalau yang
-    // cocok BUKAN nama aktif tapi salah satu alias-nya, disimpan di
-    // `matchedAlias` supaya bisa ditandai jelas & beda tampilannya (lihat
-    // rendering di bawah) -- CS harus SADAR ini nama lama, bukan sekadar
-    // tersembunyi jadi kelihatan nama aktifnya doang.
+  /* v2.95.25 -- SARAN NAMA CUSTOMER CEPAT. Dulu di SETIAP huruf seluruh daftar customer (nama + semua alias + nama dropship) dirapikan ulang
+     (hapus tanda NEW, huruf besar) lalu dicocokkan. Kini daftar dirapikan SEKALI menjadi indeks (dibuat ulang hanya saat daftar customer /
+     riwayat dropship berubah); tiap huruf cukup mencocokkan teks yang sudah siap. Hasil & urutan SAMA persis dengan sebelumnya
+     (nama aktif/alias maks 6, lalu dropship dari Master Nama, lalu dari riwayat kirim, total dropship maks 4). */
+  let idxSaran = { src: null, n: -1, dsSrc: null, dsN: -1 }, saranTerakhir = { q: null, hasil: [] };
+  function siapkanIdxSaran(){
+    if(idxSaran.src === customerRecords && idxSaran.n === customerRecords.length && idxSaran.dsSrc === dropshipIndex && idxSaran.dsN === dropshipIndex.length) return idxSaran;
+    const recs = [], dsMaster = [], kanon = new Map();
     for(const rec of customerRecords){
       const clean = stripNewTag(rec && rec.name || "");
       if(!clean) continue;
-      const key = clean.toUpperCase();
-      if(seen.has(key)) continue;
       const aliases = Array.isArray(rec.aliases) ? rec.aliases : [];
-      const nameMatches = key.includes(q);
-      const matchedAlias = !nameMatches
-        ? aliases.find(a=> stripNewTag(a).toUpperCase().includes(q))
-        : null;
-      if(!nameMatches && !matchedAlias) continue;
-      seen.add(key);
-      matches.push({ name: clean, aliases, matchedAlias: matchedAlias ? stripNewTag(matchedAlias) : null });
+      recs.push({ clean, key: clean.toUpperCase(), aliases, aliasU: aliases.map(a=>{ const t = stripNewTag(String(a || "")); return [t, t.toUpperCase()]; }) });
+      kanon.set(clean.toLowerCase(), clean);
+      for(const a of aliases){ const k = stripNewTag(String(a || "")).toLowerCase(); if(k && !kanon.has(k)) kanon.set(k, clean); }
+      for(const d of (Array.isArray(rec.dropships) ? rec.dropships : [])){ const ds = String(d || "").trim().toUpperCase(); if(ds) dsMaster.push([ds, clean]); }
+    }
+    const dsRiwayat = [];
+    for(const it of dropshipIndex){
+      const ds = String(it && it.dropship || "").trim().toUpperCase(); if(!ds) continue;
+      const cust = kanon.get(String(it.customer || "").trim().toLowerCase());
+      if(cust) dsRiwayat.push([ds, cust]); // reseller sudah tidak terdaftar di Master Nama -> dilewati (sama seperti dulu)
+    }
+    idxSaran = { src: customerRecords, n: customerRecords.length, dsSrc: dropshipIndex, dsN: dropshipIndex.length, recs, dsMaster, dsRiwayat };
+    saranTerakhir = { q: null, hasil: [] };
+    return idxSaran;
+  }
+  function cariSaranNama(query){
+    const q = query.trim().toUpperCase();
+    if(q.length < 1) return [];
+    const X = siapkanIdxSaran();
+    if(saranTerakhir.q === q) return saranTerakhir.hasil.slice();
+    const seen = new Set();
+    const matches = [];
+    // nama aktif ATAU nama lama (alias) -- alias yang cocok ditandai matchedAlias (lihat htmlSaranNama)
+    for(const r of X.recs){
+      if(seen.has(r.key)) continue;
+      const nameMatches = r.key.includes(q);
+      const ma = nameMatches ? null : r.aliasU.find(a=> a[1].includes(q));
+      if(!nameMatches && !ma) continue;
+      seen.add(r.key);
+      matches.push({ name: r.clean, aliases: r.aliases, matchedAlias: ma ? ma[0] : null });
       if(matches.length >= 6) break;
     }
-    // v2.95.4 -- nama DROPSHIP ikut dideteksi (maks 4 tambahan, mulai 2 huruf). name = customer/reseller (kunci sistem), dropship = nama penerima.
-    // v2.95.10 -- sumber utama: daftar dropship di Master Nama (rec.dropships); riwayat kirim (dropshipIndex) sebagai cadangan.
+    // v2.95.4 / v2.95.10 -- nama DROPSHIP (maks 4, mulai 2 huruf): Master Nama dulu, lalu riwayat kirim sebagai cadangan
     if(q.length >= 2){
       const lihat = new Set(); let n = 0;
-      for(const rec of customerRecords){
-        const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
-        for(const d of (Array.isArray(rec.dropships) ? rec.dropships : [])){
-          const ds = String(d || "").trim().toUpperCase();
-          if(!ds || !ds.includes(q)) continue;
-          const k = ds + "|" + aktif.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
-          matches.push({ name: aktif, aliases: [], matchedAlias: null, dropship: ds });
-          if(++n >= 4) break;
-        }
-        if(n >= 4) break;
+      for(const [ds, cust] of X.dsMaster){
+        if(!ds.includes(q)) continue;
+        const k = ds + "|" + cust.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
+        matches.push({ name: cust, aliases: [], matchedAlias: null, dropship: ds });
+        if(++n >= 4) break;
       }
-      if(n < 4 && dropshipIndex.length){
-        // v2.95.21 -- peta nama -> nama aktif dibuat SEKALI per daftar customer (dulu dibangun ulang dari ribuan nama + alias di tiap ketikan)
-        if(kanonSaran.src !== customerRecords || kanonSaran.n !== customerRecords.length){
-          const m = new Map();
-          for(const rec of customerRecords){
-            const aktif = stripNewTag(rec && rec.name || ""); if(!aktif) continue;
-            m.set(aktif.toLowerCase(), aktif);
-            for(const a of (Array.isArray(rec.aliases) ? rec.aliases : [])){ const k = stripNewTag(a).toLowerCase(); if(k && !m.has(k)) m.set(k, aktif); }
-          }
-          kanonSaran = { src: customerRecords, n: customerRecords.length, map: m };
-        }
-        const kanon = kanonSaran.map;
-        for(const it of dropshipIndex){
-          const ds = String(it && it.dropship || "").trim().toUpperCase();
-          if(!ds || !ds.includes(q)) continue;
-          const cust = kanon.get(String(it.customer || "").trim().toLowerCase());
-          if(!cust) continue; // reseller sudah tidak terdaftar di Master Nama
+      if(n < 4){
+        for(const [ds, cust] of X.dsRiwayat){
+          if(!ds.includes(q)) continue;
           const k = ds + "|" + cust.toUpperCase(); if(lihat.has(k)) continue; lihat.add(k);
           matches.push({ name: cust, aliases: [], matchedAlias: null, dropship: ds });
           if(++n >= 4) break;
         }
       }
     }
-    return matches;
+    saranTerakhir = { q, hasil: matches };
+    return matches.slice();
   }
   function htmlSaranNama(m){
       if(m.dropship){ // v2.95.4 -- baris hasil Dropship: nama dropship + "via {reseller}" + tanda ungu
@@ -13585,13 +13604,18 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
   // text-transform di HTML) maupun nilai asli yang dikirim ke Telegram,
   // supaya konsisten. Simpan posisi kursor supaya tidak "loncat" ke
   // akhir teks saat mengetik di tengah kata.
-  nameInput.addEventListener("input", ()=>{
+  nameInput.addEventListener("input", (e)=>{
     pickedFromSuggestion = false; // BARU -- diketik manual lagi (bukan diklik dari rekomendasi) -> reset penanda
-    const pos = nameInput.selectionStart;
-    nameInput.value = nameInput.value.toUpperCase();
-    nameInput.setSelectionRange(pos, pos);
-    renderSuggestions(nameInput.value);
-    refreshNameWarnings(nameInput.value); // BARU -- gantian dgn dropdown saran (Solusi 2), lihat definisinya
+    // v2.95.23 -- HP: nilai TIDAK ditulis ulang selagi keyboard masih merangkai kata (isComposing; Gboard dll.) dan hanya bila memang berubah.
+    // Dulu tiap huruf menulis ulang nilai -> rangkaian keyboard terputus (lambat, huruf dobel) DAN memicu sinkron penuh ke menu Input Nama.
+    // Tampilan tetap huruf besar lewat CSS; nilai dijadikan huruf besar saat rangkaian selesai (compositionend) / saat kirim.
+    const up = nameInput.value.toUpperCase();
+    if(!(e && e.isComposing) && up !== nameInput.value){
+      const pos = nameInput.selectionStart;
+      nameInput.value = up;
+      try{ nameInput.setSelectionRange(pos, pos); }catch(x){}
+    }
+    jadwalSaranPopup(); // v2.95.25 -- saran nama + peringatan digambar sekali per bingkai layar (ketikan cepat / tahan hapus tidak menumpuk)
     scheduleAutosave();
     // BARU -- cek saran ekspedisi, di-debounce 500ms (jangan tiap huruf)
     clearTimeout(ekspedisiSuggestTimer);
@@ -13601,6 +13625,15 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     // Inventory-nya juga, debounce 400ms sama seperti saran ekspedisi.
     clearTimeout(revisiAutofillTimer);
     revisiAutofillTimer = setTimeout(checkRevisiAutofill, 400);
+  });
+  let rafSaranPopup = 0; // v2.95.25
+  function jadwalSaranPopup(){
+    if(rafSaranPopup) return;
+    rafSaranPopup = requestAnimationFrame(()=>{ rafSaranPopup = 0; renderSuggestions(nameInput.value); refreshNameWarnings(nameInput.value); /* BARU -- gantian dgn dropdown saran (Solusi 2), lihat definisinya */ });
+  }
+  nameInput.addEventListener("compositionend", ()=>{ // v2.95.23 -- rangkaian keyboard HP selesai -> baru dijadikan huruf besar
+    const up = nameInput.value.toUpperCase();
+    if(up !== nameInput.value){ const pos = nameInput.selectionStart; nameInput.value = up; try{ nameInput.setSelectionRange(pos, pos); }catch(x){} }
   });
   nameInput.addEventListener("blur", ()=>{
     setTimeout(()=>{
@@ -15031,7 +15064,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     if(!v.trim()){ // nama dihapus -> hasil rekomendasi ikut kosong
       ++EP.seq; clearTimeout(tmCari);
       EP.tujuan = null; EP.tarif = null; EP.kandidat = []; EP.pakaiCustomer = []; EP.pelanggan = null; EP.err = ""; EP.loading = "";
-      renderAll(); return;
+      renderNamaRingan(); return; // v2.95.23 -- menghapus nama: daftar dikosongkan setelah berhenti menghapus (dulu gambar penuh di setiap huruf yang dihapus)
     }
     clearTimeout(tmCari);
     tmCari = setTimeout(cariTujuan, 400);
@@ -15058,8 +15091,14 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
     Object.defineProperty(kt, "value", {
       configurable: true,
       get(){ return ktDesc.get.call(this); },
-      set(v){ ktDesc.set.call(this, v); try{ setNama(ktDesc.get.call(this), null); }catch(e){} },
+      set(v){ ktDesc.set.call(this, v); if(document.activeElement === kt){ sinkronKtNanti(); return; } try{ setNama(ktDesc.get.call(this), null); }catch(e){} }, // v2.95.23 -- sedang diketik di popup: sinkron ke Input Nama ditunda
     });
+    /* v2.95.23 -- popup Salin & Kirim: mengetik / menghapus nama TIDAK lagi menyinkronkan menu Input Nama (yang tersembunyi di balik popup)
+       di setiap huruf. Sinkron dijalankan sekali 350 ms setelah berhenti mengetik/menghapus, dan langsung saat kolom ditinggalkan. */
+    let tmKtSinkron = null;
+    function sinkronKtNanti(){ clearTimeout(tmKtSinkron); tmKtSinkron = setTimeout(()=>{ try{ setNama(ktDesc.get.call(kt), null); }catch(e){} }, 350); }
+    kt.addEventListener("input", sinkronKtNanti);
+    kt.addEventListener("blur", ()=>{ clearTimeout(tmKtSinkron); try{ setNama(ktDesc.get.call(kt), null); }catch(e){} });
     // buka popup Salin & Kirim: nama yang sudah terisi dari form langsung dinilai (peringatan mirip, saran ekspedisi, dll)
     const asli = window.__openKirimTelegramModal;
     if(typeof asli === "function"){
@@ -15781,10 +15820,16 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       });
     }
   }
+  /* v2.95.24 -- calc() memanggil ini di SETIAP perubahan (tiap ketik qty/rate, 2-3x saat memilih ekspedisi) dan tiap kali
+     seluruh daftar kartu ekspedisi (+ logo, tarif web) digambar ulang. Kini panggilan beruntun digabung: digambar sekali 60 ms kemudian. */
+  const tmPickRefresh = {};
   window.__ekspPickRefresh = function(sheet){
-    try{ updPilih(sheet); }catch(e){}
-    inst = inst.filter(i=> i.root.isConnected);
-    inst.forEach(i=>{ if(i.sheet === sheet && MODE[sheet] === "nama") renderHasil(i); });
+    clearTimeout(tmPickRefresh[sheet]);
+    tmPickRefresh[sheet] = setTimeout(()=>{
+      try{ updPilih(sheet); }catch(e){}
+      inst = inst.filter(i=> i.root.isConnected);
+      inst.forEach(i=>{ if(i.sheet === sheet && MODE[sheet] === "nama") renderHasil(i); });
+    }, 60);
   };
   window.__ekspPickMount = function(sheet, host){ try{ mount(sheet, host); }catch(e){ console.log("ekspPick mount gagal:", e); } };
   ["penjualan", "custom"].forEach(s=>{
@@ -28283,7 +28328,10 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
   b.addEventListener('pointerdown',hidupkan);
   b.onclick=()=>{b.blur();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
   ['resize','hashchange','popstate','focusin','focusout','click'].forEach(n=>window.addEventListener(n,()=>{minta();setTimeout(minta,250)},true));
-  new MutationObserver(l=>{if(l.some(m=>m.target!==b&&!b.contains(m.target)))minta()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+  /* v2.95.24 -- dulu MutationObserver memantau SELURUH halaman (setiap perubahan kelas/gaya/isi di mana pun, termasuk animasi Tracking & tiap huruf yang diketik)
+     lalu mengukur ulang tata letak -> HP terus menghitung layout. Kini hanya memantau kelas <body> (popup/halaman dibuka) + cek ringan tiap 1,5 dtk saat tab terlihat. */
+  new MutationObserver(()=>minta()).observe(document.body,{attributes:true,attributeFilter:['class']});
+  setInterval(()=>{if(!document.hidden)minta()},1500);
   minta();
 })();
 </script>
