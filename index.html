@@ -7420,10 +7420,20 @@ window.DIAG = (function(){
     </div>
 
     <div class="md-section" id="md-sec-tampilan">
-      <!-- v2.95.27 -- Diagnosa Kecepatan: per perangkat (localStorage), di luar kunci Mode Edit, tidak disimpan ke server -->
+      <div class="md-produk-editbar locked" id="md-tampilan-editbar">
+        <div class="md-produk-editbar-status" id="md-tampilan-editbar-status">
+          <svg id="md-tampilan-editbar-icon" viewBox="0 0 24 24" fill="none" width="15" height="15"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="md-tampilan-editbar-text">Terkunci — aktifkan Mode Edit untuk mengubah</span>
+        </div>
+        <button type="button" class="md-produk-editbtn" id="md-tampilan-edit-toggle">✏️ Mode Edit</button>
+        <button type="button" class="md-produk-editbtn primary" id="md-tampilan-edit-save" hidden>💾 Simpan &amp; Kunci</button>
+      </div>
+      <div class="md-lockwrap md-locked" id="md-tampilan-lockwrap">
+      <!-- v2.95.27 -- Diagnosa Kecepatan. Baris "HP/browser ini" bebas kunci Mode Edit (md-lock-exempt, localStorage, tidak ke server);
+           baris "semua HP" disimpan ke server -> ikut kunci Mode Edit seperti pengaturan lain. Judul kartu dicocokkan ke kategori "Tampilan & tema". -->
       <div class="md-card">
         <h3>Diagnosa Kecepatan</h3>
-        <div class="md-togglerow">
+        <div class="md-togglerow md-lock-exempt">
           <div class="md-togglerow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19h16" stroke="var(--primary-green)" stroke-width="1.6" stroke-linecap="round"/><path d="M7 16v-4M12 16V7M17 16v-7" stroke="var(--primary-green)" stroke-width="1.8" stroke-linecap="round"/></svg></div>
           <div class="md-togglerow-text">
             <div class="md-togglerow-label">Ukur kecepatan di HP/browser ini</div>
@@ -7445,15 +7455,6 @@ window.DIAG = (function(){
           </label>
         </div>
       </div>
-      <div class="md-produk-editbar locked" id="md-tampilan-editbar">
-        <div class="md-produk-editbar-status" id="md-tampilan-editbar-status">
-          <svg id="md-tampilan-editbar-icon" viewBox="0 0 24 24" fill="none" width="15" height="15"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-          <span id="md-tampilan-editbar-text">Terkunci — aktifkan Mode Edit untuk mengubah</span>
-        </div>
-        <button type="button" class="md-produk-editbtn" id="md-tampilan-edit-toggle">✏️ Mode Edit</button>
-        <button type="button" class="md-produk-editbtn primary" id="md-tampilan-edit-save" hidden>💾 Simpan &amp; Kunci</button>
-      </div>
-      <div class="md-lockwrap md-locked" id="md-tampilan-lockwrap">
       <div class="md-card">
         <h3>Menu "Rekap Pesanan"</h3>
         <div class="md-togglerow">
@@ -8612,7 +8613,13 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.27 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.28 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kartu Diagnosa Kecepatan kini di Pengaturan &gt; Tampilan &amp; tema</b> (paling atas). Sebelumnya terselip di kategori Bot &amp; AI. Saklar &ldquo;HP/browser ini&rdquo; bisa langsung diubah tanpa Mode Edit; saklar &ldquo;semua HP&rdquo; tetap lewat Mode Edit seperti pengaturan lain.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.27</div>
           <ul>
             <li><b>Diagnosa Kecepatan</b> &mdash; saklar baru di Master Data &gt; Tampilan: untuk HP ini saja, atau <b>untuk semua HP (CS) selama 24 jam</b> &mdash; tombol muncul otomatis tanpa mengubah alamat, mati sendiri setelah 24 jam. Mengukur langsung di HP: lama respons ketik/hapus nama (popup Salin &amp; Kirim dan Input Nama), klik/buka/tutup menu, layar beku, serta render gambar Rincian per langkah (antre, foto+font, susun nota, html2canvas, ubah ke JPEG). Hasil bisa disalin dari tombol <b>📊 Diagnosa</b>. Saat mati tidak ada beban apa pun; tidak menulis ke server.</li>
             <li><b>Uji &ldquo;Render ringan&rdquo;</b> (dari panel Diagnosa) &mdash; render gambar hanya menyalin nota, bukan seluruh halaman. Untuk dibandingkan angkanya sebelum dijadikan bawaan.</li>
@@ -28446,7 +28453,7 @@ html[data-theme="dark"] .fab-tema-merahkuning{ --cp-bg:#241b0a; --cp-link:#ffcf5
       { id:"finance", nama:"Finance", ik:"coin", sec:"finance", ket:"Daftar Finance, tombol cepat, rekap & pengingat invoice.", cocok:["daftar finance","tombol cepat","rekap invoice","pengingat invoice"] },
       { id:"bukti", nama:"Bukti transfer", ik:"bukti", sec:"finance", ket:"Pencocokan otomatis dan caption bukti transfer.", cocok:[] } ]},
     { grp:"Aplikasi", items:[
-      { id:"tampilan", nama:"Tampilan & tema", ik:"palet", sec:"tampilan", ket:"Mode gelap, tema warna, footer, form, render nota.", cocok:["mode gelap","tema warna","info footer","tombol simpan","autocomplete","render nota"] },
+      { id:"tampilan", nama:"Tampilan & tema", ik:"palet", sec:"tampilan", ket:"Mode gelap, tema warna, footer, form, render nota, diagnosa kecepatan.", cocok:["mode gelap","tema warna","info footer","tombol simpan","autocomplete","render nota","diagnosa"] },
       { id:"menu", nama:"Menu & beranda", ik:"menu", sec:"tampilan", ket:"Rekap Pesanan, Follow Up, running text Beranda.", cocok:["rekap pesanan","running text","menu \"follow up\"","menu “follow up”"] },
       { id:"bantuan", nama:"Bantuan & chat", ik:"help", sec:"tampilan", ket:"Tombol Bantuan mengambang, Chat Bot, dan notifikasi di Chat Min Ha.", cocok:["bantuan","chat min ha","chat bot","ikon tombol"] },
       { id:"bot", nama:"Bot & AI", ik:"bot", sec:"tampilan", ket:"Bot Telegram, Tempel Pesanan (AI), dan pengaturan lain.", cocok:[] },
