@@ -8613,7 +8613,13 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.29 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.30 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kirim gambar Rincian pertama lebih cepat</b> &mdash; foto produk yang tercetak di nota kini disiapkan di belakang layar begitu produk dipilih (manual, Mode Kasir, maupun Tempel Pesanan) dan saat popup Salin &amp; Kirim dibuka, bukan baru saat tombol Kirim ditekan (Diagnosa: ±400 ms dari 930 ms render pertama habis untuk menunggu foto).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.29</div>
           <ul>
             <li><b>Render gambar Rincian &amp; popup Salin &amp; Kirim jauh lebih ringan</b> (berdasarkan hasil Diagnosa HP CS) &mdash; (1) render gambar kini hanya menyalin nota, bukan seluruh halaman (dulu 6&ndash;10 detik: menyalin ±7.000 elemen &amp; 56 gambar; menyusun nota sendiri hanya beberapa milidetik). Bila gagal, otomatis diulang dengan cara lama. (2) Simpan draft otomatis tidak lagi menggambar nota di tengah mengetik nama (menunggu 4 detik tanpa ketikan) dan tidak lagi menahan tombol tutup popup.</li>
           </ul>
@@ -12654,6 +12660,34 @@ function ensureHtml2Canvas(){
   };
   if("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 4000 });
   else setTimeout(start, 1500);
+})();
+/* v2.95.30 -- FOTO PRODUK NOTA DIUNDUH LEBIH AWAL. Diagnosa HP CS (v2.95.29): render pertama 930 ms, 408 ms di antaranya
+   menunggu foto produk (baru diunduh saat Kirim ditekan; preload di atas hanya sekali saat app dibuka, sebelum produk dipilih).
+   Kini foto ikut disiapkan di waktu senggang setiap kali produk dipilih/diganti (pilih manual, Mode Kasir, Tempel Pesanan --
+   semuanya memicu event change di select.prod) dan saat popup Salin & Kirim dibuka. Foto yang sudah siap tidak diunduh ulang
+   (ensureProductImagesCached hanya mengambil yang belum ada), jadi tanpa unduhan dobel; tidak ada akses server Habit/D1/KV. */
+(function preloadFotoNotaSaatPilihProduk(){
+  let tm = 0;
+  function jadwal(tunda){
+    clearTimeout(tm);
+    tm = setTimeout(()=>{
+      if(getNotaDesignPref() !== "baru") return; // desain lama tidak memakai foto produk
+      const b = document.querySelector(".tab-btn.active");
+      if(!b) return;
+      const go = ()=> ensureProductImagesCached(getTabProductImageUrls(b.dataset.tab)).catch(()=>{});
+      if("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 1500 }); else go();
+    }, tunda);
+  }
+  document.addEventListener("change", e=>{
+    const t = e.target;
+    if(t && t.matches && t.matches("select.prod") && t.value !== "") jadwal(400);
+  }, true);
+  const pasangPopup = ()=>{
+    const ov = document.getElementById("kt-overlay");
+    if(!ov) return;
+    new MutationObserver(()=>{ if(!ov.hidden) jadwal(0); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+  };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", pasangPopup); else pasangPopup();
 })();
 /* v2.95.18 -- gambar nota untuk dikirim ke grup / draft: JPEG kualitas 0,92 (latar sudah putih), bukan PNG.
    Telegram mengubah foto ke JPEG juga, jadi tampilan di grup sama; yang berubah hanya ukuran unggahan (±separuh,
