@@ -5615,7 +5615,7 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
      tombol "Salin hasil".
    ============================================================ */
 window.DIAG = (function(){
-  const KEY = "habit_diag_v1", KEY_RINGAN = "habit_diag_render_ringan";
+  const KEY = "habit_diag_v1", KEY_PENUH = "habit_render_penuh"; // v2.95.29 -- render ringan jadi BAWAAN; "habit_render_penuh"=1 = kembali ke cara lama (menyalin seluruh halaman)
   let on = false, lokal = false, pusatSampai = 0;
   try{
     const q = location.search || "";
@@ -5816,8 +5816,8 @@ window.DIAG = (function(){
   }
   function hapusUi(){ ["diag-chip", "diag-panel"].forEach(id=>{ const el = document.getElementById(id); if(el) el.remove(); }); }
 
-  function renderRingan(){ try{ return localStorage.getItem(KEY_RINGAN) === "1"; }catch(e){ return false; } }
-  function setRenderRingan(v){ try{ v ? localStorage.setItem(KEY_RINGAN, "1") : localStorage.removeItem(KEY_RINGAN); }catch(e){} }
+  function renderRingan(){ try{ return localStorage.getItem(KEY_PENUH) !== "1"; }catch(e){ return true; } }
+  function setRenderRingan(v){ try{ v ? localStorage.removeItem(KEY_PENUH) : localStorage.setItem(KEY_PENUH, "1"); }catch(e){} }
   let terpasang = false;
   function perbarui(){
     on = lokal || pusatAktif();
@@ -8613,7 +8613,13 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.28 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.29 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Render gambar Rincian &amp; popup Salin &amp; Kirim jauh lebih ringan</b> (berdasarkan hasil Diagnosa HP CS) &mdash; (1) render gambar kini hanya menyalin nota, bukan seluruh halaman (dulu 6&ndash;10 detik: menyalin ±7.000 elemen &amp; 56 gambar; menyusun nota sendiri hanya beberapa milidetik). Bila gagal, otomatis diulang dengan cara lama. (2) Simpan draft otomatis tidak lagi menggambar nota di tengah mengetik nama (menunggu 4 detik tanpa ketikan) dan tidak lagi menahan tombol tutup popup.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.28</div>
           <ul>
             <li><b>Kartu Diagnosa Kecepatan kini di Pengaturan &gt; Tampilan &amp; tema</b> (paling atas). Sebelumnya terselip di kategori Bot &amp; AI. Saklar &ldquo;HP/browser ini&rdquo; bisa langsung diubah tanpa Mode Edit; saklar &ldquo;semua HP&rdquo; tetap lewat Mode Edit seperti pengaturan lain.</li>
           </ul>
@@ -12703,7 +12709,10 @@ function renderCanvas(){
     if(diagR){ diagR.tandai("muat html2canvas"); diagR.info("desain", useV2 ? "baru" : "lama"); diagR.info("elemen", document.getElementsByTagName("*").length); diagR.info("gambar", document.images.length); }
     const target = holder.querySelector(useV2 ? ".pnota2-v3" : ".pnota");
     const opsi = {backgroundColor:"#ffffff", scale:1, useCORS:true, logging:false};
-    /* v2.95.27 -- "Render ringan" (uji coba, dinyalakan dari panel Diagnosa): html2canvas aslinya menyalin SELURUH halaman
+    /* v2.95.29 -- Render ringan kini BAWAAN. Hasil Diagnosa HP CS (v2.95.28): html2canvas 6,6-9,7 detik per gambar dengan
+       halaman 7.045 elemen & 56 gambar, padahal menyusun nota hanya 3-7 ms. Bisa dikembalikan ke cara lama per HP lewat
+       tombol "Render ringan" di panel Diagnosa. Bila cara ringan gagal, otomatis diulang dengan cara lama.
+       v2.95.27 -- "Render ringan" (uji coba, dinyalakan dari panel Diagnosa): html2canvas aslinya menyalin SELURUH halaman
        (semua menu, katalog, gambar) ke bingkai tersembunyi dan menunggu semua gambarnya siap, padahal yang digambar
        hanya nota di #print-holder. Mode ini hanya menyalin nota + gaya (CSS); bagian halaman lain dilewati.
        Elemen dari dokumen salinan (bukan halaman asli) selalu dipertahankan supaya aman. */
@@ -12719,7 +12728,14 @@ function renderCanvas(){
     }
     let canvas;
     try{ canvas = await html2canvas(target, opsi); }
-    catch(e){ if(diagR){ diagR.tandai("html2canvas GAGAL"); diagR.selesai(false); } throw e; }
+    catch(e){
+      if(!opsi.ignoreElements){ if(diagR){ diagR.tandai("html2canvas GAGAL"); diagR.selesai(false); } throw e; }
+      // cara ringan gagal -> ulang sekali dengan cara lama (seluruh halaman)
+      if(diagR){ diagR.tandai("ringan GAGAL"); diagR.info("ulang", "cara lama"); }
+      delete opsi.ignoreElements;
+      try{ canvas = await html2canvas(target, opsi); }
+      catch(e2){ if(diagR){ diagR.tandai("html2canvas GAGAL"); diagR.selesai(false); } throw e2; }
+    }
     if(diagR){ diagR.tandai("html2canvas"); diagR.info("ukuran", canvas.width + "x" + canvas.height); diagR.selesai(); }
     holder.innerHTML = "";
     return canvas;
@@ -13937,9 +13953,17 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     }catch(e){ console.log("Autosave draft gagal:", e); }
     finally{ isSavingDraft = false; }
   }
+  /* v2.95.29 -- Diagnosa HP CS: simpan draft otomatis menggambar ulang nota (nama ikut tercetak di nota) dan dulu jalan
+     1,2 detik setelah berhenti mengetik / LANGSUNG saat kolom nama ditinggalkan (termasuk saat menekan tutup popup) ->
+     ketikan & tombol tutup tertahan 5-6 detik. Kini: selagi masih mengetik di kolom nama tunggu 4 detik tanpa ketikan,
+     dan saat kolom ditinggalkan / popup ditutup dijalankan sesudah layar selesai bergerak (waktu senggang). */
+  function jalankanSaatSenggang(fn){
+    if("requestIdleCallback" in window) requestIdleCallback(()=> fn(), { timeout: 2500 });
+    else setTimeout(fn, 300);
+  }
   function scheduleAutosave(){
     clearTimeout(draftTimer);
-    draftTimer = setTimeout(autosaveDraft, 1200);
+    draftTimer = setTimeout(()=> jalankanSaatSenggang(autosaveDraft), document.activeElement === nameInput ? 4000 : 1200);
   }
 
   // Nama customer selalu dipaksa HURUF BESAR — baik tampilan (CSS
@@ -13983,7 +14007,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       refreshNameWarnings(nameInput.value); // BARU -- dropdown sudah tertutup, tampilkan peringatan kalau relevan
     }, 120);
     clearTimeout(draftTimer);
-    autosaveDraft();
+    draftTimer = setTimeout(()=> jalankanSaatSenggang(autosaveDraft), 700); // v2.95.29 -- dulu langsung (menahan tombol tutup popup)
     clearTimeout(ekspedisiSuggestTimer);
     checkEkspedisiSuggestion(); // BARU -- cek sekali lagi begitu selesai ngetik (blur)
   });
