@@ -660,6 +660,13 @@
   .ep-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin:0 0 0 6px;vertical-align:middle;white-space:nowrap;}
   .ep-badge.cheap{background:#fff3c4;color:#6b4e00;border:1px solid #e0b400;}
   .ep-badge.fav{background:#ffe3e8;color:#a3122f;border:1px solid #f0a0b0;}
+  /* v2.95.19 -- ketepatan ekspedisi per kota (dari Tracking Logistik) */
+  .ep-badge.tepat{background:#e3f4e8;color:#17603a;border:1px solid #9fd3b2;}
+  .ep-badge.sedang{background:#fff1dc;color:#7a4a00;border:1px solid #f0c27a;}
+  .ep-badge.telat{background:#fdecea;color:#a12622;border:1px solid #f2a7a3;}
+  html[data-theme="dark"] .ep-badge.tepat{background:rgba(60,170,110,.18);color:#8fdcae;}
+  html[data-theme="dark"] .ep-badge.sedang{background:rgba(240,160,40,.18);color:#f5c77a;}
+  html[data-theme="dark"] .ep-badge.telat{background:rgba(226,75,74,.18);color:#f7a3a3;}
   .ep-badge.warn{background:#fdecea;color:var(--danger-red);}
   .ep-badge.minkg{margin:0;padding:1px 7px;background:#e8f1ff;color:#17458f;border:1px solid #9ec0f2;font-size:11px;font-weight:800;} /* v2.94.63 -- badge "min xx kg" */
   html[data-theme="dark"] .ep-badge.minkg{background:rgba(90,150,240,.18);color:#9cc4ff;border-color:rgba(120,170,245,.45);}
@@ -8316,7 +8323,13 @@ html[data-theme="dark"] #login-gate{background:var(--bg,#0e1113)!important}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.18 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.19 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Ketepatan ekspedisi per kota di menu Ekspedisi &gt; Input Nama</b> &mdash; tiap kartu ekspedisi kini menampilkan label dari kiriman nyata 180 hari terakhir ke kota tujuan itu: <b>⭐ Biasanya tepat waktu</b>, <b>🕐 Kadang telat</b>, atau <b>⚠️ Sering telat (rata² +X hari)</b>, lengkap dengan jumlah kiriman tepat waktu. Muncul bila sudah ada minimal 3 kiriman. Data dari Tracking Logistik (dihitung sekali sehari).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.18</div>
           <ul>
             <li><b>Kirim rincian ke grup lebih cepat</b> &mdash; gambar nota dikirim dalam ukuran lebih kecil, dan app tidak lagi menunggu pencatatan tambahan selesai setelah foto tampil di grup.</li>
             <li><b>Halaman terbuka lebih cepat</b> &mdash; app dibuka dari simpanan perangkat; versi baru diunduh di belakang layar dan pemberitahuan pembaruan tetap muncul seperti biasa.</li>
@@ -15660,7 +15673,7 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
               ${pakai || t.catatan ? `<span class="ep-meta">${esc([pakai, t.catatan].filter(Boolean).join(" · "))}</span>` : ""}
               ${usang ? '<span class="ep-meta ep-stale">Berat berubah — ketuk untuk memperbarui ongkir</span>' : ""}
               ${barisUpdate(t.diubah, t.oleh ? "oleh " + t.oleh : "", false)}
-              ${(murah || sering || !c.rinci) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
+              ${(murah || sering || !c.rinci || t.ketepatan) ? `<span class="ep-badges">${murah ? '<span class="ep-badge cheap">⭐ Termurah</span>' : ""}${sering ? '<span class="ep-badge fav">❤️ ' + (sering.n ? sering.n + 'x ' : '') + (sering.sumber === "customer" ? 'dipakai customer ini' : 'sering ke kota ini') + '</span>' : ""}${t.ketepatan ? '<span class="ep-badge ' + (t.ketepatan.k === "ok" ? "tepat" : t.ketepatan.k === "buruk" ? "telat" : "sedang") + '" title="Dari kiriman Diterima 180 hari terakhir ke kota ini (Tracking Logistik)">' + esc(t.ketepatan.label) + '</span>' : ""}${c.rinci ? "" : '<span class="ep-badge warn">Belum di Master Rincian</span>'}</span>` : ""}
             </span>
             <span class="ep-total">${epRp(c.total)}<small>${c.total != null ? (c.ditagihMin ? "ditagih min " + kgf(c.min) + " kg" : "untuk " + kgf(c.kg) + " kg") : "belum ada berat"}</small><small class="ep-src">🗄️ Tarif tersimpan</small>${epSalinBtn({ tujuan: labelTujuan(), nama: c.rinci ? c.rinci.name : t.eks, min: c.min ? kgf(c.min) + " kg" : "", berat: c.kg ? kgf(c.kg) + " kg" : "", est: epEstTeks(t.est_min, t.est_max), rp: c.total != null ? Number(c.total).toLocaleString("id-ID") : "" })}<span class="ep-chev" aria-hidden="true">▾</span></span>
           </button>`;
