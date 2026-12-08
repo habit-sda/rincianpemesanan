@@ -18248,6 +18248,8 @@ if ("serviceWorker" in navigator) {
     }
   }
 
+  // v576 -- label asal hasil per baris (dikirim Worker v574+ di field "src") supaya penyebab hasil salah kelihatan di layar
+  const PO_SRC_LABEL = { "ai": "AI", "aturan": "aturan", "kode": "kode singkat", "aturan-koreksi": "dikoreksi aturan", "belajar": "hafalan", "kamus-lama": "kamus lama", "dibatalkan": "dibatalkan" };
   function renderPasteOrderReview(originalText){
     poPopupEl.classList.add("po-review-wide");
     const catalog = prodListOf(poSheet);
@@ -18255,7 +18257,7 @@ if ("serviceWorker" in navigator) {
       catalog.map(p=> `<option value="${p.name}">${p.name}</option>`).join("");
     const rowsHtml = poItems.length ? poItems.map((it,i)=> `
       <div class="po-row ${it.matchedProduct ? "po-row-matched" : "po-row-unmatched"}" data-po-rowbox="${i}">
-        <div class="po-row-raw">"${escHtml(it.raw)}"</div>
+        <div class="po-row-raw">"${escHtml(it.raw)}"${it.src ? `<span style="font-size:10px;padding:1px 6px;border-radius:8px;background:#e5e7eb;color:#374151;margin-left:6px;white-space:nowrap;">${escHtml(PO_SRC_LABEL[it.src] || it.src)}</span>` : ""}</div>
         <div style="display:flex;gap:6px;align-items:center;">
           <select data-po-row="${i}" class="po-select" style="flex:1;min-width:0;padding:6px;border:1px solid var(--line);border-radius:6px;">${optionsHtml}</select>
           <input type="number" data-po-qty="${i}" class="po-qty" value="${it.qty||""}" min="0" placeholder="Qty" style="width:64px;padding:6px;border:1px solid var(--line);border-radius:6px;">
@@ -18274,6 +18276,7 @@ if ("serviceWorker" in navigator) {
     const panelResult = `
       <div class="po-panel" data-po-panel="result">
         <p class="po-panel-title">🤖 Hasil Bacaan AI</p>
+        ${(poItems.length && !poItems.some(it=> "src" in it)) ? `<p class="md-note" style="color:var(--danger-red);margin:0 0 6px;">⚠️ Worker belum versi terbaru (tidak mengirim penanda asal hasil).</p>` : ""}
         <div class="po-result-scroll">${rowsHtml}</div>
       </div>`;
 
@@ -18287,6 +18290,7 @@ if ("serviceWorker" in navigator) {
         ${panelOriginal}
         ${panelResult}
       </div>
+      <button type="button" id="po-reset-mem" style="background:none;border:none;color:#6b7280;font-size:12px;text-decoration:underline;padding:6px 0 0;cursor:pointer;">🧹 Hasil aneh/bergeser? Hapus hafalan AI</button>
       <p class="kt-hint" id="po-status2" style="margin-top:4px;"></p>
       <div class="confirm-actionrow" style="padding:14px 0 0;">
         <button id="po-back" class="calc-actbtn calc-clearbtn">Kembali</button>
@@ -18318,6 +18322,28 @@ if ("serviceWorker" in navigator) {
     });
     document.getElementById("po-back").addEventListener("click", ()=> renderPasteOrderInput(originalText));
     document.getElementById("po-apply").addEventListener("click", applyPasteOrderItems);
+    const resetMemBtn = document.getElementById("po-reset-mem");
+    if(resetMemBtn) resetMemBtn.addEventListener("click", async ()=>{
+      const st = document.getElementById("po-status2");
+      if(!MASTER_DATA_WORKER_URL) return;
+      if(!confirm("Hapus SEMUA hafalan AI Tempel Pesanan (koreksi lama & pola belajar)? AI akan belajar lagi dari nol.")) return;
+      resetMemBtn.disabled = true; st.style.color = ""; st.textContent = "Menghapus hafalan…";
+      let total = 0;
+      try{
+        for(let k = 0; k < 12; k++){
+          const r = await fetch(MASTER_DATA_WORKER_URL + "/learned-order/reset", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: "{}" });
+          const d = await r.json().catch(()=> ({}));
+          if(!r.ok || !d.ok) throw new Error(d.message || d.error || ("HTTP " + r.status));
+          total += (d.deleted || 0);
+          if(!d.remaining) break;
+        }
+        st.textContent = "✅ Hafalan dihapus (" + total + " entri). Tekan Kembali lalu Proses ulang.";
+      }catch(e){
+        st.style.color = "var(--danger-red)";
+        st.textContent = "Gagal menghapus hafalan: " + (e.message || e) + " (Worker mungkin belum versi terbaru).";
+      }
+      resetMemBtn.disabled = false;
+    });
   }
 
   function applyPasteOrderItems(){
