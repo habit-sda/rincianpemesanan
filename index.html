@@ -8720,7 +8720,14 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.35 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.36 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol &ldquo;Hapus hafalan AI&rdquo; (Tempel Pesanan) langsung bekerja</b> &mdash; konfirmasi kini memakai popup app (dulu kotak konfirmasi bawaan browser yang tidak muncul di Telegram), selesai dalam 1 detik dengan Worker v577, dan memberi kabar gagal bila server tidak menjawab dalam 20 detik.</li>
+            <li>Tempel Pesanan menampilkan asal hasil per baris (AI / aturan / kode singkat / hafalan) dan ikut mengirim Kode Singkat produk ke Worker.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.35</div>
           <ul>
             <li><b>Peringatan tarif berbeda dengan web</b> (Referensi A) &mdash; bila tarif tersimpan di Master Ekspedisi tidak sama dengan tarif web ekspedisi yang sama (beda berapa pun, dibandingkan ke semua layanan web-nya), kartu ekspedisi itu menampilkan catatan kuning: <i>Tarif web RpX (beda RpY). Konfirmasi dulu ke Logistik sebelum dipakai.</i> Muncul setelah tarif web ekspedisi itu dicek.</li>
           </ul>
@@ -18326,23 +18333,32 @@ if ("serviceWorker" in navigator) {
     if(resetMemBtn) resetMemBtn.addEventListener("click", async ()=>{
       const st = document.getElementById("po-status2");
       if(!MASTER_DATA_WORKER_URL) return;
-      if(!confirm("Hapus SEMUA hafalan AI Tempel Pesanan (koreksi lama & pola belajar)? AI akan belajar lagi dari nol.")) return;
-      resetMemBtn.disabled = true; st.style.color = ""; st.textContent = "Menghapus hafalan…";
-      let total = 0;
-      try{
-        for(let k = 0; k < 12; k++){
-          const r = await fetch(MASTER_DATA_WORKER_URL + "/learned-order/reset", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: "{}" });
-          const d = await r.json().catch(()=> ({}));
-          if(!r.ok || !d.ok) throw new Error(d.message || d.error || ("HTTP " + r.status));
-          total += (d.deleted || 0);
-          if(!d.remaining) break;
+      // v2.95.36 -- dulu confirm() bawaan browser: diblokir di WebView Telegram (tombol terasa tidak merespons). Pakai popup app.
+      const jalankan = async ()=>{
+        resetMemBtn.disabled = true; st.style.color = ""; st.textContent = "Menghapus hafalan…";
+        let total = 0;
+        try{
+          // Worker v577: selesai dalam 1 panggilan (remaining=false). Worker v576 masih bisa butuh beberapa panggilan -- tetap dilayani.
+          for(let k = 0; k < 12; k++){
+            const ctl = new AbortController(), tm = setTimeout(()=> ctl.abort(), 20000); // jangan menggantung tanpa kabar
+            let r;
+            try{ r = await fetch(MASTER_DATA_WORKER_URL + "/learned-order/reset", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: "{}", signal: ctl.signal }); }
+            finally{ clearTimeout(tm); }
+            const d = await r.json().catch(()=> ({}));
+            if(!r.ok || !d.ok) throw new Error(d.message || d.error || ("HTTP " + r.status));
+            total += (d.deleted || 0);
+            if(!d.remaining) break;
+            st.textContent = "Menghapus hafalan… (" + total + " entri)";
+          }
+          st.textContent = "✅ Hafalan dihapus (" + total + " pola). Tekan Kembali lalu Proses ulang.";
+        }catch(e){
+          st.style.color = "var(--danger-red)";
+          st.textContent = (e && e.name === "AbortError") ? "Gagal: Worker tidak menjawab dalam 20 detik. Coba lagi." : ("Gagal menghapus hafalan: " + (e.message || e) + " (Worker mungkin belum versi terbaru).");
         }
-        st.textContent = "✅ Hafalan dihapus (" + total + " entri). Tekan Kembali lalu Proses ulang.";
-      }catch(e){
-        st.style.color = "var(--danger-red)";
-        st.textContent = "Gagal menghapus hafalan: " + (e.message || e) + " (Worker mungkin belum versi terbaru).";
-      }
-      resetMemBtn.disabled = false;
+        resetMemBtn.disabled = false;
+      };
+      if(typeof window.showResetConfirm === "function") window.showResetConfirm("Hapus SEMUA hafalan AI Tempel Pesanan (koreksi lama & pola belajar)? AI akan belajar lagi dari nol.", jalankan, { okText: "Ya, hapus hafalan", icon: "🧹" });
+      else jalankan();
     });
   }
 
