@@ -18204,7 +18204,7 @@ if ("serviceWorker" in navigator) {
       statusEl.textContent = "AI sedang membaca pesanan…";
     }
     try{
-      const productCatalog = prodListOf(poSheet).map(p=> ({ name: p.name, alias: p.alias || "" }));
+      const productCatalog = prodListOf(poSheet).map(p=> ({ name: p.name, alias: p.alias || "", kode: (p.kodeSingkat || "").toUpperCase() })); // v575 -- Kode Singkat ikut dikirim: "HA 8 dus" langsung dikenali Worker
       const res = await fetch(MASTER_DATA_WORKER_URL + "/parse-order", {
         method: "POST",
         headers: workerHeaders({ "Content-Type": "application/json" }),
