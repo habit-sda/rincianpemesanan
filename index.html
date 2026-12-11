@@ -1152,6 +1152,7 @@
   .pnota2-v3 .v3-grand .l{font-size:19px;font-weight:700;color:#00845F;}
   .pnota2-v3 .v3-grand .v{font-size:27px;font-weight:800;color:#00845F;}
   .pnota2-v3 .v3-footer{text-align:center;margin-top:22px;font-size:17.5px;color:#3f3f3d;}
+  .pnota2-v3 .v3-kode{text-align:center;margin-top:10px;font-size:11px;letter-spacing:.6px;color:#9a9a96;}
 
   .pnota2{
     width:1080px;height:auto;background:#ffffff;color:#1a1a1a;font-family:'Roboto',sans-serif;
@@ -12644,6 +12645,7 @@ function collectNotaV2Data(tab){
     grandtotalTxt, headlineTxt, kelebihan, kelebihanFmt, statusLabel, selisihFmt,
     signPrefix, statusColor, statusBg, statusBorder,
     logoImg: ORDER_LOGO_IMG, // dikirim apa adanya supaya logo di gambar server 100% sama, bukan tebakan
+    kodeTransaksi: window.__kodeTransaksiNota || "", // KODE TRANSAKSI (DDMMYY+abjad) -- hanya terisi saat sesi Kirim; kecil di footer nota
   };
 }
 
@@ -12714,6 +12716,7 @@ function buildPrintNotaV2(tab){
         <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:${d.statusColor};"><span>${d.statusLabel}</span><span>${d.signPrefix}${d.selisihFmt}</span></div>
       </div>` : ``}
       <p class="v3-footer">Terima kasih atas kepercayaannya, semoga membawa keberkahan untuk kita semua</p>
+      ${/^\d{6}[A-Z]{1,4}$/.test(d.kodeTransaksi || "") ? `<p class="v3-kode">${d.kodeTransaksi}</p>` : ""}
     </div>
   `;
 }
@@ -14038,7 +14041,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     const diskonOngkirSig = diskonOngkirEl ? (diskonOngkirEl.value !== undefined ? diskonOngkirEl.value : diskonOngkirEl.textContent) : "";
     const namaSigEl = document.getElementById("kt-customer-name");
     const namaSig = namaSigEl ? namaSigEl.value.trim() : "";
-    return JSON.stringify([tab, getNotaDesignPref(), grandTotalNum, ratePerKgNum, ekspedisiName, deliveryDate, rowsSig, kelebihanSig, diskonOngkirSig, namaSig]);
+    return JSON.stringify([tab, getNotaDesignPref(), grandTotalNum, ratePerKgNum, ekspedisiName, deliveryDate, rowsSig, kelebihanSig, diskonOngkirSig, namaSig, window.__kodeTransaksiNota || ""]);
   }
 
   /* ---------- Kumpulkan data nota (dipakai bareng oleh kirim final MAUPUN
@@ -14120,7 +14123,20 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
      lewat command /kirim di DM bot tanpa perlu balik buka app lagi. */
   let draftTimer = null;
   let isSavingDraft = false;
+  /* KODE TRANSAKSI -- minta kode ke server (idempotent per kirimId: coba ulang = kode yang sama). Gagal = "" (nota tetap terkirim tanpa kode di gambar). */
+  async function ambilKodeTransaksiNota(kirimId){
+    try{
+      const res = await fetch(MASTER_DATA_WORKER_URL + "/kode-transaksi/ambil", {
+        method: "POST",
+        headers: workerHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ kirimId }),
+      });
+      const b = await res.json().catch(()=>({}));
+      return (res.ok && typeof b.kode === "string" && /^\d{6}[A-Z]{1,4}$/.test(b.kode)) ? b.kode : "";
+    }catch(e){ return ""; }
+  }
   async function autosaveDraft(){
+    if(window.__kodeTransaksiNota) return; // sedang sesi Kirim (nota membawa kode) -- jangan simpan draft bergambar kode
     const senderId = getTelegramSenderId();
     // BARU -- "NEW" di akhir nama (mis. "DESY (INDRAMAYU) NEW") dibuang
     // otomatis di sini juga, bukan cuma di daftar saran nama. "NEW" cuma
@@ -14446,6 +14462,12 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
     await new Promise(r=> requestAnimationFrame(()=> setTimeout(r, 0))); // pastikan tulisan tombol tampil dulu sebelum HP sibuk menggambar
 
     try{
+      // KODE TRANSAKSI -- jalur render di HP: kode harus sudah ada SEBELUM nota digambar (tercetak di footer).
+      // Jalur render di server tidak perlu: Worker mengalokasikan kode sendiri sebelum merender.
+      window.__kodeTransaksiNota = "";
+      if(!(SETTINGS.renderNotaViaBrowserless && getNotaDesignPref() === "baru")){
+        window.__kodeTransaksiNota = await ambilKodeTransaksiNota(kirimIdSesi);
+      }
       const { tabLabel, grandTotalNum, ratePerKgNum, ongkirManualNum, ongkirTotalNum, ekspedisiName, deliveryDate, kelebihanNum, totalQtyLabel, totalBeratLabel, items, imageDataUrl, notaData } = await collectNotaPayload();
 
       // BARU -- dipisah jadi fungsi kecil supaya bisa dipanggil 2x kalau
@@ -14525,6 +14547,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         statusEl.textContent = "Render di server gagal, mencoba render di HP…";
         let fallbackImage;
         try{
+          if(!window.__kodeTransaksiNota) window.__kodeTransaksiNota = await ambilKodeTransaksiNota(kirimIdSesi); // kode yang sama dgn yang dialokasikan server (per kirimId)
           const canvas = await renderCanvas();
           fallbackImage = await notaKeDataUrlAsync(canvas); // v2.95.18; v2.95.31 -- di belakang layar
         }catch(fallbackErr){
@@ -14602,6 +14625,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       statusEl.textContent = "Gagal mengirim: " + (e.message || e);
       statusEl.style.color = "var(--danger-red)";
     }finally{
+      window.__kodeTransaksiNota = ""; // kode hanya hidup selama sesi Kirim; coba ulang meminta lagi (kode sama per kirimId)
       isSending = false;
       btnCancel.disabled = false;
       if(kirimBeres) setTimeout(()=> tombolKirimStatus(""), 950); // popup menutup sendiri ±900 ms setelah terkirim
@@ -24919,7 +24943,7 @@ if ("serviceWorker" in navigator) {
     const belumInvoiceSaja = belumInvoiceEl.checked;
     let rows = allRows.filter(r=>{
       const dk = dateKeyDariRow(r); // BARU -- dihitung sekali per baris, dipakai filter Hari & rentang tanggal sekaligus
-      return (!keyword || rkMatchKeyword(r.customer, keyword)) &&
+      return (!keyword || rkMatchKeyword(r.customer, keyword) || (r.kode && String(r.kode).toLowerCase().includes(keyword))) &&
         (!csPilih || r.cs === csPilih) &&
         (!statusPilih || r.status === statusPilih) &&
         (!hariPilih || dk === hariPilih) &&
@@ -25146,7 +25170,7 @@ if ("serviceWorker" in navigator) {
             <div class="rc-card-nama">${namaLink}</div>
             ${rkAliasSubline(r.customer)}
             ${dropshipBadgeMobile}
-            <div class="rc-card-sub">${escHtml(r.cs || "-")} &middot; ${escHtml(r.hari)}, ${escHtml(r.tanggalJam)}</div>
+            <div class="rc-card-sub">${escHtml(r.cs || "-")} &middot; ${escHtml(r.hari)}, ${escHtml(r.tanggalJam)}</div>${r.kode ? `<div class="rc-card-sub" title="Kode transaksi" style="font-size:11px;letter-spacing:.4px;">🧾 ${escHtml(r.kode)}</div>` : ""}
           </div>
           <div style="text-align:right;">
             <span class="fu-badge ${isVoid ? "r" : "g"}">${escHtml(ringkasStatus(r.status))}</span>
@@ -25301,7 +25325,7 @@ if ("serviceWorker" in navigator) {
       // tap (mobile), tanpa perlu melebarkan kolom.
       html += `<tr style="${rowBg}">` +
         td(pageStart + i + 1) + td(escHtml(r.tanggalJam), "white-space:nowrap;") +
-        td(escHtml(r.cs), "white-space:normal; word-break:break-word; max-width:110px;") +
+        td(escHtml(r.cs) + (r.kode ? `<div title="Kode transaksi" style="font-size:10.5px;color:var(--ink-soft);letter-spacing:.4px;margin-top:2px;">${escHtml(r.kode)}</div>` : ""), "white-space:normal; word-break:break-word; max-width:110px;") +
         td(namaCell, "white-space:normal; max-width:240px;", escHtml(namaTitle)) +
         kodeListTampil.map(k=> td(r.items && r.items[k] ? r.items[k] : "-", "text-align:center;")).join("") +
         td(`<div>${r.totalQty || 0}</div>` + (()=>{ const o = orphanItemsInfo(r, kodeList); return o ? `<div title="Produk tanpa Kode Singkat:\n${escHtml(o)}" style="cursor:help;font-size:11px;line-height:1.2;">🏷️</div>` : ""; })() + changeBadge("varian", true), "text-align:center; font-weight:600;") +
@@ -25485,13 +25509,13 @@ if ("serviceWorker" in navigator) {
   document.getElementById("rekap-export-csv-btn").addEventListener("click", ()=>{
     const { rows, kodeList } = terapkanFilter();
     if(!rows.length){ showMsg("Tidak ada data untuk diekspor.", true); return; }
-    const header = ["No","Hari","Tanggal/Jam","CS","Customer", ...kodeList, "Total Qty","Status","KG","Ekspedisi","Ongkir","Resi","Sudah di Invoice","Pengiriman"];
+    const header = ["No","Hari","Tanggal/Jam","CS","Customer", ...kodeList, "Total Qty","Status","KG","Ekspedisi","Ongkir","Resi","Sudah di Invoice","Pengiriman","Kode Transaksi"];
     const csvEscape = (v)=> `"${String(v).replace(/"/g,'""')}"`;
     const lines = [header.map(csvEscape).join(",")];
     rows.forEach((r,i)=>{
       const row = [i+1, r.hari, r.tanggalJam, r.cs, r.customer,
         ...kodeList.map(k=> (r.items && r.items[k]) || 0),
-        r.totalQty||0, r.status, r.kg, r.ekspedisi, r.ongkirNum ? rupiah(r.ongkirNum) : "-", r.resi ? "Ya" : "Tidak", r.manualInvoiced ? "Ya" : "Tidak", r.pengiriman ? (r.pengiriman.kind === "t" ? "Diterima customer" : "Di ekspedisi") + (r.pengiriman.waktu ? " (" + r.pengiriman.waktu + ")" : "") : "Belum"];
+        r.totalQty||0, r.status, r.kg, r.ekspedisi, r.ongkirNum ? rupiah(r.ongkirNum) : "-", r.resi ? "Ya" : "Tidak", r.manualInvoiced ? "Ya" : "Tidak", r.pengiriman ? (r.pengiriman.kind === "t" ? "Diterima customer" : "Di ekspedisi") + (r.pengiriman.waktu ? " (" + r.pengiriman.waktu + ")" : "") : "Belum", r.kode || ""];
       lines.push(row.map(csvEscape).join(","));
     });
     const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" }); // \uFEFF -- BOM, biar Excel baca huruf non-ASCII (é, dst) dgn benar
