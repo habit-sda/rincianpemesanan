@@ -6024,7 +6024,8 @@ window.DIAG = (function(){
   </div>
 </div>
 <style>/* v2.95.40 -- CS Shoya di dalam aplikasi */
-#cs-shoya-overlay.cs-shoya-hal{position:fixed;inset:0;z-index:9000;background:var(--paper);display:flex;flex-direction:column;padding:0;margin:0;max-width:none;border-radius:0}
+#cs-shoya-overlay.cs-shoya-hal{position:fixed;inset:0;z-index:9000;background:var(--paper);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;margin:0;max-width:none;border-radius:0} /* v2.95.41 -- .md-overlay memusatkan isi (align-items:center), di sini harus penuh */
+#cs-shoya-overlay .cs-shoya-kepala,#cs-shoya-overlay .cs-shoya-isi{width:100%;box-sizing:border-box}
 #cs-shoya-overlay.cs-shoya-hal[hidden]{display:none}
 .cs-shoya-kepala{display:flex;align-items:center;gap:6px;padding:8px 8px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .cs-shoya-kepala b{flex:1;font-size:17px;padding-left:2px}
@@ -8769,7 +8770,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.40 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.41 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>CS Shoya</b> &mdash; halaman CS Shoya kini penuh selebar layar (di komputer sebelumnya menyempit dan kosong).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.40</div>
           <ul>
             <li><b>CS Shoya</b> &mdash; dashboard CS Shoya sekarang terbuka di dalam aplikasi, lengkap dengan tombol kembali dan menu samping.</li>
           </ul>
@@ -11793,7 +11800,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.40\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.41\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
