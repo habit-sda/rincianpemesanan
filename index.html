@@ -6023,6 +6023,43 @@ window.DIAG = (function(){
     </div>
   </div>
 </div>
+<style>/* v2.95.40 -- CS Shoya di dalam aplikasi */
+#cs-shoya-overlay.cs-shoya-hal{position:fixed;inset:0;z-index:9000;background:var(--paper);display:flex;flex-direction:column;padding:0;margin:0;max-width:none;border-radius:0}
+#cs-shoya-overlay.cs-shoya-hal[hidden]{display:none}
+.cs-shoya-kepala{display:flex;align-items:center;gap:6px;padding:8px 8px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.cs-shoya-kepala b{flex:1;font-size:17px;padding-left:2px}
+.cs-shoya-ikon{width:42px;height:42px;border:0;background:none;color:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}.cs-shoya-ikon:active{background:var(--paper-dark)}.cs-shoya-ikon svg{width:24px;height:24px}
+.cs-shoya-isi{flex:1;position:relative;min-height:0}
+#cs-shoya-bingkai{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.cs-shoya-pesan{position:absolute;inset:0;padding:24px 18px;background:var(--paper);color:var(--ink);overflow:auto;font-size:14px;line-height:1.5}
+.cs-shoya-pesan pre{white-space:pre-wrap;font-size:12px;background:var(--paper-dark);border:1px solid var(--line);border-radius:10px;padding:10px;user-select:all}
+.cs-shoya-pesan .cs-shoya-tombol{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cs-shoya-pesan button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer}
+.cs-shoya-tirai{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:1}.cs-shoya-tirai[hidden]{display:none}
+.cs-shoya-laci{position:absolute;top:0;bottom:0;left:0;width:min(280px,82vw);background:var(--paper);color:var(--ink);z-index:2;padding:16px 10px;padding-top:max(16px,env(safe-area-inset-top));overflow-y:auto;box-shadow:2px 0 18px rgba(0,0,0,.12)}.cs-shoya-laci[hidden]{display:none}
+.cs-shoya-laci .cs-shoya-judul{font-weight:700;font-size:16px;padding:4px 10px 12px}
+.cs-shoya-laci .cs-shoya-grup{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);padding:12px 10px 4px}
+.cs-shoya-laci button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border:0;background:none;color:var(--ink);font-size:15px;border-radius:10px;cursor:pointer;text-align:left}
+.cs-shoya-laci button:active{background:var(--paper-dark)}.cs-shoya-laci button svg{width:20px;height:20px;flex-shrink:0}
+.cs-shoya-laci button.aktif{background:#e7f4ee;color:var(--primary-green);font-weight:600}
+html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
+</style>
+<!-- v2.95.40 -- CS SHOYA DI DALAM APLIKASI (Referensi 1): kepala aplikasi (kembali, judul, menu) + shoya.id/cs dalam iframe
+     (mode tanam, sesi lewat tiket, tanpa cookie). Menu samping berisi salinan menu aplikasi yang sedang tampil untuk pengguna ini.
+     Kelas md-overlay + tombol #cs-shoya-overlay-close dipakai supaya tombol kembali Telegram menutup halaman ini dulu. -->
+<div class="md-overlay cs-shoya-hal" id="cs-shoya-overlay" hidden role="dialog" aria-label="CS Shoya">
+  <div class="cs-shoya-kepala">
+    <button type="button" id="cs-shoya-overlay-close" class="cs-shoya-ikon" aria-label="Tutup CS Shoya"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <b>CS Shoya</b>
+    <button type="button" id="cs-shoya-menu" class="cs-shoya-ikon" aria-label="Menu" aria-expanded="false" aria-controls="cs-shoya-laci"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="cs-shoya-isi">
+    <iframe id="cs-shoya-bingkai" title="Dashboard CS Shoya" referrerpolicy="no-referrer" allow="clipboard-write"></iframe>
+    <div class="cs-shoya-pesan" id="cs-shoya-pesan" hidden></div>
+  </div>
+  <div class="cs-shoya-tirai" id="cs-shoya-tirai" hidden></div>
+  <nav class="cs-shoya-laci" id="cs-shoya-laci" aria-label="Menu aplikasi" hidden></nav>
+</div>
 <aside class="habit-sidebar" id="habit-sidebar" aria-label="Navigasi utama">
   <div class="habit-sidebar-logo">
     <img src="habit-logo.png" alt="" width="34" height="34">
@@ -8732,7 +8769,13 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.39 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.40 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>CS Shoya</b> &mdash; dashboard CS Shoya sekarang terbuka di dalam aplikasi, lengkap dengan tombol kembali dan menu samping.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.39</div>
           <ul>
             <li><b>CS Shoya</b> &mdash; kalau masuk otomatis gagal, muncul penyebabnya dan laporan cek otomatis tersalin.</li>
           </ul>
@@ -11694,25 +11737,77 @@ function workerHeaders(extra){
 }
 
 /* v2.95.38 -- tombol CS Shoya: minta tiket masuk (60 detik, sekali pakai) lalu buka shoya.id/cs. Gagal = halaman biasa, masuk dengan PIN. */
-document.addEventListener("click", async (e)=>{
-  const a = e.target.closest && e.target.closest("#home-link-shoya"); if(!a) return;
-  e.preventDefault();
-  const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
-  const w = tg ? null : window.open("", "_blank");
-  let url = a.href;
-  // v2.95.39 -- gagal minta tiket: laporan cek disalin otomatis supaya penyebabnya bisa dibaca, lalu halaman /cs biasa (masuk dengan PIN) tetap dibuka.
-  let lap = "";
-  try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json().catch(()=> ({}));
-    if(j && j.ok && j.url) url = j.url;
-    else lap = "Hasil: " + (j.alasan || ("http_" + r.status)) + "\nPesan: " + (j.error || j.message || "-") + "\nRincian: " + (j.v || "tidak menjawab / versi lama (perlu v591 ke atas)");
-  }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
-  if(lap){
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.39\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
-    try{ await navigator.clipboard.writeText(lap); }catch(_){}
-    alert("Masuk otomatis ke CS Shoya gagal. Halaman CS dibuka biasa (masuk dengan PIN).\n\nLaporan cek sudah disalin; tempel ke Claude kalau perlu:\n\n" + lap);
+/* v2.95.40 -- shoya.id/cs sekarang tampil DI DALAM aplikasi (Referensi 1): kepala aplikasi + iframe (tanam=1, sesi lewat tiket).
+   Menu samping = salinan tombol menu aplikasi yang sedang tampil; menekan salah satunya menutup CS Shoya lalu menjalankan tombol aslinya. */
+(function(){
+  const ov = ()=> document.getElementById("cs-shoya-overlay");
+  const ifr = ()=> document.getElementById("cs-shoya-bingkai");
+  const pesan = ()=> document.getElementById("cs-shoya-pesan");
+  let urlBiasa = "https://www.shoya.id/cs";
+  function bukaLuar(u){
+    const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+    if(tg) tg.openLink(u); else window.open(u, "_blank", "noopener");
   }
-  if(tg) tg.openLink(url); else if(w){ try{ w.opener = null; }catch(_){} w.location.href = url; } else location.href = url;
-});
+  function tutupLaci(){ const l = document.getElementById("cs-shoya-laci"); l.hidden = true; document.getElementById("cs-shoya-tirai").hidden = true; document.getElementById("cs-shoya-menu").setAttribute("aria-expanded","false"); }
+  function tutup(){ tutupLaci(); const o = ov(); if(!o || o.hidden) return; o.hidden = true; ifr().removeAttribute("src"); document.body.style.overflow = ""; }
+  function isiLaci(){
+    const l = document.getElementById("cs-shoya-laci"); l.innerHTML = "";
+    const j = document.createElement("div"); j.className = "cs-shoya-judul"; j.textContent = "Rincian Pemesanan"; l.appendChild(j);
+    const nav = document.querySelector("#habit-sidebar .habit-sidebar-nav");
+    if(nav) nav.childNodes.forEach((n)=>{
+      if(n.nodeType !== 1 || n.hidden) return;
+      if(n.classList.contains("habit-sidebar-group-label")){ const g = document.createElement("div"); g.className = "cs-shoya-grup"; g.textContent = n.textContent.trim(); l.appendChild(g); return; }
+      if(n.tagName !== "BUTTON" || !n.id) return;
+      const b = document.createElement("button"); b.type = "button"; b.innerHTML = n.innerHTML;
+      b.onclick = ()=>{ tutup(); const asli = document.getElementById(n.id); if(asli) asli.click(); };
+      l.appendChild(b);
+      if(n.id === "sb-beranda"){ // CS Shoya ditaruh tepat di bawah Beranda, ditandai aktif
+        const c = document.createElement("button"); c.type = "button"; c.className = "aktif"; c.setAttribute("aria-current","page");
+        c.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4v-14z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>CS Shoya';
+        c.onclick = tutupLaci; l.appendChild(c);
+      }
+    });
+    const g = document.createElement("div"); g.className = "cs-shoya-grup"; g.textContent = "Lainnya"; l.appendChild(g);
+    const u = document.createElement("button"); u.type = "button";
+    u.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Buka di browser';
+    u.onclick = ()=>{ tutupLaci(); bukaLuar(urlBiasa); }; l.appendChild(u);
+  }
+  function tampilGagal(lap){
+    const p = pesan(); p.hidden = false; p.innerHTML = "";
+    const h = document.createElement("p"); h.innerHTML = "<b>Masuk otomatis ke CS Shoya gagal.</b> Masuk dengan PIN di halaman CS, atau salin laporan ini dan kirim ke Claude."; p.appendChild(h);
+    const pre = document.createElement("pre"); pre.textContent = lap; p.appendChild(pre);
+    const t = document.createElement("div"); t.className = "cs-shoya-tombol";
+    const b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Salin laporan"; b1.onclick = ()=>{ (navigator.clipboard ? navigator.clipboard.writeText(lap) : Promise.reject()).then(()=>{ b1.textContent = "Tersalin"; }).catch(()=>{ b1.textContent = "Salin manual (tekan lama)"; }); };
+    const b2 = document.createElement("button"); b2.type = "button"; b2.textContent = "Masuk dengan PIN"; b2.onclick = ()=>{ p.hidden = true; ifr().src = urlBiasa + "?tanam=1"; };
+    t.append(b1, b2); p.appendChild(t);
+  }
+  async function buka(href){
+    urlBiasa = href || urlBiasa;
+    const o = ov(); if(!o){ bukaLuar(urlBiasa); return; }
+    isiLaci(); pesan().hidden = true; o.hidden = false; document.body.style.overflow = "hidden";
+    ifr().src = "about:blank";
+    let url = "", lap = "";
+    try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json().catch(()=> ({}));
+      if(j && j.ok && j.url) url = j.url + "&tanam=1";
+      else lap = "Hasil: " + (j.alasan || ("http_" + r.status)) + "\nPesan: " + (j.error || j.message || "-") + "\nRincian: " + (j.v || "tidak menjawab / versi lama (perlu v591 ke atas)");
+    }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
+    if(o.hidden) return; // sudah ditutup selagi menunggu
+    if(url){ ifr().src = url; return; }
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.40\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    tampilGagal(lap);
+  }
+  document.addEventListener("click", (e)=>{
+    const a = e.target.closest && e.target.closest("#home-link-shoya"); if(!a) return;
+    e.preventDefault(); buka(a.href);
+  });
+  document.addEventListener("click", (e)=>{
+    const t = e.target.closest && e.target.closest("#cs-shoya-overlay-close, #cs-shoya-menu, #cs-shoya-tirai"); if(!t) return;
+    if(t.id === "cs-shoya-overlay-close") tutup();
+    else if(t.id === "cs-shoya-tirai") tutupLaci();
+    else { const l = document.getElementById("cs-shoya-laci"); const buka2 = l.hidden; l.hidden = !buka2; document.getElementById("cs-shoya-tirai").hidden = !buka2; t.setAttribute("aria-expanded", String(buka2)); }
+  });
+  document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && ov() && !ov().hidden){ const l = document.getElementById("cs-shoya-laci"); if(!l.hidden) tutupLaci(); else tutup(); } });
+})();
 
 async function fetchMasterDataFromServer(){
   if(!MASTER_DATA_WORKER_URL) return null;
