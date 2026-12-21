@@ -8732,7 +8732,13 @@ window.DIAG = (function(){
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.38 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.39 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>CS Shoya</b> &mdash; kalau masuk otomatis gagal, muncul penyebabnya dan laporan cek otomatis tersalin.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.38</div>
           <ul>
             <li><b>CS Shoya di Aksi cepat</b> &mdash; membuka dashboard shoya.id/cs dan langsung masuk, tanpa PIN lagi.</li>
           </ul>
@@ -11694,7 +11700,17 @@ document.addEventListener("click", async (e)=>{
   const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
   const w = tg ? null : window.open("", "_blank");
   let url = a.href;
-  try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json(); if(j && j.ok && j.url) url = j.url; else if(j && j.error) alert(j.error); }catch(_){}
+  // v2.95.39 -- gagal minta tiket: laporan cek disalin otomatis supaya penyebabnya bisa dibaca, lalu halaman /cs biasa (masuk dengan PIN) tetap dibuka.
+  let lap = "";
+  try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json().catch(()=> ({}));
+    if(j && j.ok && j.url) url = j.url;
+    else lap = "Hasil: " + (j.alasan || ("http_" + r.status)) + "\nPesan: " + (j.error || j.message || "-") + "\nRincian: " + (j.v || "tidak menjawab / versi lama (perlu v591 ke atas)");
+  }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
+  if(lap){
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.39\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    try{ await navigator.clipboard.writeText(lap); }catch(_){}
+    alert("Masuk otomatis ke CS Shoya gagal. Halaman CS dibuka biasa (masuk dengan PIN).\n\nLaporan cek sudah disalin; tempel ke Claude kalau perlu:\n\n" + lap);
+  }
   if(tg) tg.openLink(url); else if(w){ try{ w.opener = null; }catch(_){} w.location.href = url; } else location.href = url;
 });
 
