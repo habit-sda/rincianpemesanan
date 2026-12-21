@@ -6055,7 +6055,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
     <button type="button" id="cs-shoya-menu" class="cs-shoya-ikon" aria-label="Menu" aria-expanded="false" aria-controls="cs-shoya-laci"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <div class="cs-shoya-isi">
-    <iframe id="cs-shoya-bingkai" title="Dashboard CS Shoya" referrerpolicy="no-referrer" allow="clipboard-write"></iframe>
+    <iframe id="cs-shoya-bingkai" title="Dashboard CS Shoya" referrerpolicy="no-referrer" allow="camera; clipboard-write"></iframe>
     <div class="cs-shoya-pesan" id="cs-shoya-pesan" hidden></div>
   </div>
   <div class="cs-shoya-tirai" id="cs-shoya-tirai" hidden></div>
@@ -8770,7 +8770,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.41 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.42 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>CS Shoya</b> &mdash; kamera untuk Scan resi bisa dibuka dari dalam aplikasi.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.41</div>
           <ul>
             <li><b>CS Shoya</b> &mdash; halaman CS Shoya kini penuh selebar layar (di komputer sebelumnya menyempit dan kosong).</li>
           </ul>
@@ -11800,7 +11806,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.41\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.42\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
