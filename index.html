@@ -6044,6 +6044,14 @@ window.DIAG = (function(){
 .cs-shoya-laci button:active{background:var(--paper-dark)}.cs-shoya-laci button svg{width:20px;height:20px;flex-shrink:0}
 .cs-shoya-laci button.aktif{background:#e7f4ee;color:var(--primary-green);font-weight:600}
 html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
+/* v2.95.43 -- komputer (>= 901 px): menu samping selalu terbuka di kiri, isi CS Shoya di kanan; tombol menu menciutkan/membuka */
+@media (min-width:901px){
+  #cs-shoya-overlay .cs-shoya-isi{width:auto;margin-left:260px;transition:margin-left .2s}
+  .cs-shoya-laci,.cs-shoya-laci[hidden]{display:block;top:59px;width:260px;box-shadow:none;border-right:1px solid var(--line);padding-top:12px;transition:transform .2s}
+  .cs-shoya-tirai{display:none!important}
+  #cs-shoya-overlay.ciut .cs-shoya-laci{transform:translateX(-100%)}
+  #cs-shoya-overlay.ciut .cs-shoya-isi{margin-left:0}
+}
 </style>
 <!-- v2.95.40 -- CS SHOYA DI DALAM APLIKASI (Referensi 1): kepala aplikasi (kembali, judul, menu) + shoya.id/cs dalam iframe
      (mode tanam, sesi lewat tiket, tanpa cookie). Menu samping berisi salinan menu aplikasi yang sedang tampil untuk pengguna ini.
@@ -8770,7 +8778,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.42 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.43 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>CS Shoya</b> &mdash; di komputer menu samping selalu terbuka; tombol menu menciutkannya.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.42</div>
           <ul>
             <li><b>CS Shoya</b> &mdash; kamera untuk Scan resi bisa dibuka dari dalam aplikasi.</li>
           </ul>
@@ -11798,6 +11812,7 @@ function workerHeaders(extra){
     urlBiasa = href || urlBiasa;
     const o = ov(); if(!o){ bukaLuar(urlBiasa); return; }
     isiLaci(); pesan().hidden = true; o.hidden = false; document.body.style.overflow = "hidden";
+    try{ o.classList.toggle("ciut", localStorage.getItem("cs_shoya_ciut") === "1"); }catch(_){} // v2.95.43 -- pilihan ciut di komputer diingat
     ifr().src = "about:blank";
     let url = "", lap = "";
     try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json().catch(()=> ({}));
@@ -11806,7 +11821,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.42\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.43\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
@@ -11817,6 +11832,7 @@ function workerHeaders(extra){
     const t = e.target.closest && e.target.closest("#cs-shoya-overlay-close, #cs-shoya-menu, #cs-shoya-tirai"); if(!t) return;
     if(t.id === "cs-shoya-overlay-close") tutup();
     else if(t.id === "cs-shoya-tirai") tutupLaci();
+    else if(matchMedia("(min-width:901px)").matches){ const o = ov(), c = o.classList.toggle("ciut"); t.setAttribute("aria-expanded", String(!c)); try{ localStorage.setItem("cs_shoya_ciut", c ? "1" : ""); }catch(_){} } // v2.95.43 -- komputer: ciutkan / buka menu samping
     else { const l = document.getElementById("cs-shoya-laci"); const buka2 = l.hidden; l.hidden = !buka2; document.getElementById("cs-shoya-tirai").hidden = !buka2; t.setAttribute("aria-expanded", String(buka2)); }
   });
   document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && ov() && !ov().hidden){ const l = document.getElementById("cs-shoya-laci"); if(!l.hidden) tutupLaci(); else tutup(); } });
