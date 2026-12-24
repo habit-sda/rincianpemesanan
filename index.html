@@ -8778,7 +8778,14 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.43 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.44 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kode SKU otomatis</b> &mdash; Kode Singkat yang kosong di Master Data produk terisi otomatis saat Mode Edit dibuka; produk baru mendapat kode begitu namanya diisi. Kode lama tidak diubah.</li>
+            <li><b>Pesanan dari web</b> &mdash; Tempel Pesanan mengenali tautan <code>halawa.id/p/…</code> dan <code>shoya.id/p/…</code>: produk, jumlah, dan nama customer langsung terisi tanpa AI.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.43</div>
           <ul>
             <li><b>CS Shoya</b> &mdash; di komputer menu samping selalu terbuka; tombol menu menciutkannya.</li>
           </ul>
@@ -11821,7 +11828,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.43\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.44\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
@@ -18393,6 +18400,11 @@ if ("serviceWorker" in navigator) {
     }
     btn.disabled = true;
     statusEl.style.color = "";
+    // v2.95.44 -- PESANAN DARI WEB: teks berisi tautan halawa.id/p/XXXXXXX atau shoya.id/p/XXXXXXX -> data diambil
+    // langsung dari web lewat Worker (/web/pesanan, kunci WEB_KUNCI hanya di Worker). Tanpa AI, hasil pasti tepat.
+    const mWeb = text.match(/(?:halawa|shoya)\.id\/p\/([HS][A-Z0-9]{6})\b/i);
+    if(mWeb){ await ambilPesananWeb(mWeb[1].toUpperCase(), text, statusEl, btn); return; }
+    window.__webPesanan = null;
     // BARU -- peringatan (bukan blokir) kalau "ID Telegram Saya" belum
     // diisi: fitur Tempel Pesanan TETAP jalan normal, TAPI aktivitasnya
     // tidak akan tercatat atas nama siapa pun di rekap per-CS (Monitor
@@ -18449,8 +18461,52 @@ if ("serviceWorker" in navigator) {
     }
   }
 
+  /* v2.95.44 -- ambil pesanan web (Ref dari halawa.id / shoya.id), cocokkan SKU ke Kode Singkat Master Data */
+  async function ambilPesananWeb(ref, text, statusEl, btn){
+    statusEl.textContent = "Mengambil pesanan web " + ref + "…";
+    try{
+      const res = await fetch(MASTER_DATA_WORKER_URL + "/web/pesanan", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ ref }) });
+      const data = await res.json().catch(()=> ({}));
+      if(!res.ok || !data.ok || !data.pesanan){
+        statusEl.textContent = "Gagal: " + (data.error || ("HTTP " + res.status));
+        statusEl.style.color = "var(--danger-red)";
+        btn.disabled = false;
+        return;
+      }
+      const ps = data.pesanan;
+      const daftar = prodListOf(poSheet);
+      const lain = [];
+      poItems = (ps.items || []).map(it=>{
+        const sku = String(it.sku || "").toUpperCase();
+        const p = sku ? daftar.find(q=> String(q.kodeSingkat || "").toUpperCase() === sku) : null;
+        if(!p && sku && PRODUCTS.some(q=> String(q.kodeSingkat || "").toUpperCase() === sku)) lain.push(it.nama || sku);
+        const qty = Number(it.qty) || null;
+        return { raw: (it.nama || sku) + " — " + (qty || "?") + " " + (it.satuan || ""), matchedProduct: p ? p.name : "", aiMatchedProduct: p ? p.name : "", qty, src: "web" };
+      });
+      window.__webPesanan = { ref, nama: String(ps.nama || "").trim(), kecamatan: ps.kecamatan || "", kota: ps.kota || "", provinsi: ps.provinsi || "", alamat: ps.alamat || "", catatan: ps.catatan || "" };
+      renderPasteOrderReview(text);
+      const st2 = document.getElementById("po-status2");
+      if(st2){
+        // v2.95.44 -- data pembeli dari web dalam kotak ringkas berlabel (bukan satu baris panjang)
+        const w = window.__webPesanan;
+        const tempat = [w.kecamatan, w.kota, w.provinsi].filter(Boolean).join(", ");
+        const baris = [["Kode", ref], ["Nama", w.nama || "—"], ["Wilayah", tempat || "—"], ["Alamat", w.alamat || "Belum diisi, tanyakan ke customer"]];
+        if(w.catatan) baris.push(["Catatan", w.catatan]);
+        st2.style.color = "";
+        st2.innerHTML = '<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f8fafb;text-align:left;font-size:12.5px;line-height:1.45;">'
+          + '<div style="font-weight:700;margin-bottom:6px;color:var(--ink);">Pesanan dari ' + (ref[0] === "S" ? "shoya.id" : "halawa.id") + '</div>'
+          + baris.map(([k, v])=> '<div style="display:grid;grid-template-columns:64px 1fr;gap:8px;padding:2px 0;"><span style="color:var(--ink-soft);">' + escHtml(k) + '</span><span style="color:var(--ink);word-break:break-word;">' + escHtml(v) + '</span></div>').join("")
+          + (lain.length ? '<div style="margin-top:6px;color:var(--danger-red);">' + escHtml(lain.join(", ")) + ' ada di tab Custom.</div>' : '')
+          + '</div>';
+      }
+    }catch(e){
+      statusEl.textContent = "Gagal mengambil pesanan web: " + (e.message || e);
+      statusEl.style.color = "var(--danger-red)";
+      btn.disabled = false;
+    }
+  }
   // v576 -- label asal hasil per baris (dikirim Worker v574+ di field "src") supaya penyebab hasil salah kelihatan di layar
-  const PO_SRC_LABEL = { "ai": "AI", "aturan": "aturan", "kode": "kode singkat", "aturan-koreksi": "dikoreksi aturan", "belajar": "hafalan", "kamus-lama": "kamus lama", "dibatalkan": "dibatalkan" };
+  const PO_SRC_LABEL = { "web": "pesanan web", "ai": "AI", "aturan": "aturan", "kode": "kode singkat", "aturan-koreksi": "dikoreksi aturan", "belajar": "hafalan", "kamus-lama": "kamus lama", "dibatalkan": "dibatalkan" };
   function renderPasteOrderReview(originalText){
     poPopupEl.classList.add("po-review-wide");
     const catalog = prodListOf(poSheet);
@@ -18597,6 +18653,12 @@ if ("serviceWorker" in navigator) {
     });
     closePasteOrder();
     renderListStep(poSheet);
+    // v2.95.44 -- pesanan web: nama customer ikut terisi bila kolom nama masih kosong (CS tetap memeriksa)
+    try{
+      const w = window.__webPesanan;
+      const ktN = document.getElementById("kt-customer-name");
+      if(w && w.nama && ktN && !String(ktN.value || "").trim()) ktN.value = w.nama.toUpperCase();
+    }catch(e){}
     showToast(`${applied} produk diterapkan ke pesanan.` + (skipped ? ` ${skipped} dilewati (baris penuh, maks 7 produk).` : ""));
   }
 
@@ -23128,9 +23190,71 @@ if ("serviceWorker" in navigator) {
   /* v2.94.22 -- Master Produk versi HP: daftar ringkas, ketuk untuk membuka isian (status terbuka diingat per kode produk) */
   const mdProdukBuka = new Set();
   function mdEsc(v){ return String(v==null?"":v).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  /* v2.95.44 -- KODE SKU OTOMATIS (Master Data jadi sumber barang untuk halawa.id & shoya.id lewat Worker /web/barang).
+     Susunan: huruf merek (H Halawa, S Shoya) + varian (1 kata = 2 huruf pertama, lebih = huruf depan tiap kata, maks 3)
+     + ukuran dari nama (500, 250, 1L) + akhiran satuan (P = pack; K = karton khusus Shoya, karena Shoya dijual per botol/pcs).
+     Contoh: Halawa rasa Ayam (Karton) -> HAY, Halawa Ayam 500 g -> HAY500, Halawa Ayam (Pack) -> HAYP, Shoya Gula Aren Cair 250 ml -> SGAC250.
+     Kode yang SUDAH ada TIDAK pernah diubah (dipakai sebagai kunci di Rekap Pesanan, Logistik, SCM, web).
+     Kode yang dibuat otomatis di sesi Mode Edit ini masih ikut menyesuaikan bila nama/satuan diganti sebelum disimpan;
+     setelah Mode Edit selesai kode itu tetap (tidak ikut berubah lagi walau nama produk diganti). */
+  const mdSkuAutoSesi = new Set();
+  function skuOtomatis(p, dipakai){
+    const nama = String((p && p.name) || "").trim();
+    const low = nama.toLowerCase();
+    const sat = String((p && p.satuan) || "").toLowerCase() + (/\(\s*pack\s*\)/i.test(nama) ? " pack" : "");
+    let teks = nama.replace(/\([^)]*\)/g, " ");
+    let ukuran = "";
+    const mu = teks.match(/(\d+(?:[.,]\d+)?)\s*(ml|liter|ltr|l|gram|gr|g|kg)\b/i);
+    if(mu){
+      const angka = mu[1].replace(/[.,]0+$/, "").replace(/[.,]/, "");
+      const u = mu[2].toLowerCase();
+      ukuran = angka + (u === "l" || u === "liter" || u === "ltr" ? "L" : (u === "kg" ? "KG" : ""));
+      teks = teks.replace(mu[0], " ");
+    }
+    let merek = /\bshoya\b/.test(low) ? "S" : (/\bhalawa\b/.test(low) ? "H" : "");
+    const STOP = ["halawa","shoya","rasa","kemasan","isi","pack","karton","kardus","dus","botol","pcs","sachet","saset"];
+    let kata = teks.split(/[^A-Za-z0-9]+/).filter(w=> w && !/^\d+$/.test(w) && STOP.indexOf(w.toLowerCase()) === -1);
+    if(!merek){ merek = kata.length ? kata.shift().charAt(0) : "X"; }
+    const VARIAN = { ayam: "AY", sapi: "SP", jamur: "JM" }; // singkatan tetap untuk varian Halawa yang sudah dijanjikan
+    let varian = kata.length === 1 ? (VARIAN[kata[0].toLowerCase()] || kata[0].slice(0, 2)) : kata.slice(0, 3).map(w=> w.charAt(0)).join("");
+    if(!varian) varian = "X";
+    let akhir = "";
+    if(/\bpack\b/.test(sat)) akhir = "P";
+    else if(merek.toUpperCase() === "S" && /karton|kardus|\bdus\b/.test(sat)) akhir = "K";
+    const dasar = (merek + varian + ukuran + akhir).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11);
+    let kode = dasar, n = 2;
+    while(dipakai.has(kode)){ kode = dasar + n; n++; }
+    return kode;
+  }
+  function skuDipakai(kecuali){
+    const set = new Set();
+    PRODUCTS.forEach(q=>{ if(q !== kecuali && q.kodeSingkat) set.add(String(q.kodeSingkat).toUpperCase()); });
+    return set;
+  }
+  function isiSkuKosong(){
+    if(!mdProdukEditMode) return 0;
+    let n = 0;
+    PRODUCTS.forEach(p=>{
+      if(!p || String(p.kodeSingkat || "").trim()) return;
+      if(!p.name || /^produk baru$/i.test(String(p.name).trim())) return; // tunggu nama diisi dulu
+      p.kodeSingkat = skuOtomatis(p, skuDipakai(p));
+      mdSkuAutoSesi.add(p);
+      n++;
+    });
+    return n;
+  }
+  function sesuaikanSkuAuto(p){
+    if(!mdProdukEditMode || !p) return;
+    if(String(p.kodeSingkat || "").trim() && !mdSkuAutoSesi.has(p)) return;
+    if(!p.name || /^produk baru$/i.test(String(p.name).trim())) return;
+    p.kodeSingkat = skuOtomatis(p, skuDipakai(p));
+    mdSkuAutoSesi.add(p);
+  }
   function renderProdukList(){
     const list = document.getElementById("md-produk-list");
     const locked = !mdProdukEditMode;
+    if(locked) mdSkuAutoSesi.clear();
+    else { const nBaru = isiSkuKosong(); if(nBaru && typeof showToast === "function") showToast(nBaru + " kode SKU dibuat otomatis. Tekan Simpan supaya tersimpan."); }
     list.classList.toggle("md-locked", locked);
     const dis = locked ? "disabled" : "";
     list.innerHTML = PRODUCTS.map((p,i)=>{
@@ -23174,7 +23298,7 @@ if ("serviceWorker" in navigator) {
       bindAutoSelect(row.querySelector(".md-p-name"));
       bindAutoSelect(row.querySelector(".md-p-berat"));
       bindAutoSelect(row.querySelector(".md-p-satuan"));
-      row.querySelector(".md-p-name").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].name = row.querySelector(".md-p-name").value.trim() || PRODUCTS[idx].name; refreshAfterDataChange(); renderProdukList(); });
+      row.querySelector(".md-p-name").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].name = row.querySelector(".md-p-name").value.trim() || PRODUCTS[idx].name; sesuaikanSkuAuto(PRODUCTS[idx]); /* v2.95.44 */ refreshAfterDataChange(); renderProdukList(); });
       // BARU (permintaan "kode singkatan pakai huruf besar semua") -- huruf
       // besar OTOMATIS sambil mengetik (pola sama dgn nama customer di
       // popup Kirim ke Telegram), BUKAN cuma pas selesai/blur -- supaya
@@ -23186,10 +23310,10 @@ if ("serviceWorker" in navigator) {
         kodeSingkatInput.value = kodeSingkatInput.value.toUpperCase();
         kodeSingkatInput.setSelectionRange(pos, pos);
       });
-      kodeSingkatInput.addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].kodeSingkat = kodeSingkatInput.value.trim().toUpperCase(); refreshAfterDataChange(); });
+      kodeSingkatInput.addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].kodeSingkat = kodeSingkatInput.value.trim().toUpperCase(); mdSkuAutoSesi.delete(PRODUCTS[idx]); /* v2.95.44 -- diketik manual: tidak lagi disesuaikan otomatis */ refreshAfterDataChange(); });
       row.querySelector(".md-p-harga").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].harga = parseRp(row.querySelector(".md-p-harga").value); refreshAfterDataChange(); });
       row.querySelector(".md-p-berat").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].berat = parseFloat(row.querySelector(".md-p-berat").value)||0; refreshAfterDataChange(); });
-      row.querySelector(".md-p-satuan").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].satuan = row.querySelector(".md-p-satuan").value.trim() || PRODUCTS[idx].satuan; refreshAfterDataChange(); });
+      row.querySelector(".md-p-satuan").addEventListener("change", ()=>{ if(!mdProdukEditMode) return; PRODUCTS[idx].satuan = row.querySelector(".md-p-satuan").value.trim() || PRODUCTS[idx].satuan; if(mdSkuAutoSesi.has(PRODUCTS[idx])){ sesuaikanSkuAuto(PRODUCTS[idx]); renderProdukList(); } /* v2.95.44 */ refreshAfterDataChange(); });
     });
     list.querySelectorAll(".md-row").forEach(row=>{
       row.addEventListener("change", ()=>{
@@ -28048,6 +28172,38 @@ async function trkSalinGambar(d, btn){
      lewat ?shortcut=telegram dulu, baru dari sini klik tombol yang
      sudah ada, yang membuka t.me di tab/app baru (target="_blank").
      ============================================================ */
+  /* v2.95.44 -- BUKA PESANAN WEB LANGSUNG: tombol "Buka di Rincian" di halaman halawa.id/p/REF membuka
+     app ini dengan ?webref=REF. Setelah login selesai, tab Penjualan dibuka, Tempel Pesanan terisi tautan
+     web, lalu diproses otomatis (tanpa AI). Parameter dihapus dari alamat supaya tidak terulang saat dimuat ulang. */
+  (function(){
+    try{
+      const sp = new URLSearchParams(location.search);
+      const ref = String(sp.get("webref") || "").toUpperCase();
+      if(!/^[HS][A-Z0-9]{6}$/.test(ref)) return;
+      sp.delete("webref");
+      try{ history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp.toString() : "") + location.hash); }catch(_){}
+      const situs = ref[0] === "S" ? "shoya.id" : "halawa.id";
+      let coba = 0;
+      const t = setInterval(function(){
+        coba++;
+        if(coba > 240){ clearInterval(t); return; } // 2 menit
+        const gate = document.getElementById("login-gate");
+        if(gate && !gate.hidden && getComputedStyle(gate).display !== "none") return; // tunggu login
+        if(typeof PRODUCTS === "undefined" || !PRODUCTS.length) return;
+        const tabBtn = document.querySelector('[data-open-tab="penjualan"]');
+        if(!tabBtn) return;
+        clearInterval(t);
+        tabBtn.click();
+        setTimeout(function(){
+          if(window.__openPasteOrderModal) window.__openPasteOrderModal("penjualan");
+          setTimeout(function(){
+            const ta = document.getElementById("po-textarea"), go = document.getElementById("po-process");
+            if(ta && go){ ta.value = situs + "/p/" + ref; go.click(); }
+          }, 250);
+        }, 300);
+      }, 500);
+    }catch(e){ console.log("Buka pesanan web dilewati:", e); }
+  })();
   (function(){
     try{
       const shortcut = new URLSearchParams(location.search).get("shortcut");
