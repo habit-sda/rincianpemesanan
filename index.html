@@ -12873,13 +12873,15 @@ function buildPrintNotaV2(tab){
       <div class="v3-costs">
         <div class="v3-cost-row"><span>Subtotal produk</span><b>${d.subtotal}</b></div>
         <div class="v3-cost-row"><span>Ongkir</span><b>${d.ongkir}</b></div>
-        <div class="v3-cost-row"><span>Diskon ongkir</span><b>${d.diskonOngkir}</b></div>
+        <div class="v3-cost-row"><span>Diskon ongkir</span><b>${/[1-9]/.test(d.diskonOngkir) ? "-" : ""}${d.diskonOngkir}</b></div>${d.kelebihan && d.statusLabel === "Kurang bayar" ? `
+        <div class="v3-cost-row"><span>Total tagihan</span><b>${d.grandtotalTxt}</b></div>
+        <div class="v3-cost-row"><span>Kelebihan bayar sebelumnya</span><b>-${d.kelebihanFmt}</b></div>` : ""}
       </div>
       <div class="v3-grand">
         <span class="l">Total pembayaran</span>
-        <span class="v">${d.headlineTxt}</span>
+        <span class="v">${d.headlineTxt || d.grandtotalTxt}</span>
       </div>
-      ${d.kelebihan!==0 ? `<div style="margin-top:16px;padding:16px 20px;border-radius:12px;background:${d.statusBg};border:1.5px solid ${d.statusBorder};display:flex;flex-direction:column;gap:8px;">
+      ${d.kelebihan!==0 && d.statusLabel !== "Kurang bayar" ? `<div style="margin-top:16px;padding:16px 20px;border-radius:12px;background:${d.statusBg};border:1.5px solid ${d.statusBorder};display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;font-size:18px;color:#3f3f3d;"><span>Kelebihan bayar sebelumnya</span><strong style="color:#171717;">${d.kelebihanFmt}</strong></div>
         <div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:${d.statusColor};"><span>${d.statusLabel}</span><span>${d.signPrefix}${d.selisihFmt}</span></div>
       </div>` : ``}
