@@ -8778,7 +8778,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.44 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.45 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Pesanan web ke Logistik</b> &mdash; kode Ref pesanan web ikut terkirim, sehingga di Logistik form alamat pelanggan baru bisa terisi otomatis dari pesanan web.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.44</div>
           <ul>
             <li><b>Kode SKU otomatis</b> &mdash; Kode Singkat yang kosong di Master Data produk terisi otomatis saat Mode Edit dibuka; produk baru mendapat kode begitu namanya diisi. Kode lama tidak diubah.</li>
             <li><b>Pesanan dari web</b> &mdash; Tempel Pesanan mengenali tautan <code>halawa.id/p/…</code> dan <code>shoya.id/p/…</code>: produk, jumlah, dan nama customer langsung terisi tanpa AI.</li>
@@ -11828,7 +11834,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.44\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.45\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
@@ -14694,6 +14700,9 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         // (checkbox tidak dicentang) -- server memperlakukan itu identik
         // dgn perilaku lama (tunggu Finance approve).
         sendInventoryNotifNow,
+        // v2.95.45 -- kode Ref pesanan web (halawa.id/p, shoya.id/p) bila pesanan ini diisi dari Tempel Pesanan web.
+        // Diteruskan Worker ke Logistik supaya form alamat bisa terisi otomatis dari pesanan web (tahap 2).
+        webRef: (window.__webPesanan && window.__webPesanan.ref) || "",
       });
 
       // BARU -- teks status beda tergantung jalurnya, supaya CS tahu apa
@@ -14772,6 +14781,7 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         return;
       }
       if(!res.ok || !body.ok) throw new Error(body.message || body.error || ("HTTP " + res.status));
+      window.__webPesanan = null; // v2.95.45 -- Ref web sudah ikut terkirim, jangan menempel ke pesanan berikutnya
       kirimIdSesi = null; // v422 -- sesi selesai; kiriman berikutnya = sesi baru
 
       // DIUBAH v412 -- revisi edit di tempat (revisiInPlace)
