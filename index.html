@@ -8781,7 +8781,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.49 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.50 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Ikon Pesanan web</b> &mdash; di komputer hanya satu ikon (di kepala atas), tidak dobel.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.49</div>
           <ul>
             <li><b>Ikon Pesanan web</b> &mdash; selalu tampil setelah masuk; angka merah muncul kalau ada pesanan menunggu.</li>
           </ul>
@@ -11862,7 +11868,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.49\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.50\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
@@ -29527,6 +29533,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
 .pw-titik{position:absolute;right:12px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#1877F2}
 .pw-kode{display:inline-block;margin-left:6px;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.05);color:var(--ink-soft);font-weight:400}
 .pw-nama{font-size:15px}.pw-var{display:block;font-size:14px;line-height:1.45;color:var(--ink)}.pw-var.tebal{font-size:15px;font-weight:600}.pw-alamat{color:var(--ink)!important;opacity:.8}.pw-kosong{padding:18px 16px;color:var(--ink-soft);font-size:14px}
+@media (min-width:901px){.home-topbar .pw-ikon{display:none!important}} /* komputer: cukup 1 ikon di kepala atas (tidak dobel) */
 </style>
 <div class="pw-latar" id="pw-latar" hidden><div class="pw-lembar" role="dialog" aria-modal="true" aria-labelledby="pw-judul"><div class="pw-kepala"><span id="pw-judul">Pesanan web</span><button type="button" class="pw-tutup" id="pw-tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="pw-daftar"></div></div></div>
 <script>
