@@ -6023,6 +6023,18 @@ window.DIAG = (function(){
     </div>
   </div>
 </div>
+<style>/* v2.95.51 -- tombol CS (logo Blue merah) + pilihan Halawa/Shoya */
+.home-actionrow-icon.cs-ikon-blue{background:#FFF1F1!important;display:flex;align-items:center;justify-content:center}.home-actionrow-icon.cs-ikon-blue svg{width:17px!important;height:25px!important;flex:none}
+.home-actionrow.shoya .home-actionrow-label{color:#C81414}
+.cs-pilih{position:fixed;z-index:9001;background:var(--card,#fff);border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.08);padding:6px;animation:csPilih .12s ease-out}
+.cs-pilih[hidden]{display:none}
+@keyframes csPilih{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cs-pilih{animation:none}}
+.cs-pilih button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink,#1a1a1a);font:600 15px 'Roboto',sans-serif;cursor:pointer;text-align:left}
+.cs-pilih button:hover{background:rgba(0,0,0,.04)}
+.cs-pilih-logo{width:40px;height:40px;border-radius:50%;border:1px solid var(--line,#e5e5e5);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;background:#fff}
+.cs-pilih-panah{margin-left:auto;color:var(--ink-soft,#888);font-size:18px}
+</style>
 <style>/* v2.95.40 -- CS Shoya di dalam aplikasi */
 #cs-shoya-overlay.cs-shoya-hal{position:fixed;inset:0;z-index:9000;background:var(--paper);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;margin:0;max-width:none;border-radius:0} /* v2.95.41 -- .md-overlay memusatkan isi (align-items:center), di sini harus penuh */
 #cs-shoya-overlay .cs-shoya-kepala,#cs-shoya-overlay .cs-shoya-isi{width:100%;box-sizing:border-box}
@@ -6056,10 +6068,10 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
 <!-- v2.95.40 -- CS SHOYA DI DALAM APLIKASI (Referensi 1): kepala aplikasi (kembali, judul, menu) + shoya.id/cs dalam iframe
      (mode tanam, sesi lewat tiket, tanpa cookie). Menu samping berisi salinan menu aplikasi yang sedang tampil untuk pengguna ini.
      Kelas md-overlay + tombol #cs-shoya-overlay-close dipakai supaya tombol kembali Telegram menutup halaman ini dulu. -->
-<div class="md-overlay cs-shoya-hal" id="cs-shoya-overlay" hidden role="dialog" aria-label="CS Shoya">
+<div class="md-overlay cs-shoya-hal" id="cs-shoya-overlay" hidden role="dialog" aria-label="CS">
   <div class="cs-shoya-kepala">
     <button type="button" id="cs-shoya-overlay-close" class="cs-shoya-ikon" aria-label="Tutup CS Shoya"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <b>CS Shoya</b>
+    <b id="cs-shoya-judul">CS Shoya</b>
     <button type="button" id="cs-shoya-menu" class="cs-shoya-ikon" aria-label="Menu" aria-expanded="false" aria-controls="cs-shoya-laci"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <div class="cs-shoya-isi">
@@ -6255,9 +6267,10 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
             <span class="home-actionrow-arrow">›</span>
           </a>
           <!-- v2.95.38 -- CS Shoya: membuka shoya.id/cs langsung masuk (tiket 60 detik dari sesi login ini, tanpa PIN lagi) -->
-          <a href="https://www.shoya.id/cs" target="_blank" rel="noopener" class="home-actionrow shoya" id="home-link-shoya">
-            <span class="home-actionrow-icon" aria-hidden="true"><img src="https://www.shoya.id/?shoya_ikon=1" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"></span>
-            <span class="home-actionrow-textwrap"><span class="home-actionrow-label">CS Shoya</span></span>
+          <!-- v2.95.51 -- "CS" (logo Blue merah): diketuk -> pilih Halawa atau Shoya -->
+          <a href="https://www.shoya.id/cs" target="_blank" rel="noopener" class="home-actionrow shoya" id="home-link-shoya" aria-haspopup="menu">
+            <span class="home-actionrow-icon cs-ikon-blue" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 25 540 780" width="20" height="29" aria-hidden="true" focusable="false"><g transform="translate(0.000000,800.000000) scale(1.000000,-1.000000)" fill="#E11D1D"><path d="M398 772 c-2 -3 -4 -7 -5 -8 -1 -1 -2 -3 -3 -4 -1 -1 -2 -3 -3 -5 -1 -1 -2 -3 -2 -3 0 0 -3 -5 -7 -9 -3 -5 -6 -10 -6 -10 0 0 -2 -3 -4 -5 -2 -3 -4 -6 -4 -6 0 0 -3 -3 -5 -7 -2 -3 -5 -7 -6 -8 -1 -2 -5 -7 -9 -11 -10 -14 -10 -15 -14 -20 -2 -2 -5 -5 -5 -6 -1 -1 -2 -3 -3 -4 -1 -2 -4 -5 -6 -8 -3 -3 -5 -6 -5 -6 0 0 -2 -3 -4 -5 -2 -2 -4 -5 -4 -5 -1 -1 -4 -5 -7 -9 -3 -4 -7 -8 -8 -10 -1 -1 -3 -3 -4 -5 -2 -2 -4 -4 -4 -5 -1 -1 -3 -3 -4 -5 -2 -3 -4 -5 -4 -5 0 0 -2 -3 -4 -5 -2 -2 -4 -5 -5 -6 -1 -1 -2 -3 -3 -4 -1 -1 -2 -3 -3 -5 -2 -1 -4 -4 -6 -6 -2 -3 -4 -5 -5 -7 -1 -1 -4 -5 -7 -10 -4 -4 -7 -8 -7 -8 0 0 -2 -2 -3 -4 -1 -2 -3 -4 -4 -5 -1 -2 -2 -3 -2 -3 0 -1 -1 -1 -1 -2 -1 -1 -3 -3 -4 -5 -1 -2 -3 -4 -3 -4 0 0 -2 -3 -5 -6 -2 -4 -4 -7 -4 -7 -2 -1 -14 -21 -14 -22 0 0 0 -1 -1 -1 -1 0 -1 -1 -1 -1 0 -1 0 -2 -1 -2 0 0 -1 -1 -2 -3 -1 -2 -3 -6 -5 -8 -3 -5 -14 -27 -18 -37 -3 -6 -6 -16 -10 -27 -4 -16 -5 -22 -6 -43 0 -13 0 -22 1 -26 2 -11 3 -18 4 -21 0 -1 1 -5 2 -7 6 -22 22 -52 33 -65 1 -1 3 -3 4 -6 4 -5 22 -23 27 -27 3 -1 6 -4 7 -5 1 -1 4 -3 7 -5 2 -2 6 -4 7 -5 1 -1 3 -2 5 -3 1 -1 3 -2 3 -2 0 0 3 -2 6 -3 5 -3 6 -3 1 4 -2 2 -3 4 -3 5 0 1 0 1 -1 1 -1 0 -14 26 -17 34 -1 1 -1 3 -2 4 -12 28 -13 69 -4 99 3 8 16 34 17 34 0 0 1 1 2 3 0 1 1 3 2 3 1 1 4 5 7 9 6 9 22 24 30 30 3 3 6 5 6 5 1 1 9 8 13 10 1 1 7 5 14 9 6 4 11 7 12 8 0 1 1 1 1 1 1 0 4 2 9 5 4 2 8 4 8 4 1 0 1 0 1 1 0 0 1 1 2 2 3 1 27 14 34 18 2 1 7 4 11 6 3 1 8 4 11 6 2 1 10 6 18 11 7 4 14 8 15 9 1 1 4 3 6 5 15 10 32 26 41 40 12 19 18 50 14 69 -2 6 -5 17 -6 20 0 1 -2 4 -3 7 -1 3 -3 8 -5 10 -1 2 -3 6 -3 7 -1 1 -2 2 -2 2 -1 0 -1 0 -1 1 0 1 -9 15 -12 18 -1 1 -2 3 -2 3 0 0 -1 2 -3 4 -1 1 -3 4 -4 5 -2 2 -3 4 -3 4 -1 1 -3 3 -4 5 -2 2 -4 5 -5 6 -2 1 -5 5 -8 8 -2 4 -6 8 -7 9 -1 1 -5 5 -7 8 -2 3 -6 7 -8 9 -2 2 -5 6 -7 8 -3 3 -6 7 -7 9 l-3 3 -4 -6z"/><path d="M535 603 c3 -10 1 -30 -5 -47 -2 -7 -10 -24 -11 -25 0 0 -1 -2 -2 -4 -1 -1 -3 -3 -3 -4 -1 -1 -3 -4 -5 -6 -2 -4 -20 -23 -24 -26 -1 0 -4 -3 -8 -6 -8 -6 -25 -18 -27 -18 0 0 -3 -2 -6 -4 -3 -2 -7 -4 -8 -5 -2 0 -3 -1 -3 -1 0 -1 0 -1 -1 -1 0 0 -3 -1 -6 -3 -2 -1 -9 -5 -15 -8 -11 -6 -21 -11 -27 -15 -2 -1 -6 -3 -8 -4 -2 -1 -5 -3 -5 -3 -1 -1 -7 -4 -8 -5 -1 0 -2 -1 -2 -1 0 -1 -1 -1 -1 -1 -1 0 -2 0 -2 -1 0 0 -1 -1 -3 -2 -2 -1 -3 -2 -3 -2 0 0 -1 -1 -3 -2 -2 -1 -4 -2 -4 -2 -1 -1 -4 -3 -7 -6 -4 -2 -7 -5 -7 -5 0 0 -2 -2 -4 -3 -5 -4 -21 -19 -26 -26 -2 -3 -5 -6 -5 -6 -1 -1 -8 -11 -10 -16 -1 -1 -2 -4 -3 -5 -1 -1 -2 -3 -2 -3 -1 -1 -2 -3 -4 -9 -3 -6 -8 -21 -9 -27 -1 -3 -2 -7 -2 -9 -1 -5 -1 -39 0 -45 3 -18 5 -24 8 -34 2 -4 3 -8 4 -9 2 -9 14 -27 23 -35 9 -9 30 -21 34 -21 1 0 2 0 2 -1 1 0 2 -1 3 -1 1 -1 5 -1 8 -2 30 -8 79 -7 112 3 1 0 5 1 7 2 4 1 5 2 12 4 1 1 3 1 4 2 1 0 4 1 6 2 4 2 26 12 27 13 0 0 1 1 3 2 3 1 10 6 13 7 1 1 3 2 4 3 1 0 1 1 2 1 0 0 2 1 3 2 1 1 5 3 7 5 3 2 6 4 7 4 2 3 7 7 12 10 10 9 35 35 40 43 1 1 2 3 2 3 2 2 20 31 20 32 0 1 2 5 4 9 2 5 4 10 5 12 1 2 2 4 2 4 1 1 1 2 1 3 0 2 3 11 4 15 0 1 1 3 1 5 1 1 2 5 2 7 3 12 3 18 4 40 0 23 0 25 -3 44 -1 5 -2 7 -4 17 -6 24 -20 55 -32 73 -1 2 -4 5 -4 7 -1 2 -3 4 -3 4 0 0 -2 3 -4 6 -2 2 -4 5 -4 6 -1 0 -3 3 -6 7 -2 4 -5 7 -5 7 0 0 -2 3 -4 5 -2 2 -4 5 -4 5 0 0 -2 3 -4 5 -3 3 -6 7 -7 8 -2 2 -5 6 -7 8 -5 6 -25 26 -26 26 0 0 0 -1 0 -2z"/><path d="M394 117 c-1 -1 -4 -1 -6 -2 -16 -5 -28 -17 -33 -33 -4 -15 1 -34 12 -46 15 -16 43 -18 61 -5 20 14 26 40 15 63 -7 12 -23 22 -39 23 -5 0 -10 0 -10 0z"/></g></svg></span>
+            <span class="home-actionrow-textwrap"><span class="home-actionrow-label">CS</span></span>
             <span class="home-actionrow-arrow">›</span>
           </a>
           <button type="button" class="home-actionrow calc" id="home-link-calc">
@@ -8781,7 +8794,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.50 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.51 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol CS</b> &mdash; logo Blue merah; diketuk muncul pilihan CS Halawa atau CS Shoya, langsung masuk tanpa PIN.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.50</div>
           <ul>
             <li><b>Ikon Pesanan web</b> &mdash; di komputer hanya satu ikon (di kepala atas), tidak dobel.</li>
           </ul>
@@ -11848,33 +11867,52 @@ function workerHeaders(extra){
   }
   function tampilGagal(lap){
     const p = pesan(); p.hidden = false; p.innerHTML = "";
-    const h = document.createElement("p"); h.innerHTML = "<b>Masuk otomatis ke CS Shoya gagal.</b> Masuk dengan PIN di halaman CS, atau salin laporan ini dan kirim ke Claude."; p.appendChild(h);
+    const h = document.createElement("p"); h.innerHTML = "<b>Masuk otomatis ke " + (situsCs === "halawa" ? "CS Halawa" : "CS Shoya") + " gagal.</b> Masuk dengan PIN di halaman CS, atau salin laporan ini dan kirim ke Claude."; p.appendChild(h);
     const pre = document.createElement("pre"); pre.textContent = lap; p.appendChild(pre);
     const t = document.createElement("div"); t.className = "cs-shoya-tombol";
     const b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Salin laporan"; b1.onclick = ()=>{ (navigator.clipboard ? navigator.clipboard.writeText(lap) : Promise.reject()).then(()=>{ b1.textContent = "Tersalin"; }).catch(()=>{ b1.textContent = "Salin manual (tekan lama)"; }); };
     const b2 = document.createElement("button"); b2.type = "button"; b2.textContent = "Masuk dengan PIN"; b2.onclick = ()=>{ p.hidden = true; ifr().src = urlBiasa + "?tanam=1"; };
     t.append(b1, b2); p.appendChild(t);
   }
-  async function buka(href){
-    urlBiasa = href || urlBiasa;
+  let situsCs = "shoya";
+  async function buka(href, situs){
+    urlBiasa = href || urlBiasa; situsCs = situs === "halawa" ? "halawa" : "shoya";
+    const jd = document.getElementById("cs-shoya-judul"); if(jd) jd.textContent = situsCs === "halawa" ? "CS Halawa" : "CS Shoya"; // v2.95.51
     const o = ov(); if(!o){ bukaLuar(urlBiasa); return; }
     isiLaci(); pesan().hidden = true; o.hidden = false; document.body.style.overflow = "hidden";
     try{ o.classList.toggle("ciut", localStorage.getItem("cs_shoya_ciut") === "1"); }catch(_){} // v2.95.43 -- pilihan ciut di komputer diingat
     ifr().src = "about:blank";
     let url = "", lap = "";
-    try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders() }); const j = await r.json().catch(()=> ({}));
+    try{ const r = await fetch(MASTER_DATA_WORKER_URL + "/shoya/tiket", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ situs: situsCs }) }); const j = await r.json().catch(()=> ({}));
       if(j && j.ok && j.url) url = j.url + "&tanam=1";
       else lap = "Hasil: " + (j.alasan || ("http_" + r.status)) + "\nPesan: " + (j.error || j.message || "-") + "\nRincian: " + (j.v || "tidak menjawab / versi lama (perlu v591 ke atas)");
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.50\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.51\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
+  // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
+  function pilihCs(a){
+    let m = document.getElementById("cs-pilih");
+    if(!m){
+      m = document.createElement("div"); m.id = "cs-pilih"; m.className = "cs-pilih"; m.setAttribute("role", "menu");
+      m.innerHTML = [["halawa", "Halawa", "https://halawa.id"], ["shoya", "Shoya", "https://www.shoya.id"]].map((x)=> '<button type="button" role="menuitem" data-cs-situs="' + x[0] + '" data-cs-url="' + x[2] + '/cs"><span class="cs-pilih-logo"><img src="' + x[2] + '/?shoya_ikon=1" alt="" width="28" height="28" loading="lazy" onerror="this.remove()"></span><span>CS ' + x[1] + '</span><span class="cs-pilih-panah" aria-hidden="true">›</span></button>').join("");
+      document.body.appendChild(m);
+    }
+    if(!m.hidden && m.dataset.buka === "1"){ m.hidden = true; m.dataset.buka = ""; return; }
+    const rc = a.getBoundingClientRect(), lebar = Math.min(rc.width, 360);
+    m.style.top = Math.round(rc.bottom + 6) + "px"; m.style.left = Math.round(Math.max(8, rc.left)) + "px"; m.style.width = lebar + "px";
+    m.hidden = false; m.dataset.buka = "1";
+  }
   document.addEventListener("click", (e)=>{
-    const a = e.target.closest && e.target.closest("#home-link-shoya"); if(!a) return;
-    e.preventDefault(); buka(a.href);
+    const pil = e.target.closest && e.target.closest("[data-cs-situs]");
+    if(pil){ const m = document.getElementById("cs-pilih"); m.hidden = true; m.dataset.buka = ""; buka(pil.dataset.csUrl, pil.dataset.csSitus); return; }
+    const a = e.target.closest && e.target.closest("#home-link-shoya");
+    if(!a){ const m = document.getElementById("cs-pilih"); if(m && !m.hidden){ m.hidden = true; m.dataset.buka = ""; } return; }
+    e.preventDefault(); pilihCs(a);
   });
+  window.addEventListener("scroll", ()=>{ const m = document.getElementById("cs-pilih"); if(m && !m.hidden){ m.hidden = true; m.dataset.buka = ""; } }, { passive: true });
   document.addEventListener("click", (e)=>{
     const t = e.target.closest && e.target.closest("#cs-shoya-overlay-close, #cs-shoya-menu, #cs-shoya-tirai"); if(!t) return;
     if(t.id === "cs-shoya-overlay-close") tutup();
