@@ -8781,7 +8781,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.48 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.49 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Ikon Pesanan web</b> &mdash; selalu tampil setelah masuk; angka merah muncul kalau ada pesanan menunggu.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.48</div>
           <ul>
             <li><b>Pesanan web</b> &mdash; ikon berangka di atas: pesanan halawa.id/shoya.id yang belum dibuka, khusus untuk CS tujuannya. Ketuk untuk langsung mengisi penjualan.</li>
             <li><b>Daftar CS</b> &mdash; ada kolom No. HP WhatsApp dan tombol ubah. No. HP menghubungkan CS dengan rotator web, jadi ID Telegram cukup diisi di sini.</li>
@@ -11856,7 +11862,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.48\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.49\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   document.addEventListener("click", (e)=>{
@@ -29499,7 +29505,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
 <style>
 /* v2.95.48 -- Pesanan web: ikon berangka + panel notifikasi di bawah ikon (gaya notifikasi Facebook) */
 .pw-ikon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;background:#003DC8;color:#fff;cursor:pointer;flex:none;transition:background .15s}.pw-ikon:hover{background:#0033A8}.pw-ikon svg{display:block}
-.pw-ikon[hidden]{display:none}
+.pw-ikon[hidden]{display:none}.pw-angka[hidden]{display:none}
 .pw-ikon[aria-expanded="true"]{background:#0033A8;box-shadow:0 0 0 3px rgba(0,61,200,.18)}
 .pw-angka{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#E41E3F;color:#fff;font:700 11px/18px 'Roboto',sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--card)}
 .pw-latar{position:fixed;inset:0;z-index:9000;background:transparent}
@@ -29529,17 +29535,19 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
    Diperiksa tiap 90 detik selama aplikasi terlihat. Diketuk -> tab Penjualan + Tempel Pesanan terisi -> pesanan tercatat "dibuka"
    di web, sehingga hilang dari daftar (angka berkurang). Tanpa tulis apa pun di server dari sisi aplikasi. */
 (function(){
-  let daftar = [], jeda = null, sibuk = false, tanda = "";
+  let daftar = [], jeda = null, sibuk = false, tanda = "", galat = "";
   const esc = (t)=> String(t == null ? "" : t).replace(/[&<>"]/g, (c)=> ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const jam = (dtk)=>{ const d = new Date(dtk * 1000 + 7 * 3600000); return String(d.getUTCHours()).padStart(2, "0") + "." + String(d.getUTCMinutes()).padStart(2, "0"); };
   const umur = (dtk)=>{ const m = Math.max(0, Math.round((Date.now() / 1000 - dtk) / 60)); return m < 60 ? m + " mnt" : Math.floor(m / 60) + " jam"; };
   function gambarIkon(){
-    document.querySelectorAll("[data-pw-buka]").forEach((b)=>{ b.hidden = !daftar.length; const e = b.querySelector(".pw-angka"); if(e) e.textContent = daftar.length > 99 ? "99+" : String(daftar.length); b.setAttribute("aria-label", "Pesanan web, " + daftar.length + " belum dibuka"); });
+    // v2.95.49 -- ikon SELALU tampil setelah masuk (seperti lonceng Facebook); angka merah hanya kalau ada pesanan menunggu.
+    const g = document.getElementById("login-gate"), login = !g || g.hidden;
+    document.querySelectorAll("[data-pw-buka]").forEach((b)=>{ b.hidden = !login; const e = b.querySelector(".pw-angka"); if(e){ e.hidden = !daftar.length; e.textContent = daftar.length > 99 ? "99+" : String(daftar.length); } b.setAttribute("aria-label", "Pesanan web, " + daftar.length + " belum dibuka"); });
   }
   function gambarDaftar(){
     const el = document.getElementById("pw-daftar"); if(!el) return;
     el.innerHTML = daftar.length ? daftar.map((p)=> '<button type="button" class="pw-baris" data-pw-ref="' + esc(p.ref) + '"><span class="pw-logo">' + (p.ikon ? '<img src="' + esc(p.ikon) + '" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>') + '</span><span style="flex:1;min-width:0">' + (p.nama ? '<b class="pw-nama">' + esc(p.nama) + '</b>' : "") + '<span class="pw-var' + (p.nama ? "" : " tebal") + '">' + (p.varian.length ? p.varian.map(esc).join("<br>") : esc(p.ref)) + '</span>' + ((p.alamat || p.kecamatan || p.kota) ? '<small class="pw-alamat">' + esc([p.alamat, p.kecamatan ? "Kec. " + p.kecamatan : "", p.kota ? p.kota + (p.dariIp ? " (dari IP)" : "") : ""].filter(Boolean).join(", ")) + '</small>' : "") + '<small>' + [p.merek, p.cs ? "ke " + p.cs : ""].filter(Boolean).map(esc).join(" · ") + '<span class="pw-kode">' + esc(p.ref) + '</span></small><span class="pw-jam">' + umur(p.waktu) + " lalu · " + jam(p.waktu) + '</span></span><span class="pw-titik" aria-hidden="true"></span></button>').join("")
-      : '<div class="pw-kosong">Tidak ada pesanan web yang menunggu.</div>';
+      : '<div class="pw-kosong">' + esc(galat || "Tidak ada pesanan web yang menunggu.") + '</div>';
   }
   async function muat(){
     if(sibuk || document.visibilityState !== "visible" || typeof MASTER_DATA_WORKER_URL !== "string") return;
@@ -29548,11 +29556,14 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
     try{
       const r = await fetch(MASTER_DATA_WORKER_URL + "/web/tunggu", { headers: workerHeaders({}) });
       const d = await r.json().catch(()=> null);
+      galat = r.status === 404 ? "Worker Rincian belum versi v601." : (!r.ok || !d || !d.ok) ? ((d && (d.error || d.alasan)) || ("Gagal memuat (" + r.status + ").")) : "";
+      if(galat){ tanda = ""; daftar = []; gambarIkon(); if(!document.getElementById("pw-latar").hidden) gambarDaftar(); }
       if(r.ok && d && d.ok && Array.isArray(d.pesanan)){
         const sidik = d.pesanan.map((p)=> p.ref).join(",");
-        if(sidik !== tanda){ tanda = sidik; daftar = d.pesanan; gambarIkon(); if(!document.getElementById("pw-latar").hidden) gambarDaftar(); } // tidak menggambar ulang kalau sama
+        if(sidik !== tanda){ tanda = sidik; daftar = d.pesanan; if(!document.getElementById("pw-latar").hidden) gambarDaftar(); } // daftar tidak digambar ulang kalau sama
+        gambarIkon(); // ringan: hanya angka & tampil/sembunyi
       }
-    }catch(e){ /* jaringan putus: coba lagi di putaran berikutnya */ }
+    }catch(e){ galat = "Tidak tersambung ke server. Dicoba lagi otomatis."; gambarIkon(); } /* jaringan putus: coba lagi di putaran berikutnya */
     sibuk = false;
   }
   let ikonAktif = null;
