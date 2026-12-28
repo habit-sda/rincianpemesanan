@@ -5390,6 +5390,153 @@ html[data-theme="dark"] #md-panel{background:var(--paper,#0e1113)}
 }
 </style>
 
+<style>/* v2.95.52 -- Orderan web (Referensi A) */
+.home-tile.tile-web{grid-column:1/-1}
+.home-tile.tile-web .home-tile-icon{background:#e1f5ee}
+.home-tile.tile-web .home-tile-cta{background:#e8f6f0;color:#0f6e56}
+@media (min-width:901px){.home-tile.tile-web .home-tile-top{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.home-tile.tile-web .home-tile-icon{grid-row:1/3}}
+.ow-card{display:none}
+body.ow-aktif .ow-card{display:block;max-width:760px;margin:16px auto 28px;padding:0 14px}
+body.ow-aktif .tabs,body.ow-aktif .toolbar{display:none!important}
+body.ow-aktif[data-ow-sheet="penjualan"] #panel-penjualan>.wiz,body.ow-aktif[data-ow-sheet="penjualan"] #panel-penjualan>.sheet,
+body.ow-aktif[data-ow-sheet="custom"] #panel-custom>.wiz,body.ow-aktif[data-ow-sheet="custom"] #panel-custom>.sheet{display:none!important}
+.ow-cari{display:flex;gap:8px;align-items:center}
+.ow-kode{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;background:var(--card);color:var(--ink)}
+.ow-kode:focus{outline:none;border-color:var(--primary-green);box-shadow:0 0 0 3px rgba(0,132,95,.12)}
+.ow-ikon{width:40px;height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.ow-ikon svg{width:19px;height:19px}.ow-ikon:hover{border-color:var(--primary-green);color:var(--primary-green)}
+.ow-ikon-isi{width:48px;height:48px;border-radius:12px}
+.ow-ikon.ow-ok{color:var(--primary-green);border-color:var(--primary-green)}
+.ow-pesan{margin:8px 2px 0;font-size:14px;color:var(--ink-soft);min-height:0}.ow-pesan:empty{display:none}.ow-pesan.ow-galat{color:var(--danger-red)}
+.ow-sek{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.ow-plg{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.ow-plg-isi{min-width:0;flex:1}.ow-nama{font-size:17px;font-weight:700;color:var(--ink)}
+.ow-plg{display:block}
+.ow-kpl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px -6px 8px 0;min-height:34px}
+.ow-kpl .ow-lbl{margin:0}
+.ow-kpl-k{display:flex;align-items:center;gap:8px}
+.ow-ikon-kecil{width:34px;height:34px;border-color:transparent;background:transparent;color:var(--ink-soft)}
+.ow-ikon-kecil svg{width:18px;height:18px}
+.ow-ikon-kecil:hover{border-color:var(--line);color:var(--ink)}
+.ow-ikon-kecil.ow-simpan{color:var(--primary-green)}
+.ow-sek-ed{border-color:var(--primary-green)}
+.ow-form{display:grid;gap:12px}
+.ow-f{display:block}.ow-f>span{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:5px}
+.ow-f input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;color:var(--ink);background:var(--card);box-sizing:border-box}
+.ow-f input:focus{outline:none;border-color:var(--primary-green);box-shadow:0 0 0 3px rgba(0,132,95,.12)}
+#ow-e-nama{text-transform:uppercase}
+.ow-f-err{display:block;font-size:13.5px;color:var(--danger-red);margin-top:5px}.ow-f-err:empty{display:none}
+.ow-wrap-sug{position:relative}
+.ow-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.12);max-height:300px;overflow:auto}
+.ow-sug-it{padding:10px 14px;cursor:pointer;border-top:1px solid var(--line)}.ow-sug-it:first-child{border-top:0}
+.ow-sug-it b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.ow-sug-it span{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+.ow-sug-it.on,.ow-sug-it:hover{background:#eef7f3}
+.ow-sug-kosong{padding:12px 14px;font-size:14px;color:var(--ink-soft)}
+.ow-dt{color:var(--primary-green)}
+.ow-in-q{max-width:70px;color:var(--ink)}
+.ow-in-dsk{width:100%;max-width:96px;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;text-align:right;font-size:15px;color:var(--primary-green);background:var(--card)}
+.ow-in-dsk:focus{outline:none;border-color:var(--primary-green);box-shadow:0 0 0 3px rgba(0,132,95,.12)}
+.ow-tot .ow-r-in{align-items:center}.ow-in-ong{max-width:130px}
+.ow-almt,.ow-wil{font-size:15px;color:var(--ink);margin-top:4px;line-height:1.45;word-break:break-word}.ow-wil{color:var(--ink-soft)}
+.ow-cat{font-size:14px;color:var(--ink-soft);margin-top:6px}
+.ow-situs{font-size:13px;padding:3px 10px;border-radius:999px;background:#e8f6f0;color:#0f6e56}
+.ow-ref{font-size:13px;color:var(--ink-soft);letter-spacing:.05em}
+.ow-warn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 12px 10px 14px;border:1px solid #f0d58a;background:#fffaeb;border-radius:12px;font-size:14.5px;color:#7a5800}
+.ow-warn-merah{border-color:#f3c2c0;background:#fdf1f0;color:#a52a22}
+.ow-lbl{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}
+.ow-tbl{border-top:1px solid var(--line)}
+.ow-tr{display:grid;grid-template-columns:minmax(0,1fr) 76px 100px 96px 110px;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.ow-tr>span.ow-d{display:flex;justify-content:flex-end}
+.ow-tr>span:not(:first-child){text-align:right;white-space:nowrap}
+.ow-th{font-size:13px;color:var(--ink-soft);padding:8px 0}
+.ow-pr{color:var(--ink);word-break:break-word}.ow-sub{display:none;font-size:13px;color:var(--ink-soft);margin-top:2px}.ow-sub b{font-weight:600;white-space:nowrap}.ow-dsk{color:var(--primary-green)}
+.ow-tot{margin-top:10px}.ow-tot>div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:4px 0;color:var(--ink)}
+.ow-tot>div>span:first-child{color:var(--ink-soft)}
+.ow-tot .ow-grand{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700;font-size:16.5px}.ow-tot .ow-grand>span:first-child{color:var(--ink)}
+.ow-kosong{margin:0;color:var(--ink-soft);font-size:14.5px}
+.ow-eksp{margin:0!important;padding:0!important;border:0!important;background:none!important}
+.ow-eksp .ep-title,.ow-eksp .ep-seg,.ow-eksp .ep-cari,.ow-eksp .ep-field-nama{display:none!important}
+.ow-aksi{display:flex;justify-content:flex-end;margin-top:16px}
+.ow-btn{height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--primary-green);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer}
+@media (max-width:700px){
+  body.ow-aktif .ow-card{padding:0 12px;margin-top:10px}
+  .ow-sek{padding:14px}
+  .ow-tr{grid-template-columns:minmax(0,1fr) 64px 104px;row-gap:2px}
+  .ow-th{display:none}
+  .ow-tr>span.ow-q,.ow-tr>span.ow-h{display:none}
+  .ow-sub{display:block}
+  .ow-tbl-ed .ow-tr{grid-template-columns:76px 104px minmax(0,1fr);row-gap:8px;padding:10px 0}
+  .ow-tbl-ed .ow-tr>span.ow-pr{grid-column:1/-1}
+  .ow-tbl-ed .ow-tr>span.ow-q{display:flex}
+  .ow-tbl-ed .ow-tr>span.ow-d{justify-content:flex-start}
+  .ow-tbl-ed .ow-in-dsk{max-width:none}
+  .ow-aksi .ow-btn{width:100%}
+}
+
+/* v2.95.55 -- Penerima di Review */
+.pn-slot:empty{display:none}
+.pn-slot{margin:0 0 12px}
+.pn-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px 10px 12px}
+.pn-row.pn-warn{border-color:#f0d58a;background:#fffaeb}
+.pn-row.pn-redup .pn-tx span{color:var(--ink-soft)}
+.pn-ik{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--primary-green);background:color-mix(in srgb,var(--primary-green) 10%,transparent)}
+.pn-ik svg{width:19px;height:19px}
+.pn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pn-tx b{font-size:15.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-tx span{font-size:14px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-warn .pn-tx span{color:#7a5800}
+.pn-row.pn-lengkap{align-items:flex-start}
+.pn-lengkap .pn-tx{gap:0}
+.pn-lengkap .pn-tx span{white-space:normal;overflow:visible;line-height:1.4;color:var(--ink)}
+.pn-lengkap .pn-tx span.pn-wil{color:var(--ink-soft)}
+.pn-lengkap.pn-warn .pn-tx span:last-child{color:#7a5800}
+.pn-lengkap .pn-btn{margin-top:-4px}
+.pn-cp{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin:-5px 0 -5px 4px;border:0;border-radius:7px;background:transparent;color:var(--ink-soft);cursor:pointer;vertical-align:middle}
+.pn-cp:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.pn-cp svg{width:16px;height:16px}.pn-cp.pn-cp-ok{color:var(--primary-green)}
+.pn-lengkap .pn-tx>b,.pn-lengkap .pn-tx>span{display:flex;align-items:flex-start;gap:6px}
+.pn-lengkap .pn-tx .pn-cp{margin:-4px 0 -4px auto;flex:none}
+.pn-btn{width:40px;height:40px;flex:none;border:0;background:transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft);cursor:pointer;padding:0}
+.pn-btn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.pn-btn svg{width:20px;height:20px}.pn-btn.pn-ok{color:var(--primary-green)}.pn-btn.pn-sibuk{opacity:.45;pointer-events:none}
+.pn-dim{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.42);display:flex;align-items:flex-end;justify-content:center}
+.pn-sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
+.pn-grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.pn-sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pn-sh-h b{font-size:17px;color:var(--ink)}
+.pn-form{display:grid;gap:12px}
+.pn-f{display:block;min-width:0}.pn-f>span{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:5px}
+.pn-f input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;color:var(--ink);background:var(--card);box-sizing:border-box}
+.pn-f input:focus{outline:none;border-color:var(--primary-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary-green) 14%,transparent)}
+#pn-e-pen{text-transform:uppercase}
+.pn-wrap{position:relative}
+.pn-sug{position:absolute;left:0;right:0;bottom:calc(100% + 4px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.14);max-height:240px;overflow:auto}
+.pn-sug-it{padding:10px 14px;cursor:pointer;border-top:1px solid var(--line)}.pn-sug-it:first-child{border-top:0}
+.pn-sug-it b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.pn-sug-it span{display:block;font-size:13.5px;color:var(--ink-soft)}
+.pn-sug-it:hover{background:color-mix(in srgb,var(--primary-green) 8%,transparent)}.pn-sug-it.pn-kosong{cursor:default;color:var(--ink-soft)}
+.pn-err{margin:10px 0 0;font-size:14px;color:var(--danger-red)}.pn-err:empty{display:none}
+body.pn-kunci{overflow:hidden}
+@media (min-width:900px){
+  .pn-dim{align-items:center}
+  .pn-sheet{max-width:640px;border-radius:18px;padding:16px 22px 22px}
+  .pn-grip{display:none}
+  .pn-form{grid-template-columns:1fr 1fr}
+  .pn-f.pn-lebar{grid-column:1/-1}
+  .pn-sug{bottom:auto;top:calc(100% + 4px)}
+  /* v2.95.55 -- Preview nota ringkas: Penerima + total + tombol muat satu layar tanpa scroll */
+  .wiz-step[data-wstep="review"] .wiz-stephead{margin-bottom:10px}
+  .wiz-step[data-wstep="review"] .wiz-stephead-sub{display:none}
+  .wiz-step[data-wstep="review"] .wiz-revrow{padding-top:3px;padding-bottom:3px}
+  .wiz-step[data-wstep="review"] .wiz-revrow-icon{width:28px!important;height:28px!important;min-width:28px}
+  .wiz-step[data-wstep="review"] .wiz-stephead-icon{width:36px!important;height:36px!important}
+  .wiz-step[data-wstep="review"] .wiz-sumcard{margin-bottom:10px}
+  .wiz-step[data-wstep="review"] .wiz-totalcard{padding-top:11px;padding-bottom:11px;margin-bottom:10px}
+  .wiz-step[data-wstep="review"] .wiz-notatoggle{padding-top:8px;padding-bottom:8px;margin-bottom:10px}
+  .wiz-step[data-wstep="review"] .wiz-cta-bar{padding-top:6px}
+  .wiz-step[data-wstep="review"] .pn-slot{margin-bottom:10px}
+  .wiz-step[data-wstep="review"] .pn-row{padding-top:7px;padding-bottom:7px}
+}
+</style>
 </head>
 <body>
 <!-- ================= v2.94.0 -- HALAMAN LOGIN (ID Telegram + kode dari bot) =================
@@ -6104,6 +6251,10 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       Custom
     </button>
+    <button type="button" class="habit-sidebar-link" id="sb-orderan-web" data-orderan-web>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8s1.1-5.7 3.3-8z" stroke="currentColor" stroke-width="1.6"/></svg>
+      Orderan web
+    </button>
 
     <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-produk" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -6241,6 +6392,19 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
               </div>
               <div class="home-tile-title">Custom</div>
               <div class="home-tile-desc">Isi item bebas satu per satu, diskon diatur manual.</div>
+            </div>
+            <div class="home-tile-cta">Mulai
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </button>
+          <!-- v2.95.52 -- Orderan web (kode pesanan halawa.id / shoya.id) -->
+          <button class="home-tile tile-web" data-orderan-web>
+            <div class="home-tile-top">
+              <div class="home-tile-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#0f6e56" stroke-width="1.4"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5z" stroke="#0f6e56" stroke-width="1.4"/></svg>
+              </div>
+              <div class="home-tile-title">Orderan web</div>
+              <div class="home-tile-desc">Isi kode pesanan dari halawa.id atau shoya.id.</div>
             </div>
             <div class="home-tile-cta">Mulai
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -8794,7 +8958,39 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.51 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.57 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Ikon salin di Penerima</b> &mdash; nama penerima, HP, alamat, dan kecamatan/kota di Review bisa disalin per baris dengan satu ketuk.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.55</div>
+          <ul>
+            <li><b>Penerima di Review</b> &mdash; baris ringkas penerima (nama, HP penerima disamarkan, kecamatan/kota) di langkah Review / panel Preview nota. Ikon pensil membuka isian Nama penerima, HP penerima, HP pemesan, Alamat, Kecamatan/kota (lembar bawah di HP, jendela tengah di komputer). Data dibaca &amp; disimpan langsung di master alamat Logistik (terenkripsi), tidak disimpan di Rincian. Salin &amp; Kirim membawa kode pelanggan Logistik supaya Siap cetak langsung memakai alamat itu.</li>
+            <li><b>Kode transaksi pesanan web</b> &mdash; memakai kode pesanan web (mis. HH8743T), bukan kode baru.</li>
+            <li>Orderan web: alamat tidak lagi diubah di kartu Customer; diubah lewat Penerima di Review.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.54</div>
+          <ul>
+            <li><b>Orderan web: edit per bagian</b> &mdash; bagian Customer dan Rincian harga tampil rapi sebagai teks; ikon pensil membuka isian, centang menyimpan, silang membatalkan. Customer: nama, alamat, dan kecamatan/kota (satu kolom, saran otomatis dari data wilayah Logistik; setelah disimpan rekomendasi ongkir dihitung ulang). Rincian harga: qty, diskon per produk, dan diskon ongkir.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.53</div>
+          <ul>
+            <li><b>Orderan web: nama &amp; harga bisa diubah</b> &mdash; nama customer bisa diedit langsung di kartu (ikut ke Salin &amp; Kirim dan rekomendasi ekspedisi). Harga memakai cara Custom: diskon per produk bisa diubah (persen atau rupiah per satuan), awalnya terisi diskon grosir sesuai jumlah karton; diskon ongkir awalnya subsidi grosir (maks. sebesar ongkir) dan juga bisa diubah.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.52</div>
+          <ul>
+            <li><b>Orderan web</b> &mdash; menu baru di Beranda (di bawah Custom): isi kode pesanan halawa.id / shoya.id, lalu muncul nama &amp; alamat customer (bila diisi), rincian harga &amp; diskon, dan rekomendasi ongkir (Logistik + Cek tarif web). Rincian lama di tab diganti, bukan ditambah. Alamat kosong: tanda + tombol salin pesan minta alamat.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.51</div>
           <ul>
             <li><b>Tombol CS</b> &mdash; logo Blue merah; diketuk muncul pilihan CS Halawa atau CS Shoya, langsung masuk tanpa PIN.</li>
           </ul>
@@ -11889,7 +12085,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.51\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.57\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -12533,6 +12729,7 @@ function calc(sheet){
   if(sheet==="custom") syncAllDiskonFmt("custom");
   if(window.__renderMobileCards) window.__renderMobileCards(sheet);
   if(window.__ekspPickRefresh) window.__ekspPickRefresh(sheet); // v2.93.0
+  if(window.__owRefresh) window.__owRefresh(sheet); // v2.95.52
 }
 
 /* ============ ekspedisi + region ============ */
@@ -14721,7 +14918,8 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
       // Jalur render di server tidak perlu: Worker mengalokasikan kode sendiri sebelum merender.
       window.__kodeTransaksiNota = "";
       if(!(SETTINGS.renderNotaViaBrowserless && getNotaDesignPref() === "baru")){
-        window.__kodeTransaksiNota = await ambilKodeTransaksiNota(kirimIdSesi);
+        // v2.95.55 -- pesanan web: kode transaksi = kode pesanan web (Worker v605 memakai kode yang sama)
+        window.__kodeTransaksiNota = (window.__webPesanan && /^[HS][A-Z0-9]{6}$/.test(String(window.__webPesanan.ref || "")) ? String(window.__webPesanan.ref) : "") || await ambilKodeTransaksiNota(kirimIdSesi);
       }
       const { tabLabel, grandTotalNum, ratePerKgNum, ongkirManualNum, ongkirTotalNum, ekspedisiName, deliveryDate, kelebihanNum, totalQtyLabel, totalBeratLabel, items, imageDataUrl, notaData } = await collectNotaPayload();
 
@@ -14775,6 +14973,8 @@ document.getElementById("btn-copy").addEventListener("click", async ()=>{
         // v2.95.45 -- kode Ref pesanan web (halawa.id/p, shoya.id/p) bila pesanan ini diisi dari Tempel Pesanan web.
         // Diteruskan Worker ke Logistik supaya form alamat bisa terisi otomatis dari pesanan web (tahap 2).
         webRef: (window.__webPesanan && window.__webPesanan.ref) || "",
+        // v2.95.55 -- kode pelanggan Logistik + id alamat dari Review > Penerima (KODE saja; alamat & HP tidak ikut)
+        ...(window.__pnKirim ? window.__pnKirim() : {}),
       });
 
       // BARU -- teks status beda tergantung jalurnya, supaya CS tahu apa
@@ -16801,6 +17001,38 @@ applyRibuanTo("pj-rate","pj-ongkir-manual","pj-kelebihan","cs-rate","cs-ongkir-m
       inst.forEach(i=>{ if(i.sheet === sheet && MODE[sheet] === "nama") renderHasil(i); });
     }, 60);
   };
+  // v2.95.52 -- ORDERAN WEB: nama customer + kota/kecamatan dari web -> rekomendasi (riwayat Logistik dulu, lalu kota yang diisi pembeli)
+  window.__epWebTujuan = async function(sheet, w){
+    w = w || {};
+    MODE[sheet] = "nama";
+    const nama = String(w.nama || "").toUpperCase().trim();
+    if(nama){ setNama(nama, null); clearTimeout(tmCari); if(nama.length >= 3) await cariTujuan(); }
+    else renderAll();
+    const inti = (x)=> String(x || "").toUpperCase().replace(/^(KABUPATEN|KAB\.?|KOTA\s+ADM(INISTRASI)?\.?|KOTA)\s+/, "").replace(/[^A-Z0-9]+/g, " ").trim();
+    const adalahKota = (x)=> /^\s*KOTA\b/i.test(String(x || ""));
+    const cocok = (daftar, target, prov, tingkat)=>{
+      const t = inti(target); if(!t) return null;
+      let c = daftar.filter((x)=> inti(x.nama) === t && (!tingkat || Number(x.tingkat) === tingkat));
+      if(tingkat === 2 && target && c.length > 1) c = c.filter((x)=> adalahKota(x.nama) === adalahKota(target)).concat(c.filter((x)=> adalahKota(x.nama) !== adalahKota(target)));
+      const pv = inti(prov);
+      if(pv && c.length > 1){ const c2 = c.filter((x)=> inti(x.induk_nama).includes(pv) || pv.includes(inti(x.induk_nama))); if(c2.length) c = c2; }
+      return c[0] || null;
+    };
+    // v2.95.54 -- wilayah dipilih sendiri dari daftar (edit Customer) -> langsung dipakai, tanpa menebak & tanpa riwayat
+    if(w.pilih){ EP.kotaHasilCari = [w.pilih]; await pilihKota(w.pilih); return; }
+    let pilih = null, data = [];
+    const kotaQ = inti(w.kota), kecQ = inti(w.kecamatan);
+    try{ if(kotaQ.length >= 3){ data = (await lg("/logistik/wilayah", { q: kotaQ })).data || []; pilih = cocok(data, w.kota, w.provinsi, 2); } }catch(e){}
+    if(!pilih && kecQ.length >= 3){ try{ data = (await lg("/logistik/wilayah", { q: kecQ })).data || []; pilih = cocok(data, w.kecamatan, w.kota, 3); }catch(e){} }
+    if(pilih){
+      // riwayat customer sudah menunjuk kabupaten yang sama -> pakai tujuan riwayat (bisa sudah sampai kecamatan)
+      if(!w.paksa && EP.tujuan && String(EP.tujuan.kab || "") === String(pilih.kode)) { renderAll(); return; }
+      EP.kotaHasilCari = data.slice();
+      await pilihKota(pilih);
+    } else renderAll();
+  };
+  // v2.95.54 -- saran wilayah (kecamatan / kab-kota) dari Logistik untuk kolom wilayah Orderan web
+  window.__epWilayah = async function(q){ return ((await lg("/logistik/wilayah", { q })).data) || []; };
   window.__ekspPickMount = function(sheet, host){ try{ mount(sheet, host); }catch(e){ console.log("ekspPick mount gagal:", e); } };
   ["penjualan", "custom"].forEach(s=>{
     try{
@@ -17090,11 +17322,12 @@ calc("penjualan"); calc("custom");
     // RESET, padahal maksudnya cuma mau kosongkan data produk saja. Wizard
     // di-refresh manual (window.wizRefresh) supaya kartu produk & preview
     // ikut menunjukkan versi kosong, TANPA pindah layar sama sekali.
-    showMsg(`Semua isian di tab "${namaTab}" sudah dikosongkan.`);
+    if(!window.__owDiam) showMsg(`Semua isian di tab "${namaTab}" sudah dikosongkan.`); // v2.95.52 -- diam saat dipanggil Orderan web
     if(window.wizRefresh) window.wizRefresh(activeTab);
     if(window.wizRefreshPos) window.wizRefreshPos(activeTab);
   }
 
+  window.__owReset = doReset; // v2.95.52 -- Orderan web: tab dikosongkan dulu sebelum pesanan web diterapkan
   document.getElementById("btn-reset").addEventListener("click", ()=>{
     const activeTab = document.querySelector(".tab-btn.active[data-tab]").dataset.tab;
     openConfirm(activeTab);
@@ -18197,6 +18430,7 @@ if ("serviceWorker" in navigator) {
   }
   function applyHomeView(){
     leaveFullPageViews(); // BARU -- tutup rapi Rekap Pesanan/Follow Up dulu kalau lagi aktif
+    if(window.__owKeluar) window.__owKeluar(); // v2.95.52
     body.classList.add("showing-home");
     body.classList.remove("nota-confirmed");
     window.scrollTo(0,0);
@@ -18264,6 +18498,7 @@ if ("serviceWorker" in navigator) {
   }
   function openTab(tab){
     leaveFullPageViews(); // BARU -- keluar dari Rekap Pesanan/Follow Up kalau langsung klik Penjualan/Custom dari sidebar
+    if(!window.__owMasuk && window.__owKeluar) window.__owKeluar(); // v2.95.52 -- buka Grosir/Custom biasa = keluar dari Orderan web
     body.classList.remove("showing-home");
     const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
     if(btn) btn.click();
@@ -19554,6 +19789,7 @@ if ("serviceWorker" in navigator) {
           <div class="wiz-stephead-sub">${isDesktopWiz() ? "Ringkasan pesanan & preview nota final." : "Periksa kembali detail pesanan, lalu unduh atau bagikan notanya."}</div>
         </div>
       </div>
+      <div class="pn-slot" data-pn="${sheet}"></div>
       ${rowsHtml}
       <div class="wiz-sumcard">
         <div class="wiz-revrow"><span class="wiz-revrow-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z" stroke="var(--primary-green)" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span>Total qty</span><span>${document.getElementById(pfx+"-totalqty").textContent}</span></div>
@@ -19590,6 +19826,7 @@ if ("serviceWorker" in navigator) {
         Reset
       </button>
     `;
+    if(window.__pnIsi) window.__pnIsi(sheet); // v2.95.55 -- Penerima (dibaca dari Logistik, tidak disimpan di Rincian)
     document.getElementById("wr-grandtotal-"+sheet).addEventListener("click", (e)=>{
       // Salin ANGKA MURNI (tanpa "Rp" & tanpa titik pemisah ribuan) —
       // supaya gampang ditempel ke aplikasi bank/transfer/chat.
@@ -19692,6 +19929,592 @@ if ("serviceWorker" in navigator) {
   wizState.penjualan.step = "list";
   wizState.custom.step = "list";
   relayoutWizardForViewport();
+
+  /* ================= v2.95.52 -- ORDERAN WEB =================
+     Menu khusus membaca pesanan dari halawa.id / shoya.id (Referensi A, disetujui 27/12).
+     Alur sama seperti Penjualan (Grosir) / Custom: isi kode -> tab yang sesuai DIKOSONGKAN dulu (rincian lama
+     diganti, bukan ditambah) -> produk & qty terisi -> harga/diskon dihitung calc() biasa -> nama customer & kota
+     tujuan dari web dipakai menu Pilih Ekspedisi (rekomendasi Logistik + Cek tarif web) -> Lanjut ke review ->
+     Salin & Kirim seperti biasa. Produk dicocokkan lewat Kode Singkat (SKU) Master Data saja. */
+  const OW = { sheet: "custom", d: null, ref: "", lain: [], tak: [], busy: false };
+  const owEsc = (s)=> String(s == null ? "" : s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const OW_IK = {
+    cari: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    salin: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    lokasi: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>',
+    orang: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const owAda = (t)=> Number(String(t || "").replace(/[^\d]/g, "")) > 0;
+  function owSkuDi(list, sku){ return sku ? list.find(p=> String(p.kodeSingkat || "").toUpperCase() === sku) : null; }
+  function owKartu(){
+    let c = document.getElementById("ow-card");
+    if(!c){
+      c = document.createElement("section");
+      c.id = "ow-card"; c.className = "ow-card";
+      c.innerHTML = `<form class="ow-cari" id="ow-cari" autocomplete="off">
+          <input id="ow-kode" class="ow-kode" placeholder="Kode pesanan web" maxlength="80" spellcheck="false" autocapitalize="characters" aria-label="Kode pesanan web">
+          <button type="submit" class="ow-ikon ow-ikon-isi" aria-label="Cari pesanan" title="Cari pesanan">${OW_IK.cari}</button>
+        </form>
+        <p class="ow-pesan" id="ow-pesan" aria-live="polite"></p>
+        <div id="ow-hasil"></div>`;
+      c.querySelector("#ow-cari").addEventListener("submit", (e)=>{ e.preventDefault(); owCari(); });
+      // Enter di kolom dalam .panel ditangkap navigasi Enter global (preventDefault) -> tangani di sini lebih dulu
+      c.querySelector("#ow-kode").addEventListener("keydown", (e)=>{ if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); owCari(); } });
+    }
+    const panel = document.getElementById("panel-" + OW.sheet);
+    const atas = panel && panel.querySelector(":scope > .panel-topbar");
+    if(panel && c.parentNode !== panel) panel.insertBefore(c, atas ? atas.nextSibling : panel.firstChild);
+    return c;
+  }
+  function owJudul(aktif){
+    ["penjualan", "custom"].forEach(s=>{
+      const t = document.querySelector("#panel-" + s + " .panel-topbar-title");
+      if(!t) return;
+      if(!t.dataset.asli) t.dataset.asli = t.textContent;
+      t.textContent = (aktif && s === OW.sheet) ? "Orderan web" : t.dataset.asli;
+    });
+  }
+  function owMasuk(sheet){
+    OW.sheet = sheet || OW.sheet || "penjualan";
+    window.__owMasuk = true;
+    try{ openTab(OW.sheet); }finally{ window.__owMasuk = false; }
+    body.classList.add("ow-aktif");
+    body.dataset.owSheet = OW.sheet;
+    owKartu(); owJudul(true);
+    window.scrollTo(0, 0);
+  }
+  function owKeluar(){
+    body.classList.remove("ow-aktif");
+    owJudul(false);
+  }
+  window.__owKeluar = owKeluar;
+  window.__owBuka = function(){
+    owMasuk("custom");
+    OW.d = null; OW.ref = ""; OW.ed = null;
+    const c = owKartu();
+    c.querySelector("#ow-hasil").innerHTML = "";
+    owPesan("");
+    const k = c.querySelector("#ow-kode"); k.value = "";
+    setTimeout(()=>{ try{ k.focus(); }catch(e){} }, 60);
+  };
+  function owPesan(t, galat){ const p = document.getElementById("ow-pesan"); if(!p) return; p.textContent = t || ""; p.classList.toggle("ow-galat", !!galat); }
+  function owRef(teks){
+    const s = String(teks || "").trim();
+    const m = s.match(/(?:halawa|shoya)\.id\/p\/([HS][A-Z0-9]{6})\b/i) || s.match(/kode\s+pesanan\s*:?\s*([HS][A-Z0-9]{6})\b/i) || s.match(/^\s*([HS][A-Z0-9]{6})\s*$/i);
+    return m ? m[1].toUpperCase() : "";
+  }
+  async function owCari(){
+    if(OW.busy) return;
+    const inp = document.getElementById("ow-kode");
+    const ref = owRef(inp && inp.value);
+    if(!ref){ owPesan("Kode pesanan web terdiri dari 7 huruf/angka, diawali H (Halawa) atau S (Shoya). Contoh: HH8743T.", true); return; }
+    if(inp) inp.value = ref;
+    OW.busy = true; owPesan("Mengambil pesanan " + ref + "…");
+    try{
+      const res = await fetch(MASTER_DATA_WORKER_URL + "/web/pesanan", { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: JSON.stringify({ ref }) });
+      const data = await res.json().catch(()=> ({}));
+      if(!res.ok || !data.ok || !data.pesanan){
+        let m = data.error || data.message || ("HTTP " + res.status);
+        if(/membalas 401|membalas 403/.test(m)) m += ". Kunci web di WordPress (" + (ref[0] === "S" ? "shoya.id" : "halawa.id") + " > Rincian) tidak sama dengan WEB_KUNCI di Worker Rincian, atau ditahan plugin keamanan/cache. Coba sekali lagi; bila tetap, cek kuncinya.";
+        owPesan("Gagal: " + m, true); return;
+      }
+      owTerapkan(ref, data.pesanan);
+    }catch(e){ owPesan("Gagal mengambil pesanan web: " + (e.message || e), true); }
+    finally{ OW.busy = false; }
+  }
+  function owTerapkan(ref, ps){
+    const items = (ps.items || []).map(it=> ({ sku: String(it.sku || "").toUpperCase(), nama: String(it.nama || it.sku || "").trim(), qty: Number(it.qty) || 0, satuan: String(it.satuan || "") }));
+    // v2.95.53 -- harga seperti Custom: selalu tab Custom (diskon bisa diubah). Diskon awal = diskon grosir sesuai
+    // jumlah karton (sama dengan tab Grosir), diskon ongkir awal = subsidi grosir; semuanya bisa diubah di kartu.
+    const sheet = "custom";
+    const list = prodListOf(sheet);
+    if(sheet !== OW.sheet || !body.classList.contains("ow-aktif")) owMasuk(sheet);
+    // rincian lama DIGANTI (bukan ditambah)
+    if(window.__owReset){ window.__owDiam = true; try{ window.__owReset(sheet); }catch(e){ console.log("reset tab gagal:", e); } finally{ window.__owDiam = false; } }
+    const trs = trsOf(sheet);
+    const tak = [], lebih = [];
+    let i = 0;
+    items.forEach(it=>{
+      const p = owSkuDi(list, it.sku);
+      if(!p || !(it.qty > 0)){ tak.push(it); return; }
+      let idx = trs.findIndex(tr=> tr.querySelector("select.prod").value === p.name);
+      if(idx === -1){ idx = trs.findIndex(tr=> tr.querySelector("select.prod").value === ""); }
+      if(idx === -1){ lebih.push(it); return; }
+      const tr = trs[idx];
+      const qLama = idx !== -1 && tr.querySelector("select.prod").value === p.name ? (parseFloat(tr.querySelector("input.qty").value) || 0) : 0;
+      tr.querySelector("select.prod").value = p.name;
+      const sel = tr.querySelector("select.prod"); if(sel._comboSync) try{ sel._comboSync(); }catch(e){}
+      tr.querySelector("input.qty").value = Math.min(1000, qLama + it.qty);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      tr.querySelector("input.qty").dispatchEvent(new Event("input", { bubbles: true }));
+      i++;
+    });
+    // diskon awal per baris = diskon grosir (tier dari total karton) + subsidi ongkir grosir
+    const rawW = trs.map(tr=> ({ p: findProduct(tr.querySelector("select.prod").value), q: parseFloat(tr.querySelector("input.qty").value) || 0 }));
+    const kartonW = rawW.reduce((a, x)=> a + ((x.p && x.p.satuan === "Karton" && x.q > 0) ? x.q : 0), 0);
+    const tW = tierIndex(kartonW);
+    OW.subsidi = 0; OW.dOngkirManual = false;
+    trs.forEach((tr, k)=>{
+      const x = rawW[k]; const inp = tr.querySelector("input.diskon"); if(!inp) return;
+      if(!x.p || !(x.q > 0)){ inp.value = ""; return; }
+      const dv = Array.isArray(x.p.diskon) ? Number(x.p.diskon[tW]) || 0 : 0;
+      inp.value = dv ? String(dv) : "";
+      try{ syncDiskonFmt(inp); }catch(e){}
+      OW.subsidi += x.q * (Array.isArray(x.p.subsidi) ? Number(x.p.subsidi[tW]) || 0 : 0);
+    });
+    try{ calc(sheet); }catch(e){}
+    try{ renderListStep(sheet); }catch(e){}
+    if(window.wizRefresh) try{ window.wizRefresh(sheet); }catch(e){}
+    const nama = String(ps.nama || "").trim().toUpperCase();
+    OW.ref = ref; OW.tak = tak.concat(lebih); OW.lebih = lebih.length;
+    OW.d = { nama, kecamatan: String(ps.kecamatan || "").trim(), kota: String(ps.kota || "").trim(), provinsi: String(ps.provinsi || "").trim(), alamat: String(ps.alamat || "").trim(), pos: String(ps.pos || "").trim(), catatan: String(ps.catatan || "").trim(), situs: ref[0] === "S" ? "shoya.id" : "halawa.id" };
+    window.__webPesanan = { ref, nama, kecamatan: OW.d.kecamatan, kota: OW.d.kota, provinsi: OW.d.provinsi, alamat: OW.d.alamat, catatan: OW.d.catatan };
+    owPesan("");
+    OW.ed = null; OW.cad = null; OW.pilihWil = null;
+    owGambar();
+    // nama customer + kota tujuan untuk menu Pilih Ekspedisi (rekomendasi Logistik & Cek tarif web)
+    if(window.__epWebTujuan) window.__epWebTujuan(sheet, { nama, kecamatan: OW.d.kecamatan, kota: OW.d.kota, provinsi: OW.d.provinsi }).catch((e)=> console.log("tujuan web gagal:", e));
+    else { const kt = document.getElementById("kt-customer-name"); if(kt && nama){ kt.value = nama; kt.dispatchEvent(new Event("input", { bubbles: true })); } }
+  }
+  function owBaris(sheet){
+    return trsOf(sheet).map((tr, idx)=>{
+      const name = tr.querySelector("select.prod").value, qty = parseFloat(tr.querySelector("input.qty").value) || 0;
+      if(!name || !(qty > 0)) return null;
+      const p = findProduct(name) || {};
+      const tx = (sel)=> { const el = tr.querySelector(sel); return el ? String(el.value != null && el.tagName === "INPUT" ? el.value : el.textContent).trim() : ""; };
+      let diskon = tx('span[data-f="diskon"]') || tx('input[data-f="diskon"]');
+      if(!diskon || diskon === "0") diskon = "–";
+      const di = tr.querySelector('input[data-f="diskon"]');
+      return { idx, name, qty, satuan: p.satuan || "", harga: tx('[data-f="harga"]'), diskon, dRaw: di ? di.value : "", hs: tx('[data-f="satuan"]'), total: tx('[data-f="total"]') };
+    }).filter(Boolean);
+  }
+  function owTeksAlamat(){
+    const d = OW.d || {};
+    return "Halo kak" + (d.nama ? " " + d.nama.replace(/\s*\(.*\)\s*$/, "").toLowerCase().replace(/\b\w/g, (c)=> c.toUpperCase()) : "") + ", terima kasih sudah memesan lewat " + (d.situs || "web") + " (kode " + OW.ref + ").\n"
+      + "Boleh dibantu alamat lengkap pengirimannya?\nNama penerima:\nAlamat (jalan, nomor rumah, RT/RW):\nKecamatan:\nKota/Kabupaten:\nKode pos:";
+  }
+  /* v2.95.54 -- EDIT PER BAGIAN (Referensi A, disetujui 28/12): tiap bagian kartu (Customer, Rincian harga) tampil
+     sebagai teks biasa; ikon pensil membuka isian di tempat, ikon centang menyimpan, ikon silang membatalkan.
+     Wilayah = SATU kolom dengan saran dari data wilayah Logistik (kecamatan / kab-kota). */
+  OW_IK.pena = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="1.6"/></svg>';
+  OW.ed = null; // null | "plg" | "harga"
+  const owSat = (r)=> r.qty + (r.satuan ? " " + r.satuan.toLowerCase() : "");
+  function owKepala(judul, kunci, sisi){
+    const tombol = OW.ed === kunci
+      ? `<button type="button" class="ow-ikon ow-ikon-kecil" data-ow-batal="${kunci}" aria-label="Batal" title="Batal">${OW_IK.x}</button><button type="button" class="ow-ikon ow-ikon-kecil ow-simpan" data-ow-simpan="${kunci}" aria-label="Simpan" title="Simpan">${OW_IK.ok}</button>`
+      : (OW.ed ? "" : `<button type="button" class="ow-ikon ow-ikon-kecil" data-ow-ubah="${kunci}" aria-label="Ubah ${judul}" title="Ubah">${OW_IK.pena}</button>`);
+    return `<div class="ow-kpl"><span class="ow-lbl">${judul}</span><span class="ow-kpl-k">${sisi || ""}${tombol}</span></div>`;
+  }
+  function owGambar(){
+    const c = owKartu(), h = c.querySelector("#ow-hasil"), d = OW.d;
+    if(!d){ h.innerHTML = ""; return; }
+    const sheet = OW.sheet;
+    const tempat = [d.kecamatan, d.kota, d.provinsi].filter(Boolean).join(", ");
+    const rows = owBaris(sheet);
+    const edP = OW.ed === "plg", edH = OW.ed === "harga";
+    h.innerHTML = `
+      <div class="ow-sek ow-plg${edP ? " ow-sek-ed" : ""}">
+        ${owKepala("Customer", "plg", `<span class="ow-situs">${owEsc(d.situs)}</span><span class="ow-ref">${owEsc(OW.ref)}</span>`)}
+        ${edP ? `<div class="ow-form">
+            <label class="ow-f"><span>Nama</span><input id="ow-e-nama" value="${owEsc(d.nama)}" maxlength="80" autocomplete="off"></label>
+            <div class="ow-f"><span>Kecamatan / kota</span><div class="ow-wrap-sug"><input id="ow-e-wil" value="${owEsc(tempat)}" autocomplete="off" aria-autocomplete="list" aria-controls="ow-sug"><div class="ow-sug" id="ow-sug" role="listbox" hidden></div></div><small class="ow-f-err" id="ow-e-err" aria-live="polite"></small></div>
+          </div>`
+        : `<div class="ow-plg-isi">
+            <div class="ow-nama">${owEsc(d.nama || "Tanpa nama")}</div>
+            ${d.alamat ? `<div class="ow-almt">${owEsc(d.alamat)}${d.pos ? " " + owEsc(d.pos) : ""}</div>` : ""}
+            <div class="ow-wil">${owEsc(tempat || "Wilayah belum diisi")}</div>
+            ${d.catatan ? `<div class="ow-cat">Catatan: ${owEsc(d.catatan)}</div>` : ""}
+          </div>`}
+      </div>
+      ${!d.alamat && !edP ? `<div class="ow-warn"><span>Alamat lengkap belum diisi customer.</span><button type="button" class="ow-ikon" id="ow-salin-almt" aria-label="Salin pesan minta alamat" title="Salin pesan minta alamat">${OW_IK.salin}</button></div>` : ""}
+      <div class="ow-sek${edH ? " ow-sek-ed" : ""}">
+        ${owKepala("Rincian harga", rows.length ? "harga" : "-")}
+        ${rows.length ? `<div class="ow-tbl${edH ? " ow-tbl-ed" : ""}">
+          <div class="ow-tr ow-th"><span>Produk</span><span>Qty</span><span>Harga</span><span>Diskon</span><span>Subtotal</span></div>
+          ${rows.map((r)=> `<div class="ow-tr" data-ow-r="${r.idx}"><span class="ow-pr">${owEsc(r.name)}<span class="ow-sub">${owEsc(owSat(r))} × ${owEsc(r.harga)}</span></span>`
+            + (edH ? `<span class="ow-q"><input class="ow-in-dsk ow-in-q" data-ow-q="${r.idx}" value="${owEsc(r.qty)}" inputmode="numeric" aria-label="Qty ${owEsc(r.name)}"></span>`
+                   : `<span class="ow-q">${owEsc(owSat(r))}</span>`)
+            + `<span class="ow-h">${owEsc(r.harga)}</span>`
+            + (edH ? `<span class="ow-d"><input class="ow-in-dsk" data-ow-dsk="${r.idx}" value="${owEsc(owFmtDsk(r.dRaw))}" placeholder="0" inputmode="decimal" aria-label="Diskon ${owEsc(r.name)}" title="Persen (mis. 15%) atau rupiah per satuan (mis. 55.000)"></span>`
+                   : `<span class="ow-d ow-dt">${owEsc(owFmtDsk(r.dRaw) || "–")}</span>`)
+            + `<span class="ow-t">${owEsc(r.total)}</span></div>`).join("")}
+        </div>
+        <div class="ow-tot">${owTotBawah()}</div>` : `<p class="ow-kosong">Belum ada produk yang cocok dengan Master Data.</p>`}
+        ${OW.tak.length ? `<div class="ow-warn ow-warn-merah"><span>${OW.tak.map((t)=> owEsc(t.nama) + (t.qty ? " × " + t.qty : "")).join(", ")} belum masuk: ${OW.lebih ? "baris produk penuh (maks 7) atau " : ""}Kode Singkat ${OW.tak.map((t)=> owEsc(t.sku || "kosong")).join(", ")} tidak ada di Master Data produk.</span></div>` : ""}
+      </div>
+      <div class="ow-sek">
+        <div class="ow-lbl">Rekomendasi ongkir</div>
+        <div class="ongkir-simple ow-eksp" id="ow-eksp"></div>
+      </div>
+      <div class="ow-aksi"><button type="button" class="ow-btn" id="ow-lanjut">Lanjut ke review</button></div>`;
+    owPasangEdit(h);
+    const sa = h.querySelector("#ow-salin-almt");
+    if(sa) sa.onclick = async ()=>{
+      try{ await navigator.clipboard.writeText(owTeksAlamat()); sa.innerHTML = OW_IK.ok; sa.classList.add("ow-ok"); showToast("Pesan minta alamat disalin."); setTimeout(()=>{ sa.innerHTML = OW_IK.salin; sa.classList.remove("ow-ok"); }, 1800); }
+      catch(e){ showToast("Gagal menyalin.", true); }
+    };
+    h.querySelector("#ow-lanjut").onclick = ()=>{
+      if(OW.ed && !owSimpan(OW.ed)) return; // bagian yang masih terbuka disimpan dulu
+      owKeluar(); wizGo(OW.sheet, "review");
+    };
+    if(window.__ekspPickMount) window.__ekspPickMount(sheet, h.querySelector("#ow-eksp"));
+    if(window.__ekspPickRefresh) window.__ekspPickRefresh(sheet);
+  }
+  // diskon tampil seperti Custom: 0.15 -> "15%", 55000 -> "55.000"
+  function owFmtDsk(v){ const n = parseFloat(String(v || "").replace(/[^\d.]/g, "")) || 0; if(!n) return ""; return n < 1 ? (Math.round(n * 1000) / 10) + "%" : n.toLocaleString("id-ID"); }
+  function owBacaDsk(t){ t = String(t || "").trim(); if(!t) return ""; if(/%/.test(t)){ const n = parseFloat(t.replace(",", ".").replace(/[^\d.]/g, "")) || 0; return n ? String(Math.min(n, 100) / 100) : ""; } const n = Number(t.replace(/[^\d]/g, "")) || 0; if(/^0?[.,]\d+$/.test(t)) return String(parseFloat(t.replace(",", "."))); return n ? String(n) : ""; }
+  const owNum = (t)=> Number(String(t || "").replace(/\(.*\)/, "").replace(/[^\d]/g, "")) || 0;
+  function owTotBawah(){
+    const val = (id)=> ((document.getElementById(id) || {}).textContent || "").trim();
+    const ekspSel = document.getElementById("cs-ekspedisi"), adaEksp = !!(ekspSel && ekspSel.value);
+    const dOng = owNum((document.getElementById("cs-diskonongkir") || {}).value);
+    return `<div><span>Subtotal produk</span><span>${owEsc(val("cs-subtotal"))}</span></div>`
+      + `<div><span>Total berat</span><span>${owEsc(val("cs-totalberat"))}</span></div>`
+      + (adaEksp ? `<div><span>Ongkir · ${owEsc(ekspSel.value)}</span><span>${owEsc(val("cs-ongkir"))}</span></div>` : "")
+      + (OW.ed === "harga"
+          ? `<div class="ow-r-in"><span>Diskon ongkir</span><input class="ow-in-dsk ow-in-ong" id="ow-dongkir" value="${dOng ? dOng.toLocaleString("id-ID") : ""}" placeholder="0" inputmode="numeric" aria-label="Diskon ongkir"></div>`
+          : `<div><span>Diskon ongkir</span><span>${dOng ? "Rp " + dOng.toLocaleString("id-ID") : "–"}</span></div>`)
+      + (adaEksp ? `<div class="ow-grand"><span>Grand total</span><span>${owEsc(val("cs-grandtotal"))}</span></div>` : "");
+  }
+  function owSetDongkir(n){
+    const el = document.getElementById("cs-diskonongkir"); if(!el) return;
+    const v = n ? Math.round(n).toLocaleString("id-ID") : "";
+    if(el.value === v) return;
+    el.value = v; el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  // ---- buka / simpan / batal per bagian ----
+  function owUbah(k){
+    if(OW.ed) return;
+    if(k === "harga"){
+      OW.cad = { baris: trsOf("custom").map((tr)=> ({ q: tr.querySelector("input.qty").value, d: (tr.querySelector('input[data-f="diskon"]') || {}).value || "" })), dong: (document.getElementById("cs-diskonongkir") || {}).value || "", manual: OW.dOngkirManual };
+    } else OW.pilihWil = null;
+    OW.ed = k; owGambar();
+    const f = document.querySelector(k === "plg" ? "#ow-e-nama" : "[data-ow-dsk]");
+    if(f) setTimeout(()=>{ try{ f.focus(); f.select && f.select(); }catch(e){} }, 30);
+  }
+  function owBatal(k){
+    if(k === "harga" && OW.cad){
+      const trs = trsOf("custom");
+      OW.cad.baris.forEach((b, i)=>{
+        const tr = trs[i]; if(!tr) return;
+        const q = tr.querySelector("input.qty"), di = tr.querySelector('input[data-f="diskon"]');
+        if(di){ di.value = b.d; try{ syncDiskonFmt(di); }catch(e){} }
+        q.value = b.q; q.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      OW.dOngkirManual = OW.cad.manual;
+      const dg = document.getElementById("cs-diskonongkir");
+      if(dg){ dg.value = OW.cad.dong; dg.dispatchEvent(new Event("input", { bubbles: true })); }
+      try{ calc("custom"); }catch(e){}
+    }
+    OW.ed = null; OW.cad = null; owGambar();
+  }
+  const owInti = (x)=> String(x || "").toUpperCase().replace(/^(KABUPATEN|KAB\.?|KOTA\s+ADM(INISTRASI)?\.?|KOTA)\s+/, "").replace(/[^A-Z0-9]+/g, " ").trim();
+  function owSimpan(k){
+    if(k === "harga"){ OW.ed = null; OW.cad = null; try{ renderListStep("custom"); }catch(e){} owGambar(); return true; }
+    const d = OW.d;
+    const nama = String((document.getElementById("ow-e-nama") || {}).value || "").toUpperCase().trim();
+    const almt = d.alamat; // v2.95.55 -- alamat & HP diubah lewat Penerima di Review (langsung ke Logistik)
+    const wilT = String((document.getElementById("ow-e-wil") || {}).value || "").trim();
+    const lama = [d.kecamatan, d.kota, d.provinsi].filter(Boolean).join(", ");
+    const p = OW.pilihWil;
+    let wilBerubah = false;
+    if(p){
+      wilBerubah = true;
+      if(Number(p.tingkat) === 3){
+        const kab = String(p.induk_nama || "");
+        d.provinsi = owInti(kab) === owInti(d.kota) ? d.provinsi : "";
+        d.kecamatan = p.nama; d.kota = kab;
+      } else { d.kecamatan = ""; d.kota = p.nama; d.provinsi = String(p.induk_nama || ""); }
+    } else if(!wilT){ if(lama){ d.kecamatan = d.kota = d.provinsi = ""; wilBerubah = true; } }
+    else if(wilT !== lama){
+      const er = document.getElementById("ow-e-err"); if(er) er.textContent = "Pilih kecamatan / kota dari daftar.";
+      const w = document.getElementById("ow-e-wil"); if(w) try{ w.focus(); }catch(e){}
+      return false;
+    }
+    const namaBerubah = nama !== d.nama;
+    d.nama = nama; d.alamat = almt;
+    if(window.__webPesanan) Object.assign(window.__webPesanan, { nama, alamat: almt, kecamatan: d.kecamatan, kota: d.kota, provinsi: d.provinsi });
+    OW.ed = null; OW.pilihWil = null; owGambar();
+    if((namaBerubah || wilBerubah) && window.__epWebTujuan)
+      window.__epWebTujuan(OW.sheet, { nama, kecamatan: d.kecamatan, kota: d.kota, provinsi: d.provinsi, pilih: p || null, paksa: wilBerubah }).catch((e)=> console.log("tujuan web gagal:", e));
+    return true;
+  }
+  function owPasangSaran(h){
+    const inp = h.querySelector("#ow-e-wil"), box = h.querySelector("#ow-sug");
+    if(!inp || !box) return;
+    let tm = null, seq = 0, daftar = [], aktif = -1;
+    const tutup = ()=>{ box.hidden = true; box.innerHTML = ""; aktif = -1; };
+    const teks = (w)=> Number(w.tingkat) === 3 ? w.nama + ", " + (w.induk_nama || "") : w.nama + (w.induk_nama ? ", " + w.induk_nama : "");
+    const gambar = ()=>{
+      if(!daftar.length){ box.innerHTML = `<div class="ow-sug-kosong">Tidak ditemukan</div>`; box.hidden = false; return; }
+      box.innerHTML = daftar.map((w, i)=> `<div class="ow-sug-it${i === aktif ? " on" : ""}" role="option" data-i="${i}"><b>${owEsc(w.nama)}</b><span>${owEsc(Number(w.tingkat) === 3 ? "Kecamatan · " + (w.induk_nama || "") : (w.induk_nama || ""))}</span></div>`).join("");
+      box.hidden = false;
+    };
+    const pilih = (i)=>{ const w = daftar[i]; if(!w) return; OW.pilihWil = w; inp.value = teks(w); tutup(); const er = document.getElementById("ow-e-err"); if(er) er.textContent = ""; };
+    inp.addEventListener("input", ()=>{
+      OW.pilihWil = null; const er = document.getElementById("ow-e-err"); if(er) er.textContent = "";
+      clearTimeout(tm);
+      const q = inp.value.split(",")[0].trim();
+      if(q.length < 3){ tutup(); return; }
+      tm = setTimeout(async ()=>{
+        const my = ++seq;
+        try{ const r = window.__epWilayah ? await window.__epWilayah(q) : []; if(my !== seq) return; daftar = r.slice(0, 12); aktif = daftar.length ? 0 : -1; gambar(); }
+        catch(e){ if(my === seq){ daftar = []; tutup(); if(er) er.textContent = "Gagal memuat wilayah: " + (e.message || e); } }
+      }, 300);
+    });
+    inp.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); if(!box.hidden && aktif >= 0) pilih(aktif); else owSimpan("plg"); return; }
+      if(box.hidden) return;
+      if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); aktif = (aktif + (e.key === "ArrowDown" ? 1 : -1) + daftar.length) % daftar.length; gambar(); }
+      else if(e.key === "Escape"){ e.stopPropagation(); tutup(); }
+    });
+    inp.addEventListener("blur", ()=> setTimeout(tutup, 150));
+    box.addEventListener("mousedown", (e)=>{ const it = e.target.closest(".ow-sug-it"); if(!it) return; e.preventDefault(); pilih(Number(it.dataset.i)); });
+  }
+  function owPasangEdit(h){
+    h.querySelectorAll("[data-ow-ubah]").forEach((b)=> b.onclick = ()=> owUbah(b.dataset.owUbah));
+    h.querySelectorAll("[data-ow-batal]").forEach((b)=> b.onclick = ()=> owBatal(b.dataset.owBatal));
+    h.querySelectorAll("[data-ow-simpan]").forEach((b)=> b.onclick = ()=> owSimpan(b.dataset.owSimpan));
+    const nm = h.querySelector("#ow-e-nama");
+    if(nm) nm.addEventListener("input", ()=>{ const v = nm.value.toUpperCase(); if(nm.value !== v){ const p = nm.selectionStart; nm.value = v; try{ nm.setSelectionRange(p, p); }catch(e){} } });
+    // Enter di Nama / Alamat = simpan (navigasi Enter global di .panel tidak ikut)
+    h.querySelectorAll("#ow-e-nama, [data-ow-dsk], [data-ow-q], #ow-dongkir").forEach((el)=> el.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); owSimpan(OW.ed); }
+      else if(e.key === "Escape"){ e.stopPropagation(); owBatal(OW.ed); }
+    }));
+    owPasangSaran(h);
+    h.querySelectorAll("[data-ow-dsk]").forEach((inp)=>{
+      inp.addEventListener("input", ()=>{
+        const tr = trsOf("custom")[Number(inp.dataset.owDsk)]; if(!tr) return;
+        const di = tr.querySelector('input[data-f="diskon"]'); if(!di) return;
+        di.value = owBacaDsk(inp.value); try{ syncDiskonFmt(di); }catch(e){}
+        di.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      inp.addEventListener("blur", ()=>{ const tr = trsOf("custom")[Number(inp.dataset.owDsk)]; const di = tr && tr.querySelector('input[data-f="diskon"]'); if(di) inp.value = owFmtDsk(di.value); });
+    });
+    h.querySelectorAll("[data-ow-q]").forEach((inp)=>{
+      inp.addEventListener("input", ()=>{
+        const n = Math.min(1000, Number(inp.value.replace(/[^\d]/g, "")) || 0);
+        inp.value = n ? String(n) : "";
+        const tr = trsOf("custom")[Number(inp.dataset.owQ)]; if(!tr || !n) return;
+        const q = tr.querySelector("input.qty"); q.value = n; q.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+    owPasangOngkir(h);
+  }
+  function owPasangOngkir(h){
+    const dg = h.querySelector("#ow-dongkir");
+    if(dg && !dg._ow){
+      dg._ow = 1;
+      dg.addEventListener("input", ()=>{ const n = owNum(dg.value); dg.value = n ? n.toLocaleString("id-ID") : ""; OW.dOngkirManual = true; owSetDongkir(n); });
+    }
+  }
+  // dipanggil calc(): harga per baris & total di kartu ikut berubah (isian yang sedang diketik tidak digambar ulang)
+  let owTm = null;
+  window.__owRefresh = function(sheet){
+    if(!OW.d || sheet !== OW.sheet || !body.classList.contains("ow-aktif")) return;
+    clearTimeout(owTm);
+    owTm = setTimeout(()=>{
+      const h = document.getElementById("ow-hasil"); if(!h) return;
+      // diskon ongkir otomatis = subsidi grosir, maksimal sebesar ongkir (seperti tab Grosir), selama belum diubah manual
+      if(!OW.dOngkirManual){
+        const ong = owNum((document.getElementById("cs-ongkir") || {}).textContent);
+        const mau = Math.min(OW.subsidi || 0, ong);
+        if(owNum((document.getElementById("cs-diskonongkir") || {}).value) !== mau){ owSetDongkir(mau); return; }
+      }
+      owBaris("custom").forEach((r)=>{
+        const row = h.querySelector('[data-ow-r="' + r.idx + '"]'); if(!row) return;
+        row.querySelector(".ow-h").textContent = r.harga; row.querySelector(".ow-t").textContent = r.total;
+        row.querySelector(".ow-sub").textContent = owSat(r) + " × " + r.harga;
+        const dt = row.querySelector(".ow-dt"); if(dt) dt.textContent = owFmtDsk(r.dRaw) || "–";
+      });
+      const tot = h.querySelector(".ow-tot"); if(!tot) return;
+      const fokus = document.activeElement && document.activeElement.id === "ow-dongkir";
+      if(fokus){ // jangan ganggu yang sedang mengetik diskon ongkir: perbarui baris lain saja
+        const tmp = document.createElement("div"); tmp.innerHTML = owTotBawah();
+        [...tot.children].forEach((el, k)=>{ if(!el.classList.contains("ow-r-in") && tmp.children[k] && !tmp.children[k].classList.contains("ow-r-in")) el.innerHTML = tmp.children[k].innerHTML; });
+        return;
+      }
+      tot.innerHTML = owTotBawah(); owPasangOngkir(h);
+    }, 80);
+  };
+  document.querySelectorAll("[data-orderan-web]").forEach((b)=> b.addEventListener("click", ()=> window.__owBuka()));
+
+  /* ================= v2.95.55 -- PENERIMA DI REVIEW (Referensi B: lembar bawah di HP, jendela tengah di web; disetujui 28/12) =================
+     Satu baris ringkas di langkah Review (web: panel Preview nota): nama penerima, HP penerima (disamarkan), kecamatan/kota.
+     Ikon pensil -> isian Nama penerima, HP penerima, HP pemesan, Alamat, Kecamatan/kota (saran wilayah Logistik).
+     SATU SUMBER DATA: dibaca & disimpan LANGSUNG di master alamat Logistik lewat Min Ha (/logistik/penerima/baca|simpan).
+     Alamat & HP hanya ada di memori halaman ini (variabel PN) -- TIDAK disimpan di localStorage, cache, nota, caption,
+     KV, D1, atau GitHub Rincian. Yang ikut ke Salin & Kirim hanya KODE pelanggan Logistik + id alamat (pkode, paid). */
+  const PN = {}; // sheet -> { kunci, st: "muat"|"ok"|"gagal"|"nama", d, web, pesan }
+  const PN_IK = {
+    org: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    pena: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke="currentColor" stroke-width="1.6"/></svg>',
+    tambah: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    salin: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  };
+  // v2.95.55 -- ikon salin per baris (Referensi A): nilai diambil dari memori (PN), bukan dari atribut halaman
+  const pnSalinB = (sheet, k)=> `<button type="button" class="pn-cp" data-pn-salin="${k}" data-pn-s="${sheet}" aria-label="Salin" title="Salin">${PN_IK.salin}</button>`;
+  function pnNilai(sheet, k){
+    const S = PN[sheet] || {}, d = (S.d && S.d.ada) ? S.d : null, w = !d ? S.web : null;
+    if(k === "pen") return d ? (d.penerima || pnNama()) : (w ? w.penerima : "");
+    if(k === "hp") return d ? d.hp || "" : "";
+    if(k === "al") return d ? d.alamat || "" : (w ? w.alamat : "");
+    if(k === "wil") return d ? String(d.wilayah || "").replace(/^Kec\. /, "") : (w ? w.wilayahTeks : "");
+    return "";
+  }
+  const pnEsc = (s)=> String(s == null ? "" : s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function pnSamar(hp){ const d = String(hp || "").split(/[\/,;]/)[0].replace(/\D/g, ""); return d.length >= 9 ? d.slice(0, 4) + " •••• " + d.slice(-4) : (d ? "••••" + d.slice(-2) : ""); }
+  function pnNama(){ const el = document.getElementById("kt-customer-name"); return el ? String(el.value || "").replace(/\s*NEW\s*$/i, "").replace(/\s+/g, " ").trim().toUpperCase() : ""; }
+  function pnDropship(){ const c = document.getElementById("kt-dropship-check"), i = document.getElementById("kt-dropship-recipient"); return c && c.checked && i ? String(i.value || "").trim().toUpperCase() : ""; }
+  function pnMerek(sheet){
+    const w = pnWebAktif(sheet); if(w) return w.ref[0] === "S" ? "shy" : "hlw";
+    const n = trsOf(sheet).map((tr)=> tr.querySelector("select.prod").value).filter(Boolean);
+    return n.length && n.every((x)=> /shoya|gula\s*aren/i.test(x)) ? "shy" : "hlw";
+  }
+  // pesanan web hanya berlaku di tab Custom yang sedang memuat pesanan web itu (Orderan web)
+  function pnWebAktif(sheet){ const w = window.__webPesanan; return w && w.ref && sheet === "custom" && OW && OW.ref === w.ref && OW.d ? w : null; }
+  function pnWebData(sheet){
+    const w = pnWebAktif(sheet); if(!w) return null;
+    return { penerima: String(w.nama || "").toUpperCase(), alamat: String(w.alamat || ""), wilayahTeks: [w.kecamatan, w.kota, w.provinsi].filter(Boolean).join(", "), kecamatan: w.kecamatan || "", kota: w.kota || "" };
+  }
+  async function pnPanggil(jalur, isi){
+    const res = await fetch(MASTER_DATA_WORKER_URL + "/logistik/penerima/" + jalur, { method: "POST", headers: workerHeaders({ "Content-Type": "application/json" }), body: JSON.stringify(isi), cache: "no-store" });
+    const d = await res.json().catch(()=> null);
+    if(!res.ok || !d || d.ok === false) throw new Error((d && d.error) || ("Gagal (" + res.status + ")"));
+    return d;
+  }
+  async function pnMuat(sheet, paksa){
+    const nama = pnNama(), ds = pnDropship(), merek = pnMerek(sheet), kunci = [nama, ds, merek].join("|");
+    const S = PN[sheet] || (PN[sheet] = {});
+    if(!nama){ Object.assign(S, { kunci, st: "nama", d: null }); pnGambar(sheet); return; }
+    if(!paksa && S.kunci === kunci && (S.st === "ok" || S.st === "muat")){ pnGambar(sheet); return; }
+    Object.assign(S, { kunci, st: "muat", d: null, pesan: "" }); pnGambar(sheet);
+    try{
+      const d = await pnPanggil("baca", { nama, dropship: ds, merek });
+      if(S.kunci !== kunci) return;
+      S.d = d; S.st = "ok"; S.web = !d.ada ? pnWebData(sheet) : null;
+    }catch(e){ if(S.kunci !== kunci) return; S.st = "gagal"; S.pesan = e.message || String(e); }
+    pnGambar(sheet);
+  }
+  function pnGambar(sheet){
+    document.querySelectorAll('.pn-slot[data-pn="' + sheet + '"]').forEach((slot)=>{
+      const S = PN[sheet] || {}, d = S.d || {};
+      let isi;
+      if(S.st === "nama") isi = `<div class="pn-row pn-redup"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>Penerima</b><span>Isi nama customer di langkah Kirim</span></span></div>`;
+      else if(S.st === "muat") isi = `<div class="pn-row pn-redup"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>Penerima</b><span>Memuat dari Logistik…</span></span></div>`;
+      else if(S.st === "gagal") isi = `<div class="pn-row pn-warn"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>Penerima</b><span>${pnEsc(S.pesan)}</span></span><button type="button" class="pn-btn" data-pn-ulang="${sheet}" aria-label="Muat ulang" title="Muat ulang"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+      else if(d.ada){
+        // v2.95.55 -- tampil lengkap (disetujui 28/12): nama, HP penerima, alamat, kecamatan/kota/provinsi
+        const kurang = (d.kurang || []).length;
+        isi = `<div class="pn-row pn-lengkap${kurang ? " pn-warn" : ""}"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc(d.penerima || pnNama())}${pnSalinB(sheet, "pen")}</b>`
+          + `<span>${pnEsc(d.hp || "HP penerima belum ada")}${d.hp ? pnSalinB(sheet, "hp") : ""}</span>`
+          + (d.alamat ? `<span>${pnEsc(d.alamat)}${pnSalinB(sheet, "al")}</span>` : `<span>Alamat belum ada</span>`)
+          + (d.wilayah ? `<span class="pn-wil">${pnEsc(String(d.wilayah).replace(/^Kec\. /, ""))}${pnSalinB(sheet, "wil")}</span>` : "")
+          + `</span><button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Ubah penerima" title="Ubah">${PN_IK.pena}</button></div>`;
+      } else {
+        const w = S.web;
+        isi = `<div class="pn-row pn-lengkap pn-warn"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc((w && w.penerima) || "Belum ada alamat di Logistik")}${w && w.penerima ? pnSalinB(sheet, "pen") : ""}</b>${w && w.alamat ? `<span>${pnEsc(w.alamat)}${pnSalinB(sheet, "al")}</span>` : ""}<span>${pnEsc(w ? w.wilayahTeks || "" : pnNama())}${w && w.wilayahTeks ? pnSalinB(sheet, "wil") : ""}</span>${w ? `<span>Belum tersimpan di Logistik</span>` : ""}</span><button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Isi penerima" title="Isi">${w ? PN_IK.pena : PN_IK.tambah}</button></div>`;
+      }
+      slot.innerHTML = isi;
+    });
+  }
+  window.__pnIsi = function(sheet){ try{ pnMuat(sheet, false); }catch(e){ console.log("penerima gagal:", e); } };
+  window.__pnKirim = function(){ // dipakai Salin & Kirim: KODE saja
+    const tab = (document.querySelector(".tab-btn.active") || {}).dataset; const S = PN[tab && tab.tab] || {};
+    return S.st === "ok" && S.d && S.d.pkode && S.kunci && S.kunci.split("|")[0] === pnNama() ? { pkode: S.d.pkode, paid: S.d.aid || 0 } : { pkode: "", paid: 0 };
+  };
+  document.addEventListener("click", async (e)=>{
+    const c = e.target.closest && e.target.closest("[data-pn-salin]");
+    if(c){
+      e.preventDefault(); e.stopPropagation();
+      const v = pnNilai(c.dataset.pnS, c.dataset.pnSalin); if(!v) return;
+      try{ await navigator.clipboard.writeText(v); c.innerHTML = PN_IK.ok; c.classList.add("pn-cp-ok"); setTimeout(()=>{ c.innerHTML = PN_IK.salin; c.classList.remove("pn-cp-ok"); }, 1500); }
+      catch(x){ showToast("Gagal menyalin.", true); }
+      return;
+    }
+    const u = e.target.closest && e.target.closest("[data-pn-ubah]"); if(u){ pnBuka(u.dataset.pnUbah); return; }
+    const r = e.target.closest && e.target.closest("[data-pn-ulang]"); if(r) pnMuat(r.dataset.pnUlang, true);
+  });
+  // ---- jendela ubah (HP: lembar bawah, web: jendela tengah) ----
+  async function pnCariKode(w){ // pesanan web: kecamatan + kota dari web -> kode kecamatan Logistik
+    if(!w || !w.kecamatan || !window.__epWilayah) return null;
+    try{
+      const inti = (x)=> String(x || "").toUpperCase().replace(/^(KEC(AMATAN|\.)?|KABUPATEN|KAB\.?|KOTA)\s+/, "").replace(/[^A-Z0-9]+/g, " ").trim();
+      const l = (await window.__epWilayah(w.kecamatan)).filter((x)=> Number(x.tingkat) === 3 && inti(x.nama) === inti(w.kecamatan));
+      const k = l.find((x)=> inti(x.induk_nama) === inti(w.kota)) || (l.length === 1 ? l[0] : null);
+      return k ? { kode: k.kode, teks: k.nama + ", " + (k.induk_nama || "") } : null;
+    }catch(e){ return null; }
+  }
+  async function pnBuka(sheet){
+    const S = PN[sheet] || {}, d = (S.d && S.d.ada) ? S.d : null, w = !d ? S.web : null;
+    document.querySelectorAll(".pn-dim").forEach((x)=> x.remove());
+    const dim = document.createElement("div"); dim.className = "pn-dim";
+    const v = { penerima: d ? d.penerima : (w ? w.penerima : pnNama()), hp: d ? d.hp : "", hpc: S.d ? S.d.hpc || "" : "", alamat: d ? d.alamat : (w ? w.alamat : ""), wil: d ? String(d.wilayah || "") : (w ? w.wilayahTeks : ""), kode: d ? d.kode || "" : "" };
+    dim.innerHTML = `<div class="pn-sheet" role="dialog" aria-modal="true" aria-label="Penerima">
+        <div class="pn-grip"></div>
+        <div class="pn-sh-h"><button type="button" class="pn-btn" data-pn-x aria-label="Batal" title="Batal">${PN_IK.x}</button><b>Penerima</b><button type="button" class="pn-btn pn-ok" data-pn-ok aria-label="Simpan" title="Simpan">${PN_IK.ok}</button></div>
+        <div class="pn-form">
+          <label class="pn-f"><span>Nama penerima</span><input id="pn-e-pen" maxlength="80" autocomplete="off" value="${pnEsc(v.penerima)}"></label>
+          <label class="pn-f"><span>HP penerima</span><input id="pn-e-hp" maxlength="40" inputmode="tel" autocomplete="off" value="${pnEsc(v.hp)}"></label>
+          <label class="pn-f"><span>HP pemesan</span><input id="pn-e-hpc" maxlength="40" inputmode="tel" autocomplete="off" value="${pnEsc(v.hpc)}"></label>
+          <label class="pn-f pn-lebar"><span>Alamat</span><input id="pn-e-al" maxlength="400" autocomplete="off" value="${pnEsc(v.alamat)}" placeholder="Jalan, nomor, RT/RW, desa"></label>
+          <div class="pn-f pn-lebar"><span>Kecamatan / kota</span><div class="pn-wrap"><input id="pn-e-wil" autocomplete="off" value="${pnEsc(v.wil)}" placeholder="Ketik nama kecamatan"><div class="pn-sug" id="pn-sug" hidden></div></div></div>
+        </div>
+        <p class="pn-err" id="pn-err" aria-live="polite"></p>
+      </div>`;
+    document.body.appendChild(dim);
+    document.body.classList.add("pn-kunci");
+    let pilih = v.kode ? { kode: v.kode, teks: v.wil } : null, sibuk = false;
+    if(!pilih && w) pnCariKode(w).then((k)=>{ if(k && !pilih){ pilih = k; const i = dim.querySelector("#pn-e-wil"); if(i && i.value === v.wil) i.value = k.teks; } });
+    const tutup = ()=>{ dim.remove(); document.body.classList.remove("pn-kunci"); };
+    const err = (t)=>{ dim.querySelector("#pn-err").textContent = t || ""; };
+    dim.addEventListener("click", (e)=>{ if(e.target === dim) tutup(); });
+    dim.querySelector("[data-pn-x]").onclick = tutup;
+    // saran kecamatan / kota
+    const wi = dim.querySelector("#pn-e-wil"), box = dim.querySelector("#pn-sug");
+    let tm = null, seq = 0, daftar = [];
+    wi.addEventListener("input", ()=>{
+      pilih = null; err(""); clearTimeout(tm);
+      const q = wi.value.split(",")[0].trim(); if(q.length < 3){ box.hidden = true; return; }
+      tm = setTimeout(async ()=>{
+        const my = ++seq;
+        try{ daftar = (window.__epWilayah ? await window.__epWilayah(q) : []).slice(0, 12); }catch(x){ daftar = []; }
+        if(my !== seq) return;
+        box.innerHTML = daftar.length ? daftar.map((x, i)=> `<div class="pn-sug-it" data-i="${i}"><b>${pnEsc(x.nama)}</b><span>${pnEsc((Number(x.tingkat) === 3 ? "Kecamatan · " : "Kab/kota · ") + (x.induk_nama || ""))}</span></div>`).join("") : `<div class="pn-sug-it pn-kosong">Tidak ditemukan</div>`;
+        box.hidden = false;
+      }, 300);
+    });
+    box.addEventListener("mousedown", (e)=>{
+      const it = e.target.closest(".pn-sug-it[data-i]"); if(!it) return; e.preventDefault();
+      const x = daftar[Number(it.dataset.i)]; if(!x) return;
+      if(Number(x.tingkat) !== 3){ err("Pilih kecamatannya (ketik nama kecamatan)."); return; }
+      pilih = { kode: x.kode, teks: x.nama + ", " + (x.induk_nama || "") }; wi.value = pilih.teks; box.hidden = true; err("");
+    });
+    wi.addEventListener("blur", ()=> setTimeout(()=>{ box.hidden = true; }, 150));
+    dim.querySelectorAll("input").forEach((el)=> el.addEventListener("keydown", (e)=>{ if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); if(el !== wi || box.hidden) simpan(); } else if(e.key === "Escape"){ e.stopPropagation(); tutup(); } }));
+    const pen = dim.querySelector("#pn-e-pen"); pen.addEventListener("input", ()=>{ const p = pen.selectionStart; pen.value = pen.value.toUpperCase(); try{ pen.setSelectionRange(p, p); }catch(x){} });
+    async function simpan(){
+      if(sibuk) return;
+      const val = (id)=> String(dim.querySelector(id).value || "").trim();
+      if(val("#pn-e-wil") && !pilih){ err("Pilih kecamatan dari daftar."); wi.focus(); return; }
+      const nama = pnNama(); if(!nama){ err("Isi nama customer di langkah Kirim dulu."); return; }
+      sibuk = true; err(""); dim.querySelector("[data-pn-ok]").classList.add("pn-sibuk");
+      try{
+        const d2 = await pnPanggil("simpan", { nama, dropship: pnDropship(), merek: pnMerek(sheet), pkode: (S.d && S.d.pkode) || "", aid: (S.d && S.d.aid) || 0, penerima: val("#pn-e-pen"), hp: val("#pn-e-hp"), hpc: val("#pn-e-hpc"), alamat: val("#pn-e-al"), kode: pilih ? pilih.kode : "", oleh: (typeof getTelegramSenderId === "function" ? String(getTelegramSenderId() || "") : "") });
+        const S2 = PN[sheet] || (PN[sheet] = {}); S2.d = d2; S2.st = "ok"; S2.web = null; S2.kunci = [nama, pnDropship(), pnMerek(sheet)].join("|");
+        tutup(); pnGambar(sheet); showToast((d2.kurang || []).length ? "Tersimpan di Logistik (" + d2.kurang[0].toLowerCase() + ")" : "Tersimpan di Logistik");
+      }catch(x){ err(x.message || String(x)); }
+      finally{ sibuk = false; const b = dim.querySelector("[data-pn-ok]"); if(b) b.classList.remove("pn-sibuk"); }
+    }
+    dim.querySelector("[data-pn-ok]").onclick = simpan;
+    setTimeout(()=>{ try{ (v.penerima ? dim.querySelector("#pn-e-hp") : pen).focus(); }catch(x){} }, 60);
+  }
+
 })();
 
 /* ============================================================
@@ -24528,8 +25351,10 @@ if ("serviceWorker" in navigator) {
     const activeTab = activeTabBtn ? activeTabBtn.dataset.tab : null;
 
     if(sbBeranda) sbBeranda.classList.toggle("active", showingHome);
-    if(sbPenjualan) sbPenjualan.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "penjualan");
-    if(sbCustom) sbCustom.classList.toggle("active", !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "custom");
+    const owAktif = document.body.classList.contains("ow-aktif"); // v2.95.52
+    if(sbPenjualan) sbPenjualan.classList.toggle("active", !owAktif && !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "penjualan");
+    if(sbCustom) sbCustom.classList.toggle("active", !owAktif && !showingHome && !showingRekap && !showingFollowUp && !showingTracking && activeTab === "custom");
+    { const sbOW = document.getElementById("sb-orderan-web"); if(sbOW) sbOW.classList.toggle("active", owAktif && !showingHome && !showingRekap && !showingFollowUp && !showingTracking); }
     const sbRekap = document.getElementById("sb-rekappesanan");
     if(sbRekap) sbRekap.classList.toggle("active", showingRekap);
     const sbFU = document.getElementById("sb-followup");
@@ -24549,6 +25374,7 @@ if ("serviceWorker" in navigator) {
       else if(showingFollowUp) judul = "Follow Up";
       else if(showingTracking) judul = "Tracking"; // v2.94.63
       else if(showingHome) judul = "Beranda";
+      else if(document.body.classList.contains("ow-aktif")) judul = "Orderan web"; // v2.95.52
       else if(activeTab === "penjualan") judul = "Penjualan (Grosir)";
       else if(activeTab === "custom") judul = "Custom";
       if(judul !== null && headerH1.textContent !== judul) headerH1.textContent = judul;   // tulis hanya bila berubah (tidak kedip tiap klik)
