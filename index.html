@@ -5537,6 +5537,8 @@ body.pn-kunci{overflow:hidden}
   .wiz-step[data-wstep="review"] .pn-row{padding-top:7px;padding-bottom:7px}
 }
 .pn-aksi{display:flex;align-items:flex-start;gap:2px;flex:none}
+.pn-alw{display:flex;align-items:flex-end;gap:4px}.pn-alw>span:first-child{flex:1;min-width:0}.pn-alw .pn-wil{display:block}.pn-alw .pn-cp{margin:0 0 -5px auto;flex:none} /* v2.95.60 -- ikon salin alamat sejajar baris terakhir */
+.pn-lengkap .pn-tx>span.pn-alw{align-items:flex-end}.pn-lengkap .pn-tx .pn-alw .pn-cp{margin:0 0 -5px auto}
 .pn-aksi .pn-cp{width:34px;height:34px;margin:0}.pn-aksi .pn-cp svg{width:18px;height:18px}
 </style>
 </head>
@@ -8960,9 +8962,15 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.58 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.60 <span class="changelog-tag">Sekarang</span></div>
           <ul>
-            <li><b>Salin penerima sekaligus</b> &mdash; satu ikon salin di samping pensil menyalin nama, HP, alamat, dan kecamatan/kota sekaligus (satu baris per data).</li>
+            <li>Ikon salin alamat pindah sejajar baris terakhir alamat (kecamatan/kota/provinsi).</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.59</div>
+          <ul>
+            <li><b>Salin penerima: 3 ikon</b> &mdash; nama, HP, dan alamat lengkap (alamat + kecamatan/kota/provinsi jadi satu) masing-masing punya ikon salin sendiri.</li>
           </ul>
         </div>
         <div class="changelog-item">
@@ -12093,7 +12101,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.58\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.60\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -20366,7 +20374,7 @@ if ("serviceWorker" in navigator) {
     salin: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V6a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   };
   // v2.95.55 -- ikon salin per baris (Referensi A): nilai diambil dari memori (PN), bukan dari atribut halaman
-  const pnSalinB = (sheet, k)=> `<button type="button" class="pn-cp" data-pn-salin="${k}" data-pn-s="${sheet}" aria-label="${k === "semua" ? "Salin nama, HP, dan alamat" : "Salin"}" title="${k === "semua" ? "Salin nama, HP, dan alamat" : "Salin"}">${PN_IK.salin}</button>`;
+  const pnSalinB = (sheet, k)=>{ const t = { pen: "Salin nama", hp: "Salin HP", alw: "Salin alamat lengkap", semua: "Salin nama, HP, dan alamat" }[k] || "Salin"; return `<button type="button" class="pn-cp" data-pn-salin="${k}" data-pn-s="${sheet}" aria-label="${t}" title="${t}">${PN_IK.salin}</button>`; };
   function pnNilai(sheet, k){
     const S = PN[sheet] || {}, d = (S.d && S.d.ada) ? S.d : null, w = !d ? S.web : null;
     if(k === "pen") return d ? (d.penerima || pnNama()) : (w ? w.penerima : "");
@@ -20374,6 +20382,7 @@ if ("serviceWorker" in navigator) {
     if(k === "al") return d ? d.alamat || "" : (w ? w.alamat : "");
     if(k === "wil") return d ? String(d.wilayah || "").replace(/^Kec\. /, "") : (w ? w.wilayahTeks : "");
     if(k === "semua") return ["pen", "hp", "al", "wil"].map((x)=> pnNilai(sheet, x)).filter(Boolean).join("\n"); // v2.95.58 -- satu ikon salin: semua baris sekaligus
+    if(k === "alw") return ["al", "wil"].map((x)=> pnNilai(sheet, x)).filter(Boolean).join(", "); // v2.95.59 -- alamat lengkap = alamat + kecamatan/kota/provinsi dalam satu salinan
     return "";
   }
   const pnEsc = (s)=> String(s == null ? "" : s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -20420,14 +20429,14 @@ if ("serviceWorker" in navigator) {
       else if(d.ada){
         // v2.95.55 -- tampil lengkap (disetujui 28/12): nama, HP penerima, alamat, kecamatan/kota/provinsi
         const kurang = (d.kurang || []).length;
-        isi = `<div class="pn-row pn-lengkap${kurang ? " pn-warn" : ""}"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc(d.penerima || pnNama())}</b>`
-          + `<span>${pnEsc(d.hp || "HP penerima belum ada")}</span>`
-          + (d.alamat ? `<span>${pnEsc(d.alamat)}</span>` : `<span>Alamat belum ada</span>`)
-          + (d.wilayah ? `<span class="pn-wil">${pnEsc(String(d.wilayah).replace(/^Kec\. /, ""))}</span>` : "")
-          + `</span><span class="pn-aksi">${pnSalinB(sheet, "semua")}<button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Ubah penerima" title="Ubah">${PN_IK.pena}</button></span></div>`;
+        // v2.95.59 -- 3 ikon salin: nama, HP, alamat lengkap (alamat + kecamatan/kota/provinsi jadi satu)
+        isi = `<div class="pn-row pn-lengkap${kurang ? " pn-warn" : ""}"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc(d.penerima || pnNama())}${pnSalinB(sheet, "pen")}</b>`
+          + `<span>${pnEsc(d.hp || "HP penerima belum ada")}${d.hp ? pnSalinB(sheet, "hp") : ""}</span>`
+          + (d.alamat || d.wilayah ? `<span class="pn-alw"><span>${pnEsc(d.alamat || "Alamat belum ada")}${d.wilayah ? `<span class="pn-wil">${pnEsc(String(d.wilayah).replace(/^Kec\. /, ""))}</span>` : ""}</span>${pnSalinB(sheet, "alw")}</span>` : `<span>Alamat belum ada</span>`)
+          + `</span><button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Ubah penerima" title="Ubah">${PN_IK.pena}</button></div>`;
       } else {
         const w = S.web;
-        isi = `<div class="pn-row pn-lengkap pn-warn"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc((w && w.penerima) || "Belum ada alamat di Logistik")}</b>${w && w.alamat ? `<span>${pnEsc(w.alamat)}</span>` : ""}<span>${pnEsc(w ? w.wilayahTeks || "" : pnNama())}</span>${w ? `<span>Belum tersimpan di Logistik</span>` : ""}</span><span class="pn-aksi">${w && w.penerima ? pnSalinB(sheet, "semua") : ""}<button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Isi penerima" title="Isi">${w ? PN_IK.pena : PN_IK.tambah}</button></span></div>`;
+        isi = `<div class="pn-row pn-lengkap pn-warn"><span class="pn-ik">${PN_IK.org}</span><span class="pn-tx"><b>${pnEsc((w && w.penerima) || "Belum ada alamat di Logistik")}${w && w.penerima ? pnSalinB(sheet, "pen") : ""}</b>${w && (w.alamat || w.wilayahTeks) ? `<span class="pn-alw"><span>${pnEsc(w.alamat || "")}${w.wilayahTeks ? `<span class="pn-wil">${pnEsc(w.wilayahTeks)}</span>` : ""}</span>${pnSalinB(sheet, "alw")}</span>` : `<span>${pnEsc(w ? "" : pnNama())}</span>`}${w ? `<span>Belum tersimpan di Logistik</span>` : ""}</span><button type="button" class="pn-btn" data-pn-ubah="${sheet}" aria-label="Isi penerima" title="Isi">${w ? PN_IK.pena : PN_IK.tambah}</button></div>`;
       }
       slot.innerHTML = isi;
     });
