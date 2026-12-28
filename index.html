@@ -8962,7 +8962,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.60 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.61 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Tombol ✕ kecil untuk mengosongkan kolom</b> &mdash; muncul di pojok kanan kolom yang sudah terisi (Input Nama, Cari kota, kolom cari, dan kolom isian lain). Sekali ketuk, kolom langsung kosong dan siap diketik ulang.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.60</div>
           <ul>
             <li>Ikon salin alamat pindah sejajar baris terakhir alamat (kecamatan/kota/provinsi).</li>
           </ul>
@@ -12101,7 +12107,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.60\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.61\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -30484,6 +30490,86 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#59636b;backg
   document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") muat(); });
   // Ringan: 1 permintaan kecil tiap 90 detik, hanya saat aplikasi terlihat & sudah masuk; dimulai 6 detik setelah aplikasi siap.
   setTimeout(muat, 6000); jeda = setInterval(muat, 90000);
+})();
+</script>
+<style>
+/* v2.95.61 -- tombol kosongkan kolom (✕) */
+.xk-btn{position:absolute;z-index:6;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink,#1f2937) 9%,transparent);color:var(--muted,#6b7280);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.xk-btn.on{opacity:1;pointer-events:auto}
+.xk-btn:hover{background:color-mix(in srgb,var(--ink,#1f2937) 16%,transparent);color:var(--ink,#1f2937)}
+.xk-btn svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.xk-btn::before{content:"";position:absolute;inset:-8px}
+input.xk-pad{padding-right:38px!important}
+.ep-nama.xk-pad:not(:placeholder-shown),.ep-kota-input.xk-pad:not(:placeholder-shown){padding-right:68px!important}
+</style>
+<script>
+/* v2.95.61 -- TOMBOL ✕ KECIL DI SEMUA KOLOM ISIAN.
+   Satu tombol per kolom, dibuat saat kolom itu pertama kali dipakai, ditaruh di dalam induk berposisi milik kolom
+   (offsetParent) sehingga ikut tergulir bersama kolomnya -- tata letak kolom tidak diubah sama sekali.
+   Tampil kalau kolom berisi: kolom cari/nama/kota (placeholder "Cari"/"Ketik") selalu, kolom lain saat disentuh/diketik.
+   Kolom sempit (< 110 px, mis. jumlah barang), hanya-baca, nonaktif, tanggal/angka spinner, dan data-no-x dilewati.
+   Mengetuk ✕ mengosongkan kolom lalu memicu "input" & "change" seperti diketik, jadi logika kolom (saran, pencarian) ikut reset. */
+(function(){
+  const JENIS = new Set(["", "text", "search", "tel", "email", "url"]);
+  const peta = new WeakMap(); let aktif = null;
+  const terlihat = (el)=> el.isConnected && el.offsetParent && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
+  const boleh = (el)=> el && el.tagName === "INPUT" && JENIS.has((el.getAttribute("type") || "").toLowerCase()) && !el.readOnly && !el.disabled && !el.hasAttribute("data-no-x") && !el.closest("[data-no-x]") && el.offsetWidth >= 110 && terlihat(el);
+  const tampilSet = new Set();
+  const selalu = (el)=> /^(cari|ketik|🔍)/i.test((el.placeholder || "").trim()) || el.classList.contains("ep-input");
+  function tombol(el){
+    let b = peta.get(el);
+    if(b && b.isConnected) return b;
+    b = document.createElement("button");
+    b.type = "button"; b.className = "xk-btn"; b.tabIndex = -1; b.setAttribute("aria-label", "Kosongkan kolom");
+    b.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6"/></svg>';
+    b.addEventListener("pointerdown", (e)=> e.preventDefault()); // kolom tidak kehilangan fokus
+    b.addEventListener("click", (e)=>{
+      e.preventDefault(); e.stopPropagation();
+      el.value = ""; el.focus();
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      atur(el);
+    });
+    peta.set(el, b);
+    return b;
+  }
+  function letak(el, b){
+    const ind = el.offsetParent; if(!ind){ b.classList.remove("on"); return; }
+    if(b.parentNode !== ind) ind.appendChild(b);
+    let x = 0, y = 0, n = el;
+    while(n && n !== ind){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    const geser = el.classList.contains("ep-input") && el.value ? 38 : 8; // ep: di kiri centang hijau
+    b.style.left = (x + el.offsetWidth - 24 - geser) + "px";
+    b.style.top = (y + (el.offsetHeight - 24) / 2) + "px";
+  }
+  function atur(el){
+    if(!boleh(el)){ const b0 = peta.get(el); if(b0) b0.classList.remove("on"); if(el) { el.classList && el.classList.remove("xk-pad"); tampilSet.delete(el); } return; }
+    const isi = el.value !== "";
+    const tampil = isi && (selalu(el) || el === document.activeElement || el.matches(":hover"));
+    const b = tampil || peta.get(el) ? tombol(el) : null;
+    if(!b) return;
+    el.classList.toggle("xk-pad", tampil);
+    if(tampil) letak(el, b);
+    b.classList.toggle("on", tampil);
+    if(tampil) tampilSet.add(el); else tampilSet.delete(el);
+  }
+  const pantau = (e)=>{ const el = e.target; if(el && el.tagName === "INPUT"){ aktif = el; atur(el); } };
+  document.addEventListener("input", pantau, true);
+  document.addEventListener("focusin", pantau, true);
+  document.addEventListener("focusout", (e)=>{ const el = e.target; if(el && el.tagName === "INPUT") setTimeout(()=> atur(el), 0); }, true);
+  document.addEventListener("mouseover", (e)=>{ const el = e.target; if(el && el.tagName === "INPUT" && el.value) atur(el); }, true);
+  document.addEventListener("mouseout", (e)=>{ const el = e.target; if(el && el.tagName === "INPUT" && !selalu(el)) setTimeout(()=> atur(el), 60); }, true);
+  // kolom yang isinya diisi lewat kode (pilih saran, buka nota) + perubahan tata letak: dicek ringan berkala saat terlihat
+  let jalan = false;
+  function sapu(){
+    jalan = false;
+    [...tampilSet].forEach(atur); // kolom yang tadi tampil: sembunyikan kalau sudah tidak terlihat / dihapus
+    document.querySelectorAll("input.ep-input, input[placeholder]").forEach((el)=>{ if(el.value && selalu(el) && el.offsetParent) atur(el); else { const b = peta.get(el); if(b && b.classList.contains("on")) atur(el); } });
+  }
+  const minta = ()=>{ if(!jalan){ jalan = true; requestAnimationFrame(sapu); } };
+  setInterval(()=>{ if(document.visibilityState === "visible") minta(); }, 700);
+  window.addEventListener("resize", minta);
+  document.addEventListener("click", ()=> setTimeout(minta, 60), true);
 })();
 </script>
 </body>
