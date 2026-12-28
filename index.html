@@ -5392,8 +5392,9 @@ html[data-theme="dark"] #md-panel{background:var(--paper,#0e1113)}
 
 <style>/* v2.95.52 -- Orderan web (Referensi A) */
 .home-tile.tile-web{grid-column:1/-1}
-.home-tile.tile-web .home-tile-icon{background:#e1f5ee}
-.home-tile.tile-web .home-tile-cta{background:#e8f6f0;color:#0f6e56}
+.home-tile.tile-web .home-tile-icon{background:#fdf1e3;color:#c2410c} /* v2.95.62 -- oranye lembut (Referensi B) */
+.home-tile.tile-web .home-tile-cta{background:#fdf1e3;color:#c2410c}
+html[data-theme="dark"] .home-tile.tile-web .home-tile-icon,html[data-theme="dark"] .home-tile.tile-web .home-tile-cta{background:rgba(234,88,12,.16);color:#fdba74}
 @media (min-width:901px){.home-tile.tile-web .home-tile-top{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.home-tile.tile-web .home-tile-icon{grid-row:1/3}}
 .ow-card{display:none}
 body.ow-aktif .ow-card{display:block;max-width:760px;margin:16px auto 28px;padding:0 14px}
@@ -6405,7 +6406,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
           <button class="home-tile tile-web" data-orderan-web>
             <div class="home-tile-top">
               <div class="home-tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#0f6e56" stroke-width="1.4"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5z" stroke="#0f6e56" stroke-width="1.4"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5z" stroke="currentColor" stroke-width="1.4"/></svg>
               </div>
               <div class="home-tile-title">Orderan web</div>
               <div class="home-tile-desc">Isi kode pesanan dari halawa.id atau shoya.id.</div>
@@ -8962,7 +8963,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.61 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.62 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li>Kartu <b>Orderan web</b> di Beranda kini oranye lembut, supaya mudah dibedakan dari Penjualan (Grosir) yang hijau.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.61</div>
           <ul>
             <li><b>Tombol ✕ kecil untuk mengosongkan kolom</b> &mdash; muncul di pojok kanan kolom yang sudah terisi (Input Nama, Cari kota, kolom cari, dan kolom isian lain). Sekali ketuk, kolom langsung kosong dan siap diketik ulang.</li>
           </ul>
@@ -12107,7 +12114,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.61\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.62\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
