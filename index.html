@@ -7178,7 +7178,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
 
   <div class="toolbar">
     <button class="action-btn paste-order-ui" id="btn-paste-order">📋 Tempel Pesanan</button>
-    <button class="action-btn" id="btn-hpp">🧮 HPP</button>
+    <button class="action-btn" id="btn-hpp">HPP</button>
     <button class="action-btn" id="btn-share">⇪ Bagikan</button>
     <button class="action-btn" id="btn-copy">⧉ Salin & Kirim</button>
     <button class="action-btn" id="btn-calc-toggle">🧮 Kalkulator</button>
@@ -8963,7 +8963,13 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.65 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.66 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Nama produk</b> kini tampil utama (kode barang hanya keterangan kecil) di HPP per saset dan Rekap Pesanan, termasuk ekspor CSV.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.65</div>
           <ul>
             <li>Tombol <b>Unduh</b> di Preview nota diganti <b>HPP</b>: HPP per saset dihitung dari pesanan yang sedang diisi (Grosir, Custom, atau Orderan web), bisa disalin lewat ikon salin.</li>
             <li>Menu <b>Kalkulator HPP</b> terpisah dihapus.</li>
@@ -12131,7 +12137,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.65\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.66\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -19883,7 +19889,7 @@ if ("serviceWorker" in navigator) {
       </div>
       <div class="wiz-cta-bar">
         <div class="wiz-actionbtns">
-          <button class="primary" id="wr-hpp-${sheet}">🧮 HPP</button>
+          <button class="primary" id="wr-hpp-${sheet}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;letter-spacing:.06em;white-space:nowrap"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span>HPP</span></button>
           <button id="wr-share-${sheet}">↗ Bagikan</button>
           <button id="wr-copy-${sheet}">⧉ ${(SETTINGS.telegramBotEnabled && getTelegramSenderId()) ? "Salin & Kirim" : "Salin"}</button>
         </div>
@@ -25693,7 +25699,7 @@ if ("serviceWorker" in navigator) {
     const ov = document.createElement("div"); ov.id = "hpp-ov";
     ov.style.cssText = "position:fixed;inset:0;z-index:10040;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:14px";
     const ringkas = `Ongkir Rp ${rp(sm("ok"))}` + (adaDisk ? ` − diskon Rp ${rp(sm("dk"))} = Rp ${rp(sm("o"))}` : "") + ` · ${esc(row.kg || "")}`;
-    const baris = it.map(x=> `<tr><td class="kh-v"><b>${esc(x.k || x.n)}</b><small>${esc(x.k ? x.n : "")}</small></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${ap}${rp(x.barang)}</td><td data-l="Ongkir">${ap}${rp(x.ok)}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${ap}${rp(x.t)}</td><td data-l="Per ${satuanKecil(x)}" class="hpp-u">${x.unit == null ? "-" : ap + rp(x.unit)}<small>per ${satuanKecil(x)}</small></td></tr>`).join("");
+    const baris = it.map(x=> `<tr><td class="kh-v"><b>${esc(x.n || x.k)}</b><small>${esc(x.n ? (x.k || "") : "")}</small></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${ap}${rp(x.barang)}</td><td data-l="Ongkir">${ap}${rp(x.ok)}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${ap}${rp(x.t)}</td><td data-l="Per ${satuanKecil(x)}" class="hpp-u">${x.unit == null ? "-" : ap + rp(x.unit)}<small>per ${satuanKecil(x)}</small></td></tr>`).join("");
     ov.innerHTML = `<div class="hpp-box"><div id="hpp-kartu" class="hpp-kartu">
       <div class="hpp-top"><div><div class="hpp-j">HPP per saset${row.customer ? " · " + esc(row.customer) : ""}</div><div class="hpp-s">${esc(row.tanggalJam || "")}${row.kode ? " · " + esc(row.kode) : ""}</div><div class="hpp-s">${ringkas}</div></div></div>
       <div class="hpp-tw sg-scroll"><table class="hpp-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Isi</th><th>Barang</th><th>Ongkir</th>${adaDisk ? "<th>Diskon ongkir</th>" : ""}<th>Total</th><th>Per saset</th></tr></thead>
@@ -25704,7 +25710,7 @@ if ("serviceWorker" in navigator) {
       <button type="button" id="hpp-tutup" class="hpp-ib" title="Tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
     if(!document.getElementById("hpp-css")){
       const st = document.createElement("style"); st.id = "hpp-css";
-      st.textContent = "#hpp-ov .hpp-aksi{position:sticky;bottom:0;background:#fff;border-top:1px solid #f1f5f9}.hpp-box{background:#fff;color:#111827;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.22)}.hpp-kartu{background:#fff;padding:18px 18px 10px}.hpp-j{font-size:17px;font-weight:700}.hpp-s{font-size:13.5px;color:#6b7280;margin-top:3px}.hpp-tw{overflow-x:auto;margin-top:12px}.hpp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.hpp-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.hpp-tb td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.hpp-tb th:first-child,.hpp-tb td:first-child{text-align:left}.hpp-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400;white-space:normal}.hpp-tb td:first-child small{max-width:190px}.hpp-u{color:#047857;font-weight:700}.hpp-dk{color:#b45309}.hpp-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.hpp-n{font-size:12.5px;color:#92400e;margin-top:8px}.hpp-aksi{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px 14px}.hpp-msg{margin-right:auto;font-size:13px;color:#047857}.hpp-ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#047857;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hpp-ib:hover{background:#ecfdf5;border-color:#059669}@media(max-width:640px){.hpp-kartu{padding:14px 12px 8px}.hpp-tb td:first-child small{display:block;font-size:12.5px}}";
+      st.textContent = "#hpp-ov .hpp-aksi{position:sticky;bottom:0;background:#fff;border-top:1px solid #f1f5f9}.hpp-box{background:#fff;color:#111827;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.22)}.hpp-kartu{background:#fff;padding:18px 18px 10px}.hpp-j{font-size:17px;font-weight:700}.hpp-s{font-size:13.5px;color:#6b7280;margin-top:3px}.hpp-tw{overflow-x:auto;margin-top:12px}.hpp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.hpp-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.hpp-tb td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.hpp-tb th:first-child,.hpp-tb td:first-child{text-align:left}.hpp-tb td.kh-v b{display:block;white-space:normal;min-width:150px;line-height:1.3}.hpp-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400;white-space:normal}.hpp-tb td:first-child small{max-width:190px}.hpp-u{color:#047857;font-weight:700}.hpp-dk{color:#b45309}.hpp-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.hpp-n{font-size:12.5px;color:#92400e;margin-top:8px}.hpp-aksi{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px 14px}.hpp-msg{margin-right:auto;font-size:13px;color:#047857}.hpp-ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#047857;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hpp-ib:hover{background:#ecfdf5;border-color:#059669}@media(max-width:640px){.hpp-kartu{padding:14px 12px 8px}.hpp-tb td:first-child small{display:block;font-size:12.5px}}";
       document.head.appendChild(st);
     }
     document.body.appendChild(ov);
@@ -26455,6 +26461,12 @@ if ("serviceWorker" in navigator) {
   // menggabungkan whitespace) -- tooltip jadi kotak pendek & jelas, bukan
   // melebar ke samping, dan tidak ambigu produk mana punya qty berapa
   // (per baris "Nama Produk: qty", bukan dicampur dalam 1 kalimat).
+  // v2.95.66 -- Rekap menampilkan NAMA produk; kode singkat hanya keterangan kecil (dipakai juga bila produknya sudah tidak ada).
+  function rkNamaProduk(kode){
+    const k = String(kode || "").toUpperCase();
+    const p = PRODUCTS.find(q=> String(q.kodeSingkat || "").toUpperCase() === k);
+    return (p && p.name) || kode;
+  }
   function orphanItemsInfo(r, kodeList){
     const items = r.items || {};
     const orphans = Object.keys(items).filter(k=> !kodeList.includes(k) && items[k] > 0);
@@ -26487,8 +26499,8 @@ if ("serviceWorker" in navigator) {
         ? `<div style="margin-top:2px;"><button type="button" class="rekap-dropship-btn" data-anchor="${escHtml(r.anchorId)}" style="display:inline-block; font:inherit; text-align:left; font-size:10.5px; font-weight:700; color:#7a4a00; background:#fff1d6; border:1px solid #e0a800; border-radius:6px; padding:1px 7px; cursor:pointer;">📦 Dropship · a.n. ${escHtml(r.dropshipRecipient)}</button></div>`
         : "";
       const varianRingkas = kodeList
-        .map(k=> (r.items && r.items[k]) ? `${escHtml(k)} ${r.items[k]}` : null)
-        .filter(Boolean).join(", ") || "-";
+        .map(k=> (r.items && r.items[k]) ? `<div style="display:flex;justify-content:space-between;gap:10px;"><b>${escHtml(rkNamaProduk(k))}</b><span style="white-space:nowrap;">× ${r.items[k]}</span></div>` : null)
+        .filter(Boolean).join("") || "-";
       // BARU -- badge kecil "● diupdate" per field, versi kartu mobile
       // (pola sama dgn tabel desktop). DIUBAH (permintaan "munculkan detik
       // jam hari di badge") -- sekarang ikut nampilin jam PERSIS field itu
@@ -26523,7 +26535,7 @@ if ("serviceWorker" in navigator) {
             ${cb("status")}
           </div>
         </div>
-        <div style="font-size:13px; margin-top:8px;">${varianRingkas} &middot; Qty <b>${r.totalQty||0}</b></div>${(()=>{ const o = orphanItemsInfo(r, kodeList); return o ? `<div title="Produk tanpa Kode Singkat:\n${escHtml(o)}" style="cursor:help;font-size:12px;margin-top:1px;">🏷️</div>` : ""; })()}
+        <div style="font-size:13px; margin-top:8px;">${varianRingkas}<div style="color:var(--ink-soft);margin-top:2px;">Total qty <b>${r.totalQty||0}</b></div></div>${(()=>{ const o = orphanItemsInfo(r, kodeList); return o ? `<div title="Produk tanpa Kode Singkat:\n${escHtml(o)}" style="cursor:help;font-size:12px;margin-top:1px;">🏷️</div>` : ""; })()}
         ${cb("varian")}
         <div class="rc-card-mid">
           <span><b>${r.resi ? (r.resiMethod === "teks" ? "✅ Resi ada (teks)" : "✅ Resi ada") : "❌ Belum resi"}</b></span>
@@ -26594,7 +26606,7 @@ if ("serviceWorker" in navigator) {
     if(!isMobileLayout){
     let html = "<thead><tr>" +
       th("No", "38px") + th("Tgl/Jam", "92px") + th("CS", "110px") + th("Customer", "240px") +
-      kodeListTampil.map(k=> th(escHtml(k), "48px")).join("") +
+      kodeListTampil.map(k=> th(`<div style="min-width:84px;line-height:1.3;white-space:normal;">${escHtml(rkNamaProduk(k))}</div>` + (rkNamaProduk(k) !== k ? `<div style="font-size:10px;font-weight:400;color:var(--ink-soft);">${escHtml(k)}</div>` : ""))).join("") +
       th("Qty", "48px") +
       th("Status", "130px") + th("KG", "56px") + th("Ekspedisi", "120px") + th("Resi", "44px") + th("Invoice", "110px") +
       "</tr></thead><tbody>";
@@ -26855,7 +26867,7 @@ if ("serviceWorker" in navigator) {
   document.getElementById("rekap-export-csv-btn").addEventListener("click", ()=>{
     const { rows, kodeList } = terapkanFilter();
     if(!rows.length){ showMsg("Tidak ada data untuk diekspor.", true); return; }
-    const header = ["No","Hari","Tanggal/Jam","CS","Customer", ...kodeList, "Total Qty","Status","KG","Ekspedisi","Ongkir","Resi","Sudah di Invoice","Pengiriman","Kode Transaksi"];
+    const header = ["No","Hari","Tanggal/Jam","CS","Customer", ...kodeList.map(rkNamaProduk), "Total Qty","Status","KG","Ekspedisi","Ongkir","Resi","Sudah di Invoice","Pengiriman","Kode Transaksi"];
     const csvEscape = (v)=> `"${String(v).replace(/"/g,'""')}"`;
     const lines = [header.map(csvEscape).join(",")];
     rows.forEach((r,i)=>{
