@@ -6260,10 +6260,6 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8s1.1-5.7 3.3-8z" stroke="currentColor" stroke-width="1.6"/></svg>
       Orderan web
     </button>
-    <button type="button" class="habit-sidebar-link" id="sb-kalk-hpp" data-kalk-hpp>
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 7.5h7M8.5 11.5h1M12 11.5h1M15.5 11.5h0M8.5 15h1M12 15h1M15.5 15v1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      Kalkulator HPP
-    </button>
 
     <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-produk" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -6425,7 +6421,6 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       <div class="home-side">
         <div class="home-section-label">Aksi cepat</div>
         <div class="home-actionlist">
-          <button type="button" class="home-actionrow" data-kalk-hpp style="width:100%;text-align:left;font:inherit;cursor:pointer;border:0;background:inherit"><span class="home-actionrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 7.5h7M8.5 11.5h1M12 11.5h1M8.5 15h1M12 15h1M15.5 11.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="home-actionrow-textwrap"><span class="home-actionrow-label">Kalkulator HPP</span></span><span class="home-actionrow-arrow">›</span></button>
           <a href="https://t.me/+RtDvshvsHr1jijhm" target="_blank" rel="noopener" class="home-actionrow tg" id="home-actionrow-telegram">
             <span class="home-actionrow-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M17.7 7.3l-2.1 10.1c-.16.7-.58.87-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.65.32l.23-3.3 5.98-5.4c.26-.23-.06-.36-.4-.13l-7.4 4.66-3.18-1c-.69-.21-.7-.69.14-1.02l12.44-4.8c.58-.21 1.08.14.9 1.02z" fill="#fff"/></svg>
@@ -7183,7 +7178,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
 
   <div class="toolbar">
     <button class="action-btn paste-order-ui" id="btn-paste-order">📋 Tempel Pesanan</button>
-    <button class="action-btn" id="btn-download">⬇ Unduh sebagai Gambar</button>
+    <button class="action-btn" id="btn-hpp">🧮 HPP</button>
     <button class="action-btn" id="btn-share">⇪ Bagikan</button>
     <button class="action-btn" id="btn-copy">⧉ Salin & Kirim</button>
     <button class="action-btn" id="btn-calc-toggle">🧮 Kalkulator</button>
@@ -8968,7 +8963,14 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.63 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.65 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li>Tombol <b>Unduh</b> di Preview nota diganti <b>HPP</b>: HPP per saset dihitung dari pesanan yang sedang diisi (Grosir, Custom, atau Orderan web), bisa disalin lewat ikon salin.</li>
+            <li>Menu <b>Kalkulator HPP</b> terpisah dihapus.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.63</div>
           <ul>
             <li><b>Kalkulator HPP</b> (menu samping &amp; Aksi cepat): pilih Grosir/Custom, isi varian &amp; qty, ekspedisi, ongkir/kg atau ongkir manual (dan diskon di Custom) &mdash; HPP per saset langsung muncul.</li>
             <li>Tombol salin gambar memakai ikon salin dengan tanda &ldquo;Berhasil dicopy&rdquo;.</li>
@@ -12129,7 +12131,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.63\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.65\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -13479,18 +13481,19 @@ function downloadCanvas(canvas){
   link.click();
 }
 
-document.getElementById("btn-download").addEventListener("click", async ()=>{
-  const btn = document.getElementById("btn-download");
-  btn.disabled = true; showMsg("Menyiapkan gambar…");
-  try{
-    const canvas = await renderCanvas();
-    downloadCanvas(canvas);
-    showMsg("Gambar berhasil diunduh.");
-  }catch(e){
-    showMsg("Gagal membuat gambar: "+e.message, true);
-  }finally{
-    btn.disabled = false;
-  }
+/* v2.95.65 -- HPP dari isian nota yang sedang dibuka (Grosir / Custom, termasuk isian dari Orderan web).
+   Angkanya = hasil calc() (harga setelah diskon, berat, ongkir, diskon ongkir), popupnya sama dengan Rekap Pesanan. */
+document.getElementById("btn-hpp").addEventListener("click", ()=>{
+  const aktif = document.querySelector(".tab-btn.active");
+  const tab = aktif && aktif.dataset.tab === "custom" ? "custom" : "penjualan";
+  calc(tab);
+  const h = window.__hppCalc && window.__hppCalc[tab];
+  if(!h || !h.baris.length){ showToast("Isi produk & qty dulu", true); return; }
+  window.__bukaHpp({
+    customer: ((document.getElementById("kt-customer-name") || {}).value || "").trim(),
+    kg: document.getElementById((tab === "custom" ? "cs" : "pj") + "-totalberat").textContent,
+    hppItems: h.baris.map(x=> ({ n: x.nama, k: (findProduct(x.nama) || {}).kodeSingkat || "", q: x.q, isi: x.isi, ok: x.ok, dk: x.dk, o: x.o, t: x.t })),
+  });
 });
 
 document.getElementById("btn-share").addEventListener("click", async ()=>{
@@ -13509,11 +13512,11 @@ document.getElementById("btn-share").addEventListener("click", async ()=>{
       // sebagian browser lama punya navigator.share tapi tidak dukung file
       showMsg("Perangkat ini tidak mendukung share gambar langsung — gunakan tombol Unduh, lalu lampirkan manual di chat.", true);
     } else {
-      showMsg("Fitur Bagikan tidak didukung browser ini — gunakan tombol Unduh sebagai alternatif.", true);
+      showMsg("Fitur Bagikan tidak didukung browser ini — gunakan tombol Salin sebagai alternatif.", true);
     }
   }catch(e){
     if(e.name !== "AbortError"){ // AbortError = user membatalkan dialog share, bukan error
-      showMsg("Gagal membagikan: "+(e.name||e.message)+" — gunakan tombol Unduh sebagai alternatif.", true);
+      showMsg("Gagal membagikan: "+(e.name||e.message)+" — gunakan tombol Salin sebagai alternatif.", true);
     }
   }finally{
     btn.disabled = false;
@@ -18002,7 +18005,7 @@ document.addEventListener("keydown", (e)=>{
       }
     }catch(e){
       if(e.name !== "AbortError"){ // AbortError = user membatalkan dialog share, bukan error
-        statusEl.textContent = "Gagal membagikan: "+(e.name||e.message)+" — gunakan tombol Unduh sebagai alternatif."; statusEl.style.color = "var(--danger-red)";
+        statusEl.textContent = "Gagal membagikan: "+(e.name||e.message)+" — gunakan tombol Salin sebagai alternatif."; statusEl.style.color = "var(--danger-red)";
       }
     }finally{
       btnShare.disabled = false;
@@ -19871,7 +19874,7 @@ if ("serviceWorker" in navigator) {
       <div class="wiz-notatoggle">
         <div>
           <div class="wiz-notatoggle-label">Desain nota</div>
-          <div class="wiz-notatoggle-sub">Berlaku untuk Unduh, Bagikan &amp; Salin</div>
+          <div class="wiz-notatoggle-sub">Berlaku untuk Bagikan &amp; Salin</div>
         </div>
         <div class="wiz-notatoggle-seg" role="group" aria-label="Pilih desain nota">
           <button type="button" class="wiz-notatoggle-btn" data-nota-choice="lama" id="wr-nota-lama-${sheet}">Lama</button>
@@ -19880,7 +19883,7 @@ if ("serviceWorker" in navigator) {
       </div>
       <div class="wiz-cta-bar">
         <div class="wiz-actionbtns">
-          <button class="primary" id="wr-download-${sheet}">⬇ Unduh</button>
+          <button class="primary" id="wr-hpp-${sheet}">🧮 HPP</button>
           <button id="wr-share-${sheet}">↗ Bagikan</button>
           <button id="wr-copy-${sheet}">⧉ ${(SETTINGS.telegramBotEnabled && getTelegramSenderId()) ? "Salin & Kirim" : "Salin"}</button>
         </div>
@@ -19922,7 +19925,7 @@ if ("serviceWorker" in navigator) {
       const el = document.getElementById("btn-reset");
       if(el) el.click();
     });
-    document.getElementById("wr-download-"+sheet).addEventListener("click", ()=> document.getElementById("btn-download").click());
+    document.getElementById("wr-hpp-"+sheet).addEventListener("click", ()=> document.getElementById("btn-hpp").click());
     document.getElementById("wr-share-"+sheet).addEventListener("click", ()=> document.getElementById("btn-share").click());
     document.getElementById("wr-copy-"+sheet).addEventListener("click", ()=> document.getElementById("btn-copy").click());
   }
@@ -25679,6 +25682,7 @@ if ("serviceWorker" in navigator) {
     it.forEach(x=>{ x.unit = x.isi > 0 && x.q > 0 ? x.t / (x.q * x.isi) : null; });
     return { it, perkiraan: !lengkap };
   }
+  window.__bukaHpp = (row)=> bukaHppRekap(row); // v2.95.65 -- juga dipakai tombol HPP di Preview nota
   function bukaHppRekap(row){
     const lama = document.getElementById("hpp-ov"); if(lama) lama.remove();
     const { it, perkiraan } = hppHitung(row);
@@ -25691,7 +25695,7 @@ if ("serviceWorker" in navigator) {
     const ringkas = `Ongkir Rp ${rp(sm("ok"))}` + (adaDisk ? ` − diskon Rp ${rp(sm("dk"))} = Rp ${rp(sm("o"))}` : "") + ` · ${esc(row.kg || "")}`;
     const baris = it.map(x=> `<tr><td class="kh-v"><b>${esc(x.k || x.n)}</b><small>${esc(x.k ? x.n : "")}</small></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${ap}${rp(x.barang)}</td><td data-l="Ongkir">${ap}${rp(x.ok)}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${ap}${rp(x.t)}</td><td data-l="Per ${satuanKecil(x)}" class="hpp-u">${x.unit == null ? "-" : ap + rp(x.unit)}<small>per ${satuanKecil(x)}</small></td></tr>`).join("");
     ov.innerHTML = `<div class="hpp-box"><div id="hpp-kartu" class="hpp-kartu">
-      <div class="hpp-top"><div><div class="hpp-j">HPP per saset · ${esc(row.customer || "-")}</div><div class="hpp-s">${esc(row.tanggalJam || "")}${row.kode ? " · " + esc(row.kode) : ""}</div><div class="hpp-s">${ringkas}</div></div></div>
+      <div class="hpp-top"><div><div class="hpp-j">HPP per saset${row.customer ? " · " + esc(row.customer) : ""}</div><div class="hpp-s">${esc(row.tanggalJam || "")}${row.kode ? " · " + esc(row.kode) : ""}</div><div class="hpp-s">${ringkas}</div></div></div>
       <div class="hpp-tw sg-scroll"><table class="hpp-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Isi</th><th>Barang</th><th>Ongkir</th>${adaDisk ? "<th>Diskon ongkir</th>" : ""}<th>Total</th><th>Per saset</th></tr></thead>
       <tbody>${baris}</tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(sm("q"))}</td><td class="kh-x"></td><td data-l="Barang">${ap}${rp(sm("barang"))}</td><td data-l="Ongkir">${ap}${rp(sm("ok"))}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">−${rp(sm("dk"))}</td>` : ""}<td data-l="Total">${ap}${rp(sm("t"))}</td><td class="kh-x"></td></tr></tfoot></table></div>
       ${perkiraan ? `<div class="hpp-n">≈ perkiraan dari harga & berat Master Produk (pesanan dibuat sebelum v2.95.63)</div>` : ""}
@@ -25700,7 +25704,7 @@ if ("serviceWorker" in navigator) {
       <button type="button" id="hpp-tutup" class="hpp-ib" title="Tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
     if(!document.getElementById("hpp-css")){
       const st = document.createElement("style"); st.id = "hpp-css";
-      st.textContent = ".hpp-box{background:#fff;color:#111827;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.22)}.hpp-kartu{background:#fff;padding:18px 18px 10px}.hpp-j{font-size:17px;font-weight:700}.hpp-s{font-size:13.5px;color:#6b7280;margin-top:3px}.hpp-tw{overflow-x:auto;margin-top:12px}.hpp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.hpp-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.hpp-tb td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.hpp-tb th:first-child,.hpp-tb td:first-child{text-align:left}.hpp-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400;white-space:normal}.hpp-tb td:first-child small{max-width:190px}.hpp-u{color:#047857;font-weight:700}.hpp-dk{color:#b45309}.hpp-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.hpp-n{font-size:12.5px;color:#92400e;margin-top:8px}.hpp-aksi{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px 14px}.hpp-msg{margin-right:auto;font-size:13px;color:#047857}.hpp-ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#047857;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hpp-ib:hover{background:#ecfdf5;border-color:#059669}@media(max-width:640px){.hpp-kartu{padding:14px 12px 8px}.hpp-tb td:first-child small{display:block;font-size:12.5px}}";
+      st.textContent = "#hpp-ov .hpp-aksi{position:sticky;bottom:0;background:#fff;border-top:1px solid #f1f5f9}.hpp-box{background:#fff;color:#111827;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.22)}.hpp-kartu{background:#fff;padding:18px 18px 10px}.hpp-j{font-size:17px;font-weight:700}.hpp-s{font-size:13.5px;color:#6b7280;margin-top:3px}.hpp-tw{overflow-x:auto;margin-top:12px}.hpp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.hpp-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.hpp-tb td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.hpp-tb th:first-child,.hpp-tb td:first-child{text-align:left}.hpp-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400;white-space:normal}.hpp-tb td:first-child small{max-width:190px}.hpp-u{color:#047857;font-weight:700}.hpp-dk{color:#b45309}.hpp-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.hpp-n{font-size:12.5px;color:#92400e;margin-top:8px}.hpp-aksi{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px 14px}.hpp-msg{margin-right:auto;font-size:13px;color:#047857}.hpp-ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#047857;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hpp-ib:hover{background:#ecfdf5;border-color:#059669}@media(max-width:640px){.hpp-kartu{padding:14px 12px 8px}.hpp-tb td:first-child small{display:block;font-size:12.5px}}";
       document.head.appendChild(st);
     }
     document.body.appendChild(ov);
@@ -30706,95 +30710,6 @@ input.xk-pad{padding-right:38px!important}
     document.head.appendChild(st);
   }
 
-  const st = { mode: "grosir", baris: [{ nama: "", q: "" }], eksp: "", rate: "", manual: "", dOngkir: "", diskon: {} };
-  const angka = (v)=> parseFloat(String(v == null ? "" : v).replace(/\./g, "").replace(/,/g, ".")) || 0;
-  const ribu = (v)=> { const n = String(v).replace(/[^\d]/g, ""); return n ? Number(n).toLocaleString("id-ID") : ""; };
-  const rp = (v)=> Math.round(v || 0).toLocaleString("id-ID");
-  const esc = (t)=> String(t == null ? "" : t).replace(/[&<>"]/g, (c)=> ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
-  const daftarProduk = ()=> (st.mode === "grosir" ? PRODUCTS_PENJUALAN : PRODUCTS).filter((p)=> p && p.name);
-
-  function hitung(){
-    const raw = st.baris.map((b)=> ({ nama: b.nama, q: angka(b.q), p: b.nama ? findProduct(b.nama) : null })).filter((r)=> r.p && r.q > 0);
-    const totalKarton = raw.reduce((a, r)=> a + (r.p.satuan === "Karton" ? r.q : 0), 0), tIdx = tierIndex(totalKarton);
-    let subtotal = 0, totalBerat = 0, totalSubsidi = 0;
-    const rows = raw.map((r)=>{
-      const harga = Number(r.p.harga) || 0; let dv;
-      if(st.mode === "grosir") dv = r.p.diskon[tIdx]; else { const t = String(st.diskon[r.nama] || "").trim(); dv = t === "" ? 0 : (parseFloat(t.replace(/[^\d.,]/g, "").replace(",", ".")) || 0); if(dv >= 1) dv = angka(st.diskon[r.nama]); }
-      const h = (dv === "" || dv == null) ? harga : (dv < 1 ? harga - harga * dv : harga - dv);
-      const sb = st.mode === "grosir" ? (r.p.subsidi[tIdx] || 0) : 0;
-      subtotal += r.q * h; totalBerat += r.q * (r.p.berat || 0); totalSubsidi += r.q * sb;
-      return { nama: r.nama, k: (r.p.kodeSingkat || "").toUpperCase(), q: r.q, h, b: r.p.berat || 0, sb, isi: r.p.isiSachet || 0 };
-    });
-    const ekspObj = st.eksp ? findEkspedisi(st.eksp) : null, rate = angka(st.rate);
-    const berat = roundWeight(totalBerat, st.eksp), minB = ekspObj ? (ekspObj.minBeratKg || 0) : 0;
-    const minBerlaku = st.mode === "grosir" ? minB > 0 : (minB > 0 && !!(ekspObj && ekspObj.minBeratCustom));
-    let ongkir = minBerlaku && berat < minB ? minB * rate : berat * rate; const pakaiManual = angka(st.manual) > 0; if(pakaiManual) ongkir = angka(st.manual);
-    let dA = 0, dB = 0;
-    if(st.mode === "grosir"){
-      const khusus = !!(ekspObj && ekspObj.subsidiKhusus), pO = ekspObj ? (ekspObj.subsidiPersenOngkir || 0) / 100 : 0, pB = ekspObj ? (ekspObj.subsidiPersenBatas || 0) / 100 : 0;
-      dA = khusus ? Math.min(ongkir * pO, ongkir) : 0; dB = khusus ? Math.min(totalSubsidi, ongkir * pB) : Math.min(totalSubsidi, ongkir);
-    } else dA = Math.min(angka(st.dOngkir), ongkir + subtotal);
-    const W = rows.reduce((a, x)=> a + x.q * x.b, 0), S = rows.reduce((a, x)=> a + x.q * x.sb, 0), Bv = rows.reduce((a, x)=> a + x.q * x.h, 0);
-    rows.forEach((x)=>{ const pw = W > 0 ? x.q * x.b / W : (Bv > 0 ? x.q * x.h / Bv : 0), ps = S > 0 ? x.q * x.sb / S : pw;
-      x.barang = x.q * x.h; x.ok = ongkir * pw; x.dk = dA * pw + dB * ps; x.t = x.barang + x.ok - x.dk; x.unit = x.isi > 0 ? x.t / (x.q * x.isi) : null; });
-    return { rows, ongkir, diskon: dA + dB, berat: minBerlaku && berat < minB ? minB : berat, beratAsli: berat, minPakai: minBerlaku && berat < minB, manual: pakaiManual, total: subtotal + ongkir - dA - dB };
-  }
-
-  function gambarHasil(){
-    const box = document.getElementById("kh-hasil"); if(!box) return;
-    const r = hitung();
-    if(!r.rows.length){ box.innerHTML = '<div class="kh-kosong">Pilih varian dan isi qty</div>'; return; }
-    const adaD = Math.round(r.diskon) !== 0, sk = (x)=> /500/.test(x.nama + x.k) ? "pouch" : "saset";
-    box.innerHTML = `<div id="kh-kartu" class="kh-kartu"><div class="kh-top"><div><div class="kh-j">HPP per saset</div><div class="kh-s">${st.mode === "grosir" ? "Grosir" : "Custom"} · ${rp(r.berat)} kg${r.minPakai ? " (berat minimal)" : ""}${st.eksp ? " · " + esc(st.eksp) : ""}</div><div class="kh-s">Ongkir Rp ${rp(r.ongkir)}${r.manual ? " (manual)" : ""}${adaD ? ` − diskon Rp ${rp(r.diskon)} = Rp ${rp(r.ongkir - r.diskon)}` : ""}</div></div>${window.__salinTombolHtml("kh-salin")}</div>
-      <div class="kh-tw sg-scroll"><table class="kh-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Isi</th><th>Barang</th><th>Ongkir</th>${adaD ? "<th>Diskon ongkir</th>" : ""}<th>Total</th><th>Per saset</th></tr></thead><tbody>
-      ${r.rows.map((x)=> `<tr><td class="kh-v"><b>${esc(x.k || x.nama)}</b></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${rp(x.barang)}</td><td data-l="Ongkir">${rp(x.ok)}</td>${adaD ? `<td data-l="Diskon ongkir" class="kh-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${rp(x.t)}</td><td data-l="Per ${sk(x)}" class="kh-u">${x.unit == null ? "-" : rp(x.unit)}<small>per ${sk(x)}</small></td></tr>`).join("")}
-      </tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(r.rows.reduce((a, x)=> a + x.q, 0))}</td><td class="kh-x"></td><td data-l="Barang">${rp(r.rows.reduce((a, x)=> a + x.barang, 0))}</td><td data-l="Ongkir">${rp(r.ongkir)}</td>${adaD ? `<td data-l="Diskon ongkir" class="kh-dk">−${rp(r.diskon)}</td>` : ""}<td data-l="Total">${rp(r.total)}</td><td class="kh-x"></td></tr></tfoot></table></div></div>`;
-    const b = document.getElementById("kh-salin"); if(b) b.addEventListener("click", ()=> window.__salinGambar(b, document.getElementById("kh-kartu"), "HPP kalkulator"));
-  }
-
-  function gambarInput(){
-    const box = document.getElementById("kh-input"); if(!box) return;
-    const opsi = (pilih)=> '<option value="">Pilih varian</option>' + daftarProduk().map((p)=> `<option value="${esc(p.name)}"${p.name === pilih ? " selected" : ""}>${esc(((p.kodeSingkat || "").toUpperCase() ? (p.kodeSingkat || "").toUpperCase() + " · " : "") + p.name)}</option>`).join("");
-    const eks = '<option value="">Tanpa ekspedisi</option>' + EKSPEDISI.map((e)=> { const n = typeof e === "string" ? e : e.name; return `<option value="${esc(n)}"${n === st.eksp ? " selected" : ""}>${esc(n)}</option>`; }).join("");
-    box.innerHTML = `<div class="kh-sg" role="tablist"><button type="button" data-m="grosir" class="${st.mode === "grosir" ? "on" : ""}">Grosir</button><button type="button" data-m="custom" class="${st.mode === "custom" ? "on" : ""}">Custom</button></div>
-      <div class="kh-lab">Varian & qty</div>
-      ${st.baris.map((b, i)=> `<div class="kh-row"><select data-i="${i}" data-f="nama" class="kh-in">${opsi(b.nama)}</select><input data-i="${i}" data-f="q" class="kh-in kh-q" inputmode="decimal" placeholder="Qty" value="${esc(b.q)}">${st.mode === "custom" ? `<input data-i="${i}" data-f="d" class="kh-in kh-d" placeholder="Diskon" value="${esc(st.diskon[b.nama] || "")}" title="Diskon: 0.1 = 10%, angka besar = Rupiah">` : ""}<button type="button" class="kh-x" data-hapus="${i}" aria-label="Hapus baris"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join("")}
-      <button type="button" class="kh-tambah" id="kh-tambah" aria-label="Tambah varian"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      <div class="kh-lab">Ekspedisi</div><select id="kh-eksp" class="kh-in kh-full">${eks}</select>
-      <div class="kh-dua"><div><div class="kh-lab">Ongkir / kg</div><input id="kh-rate" class="kh-in kh-full" inputmode="numeric" value="${esc(st.rate)}"></div><div><div class="kh-lab">Ongkir manual</div><input id="kh-manual" class="kh-in kh-full" inputmode="numeric" placeholder="opsional" value="${esc(st.manual)}"></div></div>
-      ${st.mode === "custom" ? `<div class="kh-lab">Diskon ongkir</div><input id="kh-dongkir" class="kh-in kh-full" inputmode="numeric" value="${esc(st.dOngkir)}">` : ""}`;
-    box.querySelectorAll(".kh-sg button").forEach((b)=> b.addEventListener("click", ()=>{ st.mode = b.dataset.m; st.baris.forEach((x)=>{ if(x.nama && !daftarProduk().some((p)=> p.name === x.nama)) x.nama = ""; }); gambarInput(); gambarHasil(); }));
-    box.querySelectorAll("[data-f]").forEach((el)=> el.addEventListener(el.tagName === "SELECT" ? "change" : "input", ()=>{
-      const i = +el.dataset.i, f = el.dataset.f;
-      if(f === "nama"){ st.baris[i].nama = el.value; if(i === st.baris.length - 1 && el.value) st.baris.push({ nama: "", q: "" }); gambarInput(); }
-      else if(f === "q") st.baris[i].q = el.value;
-      else if(f === "d") st.diskon[st.baris[i].nama] = el.value;
-      gambarHasil();
-    }));
-    box.querySelectorAll("[data-hapus]").forEach((b)=> b.addEventListener("click", ()=>{ st.baris.splice(+b.dataset.hapus, 1); if(!st.baris.length || st.baris[st.baris.length - 1].nama) st.baris.push({ nama: "", q: "" }); gambarInput(); gambarHasil(); }));
-    box.querySelector("#kh-tambah").addEventListener("click", ()=>{ st.baris.push({ nama: "", q: "" }); gambarInput(); });
-    box.querySelector("#kh-eksp").addEventListener("change", (e)=>{ st.eksp = e.target.value; gambarHasil(); });
-    [["kh-rate", "rate"], ["kh-manual", "manual"], ["kh-dongkir", "dOngkir"]].forEach(([id, k])=>{ const el = box.querySelector("#" + id); if(!el) return;
-      el.addEventListener("input", ()=>{ const pos = el.value.length - el.selectionStart; el.value = ribu(el.value); st[k] = el.value; try{ el.setSelectionRange(el.value.length - pos, el.value.length - pos); }catch(e){} gambarHasil(); }); });
-  }
-
-  function buka(){
-    let ov = document.getElementById("kh-ov");
-    if(!ov){
-      ov = document.createElement("div"); ov.id = "kh-ov";
-      ov.innerHTML = `<div class="kh-box"><div class="kh-head"><div class="kh-judul">Kalkulator HPP</div><button type="button" class="kh-tutup" id="kh-tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-        <div class="kh-grid"><div id="kh-input" class="kh-panel"></div><div id="kh-hasil" class="kh-panel kh-hasil"></div></div></div>`;
-      document.body.appendChild(ov);
-      ov.addEventListener("click", (e)=>{ if(e.target === ov) ov.hidden = true; });
-      ov.querySelector("#kh-tutup").addEventListener("click", ()=> ov.hidden = true);
-      const css = document.createElement("style");
-      css.textContent = "#kh-ov{position:fixed;inset:0;z-index:10030;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}#kh-ov[hidden]{display:none!important}.kh-box{background:#fff;color:#111827;border-radius:18px;width:100%;max-width:1180px;box-shadow:0 12px 32px rgba(0,0,0,.22)}.kh-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}.kh-judul{font-size:19px;font-weight:700}.kh-tutup{width:40px;height:40px;border:1px solid #e5e7eb;background:#fff;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#374151}.kh-grid{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(0,1.6fr);gap:16px;padding:10px 18px 18px}.kh-panel{min-width:0}.kh-hasil{background:#f9fafb;border:1px solid #eef0f3;border-radius:14px;padding:4px}.kh-sg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:6px}.kh-sg button{border:0;background:transparent;padding:8px 18px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;color:#4b5563;cursor:pointer}.kh-sg button.on{background:#fff;color:#047857;box-shadow:0 1px 2px rgba(0,0,0,.08)}.kh-lab{font-size:13.5px;color:#6b7280;margin:12px 0 5px}.kh-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}.kh-in{border:1px solid #d1d5db;border-radius:10px;padding:10px 11px;font:inherit;font-size:15px;background:#fff;color:#111827;min-width:0}.kh-row select{flex:1}.kh-q{width:76px}.kh-d{width:90px}.kh-full{width:100%;box-sizing:border-box}.kh-x,.kh-tambah{width:40px;height:40px;flex:none;border:1px solid #e5e7eb;background:#fff;border-radius:10px;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.kh-tambah{color:#047857}.kh-dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kh-kartu{background:#fff;border-radius:12px;padding:14px 14px 8px}.kh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.kh-j{font-size:16px;font-weight:700}.kh-s{font-size:13.5px;color:#6b7280;margin-top:3px}.kh-tw{overflow-x:auto;margin-top:10px}.kh-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kh-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.kh-tb td{text-align:right;padding:10px 7px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.kh-tb th:first-child,.kh-tb td:first-child{text-align:left}.kh-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400}.kh-u{color:#047857;font-weight:700}.kh-dk{color:#b45309}.kh-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.kh-kosong{padding:40px 10px;text-align:center;color:#9ca3af;font-size:15px}@media(max-width:860px){.kh-grid{grid-template-columns:1fr}#kh-ov{padding:0}.kh-box{border-radius:0;min-height:100%}}";
-      document.head.appendChild(css);
-    }
-    ov.hidden = false; gambarInput(); gambarHasil();
-  }
-  window.__bukaKalkulatorHpp = buka;
-  document.addEventListener("click", (e)=>{ const t = e.target.closest && e.target.closest("[data-kalk-hpp]"); if(t){ e.preventDefault(); buka(); } });
 })();
 </script>
 
