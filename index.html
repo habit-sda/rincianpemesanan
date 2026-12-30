@@ -6260,6 +6260,10 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8s1.1-5.7 3.3-8z" stroke="currentColor" stroke-width="1.6"/></svg>
       Orderan web
     </button>
+    <button type="button" class="habit-sidebar-link" id="sb-kalk-hpp" data-kalk-hpp>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 7.5h7M8.5 11.5h1M12 11.5h1M15.5 11.5h0M8.5 15h1M12 15h1M15.5 15v1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Kalkulator HPP
+    </button>
 
     <button type="button" class="habit-sidebar-link habit-md-hidden" id="sb-produk" hidden>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -6421,6 +6425,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       <div class="home-side">
         <div class="home-section-label">Aksi cepat</div>
         <div class="home-actionlist">
+          <button type="button" class="home-actionrow" data-kalk-hpp style="width:100%;text-align:left;font:inherit;cursor:pointer;border:0;background:inherit"><span class="home-actionrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 7.5h7M8.5 11.5h1M12 11.5h1M8.5 15h1M12 15h1M15.5 11.5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="home-actionrow-textwrap"><span class="home-actionrow-label">Kalkulator HPP</span></span><span class="home-actionrow-arrow">›</span></button>
           <a href="https://t.me/+RtDvshvsHr1jijhm" target="_blank" rel="noopener" class="home-actionrow tg" id="home-actionrow-telegram">
             <span class="home-actionrow-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M17.7 7.3l-2.1 10.1c-.16.7-.58.87-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.65.32l.23-3.3 5.98-5.4c.26-.23-.06-.36-.4-.13l-7.4 4.66-3.18-1c-.69-.21-.7-.69.14-1.02l12.44-4.8c.58-.21 1.08.14.9 1.02z" fill="#fff"/></svg>
@@ -8567,7 +8572,7 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
         <label style="margin-top:14px;">Isi per Karton (buat pecah harga per satuan kecil di Penjualan)</label>
         <div style="display:flex;gap:6px;">
           <div style="flex:1;">
-            <div class="md-note" style="margin:0 0 2px;">Sachet</div>
+            <div class="md-note" style="margin:0 0 2px;">Saset / pouch</div>
             <input type="number" inputmode="numeric" id="md-pd-isisachet" style="max-width:none;">
           </div>
           <div style="flex:1;">
@@ -8963,7 +8968,17 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.62 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.63 <span class="changelog-tag">Sekarang</span></div>
+          <ul>
+            <li><b>Kalkulator HPP</b> (menu samping &amp; Aksi cepat): pilih Grosir/Custom, isi varian &amp; qty, ekspedisi, ongkir/kg atau ongkir manual (dan diskon di Custom) &mdash; HPP per saset langsung muncul.</li>
+            <li>Tombol salin gambar memakai ikon salin dengan tanda &ldquo;Berhasil dicopy&rdquo;.</li>
+            <li><b>HPP per saset</b> di Rekap Pesanan: klik nama customer, pilih <b>🧮 HPP per saset</b>. Tabel per varian berisi barang, ongkir, diskon ongkir (bila ada), total, dan harga per saset/pouch; bisa disalin sebagai gambar.</li>
+            <li>Semua variabel nota (harga setelah diskon, berat, ongkir dengan berat minimal / manual, diskon ongkir, subsidi) kini ikut tersimpan per baris supaya hasilnya persis. Pesanan lama dihitung perkiraan (≈).</li>
+            <li>Master Produk: isian <b>Saset / pouch</b> per karton. Halawa 500 g otomatis 10 pouch per karton.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.62</div>
           <ul>
             <li>Kartu <b>Orderan web</b> di Beranda kini oranye lembut, supaya mudah dibedakan dari Penjualan (Grosir) yang hijau.</li>
           </ul>
@@ -12114,7 +12129,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.62\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.63\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -12558,9 +12573,15 @@ function collectOrderItems(tab){
       // satuan, bukan kode singkatan") -- p.satuan (mis. "Karton"/"Pack")
       // ikut dikirim apa adanya, sama pola dgn nama/kodeSingkat di atas --
       // dibaca dari Master Data Produk, bukan ditebak/dihitung ulang.
-      return { nama: sel.value, kodeSingkat: ((p && p.kodeSingkat) || "").toUpperCase(), qty, satuan: (p && p.satuan) || "" };
+      const out = { nama: sel.value, kodeSingkat: ((p && p.kodeSingkat) || "").toUpperCase(), qty, satuan: (p && p.satuan) || "" };
+      // v2.95.63 -- HPP PELANGGAN: harga setelah diskon (h), harga daftar (hl), berat (b), isi saset per karton (isi),
+      // ongkir bersih teralokasi (o) dan total baris termasuk ongkir (t) -- dari hitungan calc() yang SAMA dengan nota.
+      try{ const hc = window.__hppCalc && window.__hppCalc[tab]; const x = hc && hc.baris.find(z=> z.nama===sel.value && Math.abs(z.q-qty)<1e-9 && !z.__dipakai);
+        if(x){ x.__dipakai = 1; Object.assign(out, { h: Math.round(x.h*100)/100, hl: Math.round(x.hl*100)/100, b: x.b, isi: x.isi, ok: Math.round(x.ok), dk: Math.round(x.dk), o: Math.round(x.o), t: Math.round(x.t) }); } }catch(e){}
+      return out;
     })
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((it, _i, arr)=>{ if(_i===arr.length-1){ try{ const hc = window.__hppCalc && window.__hppCalc[tab]; if(hc) hc.baris.forEach(z=> delete z.__dipakai); }catch(e){} } return it; });
 }
 
 /* Tampilkan field Diskon (Custom) sebagai "23 %" / "Rp 55.000" saat tidak
@@ -12628,6 +12649,7 @@ function calc(sheet){
   // per kartonnya. Sekarang dijumlah dari field "Isi per Karton" milik
   // masing-masing produk (diatur lewat Detail produk).
   let totalSachetUnit = 0, totalRentengUnit = 0, totalPackUnit = 0;
+  const hppBaris = []; // v2.95.63 -- HPP PELANGGAN: semua variabel per baris (harga setelah diskon, berat, subsidi, isi per karton)
 
   raw.forEach((r,i)=>{
     const tr = trs[i];
@@ -12660,6 +12682,7 @@ function calc(sheet){
     totalCell.textContent = r.qty>0 ? rupiah(total) : "–";
 
     if(r.qty>0){
+      hppBaris.push({ i, nama: r.name, q: r.qty, hl: harga, h: hargaSatuan, b: r.prod.berat||0, sb: sheet==="penjualan" ? (r.prod.subsidi[tIdx]||0) : 0, isi: r.prod.isiSachet||0, satuan: r.prod.satuan||"" }); // v2.95.63
       subtotal += total;
       totalBerat += r.qty * r.prod.berat;
       totalQty += r.qty;
@@ -12686,6 +12709,7 @@ function calc(sheet){
   (window.__ekspBerat = window.__ekspBerat || {})[sheet] = totalBerat; // v2.93.0 -- dipakai daftar rekomendasi Input Nama
   document.getElementById(pfx+"-totalberat").textContent = roundedBerat + " Kg";
   let ongkir, diskonOngkir, grandTotal;
+  let hppDA = 0, hppDB = 0; // v2.95.63 -- diskon ongkir: bagian per berat (dA) & bagian dari subsidi produk (dB)
 
   // Aturan berat minimum charge (dulu: hanya "IDTruck", angka 10 kg
   // tertanam di kode, dan hanya berlaku di sheet Penjualan). Sekarang
@@ -12712,6 +12736,8 @@ function calc(sheet){
     diskonOngkir = subsidiKhusus
       ? Math.min(ongkir*persenOngkir, ongkir) + Math.min(totalSubsidi, ongkir*persenBatas)
       : Math.min(totalSubsidi, ongkir);
+    hppDA = subsidiKhusus ? Math.min(ongkir*persenOngkir, ongkir) : 0; // v2.95.63
+    hppDB = diskonOngkir - hppDA;
     grandTotal = (subtotal + ongkir) - diskonOngkir;
 
     document.getElementById("pj-ongkir").textContent = rupiah(ongkir) + (pjPakaiManual ? " (manual)" : "");
@@ -12743,6 +12769,7 @@ function calc(sheet){
 
     diskonOngkir = parseRp(document.getElementById("cs-diskonongkir").value);
     grandTotal = (subtotal + ongkir) - diskonOngkir;
+    hppDA = diskonOngkir; hppDB = 0; // v2.95.63 -- Custom: diskon ongkir manual dibagi menurut berat
 
     document.getElementById("cs-ongkir").textContent = rupiah(ongkir) + (csPakaiManual ? " (manual)" : "");
     document.getElementById("cs-grandtotal").textContent = rupiah(grandTotal);
@@ -12755,6 +12782,18 @@ function calc(sheet){
     document.getElementById("cs-statusrow").className = "row status-row " + (selisih>0 ? "status-kembalian" : (selisih<0 ? "status-kurang" : "status-lunas"));
   }
 
+  /* v2.95.63 -- HPP PELANGGAN per varian (dipakai Rekap Pesanan > HPP per saset). Total tiap varian =
+     qty x harga setelah diskon + ongkir (setelah berat minimal / ongkir manual) dibagi menurut berat
+     - diskon ongkir (bagian persen ongkir menurut berat, bagian subsidi produk menurut subsidi baris itu).
+     Jumlah semua varian = Grand Total. HPP per saset = total varian / (qty x isi saset per karton). */
+  try{
+    const W = hppBaris.reduce((a,x)=> a + x.q*x.b, 0), S = hppBaris.reduce((a,x)=> a + x.q*x.sb, 0), B = hppBaris.reduce((a,x)=> a + x.q*x.h, 0);
+    (window.__hppCalc = window.__hppCalc || {})[sheet] = { ongkir, diskonOngkir, grandTotal, baris: hppBaris.map(x=>{
+      const pw = W>0 ? x.q*x.b/W : (B>0 ? x.q*x.h/B : 0), ps = S>0 ? x.q*x.sb/S : pw;
+      const ok = ongkir*pw, dk = hppDA*pw + hppDB*ps, o = ok - dk; // ongkir kotor, diskon ongkir, ongkir bersih
+      return Object.assign({}, x, { ok, dk, o, t: x.q*x.h + o });
+    }) };
+  }catch(e){}
   if(sheet==="custom") syncAllDiskonFmt("custom");
   if(window.__renderMobileCards) window.__renderMobileCards(sheet);
   if(window.__ekspPickRefresh) window.__ekspPickRefresh(sheet); // v2.93.0
@@ -20640,6 +20679,8 @@ if ("serviceWorker" in navigator) {
   function applyProdukDefaults(p){
     let ch = false;
     if(typeof p.isiSachet !== "number"){ p.isiSachet = p.satuan==="Karton" ? 384 : 0; ch = true; }
+    // v2.95.63 -- Halawa 500 g isi 10 pouch per karton (dulu ikut bawaan 384). Hanya mengganti nilai bawaan 384, angka lain yang diisi manual tidak disentuh.
+    if(p.satuan==="Karton" && p.isiSachet===384 && /\b500\s*(g|gr|gram)?\b|500g/i.test((p.name||"")+" "+(p.kodeSingkat||""))){ p.isiSachet = 10; ch = true; }
     if(typeof p.isiRenteng !== "number"){ p.isiRenteng = p.satuan==="Karton" ? 32 : 0; ch = true; }
     if(typeof p.isiPack !== "number"){ p.isiPack = p.satuan==="Karton" ? 16 : 0; ch = true; }
     return ch;
@@ -25611,6 +25652,7 @@ if ("serviceWorker" in navigator) {
     item("📊 Cek status di bot", null, ()=>{
       window.open(`https://t.me/${BOT_USERNAME}?text=${encodeURIComponent("/status " + (row.customer || ""))}`, "_blank", "noopener");
     });
+    item("🧮 HPP per saset", null, ()=> bukaHppRekap(row)); // v2.95.63
     item("🗑️ Hapus rincian ini", "var(--danger-red)", ()=> hapusRincianRekap(anchorId));
     document.body.appendChild(m);
     __menuNamaEl = m;
@@ -25620,6 +25662,52 @@ if ("serviceWorker" in navigator) {
     let top = r.bottom + 4; if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
     m.style.left = left + "px"; m.style.top = top + "px";
     const pertama = m.querySelector("button"); if(pertama) pertama.focus();
+  }
+  /* ---- v2.95.63 -- HPP PELANGGAN per saset (Referensi A + kolom Diskon ongkir) ----
+     Pesanan baru (app v2.95.63+, Worker v609+) membawa variabel hitungan nota per baris (harga setelah diskon, ongkir
+     teralokasi menurut berat, diskon ongkir, isi saset per karton) -> angka persis. Pesanan lama: perkiraan dari Master
+     Produk (harga & berat) yang disetarakan ke total tagihan dan ongkir pesanan itu -> ditandai ≈. */
+  function hppHitung(row){
+    const it = (row.hppItems || row.scmItems || []).map(x=> ({ n: x.n, k: x.k, q: Number(x.q)||0, s: x.s, h: x.h, b: x.b, isi: x.isi, ok: x.ok, dk: x.dk, o: x.o, t: x.t })).filter(x=> x.q > 0);
+    const lengkap = it.length && it.every(x=> typeof x.t === "number" && typeof x.isi === "number");
+    if(!lengkap){
+      const ongkir = Number(row.ongkirNum)||0, tagihan = Number(row.tagihanNum)||0;
+      it.forEach(x=>{ const p = (typeof findProduct === "function") ? findProduct(x.n) : null; x.hm = p ? (Number(p.harga)||0) : 0; x.b = (typeof x.b === "number") ? x.b : (p ? (Number(p.berat)||0) : 0); x.isi = (typeof x.isi === "number" && x.isi > 0) ? x.isi : (p ? (Number(p.isiSachet)||0) : 0); });
+      const W = it.reduce((a,x)=> a + x.q*x.b, 0), Hm = it.reduce((a,x)=> a + x.q*x.hm, 0), barang = tagihan > 0 ? Math.max(0, tagihan - ongkir) : Hm;
+      it.forEach(x=>{ const pw = W > 0 ? x.q*x.b/W : (Hm > 0 ? x.q*x.hm/Hm : 1/it.length); x.ok = ongkir*pw; x.dk = 0; x.o = x.ok; x.barang = Hm > 0 ? barang * x.q*x.hm/Hm : 0; x.t = x.barang + x.o; });
+    } else it.forEach(x=>{ x.ok = (typeof x.ok === "number") ? x.ok : x.o; x.dk = (typeof x.dk === "number") ? x.dk : 0; x.barang = x.t - x.o; });
+    it.forEach(x=>{ x.unit = x.isi > 0 && x.q > 0 ? x.t / (x.q * x.isi) : null; });
+    return { it, perkiraan: !lengkap };
+  }
+  function bukaHppRekap(row){
+    const lama = document.getElementById("hpp-ov"); if(lama) lama.remove();
+    const { it, perkiraan } = hppHitung(row);
+    const rp = (v)=> Math.round(v||0).toLocaleString("id-ID"), sm = (k)=> it.reduce((a,x)=> a + (x[k]||0), 0);
+    const adaDisk = it.some(x=> Math.round(x.dk||0) !== 0), ap = perkiraan ? "≈ " : "";
+    const esc = (t)=> String(t == null ? "" : t).replace(/[&<>"]/g, (c)=> ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+    const satuanKecil = (x)=> /500/.test(String(x.n || x.k)) ? "pouch" : "saset";
+    const ov = document.createElement("div"); ov.id = "hpp-ov";
+    ov.style.cssText = "position:fixed;inset:0;z-index:10040;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:14px";
+    const ringkas = `Ongkir Rp ${rp(sm("ok"))}` + (adaDisk ? ` − diskon Rp ${rp(sm("dk"))} = Rp ${rp(sm("o"))}` : "") + ` · ${esc(row.kg || "")}`;
+    const baris = it.map(x=> `<tr><td class="kh-v"><b>${esc(x.k || x.n)}</b><small>${esc(x.k ? x.n : "")}</small></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${ap}${rp(x.barang)}</td><td data-l="Ongkir">${ap}${rp(x.ok)}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${ap}${rp(x.t)}</td><td data-l="Per ${satuanKecil(x)}" class="hpp-u">${x.unit == null ? "-" : ap + rp(x.unit)}<small>per ${satuanKecil(x)}</small></td></tr>`).join("");
+    ov.innerHTML = `<div class="hpp-box"><div id="hpp-kartu" class="hpp-kartu">
+      <div class="hpp-top"><div><div class="hpp-j">HPP per saset · ${esc(row.customer || "-")}</div><div class="hpp-s">${esc(row.tanggalJam || "")}${row.kode ? " · " + esc(row.kode) : ""}</div><div class="hpp-s">${ringkas}</div></div></div>
+      <div class="hpp-tw sg-scroll"><table class="hpp-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Isi</th><th>Barang</th><th>Ongkir</th>${adaDisk ? "<th>Diskon ongkir</th>" : ""}<th>Total</th><th>Per saset</th></tr></thead>
+      <tbody>${baris}</tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(sm("q"))}</td><td class="kh-x"></td><td data-l="Barang">${ap}${rp(sm("barang"))}</td><td data-l="Ongkir">${ap}${rp(sm("ok"))}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">−${rp(sm("dk"))}</td>` : ""}<td data-l="Total">${ap}${rp(sm("t"))}</td><td class="kh-x"></td></tr></tfoot></table></div>
+      ${perkiraan ? `<div class="hpp-n">≈ perkiraan dari harga & berat Master Produk (pesanan dibuat sebelum v2.95.63)</div>` : ""}
+    </div><div class="hpp-aksi"><span id="hpp-msg" class="hpp-msg" aria-live="polite"></span>
+      ${window.__salinTombolHtml ? window.__salinTombolHtml("hpp-salin") : ""}
+      <button type="button" id="hpp-tutup" class="hpp-ib" title="Tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>`;
+    if(!document.getElementById("hpp-css")){
+      const st = document.createElement("style"); st.id = "hpp-css";
+      st.textContent = ".hpp-box{background:#fff;color:#111827;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow:auto;box-shadow:0 12px 32px rgba(0,0,0,.22)}.hpp-kartu{background:#fff;padding:18px 18px 10px}.hpp-j{font-size:17px;font-weight:700}.hpp-s{font-size:13.5px;color:#6b7280;margin-top:3px}.hpp-tw{overflow-x:auto;margin-top:12px}.hpp-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.hpp-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 8px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.hpp-tb td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.hpp-tb th:first-child,.hpp-tb td:first-child{text-align:left}.hpp-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400;white-space:normal}.hpp-tb td:first-child small{max-width:190px}.hpp-u{color:#047857;font-weight:700}.hpp-dk{color:#b45309}.hpp-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.hpp-n{font-size:12.5px;color:#92400e;margin-top:8px}.hpp-aksi{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 14px 14px}.hpp-msg{margin-right:auto;font-size:13px;color:#047857}.hpp-ib{width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#047857;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.hpp-ib:hover{background:#ecfdf5;border-color:#059669}@media(max-width:640px){.hpp-kartu{padding:14px 12px 8px}.hpp-tb td:first-child small{display:block;font-size:12.5px}}";
+      document.head.appendChild(st);
+    }
+    document.body.appendChild(ov);
+    const tutup = ()=> ov.remove();
+    ov.addEventListener("click", (e)=>{ if(e.target === ov) tutup(); });
+    ov.querySelector("#hpp-tutup").addEventListener("click", tutup);
+    const sb = ov.querySelector("#hpp-salin"); if(sb) sb.addEventListener("click", ()=> window.__salinGambar(sb, ov.querySelector("#hpp-kartu"), "HPP " + (row.customer || "pelanggan"))); // ikon salin gaya Claude
   }
   /* ---- v427 -- klik badge 📦 Dropship -> kotak kecil berisi nama penerima + tombol salin ---- */
   function bukaInfoDropshipRekap(anchorEl, anchorId){
@@ -30579,5 +30667,136 @@ input.xk-pad{padding-right:38px!important}
   document.addEventListener("click", ()=> setTimeout(minta, 60), true);
 })();
 </script>
+<script>
+/* ============================================================
+   v2.95.63 -- KALKULATOR HPP (Referensi B: input kiri, hasil kanan; HP bertumpuk)
+   Hitung HPP pelanggan per saset/pouch tanpa membuat rincian. Rumus SAMA dengan calc() nota:
+   Grosir = harga & diskon tier (total karton), subsidi produk per tier, aturan subsidi ongkir ekspedisi;
+   Custom = diskon per varian manual (angka < 1 = persen, selain itu Rupiah) + diskon ongkir manual.
+   Ongkir = berat dibulatkan aturan ekspedisi x ongkir/kg (berat minimal ekspedisi berlaku), atau ongkir manual.
+   Hanya menghitung di layar: tidak menulis apa pun ke server.
+   ============================================================ */
+(function(){
+  const SALIN_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+  const CEK_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  /* ikon salin gaya Claude: dua kotak bertumpuk; berhasil = centang + label kecil "Berhasil dicopy" di atas tombol (1,5 dtk) */
+  window.__salinGambar = async function(btn, el, namaFile){
+    const tanda = (teks, ok)=>{
+      let lb = btn.querySelector(".sg-lb"); if(!lb){ lb = document.createElement("span"); lb.className = "sg-lb"; btn.appendChild(lb); }
+      lb.textContent = teks; lb.style.color = ok ? "#047857" : "#b91c1c"; lb.classList.add("on");
+      if(ok){ const ik = btn.querySelector(".sg-ik"); if(ik) ik.innerHTML = CEK_SVG; }
+      clearTimeout(btn.__sgT); btn.__sgT = setTimeout(()=>{ lb.classList.remove("on"); const ik = btn.querySelector(".sg-ik"); if(ik) ik.innerHTML = SALIN_SVG; }, 1500);
+    };
+    const buat = async ()=>{ await ensureHtml2Canvas(); const sc = el.querySelectorAll(".sg-scroll"); const lama = [...sc].map(x=> x.style.overflow); sc.forEach(x=> x.style.overflow = "visible");
+      try{ return await html2canvas(el, { backgroundColor: "#ffffff", scale: 2, windowWidth: Math.max(900, el.scrollWidth + 40) }); } finally { sc.forEach((x, i)=> x.style.overflow = lama[i]); } };
+    const unduh = (cv)=>{ const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = (namaFile || "HPP") + ".png"; a.click(); };
+    try{
+      if(navigator.clipboard && window.ClipboardItem){
+        const blobP = buat().then((cv)=> new Promise((res, rej)=> cv.toBlob((b)=> b ? res(b) : rej(new Error("gagal")), "image/png")));
+        try{ await navigator.clipboard.write([ new ClipboardItem({ "image/png": blobP }) ]); }
+        catch(e){ const b = await blobP; await navigator.clipboard.write([ new ClipboardItem({ "image/png": b }) ]); }
+        tanda("Berhasil dicopy", true);
+      } else { unduh(await buat()); tanda("Gambar diunduh", true); }
+    }catch(e){ try{ unduh(await buat()); tanda("Gambar diunduh", true); }catch(e2){ tanda("Gagal", false); } }
+  };
+  window.__salinTombolHtml = function(id){ return `<button type="button" id="${id}" class="sg-btn" title="Salin sebagai gambar" aria-label="Salin sebagai gambar"><span class="sg-ik">${SALIN_SVG}</span></button>`; };
+  if(!document.getElementById("sg-css")){
+    const st = document.createElement("style"); st.id = "sg-css";
+    st.textContent = "@media(max-width:640px){body .kh-tw,body .hpp-tw{overflow:visible}body .kh-tb,body .hpp-tb,body .kh-tb tbody,body .hpp-tb tbody,body .kh-tb tfoot,body .hpp-tb tfoot,body .kh-tb tr,body .hpp-tb tr,body .kh-tb td,body .hpp-tb td{display:block;width:auto}body .kh-tb thead,body .hpp-tb thead,body .kh-tb td.kh-x,body .hpp-tb td.kh-x{display:none}body .kh-tb tr,body .hpp-tb tr{border:1px solid #e5e7eb;border-radius:12px;padding:6px 14px;margin:0 0 10px;background:#fff}body .kh-tb td,body .hpp-tb td,body .kh-tb tfoot td,body .hpp-tb tfoot td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border:0;border-bottom:1px solid #f1f5f9;font-size:15px;text-align:right;white-space:nowrap;position:static;box-shadow:none;background:none}body .kh-tb td:last-child,body .hpp-tb td:last-child{border-bottom:0}body .kh-tb td[data-l]::before,body .hpp-tb td[data-l]::before{content:attr(data-l);color:#6b7280;font-weight:400;font-size:14px}body .kh-tb td.kh-v,body .hpp-tb td.kh-v{display:block;text-align:left;font-size:16px;padding:8px 0;white-space:normal}body .kh-tb td.kh-u,body .hpp-tb td.hpp-u{font-size:17px;background:#f0fdf4;margin:4px -14px -6px;padding:10px 14px;border-radius:0 0 12px 12px}body .kh-tb td.kh-u small,body .hpp-tb td.hpp-u small{display:none}body .kh-tb tfoot tr,body .hpp-tb tfoot tr{background:#f8fafc}body .kh-tb tfoot td,body .hpp-tb tfoot td{font-weight:700}}.sg-btn{position:relative;width:40px;height:40px;border:1px solid #d1d5db;background:#fff;border-radius:10px;color:#374151;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.sg-btn:hover{background:#f3f4f6}.sg-ik{display:inline-flex}.sg-lb{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;background:#fff;border:1px solid #e5e7eb;border-radius:7px;padding:3px 8px;box-shadow:0 4px 12px rgba(0,0,0,.1);opacity:0;pointer-events:none;transition:opacity .15s}.sg-lb.on{opacity:1}";
+    document.head.appendChild(st);
+  }
+
+  const st = { mode: "grosir", baris: [{ nama: "", q: "" }], eksp: "", rate: "", manual: "", dOngkir: "", diskon: {} };
+  const angka = (v)=> parseFloat(String(v == null ? "" : v).replace(/\./g, "").replace(/,/g, ".")) || 0;
+  const ribu = (v)=> { const n = String(v).replace(/[^\d]/g, ""); return n ? Number(n).toLocaleString("id-ID") : ""; };
+  const rp = (v)=> Math.round(v || 0).toLocaleString("id-ID");
+  const esc = (t)=> String(t == null ? "" : t).replace(/[&<>"]/g, (c)=> ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+  const daftarProduk = ()=> (st.mode === "grosir" ? PRODUCTS_PENJUALAN : PRODUCTS).filter((p)=> p && p.name);
+
+  function hitung(){
+    const raw = st.baris.map((b)=> ({ nama: b.nama, q: angka(b.q), p: b.nama ? findProduct(b.nama) : null })).filter((r)=> r.p && r.q > 0);
+    const totalKarton = raw.reduce((a, r)=> a + (r.p.satuan === "Karton" ? r.q : 0), 0), tIdx = tierIndex(totalKarton);
+    let subtotal = 0, totalBerat = 0, totalSubsidi = 0;
+    const rows = raw.map((r)=>{
+      const harga = Number(r.p.harga) || 0; let dv;
+      if(st.mode === "grosir") dv = r.p.diskon[tIdx]; else { const t = String(st.diskon[r.nama] || "").trim(); dv = t === "" ? 0 : (parseFloat(t.replace(/[^\d.,]/g, "").replace(",", ".")) || 0); if(dv >= 1) dv = angka(st.diskon[r.nama]); }
+      const h = (dv === "" || dv == null) ? harga : (dv < 1 ? harga - harga * dv : harga - dv);
+      const sb = st.mode === "grosir" ? (r.p.subsidi[tIdx] || 0) : 0;
+      subtotal += r.q * h; totalBerat += r.q * (r.p.berat || 0); totalSubsidi += r.q * sb;
+      return { nama: r.nama, k: (r.p.kodeSingkat || "").toUpperCase(), q: r.q, h, b: r.p.berat || 0, sb, isi: r.p.isiSachet || 0 };
+    });
+    const ekspObj = st.eksp ? findEkspedisi(st.eksp) : null, rate = angka(st.rate);
+    const berat = roundWeight(totalBerat, st.eksp), minB = ekspObj ? (ekspObj.minBeratKg || 0) : 0;
+    const minBerlaku = st.mode === "grosir" ? minB > 0 : (minB > 0 && !!(ekspObj && ekspObj.minBeratCustom));
+    let ongkir = minBerlaku && berat < minB ? minB * rate : berat * rate; const pakaiManual = angka(st.manual) > 0; if(pakaiManual) ongkir = angka(st.manual);
+    let dA = 0, dB = 0;
+    if(st.mode === "grosir"){
+      const khusus = !!(ekspObj && ekspObj.subsidiKhusus), pO = ekspObj ? (ekspObj.subsidiPersenOngkir || 0) / 100 : 0, pB = ekspObj ? (ekspObj.subsidiPersenBatas || 0) / 100 : 0;
+      dA = khusus ? Math.min(ongkir * pO, ongkir) : 0; dB = khusus ? Math.min(totalSubsidi, ongkir * pB) : Math.min(totalSubsidi, ongkir);
+    } else dA = Math.min(angka(st.dOngkir), ongkir + subtotal);
+    const W = rows.reduce((a, x)=> a + x.q * x.b, 0), S = rows.reduce((a, x)=> a + x.q * x.sb, 0), Bv = rows.reduce((a, x)=> a + x.q * x.h, 0);
+    rows.forEach((x)=>{ const pw = W > 0 ? x.q * x.b / W : (Bv > 0 ? x.q * x.h / Bv : 0), ps = S > 0 ? x.q * x.sb / S : pw;
+      x.barang = x.q * x.h; x.ok = ongkir * pw; x.dk = dA * pw + dB * ps; x.t = x.barang + x.ok - x.dk; x.unit = x.isi > 0 ? x.t / (x.q * x.isi) : null; });
+    return { rows, ongkir, diskon: dA + dB, berat: minBerlaku && berat < minB ? minB : berat, beratAsli: berat, minPakai: minBerlaku && berat < minB, manual: pakaiManual, total: subtotal + ongkir - dA - dB };
+  }
+
+  function gambarHasil(){
+    const box = document.getElementById("kh-hasil"); if(!box) return;
+    const r = hitung();
+    if(!r.rows.length){ box.innerHTML = '<div class="kh-kosong">Pilih varian dan isi qty</div>'; return; }
+    const adaD = Math.round(r.diskon) !== 0, sk = (x)=> /500/.test(x.nama + x.k) ? "pouch" : "saset";
+    box.innerHTML = `<div id="kh-kartu" class="kh-kartu"><div class="kh-top"><div><div class="kh-j">HPP per saset</div><div class="kh-s">${st.mode === "grosir" ? "Grosir" : "Custom"} · ${rp(r.berat)} kg${r.minPakai ? " (berat minimal)" : ""}${st.eksp ? " · " + esc(st.eksp) : ""}</div><div class="kh-s">Ongkir Rp ${rp(r.ongkir)}${r.manual ? " (manual)" : ""}${adaD ? ` − diskon Rp ${rp(r.diskon)} = Rp ${rp(r.ongkir - r.diskon)}` : ""}</div></div>${window.__salinTombolHtml("kh-salin")}</div>
+      <div class="kh-tw sg-scroll"><table class="kh-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Isi</th><th>Barang</th><th>Ongkir</th>${adaD ? "<th>Diskon ongkir</th>" : ""}<th>Total</th><th>Per saset</th></tr></thead><tbody>
+      ${r.rows.map((x)=> `<tr><td class="kh-v"><b>${esc(x.k || x.nama)}</b></td><td data-l="Qty">${rp(x.q)}</td><td data-l="Isi">${x.isi ? rp(x.isi) : "-"}</td><td data-l="Barang">${rp(x.barang)}</td><td data-l="Ongkir">${rp(x.ok)}</td>${adaD ? `<td data-l="Diskon ongkir" class="kh-dk">${x.dk ? "−" + rp(x.dk) : "0"}</td>` : ""}<td data-l="Total">${rp(x.t)}</td><td data-l="Per ${sk(x)}" class="kh-u">${x.unit == null ? "-" : rp(x.unit)}<small>per ${sk(x)}</small></td></tr>`).join("")}
+      </tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(r.rows.reduce((a, x)=> a + x.q, 0))}</td><td class="kh-x"></td><td data-l="Barang">${rp(r.rows.reduce((a, x)=> a + x.barang, 0))}</td><td data-l="Ongkir">${rp(r.ongkir)}</td>${adaD ? `<td data-l="Diskon ongkir" class="kh-dk">−${rp(r.diskon)}</td>` : ""}<td data-l="Total">${rp(r.total)}</td><td class="kh-x"></td></tr></tfoot></table></div></div>`;
+    const b = document.getElementById("kh-salin"); if(b) b.addEventListener("click", ()=> window.__salinGambar(b, document.getElementById("kh-kartu"), "HPP kalkulator"));
+  }
+
+  function gambarInput(){
+    const box = document.getElementById("kh-input"); if(!box) return;
+    const opsi = (pilih)=> '<option value="">Pilih varian</option>' + daftarProduk().map((p)=> `<option value="${esc(p.name)}"${p.name === pilih ? " selected" : ""}>${esc(((p.kodeSingkat || "").toUpperCase() ? (p.kodeSingkat || "").toUpperCase() + " · " : "") + p.name)}</option>`).join("");
+    const eks = '<option value="">Tanpa ekspedisi</option>' + EKSPEDISI.map((e)=> { const n = typeof e === "string" ? e : e.name; return `<option value="${esc(n)}"${n === st.eksp ? " selected" : ""}>${esc(n)}</option>`; }).join("");
+    box.innerHTML = `<div class="kh-sg" role="tablist"><button type="button" data-m="grosir" class="${st.mode === "grosir" ? "on" : ""}">Grosir</button><button type="button" data-m="custom" class="${st.mode === "custom" ? "on" : ""}">Custom</button></div>
+      <div class="kh-lab">Varian & qty</div>
+      ${st.baris.map((b, i)=> `<div class="kh-row"><select data-i="${i}" data-f="nama" class="kh-in">${opsi(b.nama)}</select><input data-i="${i}" data-f="q" class="kh-in kh-q" inputmode="decimal" placeholder="Qty" value="${esc(b.q)}">${st.mode === "custom" ? `<input data-i="${i}" data-f="d" class="kh-in kh-d" placeholder="Diskon" value="${esc(st.diskon[b.nama] || "")}" title="Diskon: 0.1 = 10%, angka besar = Rupiah">` : ""}<button type="button" class="kh-x" data-hapus="${i}" aria-label="Hapus baris"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join("")}
+      <button type="button" class="kh-tambah" id="kh-tambah" aria-label="Tambah varian"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="kh-lab">Ekspedisi</div><select id="kh-eksp" class="kh-in kh-full">${eks}</select>
+      <div class="kh-dua"><div><div class="kh-lab">Ongkir / kg</div><input id="kh-rate" class="kh-in kh-full" inputmode="numeric" value="${esc(st.rate)}"></div><div><div class="kh-lab">Ongkir manual</div><input id="kh-manual" class="kh-in kh-full" inputmode="numeric" placeholder="opsional" value="${esc(st.manual)}"></div></div>
+      ${st.mode === "custom" ? `<div class="kh-lab">Diskon ongkir</div><input id="kh-dongkir" class="kh-in kh-full" inputmode="numeric" value="${esc(st.dOngkir)}">` : ""}`;
+    box.querySelectorAll(".kh-sg button").forEach((b)=> b.addEventListener("click", ()=>{ st.mode = b.dataset.m; st.baris.forEach((x)=>{ if(x.nama && !daftarProduk().some((p)=> p.name === x.nama)) x.nama = ""; }); gambarInput(); gambarHasil(); }));
+    box.querySelectorAll("[data-f]").forEach((el)=> el.addEventListener(el.tagName === "SELECT" ? "change" : "input", ()=>{
+      const i = +el.dataset.i, f = el.dataset.f;
+      if(f === "nama"){ st.baris[i].nama = el.value; if(i === st.baris.length - 1 && el.value) st.baris.push({ nama: "", q: "" }); gambarInput(); }
+      else if(f === "q") st.baris[i].q = el.value;
+      else if(f === "d") st.diskon[st.baris[i].nama] = el.value;
+      gambarHasil();
+    }));
+    box.querySelectorAll("[data-hapus]").forEach((b)=> b.addEventListener("click", ()=>{ st.baris.splice(+b.dataset.hapus, 1); if(!st.baris.length || st.baris[st.baris.length - 1].nama) st.baris.push({ nama: "", q: "" }); gambarInput(); gambarHasil(); }));
+    box.querySelector("#kh-tambah").addEventListener("click", ()=>{ st.baris.push({ nama: "", q: "" }); gambarInput(); });
+    box.querySelector("#kh-eksp").addEventListener("change", (e)=>{ st.eksp = e.target.value; gambarHasil(); });
+    [["kh-rate", "rate"], ["kh-manual", "manual"], ["kh-dongkir", "dOngkir"]].forEach(([id, k])=>{ const el = box.querySelector("#" + id); if(!el) return;
+      el.addEventListener("input", ()=>{ const pos = el.value.length - el.selectionStart; el.value = ribu(el.value); st[k] = el.value; try{ el.setSelectionRange(el.value.length - pos, el.value.length - pos); }catch(e){} gambarHasil(); }); });
+  }
+
+  function buka(){
+    let ov = document.getElementById("kh-ov");
+    if(!ov){
+      ov = document.createElement("div"); ov.id = "kh-ov";
+      ov.innerHTML = `<div class="kh-box"><div class="kh-head"><div class="kh-judul">Kalkulator HPP</div><button type="button" class="kh-tutup" id="kh-tutup" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="kh-grid"><div id="kh-input" class="kh-panel"></div><div id="kh-hasil" class="kh-panel kh-hasil"></div></div></div>`;
+      document.body.appendChild(ov);
+      ov.addEventListener("click", (e)=>{ if(e.target === ov) ov.hidden = true; });
+      ov.querySelector("#kh-tutup").addEventListener("click", ()=> ov.hidden = true);
+      const css = document.createElement("style");
+      css.textContent = "#kh-ov{position:fixed;inset:0;z-index:10030;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}#kh-ov[hidden]{display:none!important}.kh-box{background:#fff;color:#111827;border-radius:18px;width:100%;max-width:1180px;box-shadow:0 12px 32px rgba(0,0,0,.22)}.kh-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px}.kh-judul{font-size:19px;font-weight:700}.kh-tutup{width:40px;height:40px;border:1px solid #e5e7eb;background:#fff;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#374151}.kh-grid{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(0,1.6fr);gap:16px;padding:10px 18px 18px}.kh-panel{min-width:0}.kh-hasil{background:#f9fafb;border:1px solid #eef0f3;border-radius:14px;padding:4px}.kh-sg{display:inline-flex;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:6px}.kh-sg button{border:0;background:transparent;padding:8px 18px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;color:#4b5563;cursor:pointer}.kh-sg button.on{background:#fff;color:#047857;box-shadow:0 1px 2px rgba(0,0,0,.08)}.kh-lab{font-size:13.5px;color:#6b7280;margin:12px 0 5px}.kh-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}.kh-in{border:1px solid #d1d5db;border-radius:10px;padding:10px 11px;font:inherit;font-size:15px;background:#fff;color:#111827;min-width:0}.kh-row select{flex:1}.kh-q{width:76px}.kh-d{width:90px}.kh-full{width:100%;box-sizing:border-box}.kh-x,.kh-tambah{width:40px;height:40px;flex:none;border:1px solid #e5e7eb;background:#fff;border-radius:10px;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.kh-tambah{color:#047857}.kh-dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kh-kartu{background:#fff;border-radius:12px;padding:14px 14px 8px}.kh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.kh-j{font-size:16px;font-weight:700}.kh-s{font-size:13.5px;color:#6b7280;margin-top:3px}.kh-tw{overflow-x:auto;margin-top:10px}.kh-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.kh-tb th{font-weight:600;color:#6b7280;font-size:12.5px;text-align:right;padding:8px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap}.kh-tb td{text-align:right;padding:10px 7px;border-bottom:1px solid #f1f5f9;white-space:nowrap}.kh-tb th:first-child,.kh-tb td:first-child{text-align:left}.kh-tb td small{display:block;font-size:11.5px;color:#9ca3af;font-weight:400}.kh-u{color:#047857;font-weight:700}.kh-dk{color:#b45309}.kh-tb tfoot td{font-weight:700;border-top:1px solid #e5e7eb;border-bottom:0}.kh-kosong{padding:40px 10px;text-align:center;color:#9ca3af;font-size:15px}@media(max-width:860px){.kh-grid{grid-template-columns:1fr}#kh-ov{padding:0}.kh-box{border-radius:0;min-height:100%}}";
+      document.head.appendChild(css);
+    }
+    ov.hidden = false; gambarInput(); gambarHasil();
+  }
+  window.__bukaKalkulatorHpp = buka;
+  document.addEventListener("click", (e)=>{ const t = e.target.closest && e.target.closest("[data-kalk-hpp]"); if(t){ e.preventDefault(); buka(); } });
+})();
+</script>
+
 </body>
 </html>
