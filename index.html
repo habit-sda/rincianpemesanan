@@ -8963,7 +8963,11 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.70 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.71 <span class="changelog-tag">Sekarang</span></div>
+          <ul><li>HPP per saset: tulisan "total" yang dobel di bawah berat dihapus.</li></ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.70</div>
           <ul><li>HPP per saset: judul kolom diperjelas menjadi <b>Harga barang</b> dan <b>Total + ongkir</b>.</li></ul>
         </div>
         <div class="changelog-item">
@@ -12157,7 +12161,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.70\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.71\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -25727,7 +25731,7 @@ if ("serviceWorker" in navigator) {
     ov.innerHTML = `<div class="hpp-box"><div id="hpp-kartu" class="hpp-kartu">
       <div class="hpp-top"><div><div class="hpp-j">HPP per saset${row.customer ? " · " + esc(row.customer) : ""}</div><div class="hpp-s">${esc(row.tanggalJam || "")}${row.kode ? " · " + esc(row.kode) : ""}</div><div class="hpp-s">${ringkas}</div></div></div>
       <div class="hpp-tw sg-scroll"><table class="hpp-tb"><thead><tr><th>Varian</th><th>Qty</th><th>Berat/${esc(satSama || "satuan")}</th><th>Isi</th><th>Harga barang</th><th>Ongkir</th>${adaDisk ? "<th>Diskon ongkir</th>" : ""}<th>Total + ongkir</th><th>Per saset</th></tr></thead>
-      <tbody>${baris}</tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(sm("q"))}${satSama ? " " + esc(satSama) : ""}</td><td data-l="Total berat">${kg(beratTotal)}${beratTotal ? "<small>total</small>" : ""}</td><td class="kh-x"></td><td data-l="Harga barang">${ap}${rp(sm("barang"))}</td><td data-l="Ongkir">${ap}${rp(sm("ok"))}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">−${rp(sm("dk"))}</td>` : ""}<td data-l="Total + ongkir">${ap}${rp(sm("t"))}</td><td class="kh-x"></td></tr></tfoot></table></div>
+      <tbody>${baris}</tbody><tfoot><tr><td class="kh-v">Total</td><td data-l="Qty">${rp(sm("q"))}${satSama ? " " + esc(satSama) : ""}</td><td data-l="Total berat">${kg(beratTotal)}</td><td class="kh-x"></td><td data-l="Harga barang">${ap}${rp(sm("barang"))}</td><td data-l="Ongkir">${ap}${rp(sm("ok"))}</td>${adaDisk ? `<td data-l="Diskon ongkir" class="hpp-dk">−${rp(sm("dk"))}</td>` : ""}<td data-l="Total + ongkir">${ap}${rp(sm("t"))}</td><td class="kh-x"></td></tr></tfoot></table></div>
       ${perkiraan ? `<div class="hpp-n">≈ perkiraan dari harga & berat Master Produk (pesanan dibuat sebelum v2.95.63)</div>` : ""}
     </div><div class="hpp-aksi"><span id="hpp-msg" class="hpp-msg" aria-live="polite"></span>
       ${window.__salinTombolHtml ? window.__salinTombolHtml("hpp-salin") : ""}
