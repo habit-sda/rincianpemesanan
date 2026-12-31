@@ -8963,7 +8963,11 @@ html[data-theme="dark"] .cs-shoya-laci button.aktif{background:#173a2c}
       </div>
       <div class="changelog-body">
         <div class="changelog-item">
-          <div class="changelog-ver">v2.95.72 <span class="changelog-tag">Sekarang</span></div>
+          <div class="changelog-ver">v2.95.73 <span class="changelog-tag">Sekarang</span></div>
+          <ul><li>HPP per saset untuk Pack: Halawa Ayam, Sapi, dan Jamur diisi 24 saset per pack.</li></ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-ver">v2.95.72</div>
           <ul><li>HPP per saset: tanda &asymp; dan catatan &ldquo;perkiraan&rdquo; dihapus.</li></ul>
         </div>
         <div class="changelog-item">
@@ -12165,7 +12169,7 @@ function workerHeaders(extra){
     }catch(e){ lap = "Hasil: tidak_tersambung_ke_rincian\nPesan: " + ((e && e.message) || e); }
     if(o.hidden) return; // sudah ditutup selagi menunggu
     if(url){ ifr().src = url; return; }
-    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.72\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
+    lap = "LAPORAN CEK MASUK OTOMATIS (aplikasi Rincian)\nWaktu: " + new Date().toLocaleString("id-ID") + "\nAplikasi: v2.95.73\n" + lap + "\nSesi aplikasi: " + (localStorage.getItem("habit_session_token") ? "ada" : "TIDAK ADA");
     tampilGagal(lap);
   }
   // v2.95.51 -- pilihan web di bawah tombol CS (gaya panel notifikasi)
@@ -20718,6 +20722,8 @@ if ("serviceWorker" in navigator) {
     if(typeof p.isiSachet !== "number"){ p.isiSachet = p.satuan==="Karton" ? 384 : 0; ch = true; }
     // v2.95.63 -- Halawa 500 g isi 10 pouch per karton (dulu ikut bawaan 384). Hanya mengganti nilai bawaan 384, angka lain yang diisi manual tidak disentuh.
     if(p.satuan==="Karton" && p.isiSachet===384 && /\b500\s*(g|gr|gram)?\b|500g/i.test((p.name||"")+" "+(p.kodeSingkat||""))){ p.isiSachet = 10; ch = true; }
+    // v2.95.73 -- 1 Pack Halawa Ayam/Sapi 10 g dan Jamur 8 g isi 24 saset. Hanya mengisi yang masih kosong (0).
+    { const nm = (p.name||"")+" "+(p.kodeSingkat||""); if(p.satuan==="Pack" && !(p.isiSachet>0) && /halawa/i.test(nm) && /ayam|sapi|jamur/i.test(nm) && !/500/.test(nm)){ p.isiSachet = 24; ch = true; } }
     if(typeof p.isiRenteng !== "number"){ p.isiRenteng = p.satuan==="Karton" ? 32 : 0; ch = true; }
     if(typeof p.isiPack !== "number"){ p.isiPack = p.satuan==="Karton" ? 16 : 0; ch = true; }
     return ch;
@@ -25712,7 +25718,7 @@ if ("serviceWorker" in navigator) {
       it.forEach(x=>{ const p = (typeof findProduct === "function") ? findProduct(x.n) : null; x.hm = p ? (Number(p.harga)||0) : 0; x.b = (typeof x.b === "number") ? x.b : (p ? (Number(p.berat)||0) : 0); x.isi = (typeof x.isi === "number" && x.isi > 0) ? x.isi : (p ? (Number(p.isiSachet)||0) : 0); });
       const W = it.reduce((a,x)=> a + x.q*x.b, 0), Hm = it.reduce((a,x)=> a + x.q*x.hm, 0), barang = tagihan > 0 ? Math.max(0, tagihan - ongkir) : Hm;
       it.forEach(x=>{ const pw = W > 0 ? x.q*x.b/W : (Hm > 0 ? x.q*x.hm/Hm : 1/it.length); x.ok = ongkir*pw; x.dk = 0; x.o = x.ok; x.barang = Hm > 0 ? barang * x.q*x.hm/Hm : 0; x.t = x.barang + x.o; });
-    } else it.forEach(x=>{ x.ok = (typeof x.ok === "number") ? x.ok : x.o; x.dk = (typeof x.dk === "number") ? x.dk : 0; x.barang = x.t - x.o; });
+    } else it.forEach(x=>{ x.ok = (typeof x.ok === "number") ? x.ok : x.o; x.dk = (typeof x.dk === "number") ? x.dk : 0; x.barang = x.t - x.o; if(!(x.isi > 0)){ const p = (typeof findProduct === "function") ? findProduct(x.n) : null; x.isi = p ? (Number(p.isiSachet)||0) : 0; } }); // v2.95.73
     it.forEach(x=>{ const p = (typeof findProduct === "function") ? findProduct(x.n) : null; x.s = String(x.s || (p && p.satuan) || "").toLowerCase(); if(!(Number(x.b) > 0)) x.b = p ? (Number(p.berat)||0) : 0; }); // v2.95.67
     it.forEach(x=>{ x.unit = x.isi > 0 && x.q > 0 ? x.t / (x.q * x.isi) : null; });
     return { it, perkiraan: !lengkap };
